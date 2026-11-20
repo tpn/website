@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,16 @@
 
 <title>PyTorch and Python Free-Threading – Trent Nelson</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,17 +77,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../favicon.ico" rel="icon">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-3b24d0c8317175bd7396fe11a7b9db37.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3b24d0c8317175bd7396fe11a7b9db37.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-360547893c0beb49b23433e2a434b048.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-149ee81a9c912a8e659da7c3ea2f4095.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-76840f1b3732ab61ad055b274d662ce4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b9a15eab22bb5a118a4429ca3ea5eab9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -133,12 +139,10 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <meta name="twitter:title" content="PyTorch and Python Free-Threading – Trent Nelson">
 <meta name="twitter:description" content="This post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.">
 <meta name="twitter:image" content="https://trent.me/articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png">
-<meta name="twitter:image-height" content="1024">
-<meta name="twitter:image-width" content="1024">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -161,6 +165,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -190,13 +195,19 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -288,6 +299,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -302,21 +314,22 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Trent Nelson</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
@@ -339,13 +352,14 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
     <a href="https://github.com/tpn" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
     <a href="https://twitter.com/trentnelson" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
     <a href="https://www.linkedin.com/in/trent-p-nelson" title="LinkedIn" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
   </div>
 </a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -354,7 +368,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -430,13 +444,13 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/pytorch-and-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="torch-compile-analysis-preview.html"><i class="bi bi-journal-code"></i>Data Visualization: torch.compile</a></li><li><a href="wrk-analysis-preview.html"><i class="bi bi-journal-code"></i>Data Visualization: wrk</a></li><li><a href="gpt2-v1-preview.html"><i class="bi bi-journal-code"></i>GPT2 v1</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">PyTorch and Python Free-Threading</h1>
-<p class="subtitle lead"></p><p>Unlocking multi-threaded parallel inference on PyTorch models</p><p></p>
+<p class="subtitle lead">Unlocking multi-threaded parallel inference on PyTorch models</p>
   <div class="quarto-categories">
     <div class="quarto-category">PyTorch</div>
     <div class="quarto-category">Python</div>
@@ -477,78 +491,78 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 
 </header>
 
-<nav id="TOC-body" role="doc-toc">
-    <h2 id="toc-title">Contents</h2>
+<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
+    <h2 id="toc-title-body">Contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction">Introduction</a></li>
-  <li><a href="#getting-started" id="toc-getting-started">Getting Started</a></li>
-  <li><a href="#pytorch-and-llm-crash-course" id="toc-pytorch-and-llm-crash-course">PyTorch and LLM Crash Course</a>
+  <li><a href="#introduction" id="toc-introduction-body">Introduction</a></li>
+  <li><a href="#getting-started" id="toc-getting-started-body">Getting Started</a></li>
+  <li><a href="#pytorch-and-llm-crash-course" id="toc-pytorch-and-llm-crash-course-body">PyTorch and LLM Crash Course</a>
   <ul>
-  <li><a href="#training-gpt-2-124m-locally" id="toc-training-gpt-2-124m-locally">Training GPT-2 (124M) Locally</a></li>
+  <li><a href="#training-gpt-2-124m-locally" id="toc-training-gpt-2-124m-locally-body">Training GPT-2 (124M) Locally</a></li>
   </ul></li>
-  <li><a href="#pytorch-gpt-2-implementation" id="toc-pytorch-gpt-2-implementation">PyTorch GPT-2 Implementation</a>
+  <li><a href="#pytorch-gpt-2-implementation" id="toc-pytorch-gpt-2-implementation-body">PyTorch GPT-2 Implementation</a>
   <ul>
-  <li><a href="#initial-implementation" id="toc-initial-implementation">Initial Implementation</a></li>
-  <li><a href="#loading-the-model" id="toc-loading-the-model">Loading the Model</a></li>
-  <li><a href="#generating-text" id="toc-generating-text">Generating Text</a></li>
+  <li><a href="#initial-implementation" id="toc-initial-implementation-body">Initial Implementation</a></li>
+  <li><a href="#loading-the-model" id="toc-loading-the-model-body">Loading the Model</a></li>
+  <li><a href="#generating-text" id="toc-generating-text-body">Generating Text</a></li>
   </ul></li>
-  <li><a href="#parallel-pytorch-inference" id="toc-parallel-pytorch-inference">Parallel PyTorch Inference</a>
+  <li><a href="#parallel-pytorch-inference" id="toc-parallel-pytorch-inference-body">Parallel PyTorch Inference</a>
   <ul>
-  <li><a href="#pure-python-multi-threaded-http-server" id="toc-pure-python-multi-threaded-http-server">Pure Python Multi-threaded HTTP Server</a></li>
-  <li><a href="#gpt2-http-app" id="toc-gpt2-http-app">GPT2 HTTP App</a>
+  <li><a href="#pure-python-multi-threaded-http-server" id="toc-pure-python-multi-threaded-http-server-body">Pure Python Multi-threaded HTTP Server</a></li>
+  <li><a href="#gpt2-http-app" id="toc-gpt2-http-app-body">GPT2 HTTP App</a>
   <ul>
-  <li><a href="#synchronous-up-front-generation" id="toc-synchronous-up-front-generation">Synchronous Up-Front Generation</a></li>
-  <li><a href="#our-goals" id="toc-our-goals">Our Goals</a></li>
-  <li><a href="#asynchronous-token-by-token-generation" id="toc-asynchronous-token-by-token-generation">Asynchronous Token-by-Token Generation</a>
+  <li><a href="#synchronous-up-front-generation" id="toc-synchronous-up-front-generation-body">Synchronous Up-Front Generation</a></li>
+  <li><a href="#our-goals" id="toc-our-goals-body">Our Goals</a></li>
+  <li><a href="#asynchronous-token-by-token-generation" id="toc-asynchronous-token-by-token-generation-body">Asynchronous Token-by-Token Generation</a>
   <ul>
-  <li><a href="#step-1-have-generate-enqueue-an-async-generate_response." id="toc-step-1-have-generate-enqueue-an-async-generate_response.">Step 1: Have generate() enqueue an async generate_response().</a></li>
-  <li><a href="#step-2-implement-an-async-generate_response" id="toc-step-2-implement-an-async-generate_response">Step 2: Implement an async generate_response()</a></li>
-  <li><a href="#step-3-implement-an-async-gpt.async_generate_for" id="toc-step-3-implement-an-async-gpt.async_generate_for">Step 3: Implement an async GPT.async_generate_for()</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#test-drive" id="toc-test-drive">Test Drive!</a>
-  <ul>
-  <li><a href="#launching-the-http-server" id="toc-launching-the-http-server">Launching the HTTP Server</a></li>
-  <li><a href="#visualizing-chunked-encoding" id="toc-visualizing-chunked-encoding">Visualizing Chunked-Encoding</a></li>
-  <li><a href="#verifying-via-curl" id="toc-verifying-via-curl">Verifying via Curl</a></li>
-  <li><a href="#launching-the-react-bootstrap-ui" id="toc-launching-the-react-bootstrap-ui">Launching the React Bootstrap UI</a></li>
-  </ul></li>
-  <li><a href="#parallel-generation" id="toc-parallel-generation">Parallel Generation</a>
-  <ul>
-  <li><a href="#netcat-example" id="toc-netcat-example">Netcat Example</a></li>
-  <li><a href="#curl-example" id="toc-curl-example">Curl Example</a></li>
-  </ul></li>
-  <li><a href="#lets-load-test-this-sucker" id="toc-lets-load-test-this-sucker">Let’s Load Test This Sucker!</a>
-  <ul>
-  <li><a href="#parallel-load-testing-no-gil" id="toc-parallel-load-testing-no-gil">Parallel Load Testing (No GIL)</a></li>
-  <li><a href="#ablation-test-re-enable-the-gil" id="toc-ablation-test-re-enable-the-gil">Ablation Test: Re-enable the GIL</a></li>
-  <li><a href="#parallel-load-testing-no-gil-vs-gil" id="toc-parallel-load-testing-no-gil-vs-gil">Parallel Load Testing: No GIL vs GIL</a></li>
-  <li><a href="#parallel-load-testing-how-does-plaintext-fare" id="toc-parallel-load-testing-how-does-plaintext-fare">Parallel Load Testing: How does Plaintext Fare?</a></li>
-  <li><a href="#parallel-load-test-summary" id="toc-parallel-load-test-summary">Parallel Load Test Summary</a></li>
+  <li><a href="#step-1-have-generate-enqueue-an-async-generate_response." id="toc-step-1-have-generate-enqueue-an-async-generate_response.-body">Step 1: Have generate() enqueue an async generate_response().</a></li>
+  <li><a href="#step-2-implement-an-async-generate_response" id="toc-step-2-implement-an-async-generate_response-body">Step 2: Implement an async generate_response()</a></li>
+  <li><a href="#step-3-implement-an-async-gpt.async_generate_for" id="toc-step-3-implement-an-async-gpt.async_generate_for-body">Step 3: Implement an async GPT.async_generate_for()</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#finishing-up" id="toc-finishing-up">Finishing Up</a>
+  <li><a href="#test-drive" id="toc-test-drive-body">Test Drive!</a>
   <ul>
-  <li><a href="#reviewing-initial-implementation" id="toc-reviewing-initial-implementation">Reviewing Initial Implementation</a>
+  <li><a href="#launching-the-http-server" id="toc-launching-the-http-server-body">Launching the HTTP Server</a></li>
+  <li><a href="#visualizing-chunked-encoding" id="toc-visualizing-chunked-encoding-body">Visualizing Chunked-Encoding</a></li>
+  <li><a href="#verifying-via-curl" id="toc-verifying-via-curl-body">Verifying via Curl</a></li>
+  <li><a href="#launching-the-react-bootstrap-ui" id="toc-launching-the-react-bootstrap-ui-body">Launching the React Bootstrap UI</a></li>
+  </ul></li>
+  <li><a href="#parallel-generation" id="toc-parallel-generation-body">Parallel Generation</a>
   <ul>
-  <li><a href="#skipping-weight-initialization" id="toc-skipping-weight-initialization">Skipping Weight Initialization</a></li>
-  <li><a href="#can-we-load-other-checkpoints" id="toc-can-we-load-other-checkpoints">Can We Load Other Checkpoints?</a></li>
-  <li><a href="#multi-gpu-support" id="toc-multi-gpu-support">Multi-GPU Support</a></li>
+  <li><a href="#netcat-example" id="toc-netcat-example-body">Netcat Example</a></li>
+  <li><a href="#curl-example" id="toc-curl-example-body">Curl Example</a></li>
   </ul></li>
-  <li><a href="#model-optimization" id="toc-model-optimization">Model Optimization</a>
+  <li><a href="#lets-load-test-this-sucker" id="toc-lets-load-test-this-sucker-body">Let’s Load Test This Sucker!</a>
   <ul>
-  <li><a href="#torchscript" id="toc-torchscript">TorchScript</a></li>
-  <li><a href="#torch-dynamo-torch.compile" id="toc-torch-dynamo-torch.compile">Torch Dynamo (torch.compile)</a>
+  <li><a href="#parallel-load-testing-no-gil" id="toc-parallel-load-testing-no-gil-body">Parallel Load Testing (No GIL)</a></li>
+  <li><a href="#ablation-test-re-enable-the-gil" id="toc-ablation-test-re-enable-the-gil-body">Ablation Test: Re-enable the GIL</a></li>
+  <li><a href="#parallel-load-testing-no-gil-vs-gil" id="toc-parallel-load-testing-no-gil-vs-gil-body">Parallel Load Testing: No GIL vs GIL</a></li>
+  <li><a href="#parallel-load-testing-how-does-plaintext-fare" id="toc-parallel-load-testing-how-does-plaintext-fare-body">Parallel Load Testing: How does Plaintext Fare?</a></li>
+  <li><a href="#parallel-load-test-summary" id="toc-parallel-load-test-summary-body">Parallel Load Test Summary</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#finishing-up" id="toc-finishing-up-body">Finishing Up</a>
   <ul>
-  <li><a href="#performance-comparison" id="toc-performance-comparison">Performance Comparison</a></li>
-  <li><a href="#free-threaded-python-py313t" id="toc-free-threaded-python-py313t">Free-Threaded Python (py313t)</a></li>
-  <li><a href="#normal-python-py313" id="toc-normal-python-py313">Normal Python (py313)</a></li>
-  <li><a href="#explicit-torch.compile-decorator" id="toc-explicit-torch.compile-decorator">Explicit <span class="citation" data-cites="torch.compile">@torch.compile</span> Decorator</a></li>
+  <li><a href="#reviewing-initial-implementation" id="toc-reviewing-initial-implementation-body">Reviewing Initial Implementation</a>
+  <ul>
+  <li><a href="#skipping-weight-initialization" id="toc-skipping-weight-initialization-body">Skipping Weight Initialization</a></li>
+  <li><a href="#can-we-load-other-checkpoints" id="toc-can-we-load-other-checkpoints-body">Can We Load Other Checkpoints?</a></li>
+  <li><a href="#multi-gpu-support" id="toc-multi-gpu-support-body">Multi-GPU Support</a></li>
+  </ul></li>
+  <li><a href="#model-optimization" id="toc-model-optimization-body">Model Optimization</a>
+  <ul>
+  <li><a href="#torchscript" id="toc-torchscript-body">TorchScript</a></li>
+  <li><a href="#torch-dynamo-torch.compile" id="toc-torch-dynamo-torch.compile-body">Torch Dynamo (torch.compile)</a>
+  <ul>
+  <li><a href="#performance-comparison" id="toc-performance-comparison-body">Performance Comparison</a></li>
+  <li><a href="#free-threaded-python-py313t" id="toc-free-threaded-python-py313t-body">Free-Threaded Python (py313t)</a></li>
+  <li><a href="#normal-python-py313" id="toc-normal-python-py313-body">Normal Python (py313)</a></li>
+  <li><a href="#explicit-torch.compile-decorator" id="toc-explicit-torch.compile-decorator-body">Explicit <span class="citation" data-cites="torch.compile">@torch.compile</span> Decorator</a></li>
   </ul></li>
   </ul></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+  <li><a href="#conclusion" id="toc-conclusion-body">Conclusion</a></li>
   </ul>
 </nav>
 <p>This post is sponsored in part by <a href="https://meta.com">Meta</a> in collaboration with <a href="https://quansight.com">Quansight</a> and <a href="https://openteams.com">OpenTeams</a>.</p>
@@ -595,7 +609,7 @@ Note
 <p>The reason for this is that, as free-threaded Python is still in its infancy, a lot of packages do not work with it yet, especially those that rely on Cython, C or C++ code, or Rust.</p>
 <p>In fact, Rust dependencies are particularly problematic due to the proliferation of Python projects leveraging <a href="https://github.com/PyO3/pyo3">PyO3</a> (Rust bindings for Python), especially prominent projects such as <a href="https://github.com/openai/tiktoken">TikToken</a> and <a href="https://docs.pydantic.dev/latest/">Pydantic</a>, upon which a lot of the Python AI ecosystem is built. PyO3 only recently grew support for free-threaded Python in their 0.23.3 release, which came out in December, 2024, and many dependent projects are yet to update to it.</p>
 <p>Thus, this post and its supporting code should not be considered the state of the art for production deployments—its primary goal is exploratory in nature, and minimizing the number of moving pieces in the stack helps achieve this goal.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Environment Setup Details">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -659,7 +673,7 @@ Note
 <p>With this patch applied, and the <code>py313t</code> conda environment active (with <code>rust</code> and <code>setuptools_rust</code> installed):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> setup.py build</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> setup.py install</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Show Build &amp; Install Output">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1061,7 +1075,7 @@ Note
 <p>Clone the repositories as follows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">%</span> git clone https://github.com/tpn/parallelopedia</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">%</span> git clone https://github.com/tpn/parallelopedia-ui</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="env-vars callout callout-style-default callout-important callout-titled" title="Important Environment Variables">
+<div class="env-vars callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1766,7 +1780,7 @@ second.</code></pre>
 <p>Now, it’s worth noting at this point that a 124 million parameter GPT2 model, trained from scratch for 19,072 iterations on the <code>edu_fineweb10b</code> data set, with a final loss score of 3.052, is, quite frankly, hot garbage :-)</p>
 <p>Do not be expecting output from this model to rival anything close to what you’d expect from a contemporary LLM. In fact, we can’t even rely on it to even remotely generate content that is factual in nature. It spews hot probabilisitic garbage that mostly conforms to the structure of the English language.</p>
 <p>But at least it’s <em>our</em> hot garbage that we trained from nothing, and it’s all we need to start playing around with generating text in parallel.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Hot Garbage Example">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2050,7 +2064,7 @@ measure of the energy. For most things</code></pre>
 <h1>Parallel PyTorch Inference</h1>
 <p>Now that we’ve got generation working, let’s tackle the fun part: investigating whether or not PyTorch model inference can be done simultaneously, in parallel, by multiple threads, running on multiple cores at the same time, in a single free-threaded Python process. And ideally, we should only need one GPU, with all of these threads <em>sharing</em> it as fairly as possible. Although if we have multiple GPUs, we should be able to distribute the incoming work evenly across those too, if we want.</p>
 <p>This is novel, uncharted territory we’re able to now explore thanks to the free-threaded version of Python.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Simultaneous vs Parallel vs Concurrent">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2381,7 +2395,7 @@ Note
 <span id="cb42-58"><a href="#cb42-58" aria-hidden="true" tabindex="-1"></a>        <span class="co"># next, which won't necessarily want `TCP_NODELAY` active.</span></span>
 <span id="cb42-59"><a href="#cb42-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> enabled_nodelay:</span>
 <span id="cb42-60"><a href="#cb42-60" aria-hidden="true" tabindex="-1"></a>            response.disable_tcp_nodelay()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="gpt2app-generate-response-full" class="callout callout-style-simple callout-note no-icon callout-titled" title="Full Code for async Gpt2App.generate_response()">
+<div id="gpt2app-generate-response-full" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2850,7 +2864,7 @@ Note
 </div>
 </div>
 <p>Running <code>npm start run</code> should open up a browser window pointing at <code>http://localhost:3000</code>. Ignore the <em>Wiki</em> tab—that’s for another article—and switch to the <em>GPT2</em> tab. You should see something similar to the GIF below, which is a demo of me using the interface to generate some text:</p>
-<div id="parallelopedia-ui-gpt2-example" class="callout callout-style-simple callout-note no-icon callout-titled" title="Parallelopedia UI Demo">
+<div id="parallelopedia-ui-gpt2-example" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2875,7 +2889,7 @@ Note
 <p>Not too shabby! Granted, it’s a tad jarring seeing characters per second instead of tokens per second. If we wanted to display a live tokens/sec rate, some possible options might be:</p>
 <ol type="1">
 <li><p>Alter <code>GPT.async_generate_for()</code> to calculate how long it took to generate each token (whilst we’re in the main generation loop), convert that into a tokens/sec rate, and then change our API on both the server side and the JavaScript UI side such that each chunk that gets sent back is encoded with both the rate <em>and</em> the actual chunk. A drawback of this approach is that hitting the <code>/generate</code> endpoint with <code>curl</code> or <code>netcat</code> would look wacky, as you’d see token/sec floats in between each generated set of decoded characters.</p></li>
-<li><p>Send the raw integer tokens back as they’re generated, instead of first decoding them. That would allow client-side JavaScript to calculate tokens/sec, but it would make it impossible to easily inspect the output with our command line tools like <code>curl</code> or <code>echo ... | nc</code>. It would also require adding a JavaScript decoding library on the client side (although that’s not such a big deal, I think you can just do <code>npm    install tiktoken</code> these days).</p></li>
+<li><p>Send the raw integer tokens back as they’re generated, instead of first decoding them. That would allow client-side JavaScript to calculate tokens/sec, but it would make it impossible to easily inspect the output with our command line tools like <code>curl</code> or <code>echo ... | nc</code>. It would also require adding a JavaScript decoding library on the client side (although that’s not such a big deal, I think you can just do <code>npm install tiktoken</code> these days).</p></li>
 <li><p>Have the JavaScript client re-encode the decoded characters received back into their GPT2-tokenizer token representation in order to determine actual underlying token count, and recalculate the rate based off that. This rate would differ from the tokens/sec rate observed on the server because it would also include network latency.</p></li>
 <li><p>Do something more advanced with a separate WebSocket or something, where the live tokens/sec generation rate can be displayed independently to the generated decoded tokens.</p></li>
 <li><p>Just YOLO it and have the JavaScript code divide the characters per second by, say, three, and pretend that’s roughly the tokens/sec rate (assuming that on average, one token represents three characters in any given response).</p></li>
@@ -2905,7 +2919,7 @@ Note
 <p>When I first tried it, though, it absolutely did <em>not</em> work correctly—one server would get correct output, another would get the HTTP headers in triplicate, whilst two other sessions just went straight into the chunked responses, with no preceding HTTP headers in sight. I had a bug in my HTTP routing code (that exists in the PyParallel code I wrote ten years ago upon which I based the new HTTP server on!) which was entirely to blame. With that code ripped out and <code>@route</code> reimplemented in a much simpler fashion, everything worked well.</p>
 </div>
 </div>
-<div id="parallel-netcat-generation" class="callout callout-style-simple callout-note no-icon callout-titled" title="Parallel Netcat Generation">
+<div id="parallel-netcat-generation" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2937,7 +2951,7 @@ Note
 <section id="curl-example" class="level3">
 <h3 class="anchored" data-anchor-id="curl-example">Curl Example</h3>
 <p>I did the same thing with the panes arranged horizontally, using <code>curl</code> instead and a <code>max_length=1000</code> and no seed, which helps in visualizing the parallel generation, as you can clearly see different clients are receiving completely different outputs.</p>
-<div id="parallel-curl-generation" class="callout callout-style-simple callout-note no-icon callout-titled" title="Parallel Curl Generation">
+<div id="parallel-curl-generation" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2975,7 +2989,7 @@ Note
 <p>On the bottom right, I’ve filtered the process tree to just display our <code>python</code> HTTP server invocation. (I would love it if <code>btop</code> showed the individual threads and their load, as it would beautifully depict Python saturating cores in parallel now that there’s no GIL impeding execution, however, I don’t believe that’s currently possible with this version of <code>btop</code>.)</p>
 <section id="parallel-load-testing-no-gil" class="level3">
 <h3 class="anchored" data-anchor-id="parallel-load-testing-no-gil">Parallel Load Testing (No GIL)</h3>
-<div id="parallel-generation-load-test-no-gil" class="callout callout-style-simple callout-note no-icon callout-titled" title="Parallel Generation Load Test: No GIL">
+<div id="parallel-generation-load-test-no-gil" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3004,7 +3018,7 @@ Note
 </figure>
 </div>
 <p>The console output from <code>wrk</code> is captured in the callout below.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Console Output of wrk: No GIL">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3153,7 +3167,7 @@ Transfer/sec:     39.75KB
 <h3 class="anchored" data-anchor-id="ablation-test-re-enable-the-gil">Ablation Test: Re-enable the GIL</h3>
 <p>Let’s see what happens if we re-enable the GIL. We should see poor resource utilization on the server side, as only one Python thread can run at a time, and the statistics reported on the client side should be equally dismal.</p>
 <p>Expand the callout below to view the GIF. I have used another terminal window to launch the server with the <code>-Xgil=1</code> argument, which re-enables the GIL. I then switch back over to <code>leopard</code> and perform the <code>wrk</code> load test like before.</p>
-<div id="parallel-load-test-gil" class="callout callout-style-simple callout-note no-icon callout-titled" title="Parallel Generation Load Test: GIL Enabled">
+<div id="parallel-load-test-gil" class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3183,7 +3197,7 @@ Transfer/sec:     39.75KB
 </div>
 <p>As we expected: re-enabling the GIL absolutely murders resource utilization.</p>
 <p>The console output from <code>wrk</code> follows in the next callout.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Console Output of wrk: GIL Enabled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3373,7 +3387,7 @@ Transfer/sec:      4.30KB
 <p>The console command was issued on <code>leopard</code>, like last time, as follows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="ex">%</span> time ./wrk <span class="at">-v</span> <span class="at">--latency</span> <span class="at">-c14</span> <span class="at">-t14</span> <span class="at">-d30s</span> <span class="st">'http://dgx:4444/plaintext'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Console outputs for both tests follow.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Console Output of wrk Plaintext: No GIL">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3500,7 +3514,7 @@ Transfer/sec:     14.02MB
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Console Output of wrk Plaintext: GIL Enabled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -4489,7 +4503,7 @@ Transfer/sec:      1.30MB
 <span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'model'</span>: <span class="st">'max-autotune'</span>,</span>
 <span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> torch.<span class="bu">compile</span>(model, <span class="op">**</span>kwds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="Full Source Code for parallelopedia.gpt2.main()">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -4720,7 +4734,7 @@ Transfer/sec:      1.30MB
 <span id="cb80-43"><a href="#cb80-43" aria-hidden="true" tabindex="-1"></a>        <span class="st">"</span><span class="va">$@</span><span class="st">"</span></span>
 <span id="cb80-44"><a href="#cb80-44" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The full log file for the run is captured in the callout below.</p>
-<div class="callout callout-style-simple callout-note no-icon callout-titled" title="run-py313t-gpt2-compile-tests.log">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -6896,15 +6910,50 @@ Transfer/sec:      1.30MB
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -6983,7 +7032,8 @@ Transfer/sec:      1.30MB
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -6992,8 +7042,69 @@ Transfer/sec:      1.30MB
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -7007,6 +7118,7 @@ Transfer/sec:      1.30MB
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -7169,44 +7281,54 @@ Transfer/sec:      1.30MB
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -7304,6 +7426,9 @@ Transfer/sec:      1.30MB
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/pytorch-and-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

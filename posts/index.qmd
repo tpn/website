@@ -1,0 +1,9 @@
+---
+title: Posts
+listing:
+  contents: "*/index.qmd"
+  sort: "date desc"
+  fields: [date, title, description]
+comments: false
+format: html
+---

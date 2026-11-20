@@ -1,0 +1,318 @@
+---
+title: "Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame"
+description: "WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver."
+date: 2026-11-19
+comments: false
+resources:
+  - "config/*"
+  - "../falcon-bms-vr/index.html"
+format:
+  html:
+    toc: false
+---
+
+I saw three Falcon BMS crashes on Steam Frame, then a hang and a fourth
+crash on PS VR2. Both headsets ran Falcon BMS **4.38.2.4003** on the same
+RTX 5090 with NVIDIA driver **621.24**. Fixed foveated rendering (FFR) was
+enabled in every crash and hang capture. **With FFR off, the PS VR2 worked
+normally** and I completed a flight without a crash or hang. We didn’t test
+Steam Frame with FFR off. Times below are Pacific.
+
+**All four crashes reach `nvwgf2umx!AsyncDevice::processJob` with a
+malformed command in the D3D11 replay buffer.** In the three Steam Frame
+crashes, an eight-byte command that disables variable-rate shading (VRS)
+occupies the start of what appears to be a longer D3D11 state-binding
+command. On PS VR2 the same worker encounters a zero-length command. The
+dumps identify what the worker read. The writer of the conflicting bytes is
+still unknown.
+
+## Reproduction
+
+1. Set `g_nVRFoveatedRenderingMode` to `1` in `Falcon BMS VR.cfg` and
+   leave `g_bVRParallelRenderThread` at `1`. The [configuration files below](#configuration-files)
+   were collected after I turned FFR off.
+2. Start SteamVR with the headset active and launch Falcon BMS 4.38.2 x64,
+   build 4003, with `-vr`.
+3. Select Korea KTO, start a local Instant Action flight, and enter the 3D
+   cockpit. All three Steam Frame crash screenshots show the aircraft
+   airborne. The captures don’t identify a particular maneuver as the trigger.
+
+**Expected behavior.** With FFR enabled, the cockpit and terrain should keep
+rendering in both eyes and the flight should continue.
+
+**Observed behavior.** On Steam Frame, Falcon crashed 49, 49, and 53 seconds
+after process start. On PS VR2, Falcon hung on the first run. After a
+restart it crashed 3 minutes 14 seconds after launch. Disabling the desktop
+mirror and lowering SteamVR resolution before that restart still produced a
+crash with FFR on.
+
+From Falcon’s 22:02 crash report on Steam Frame
+
+```text
+Error occurred at 22:02:48 on 2026-11-18.
+Version: Falcon BMS 4.38.2 (x64) 4003
+Game is Instant Action type Local
+```
+
+All four crash reports record that game mode and Korea terrain. The live
+hang’s game mode is unconfirmed. These tests used my existing installation.
+A clean-install reproduction remains unverified. [Falcon BMS bug-reporting
+guide](https://forum.falcon-bms.com/topic/14576/how-to-make-a-bug-report)
+
+## The common crash stack
+
+WinDbg’s unwind from the November 18 read fault runs from the replay worker back to thread creation.
+
+```text
+nvwgf2umx!AsyncDevice::processJob+0x6d
+nvwgf2umx!AsyncDevice::serverThreadBody+0x3c0
+nvwgf2umx!AsyncDevice::AsyncServerThread::body+0xd
+nvwgf2umx!WorkerThread::WorkerThreadBody+0x1a
+nvwgf2umx!thread_start+0x5a
+kernel32!BaseThreadInitThunk
+ntdll!RtlUserThreadStart
+```
+
+## Steam Frame, November 18 — three crashes
+
+In every case the worker advanced
+past `dsiShadingRatePatternDisable` and interpreted the low bits of a resource
+pointer as its next command ID. Two runs called a null handler. The third
+faulted at `AsyncDevice::processJob+0x6d` during the handler lookup. The 22:02
+dump contains an intact vertex-buffer command elsewhere in the same job with the **identical buffer pointer, stride,
+offset, and following command header**. At the damaged location, the first
+eight bytes instead encode the VRS disable. Another dump shows the same
+pattern with a shader-resource binding.
+
+| | Intact vertex-buffer command | Damaged copy |
+|:---|:---|:---|
+| Command header | Bind vertex buffer | Disable variable-rate shading |
+| Length in the header | 24 bytes | 8 bytes |
+| Next 16 bytes | Buffer pointer, stride 36, offset 0x4314 | Identical |
+| Header at byte 24 | Bind index buffer | Identical |
+
+At 21:56 the comparison record was a domain-shader resource binding, start
+slot 0, count 33. The first 160 payload bytes matched an intact copy in the
+same job. The next command began at the original binding’s 0x110-byte
+boundary. At 21:49 the remaining bytes fit a nine-slot constant-buffer
+binding, but that capture does not establish the original opcode.
+
+## PS VR2, November 19 — live hang
+
+The hot thread was in
+`dsiTuringDrawIndexed → PusherIc::doMakeSpace`. The draw handler’s command
+address and its caller’s already-computed **next** command address were the
+same. The replay loop therefore advanced **zero bytes** on that iteration.
+Replaying the same draw explains the sustained CPU use. The worker had
+accumulated 204 seconds of user CPU in a 288-second process.
+
+In the draw handler, `pArgs` pointed 0x210 bytes past the start of the
+replay job. In the caller, `pGet` already held the cursor for the next
+iteration. The saved caller register gave the same result.
+
+```text
+Frame                    Local   Offset from job start
+dsiTuringDrawIndexed     pArgs   +0x210
+AsyncDevice::processJob  pGet    +0x210
+```
+
+The job was 0x470 bytes long. An indexed-draw record normally consumes
+16 bytes, which would put the next cursor at +0x220. The dump omitted the
+header page, so the zero length is inferred from the two frames.
+
+### GPU timeout
+
+At 17:56:26 the NVIDIA driver
+logged **Xid 69** on an indexed-draw method. SteamVR reported a failed GPU
+wait 110 milliseconds later. The hot-thread snapshot followed four minutes
+later. The captures cannot establish that they show the same draw. The
+18:22 crash was a separate Falcon process, with no new GPU timeout in the
+event log.
+
+| Source | Finding |
+|:---|:---|
+| Windows watchdog | `VIDEO_ENGINE_TIMEOUT_DETECTED (0x141)` |
+| NVIDIA GPU journal | Xid 69 on `DRAW_INDEX_BUFFER_BEGIN_END_B`. Class status `0xbd` indicates an illegal shader-enable configuration. |
+| SteamVR compositor | `17:56:26.115 [Error] - Failed to wait for GPU work` |
+
+## PS VR2 — crash after restart
+
+This capture directly shows an
+invalid command ID and a length of zero. Both the Falcon and Windows captures
+confirm an **execute** access violation, with `AsyncDevice::processJob+0x7f`
+as the return address. The preceding command was `IASetInputLayout`. The VRS-disable overlap seen on Steam Frame remains unconfirmed in this capture.
+
+```text
+ExceptionCode: c0000005 (Access violation)
+Parameter[0]:  0000000000000008
+
+[invalid call target]
+nvwgf2umx!AsyncDevice::processJob+0x7f
+nvwgf2umx!AsyncDevice::serverThreadBody+0x3c0
+```
+
+The two captures record the same exception. The smaller Falcon capture also
+preserved the command header.
+
+## Falcon render thread and D3D11 lock ownership
+
+In the PS VR2 hang,
+Falcon’s render thread was blocked in `OMSetRenderTargets` while SteamVR’s
+client thread was in `AcquireSync → Flush → AsyncDevice::clientWaitForServer`.
+In the 22:02 Steam Frame crash and the 18:22 PS VR2 crash, the critical
+section identifies the SteamVR flush thread as its owner. The live hang
+capture omitted the lock’s owner field.
+
+```text
+bp::RendererD3D11::renderThreadCB+0x130
+  bp::RendererD3D11::executeFrameDrawList+0x456
+    bp::RendererD3D11::executeCameraDrawList+0xfc
+      bp::DeviceContextProxyPassthrough::resetStates+0x520
+        d3d11!CContext::TID3D11DeviceContext_OMSetRenderTargets_Amortized<0>
+          d3d11!CDevice::CondObjectLock::CondObjectLock
+            ntdll!RtlEnterCriticalSection
+```
+
+In this build, line 1829 in `executeCameraDrawList` calls `resetStates`.
+Line 538 in `resetStates` calls `OMSetRenderTargets`. The render thread was
+waiting at that same call site in all four crash captures.
+
+## BMS settings at capture
+
+The process globals showed
+`g_nVRFoveatedRenderingMode=1` and `g_bVRParallelRenderThread=1` throughout.
+`g_bVRNoPresent` was 0 in the three Steam Frame crashes and the PS VR2 hang.
+It was 1 in the subsequent PS VR2 crash.
+
+## Where I’d instrument Falcon
+
+In build 4.38.2.4003,
+`bp::RendererD3D11::executeCameraDrawList` calls
+`NvFoveatedRenderingHelper::DisableFoveatedRendering` at lines 2050 and 2290.
+I’d trace the enable/disable calls and adjacent D3D11 bindings with the
+frame, camera pass, thread ID, and device-context identity. That would
+establish their order on the Falcon side. The corresponding driver-side
+trace point is where `dsiShadingRatePatternDisable` and the state-binding
+commands are queued, upstream of the replay worker that faulted.
+
+## System and driver versions
+
+| Component | November 18–19 test system |
+|:---|:---|
+| Falcon BMS | 4.38.2.4003, 64-bit, Direct3D 11 |
+| GPU and driver | NVIDIA GeForce RTX 5090 (32,607 MiB reported by `nvidia-smi`), driver 621.24 (Windows file version 32.0.16.2124). The D3D11 replay stack is in `nvwgf2umx.dll`. The GPU timeout involves the kernel driver `nvlddmkm.sys`. |
+| Windows | Windows 11 Pro for Workstations, build 26300.9974. Windows Error Reporting recorded the same build in the crash reports. |
+| CPU and memory | Intel Core i9-14900K, 24 cores / 32 logical processors, 128 GiB RAM |
+| Steam Frame, November 18 | SteamVR 2.19.3, `vrlink` headset driver. First crash at 120 Hz, second and third at 90 Hz. Falcon reported a recommended render target of 3036 × 3036 on both 90 Hz runs. |
+| PS VR2, November 19 | SteamVR 2.19.4, `playstation_vr2` plug-in `04110006`, USB driver 1.0.1.4, headset firmware `07000102`. Both the hang and the crash occurred at 90 Hz. |
+
+The SteamVR versions come from Falcon’s VR client log for each session.
+The PS VR2 driver and firmware versions come from the SteamVR server log
+at 17:55, immediately before the hang.
+
+## Configuration files
+
+These are all three active `.cfg` files in Falcon’s `User\Config` directory.
+Each matched the archived copy byte for byte when I checked the installation.
+The snapshot was taken after I disabled FFR. The base file sets
+`g_nVRFoveatedRenderingMode` to `1`. The VR file and the VR override block in the user
+file both set it to `0`. In the crash and hang
+dumps, the effective value was `1`. One comment in the downloadable user
+file has a local machine name removed.
+
+<style>
+#configuration-files details { margin-block: .5rem; }
+#configuration-files summary { cursor: pointer; }
+#configuration-files details pre { max-height: 24rem; overflow: auto; white-space: pre; }
+</style>
+
+<details>
+<summary><code>Falcon BMS.cfg</code> — base settings</summary>
+
+<a href="config/falcon-bms.cfg.txt" download="Falcon BMS.cfg">Download</a> · <a href="config/falcon-bms.cfg.txt">Raw text</a>
+
+````text
+{{< include config/falcon-bms.cfg.txt >}}
+````
+
+</details>
+
+<details>
+<summary><code>Falcon BMS User.cfg</code> — user and launcher overrides</summary>
+
+<a href="config/falcon-bms-user.cfg.txt" download="Falcon BMS User.cfg">Download</a> · <a href="config/falcon-bms-user.cfg.txt">Raw text</a>
+
+````text
+{{< include config/falcon-bms-user.cfg.txt >}}
+````
+
+</details>
+
+<details>
+<summary><code>Falcon BMS VR.cfg</code> — VR overrides</summary>
+
+<a href="config/falcon-bms-vr.cfg.txt" download="Falcon BMS VR.cfg">Download</a> · <a href="config/falcon-bms-vr.cfg.txt">Raw text</a>
+
+````text
+{{< include config/falcon-bms-vr.cfg.txt >}}
+````
+
+</details>
+
+### SteamVR render settings
+
+The archived SteamVR settings include Falcon’s per-application resolution
+and motion-smoothing overrides. The 120 Hz preference shown here was set
+after the successful PS VR2 flight. The excerpt contains only the headset
+model, driver name, and render settings.
+
+<details>
+<summary><code>steamvr.vrsettings</code> — render settings excerpt</summary>
+
+<a href="config/steamvr-render-settings.json.txt" download="steamvr-render-settings.json">Download</a> · <a href="config/steamvr-render-settings.json.txt">Raw text</a>
+
+````text
+{{< include config/steamvr-render-settings.json.txt >}}
+````
+
+</details>
+
+### Additional Falcon display files
+
+I retrieved these three files from the same installation after the tests.
+The original collection did not capture them. The Direct3D 11 display
+profile is 136 bytes. Its download preserves the binary format. The two INI
+files contain the desktop and VR window positions and sizes.
+
+<details>
+<summary><code>d3d11.dsp</code> — Direct3D 11 display profile</summary>
+
+<a href="config/d3d11.dsp" download="d3d11.dsp">Download</a> · <a href="config/d3d11.dsp.hex.txt">Raw hex</a>
+
+````text
+{{< include config/d3d11.dsp.hex.txt >}}
+````
+
+</details>
+
+<details>
+<summary><code>3DUiSettings.ini</code> — desktop window layout</summary>
+
+<a href="config/3d-ui-settings.ini.txt" download="3DUiSettings.ini">Download</a> · <a href="config/3d-ui-settings.ini.txt">Raw text</a>
+
+````text
+{{< include config/3d-ui-settings.ini.txt >}}
+````
+
+</details>
+
+<details>
+<summary><code>3DUiSettingsVr.ini</code> — VR window layout</summary>
+
+<a href="config/3d-ui-settings-vr.ini.txt" download="3DUiSettingsVr.ini">Download</a> · <a href="config/3d-ui-settings-vr.ini.txt">Raw text</a>
+
+````text
+{{< include config/3d-ui-settings-vr.ini.txt >}}
+````
+
+</details>

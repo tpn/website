@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-19">
+<meta name="description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
+
+<title>Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5f6ea8298a02a3a216d37be91774ff1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c4eaf8a8931822477af22effd4782f61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": true,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8RPR4XKPEW"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
+</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson">
+<meta property="og:description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
+<meta property="og:site_name" content="Trent Nelson">
+<meta name="twitter:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson">
+<meta name="twitter:description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Trent Nelson</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles/index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../decks/index.html"> 
+<span class="menu-text">Decks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects &amp; Repos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../tools/index.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/tpn" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/trentnelson" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="https://www.linkedin.com/in/trent-p-nelson" title="LinkedIn" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame</h1>
+</div>
+
+<div>
+  <div class="description">
+    WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 19, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>I saw three Falcon BMS crashes on Steam Frame, then a hang and a fourth crash on PS VR2. Both headsets ran Falcon BMS <strong>4.38.2.4003</strong> on the same RTX 5090 with NVIDIA driver <strong>621.24</strong>. Fixed foveated rendering (FFR) was enabled in every crash and hang capture. <strong>With FFR off, the PS VR2 worked normally</strong> and I completed a flight without a crash or hang. We didn’t test Steam Frame with FFR off. Times below are Pacific.</p>
+<p><strong>All four crashes reach <code>nvwgf2umx!AsyncDevice::processJob</code> with a malformed command in the D3D11 replay buffer.</strong> In the three Steam Frame crashes, an eight-byte command that disables variable-rate shading (VRS) occupies the start of what appears to be a longer D3D11 state-binding command. On PS VR2 the same worker encounters a zero-length command. The dumps identify what the worker read. The writer of the conflicting bytes is still unknown.</p>
+<section id="reproduction" class="level2">
+<h2 class="anchored" data-anchor-id="reproduction">Reproduction</h2>
+<ol type="1">
+<li>Set <code>g_nVRFoveatedRenderingMode</code> to <code>1</code> in <code>Falcon BMS VR.cfg</code> and leave <code>g_bVRParallelRenderThread</code> at <code>1</code>. The <a href="#configuration-files">configuration files below</a> were collected after I turned FFR off.</li>
+<li>Start SteamVR with the headset active and launch Falcon BMS 4.38.2 x64, build 4003, with <code>-vr</code>.</li>
+<li>Select Korea KTO, start a local Instant Action flight, and enter the 3D cockpit. All three Steam Frame crash screenshots show the aircraft airborne. The captures don’t identify a particular maneuver as the trigger.</li>
+</ol>
+<p><strong>Expected behavior.</strong> With FFR enabled, the cockpit and terrain should keep rendering in both eyes and the flight should continue.</p>
+<p><strong>Observed behavior.</strong> On Steam Frame, Falcon crashed 49, 49, and 53 seconds after process start. On PS VR2, Falcon hung on the first run. After a restart it crashed 3 minutes 14 seconds after launch. Disabling the desktop mirror and lowering SteamVR resolution before that restart still produced a crash with FFR on.</p>
+<p>From Falcon’s 22:02 crash report on Steam Frame</p>
+<pre class="text"><code>Error occurred at 22:02:48 on 2026-11-18.
+Version: Falcon BMS 4.38.2 (x64) 4003
+Game is Instant Action type Local</code></pre>
+<p>All four crash reports record that game mode and Korea terrain. The live hang’s game mode is unconfirmed. These tests used my existing installation. A clean-install reproduction remains unverified. <a href="https://forum.falcon-bms.com/topic/14576/how-to-make-a-bug-report">Falcon BMS bug-reporting guide</a></p>
+</section>
+<section id="the-common-crash-stack" class="level2">
+<h2 class="anchored" data-anchor-id="the-common-crash-stack">The common crash stack</h2>
+<p>WinDbg’s unwind from the November 18 read fault runs from the replay worker back to thread creation.</p>
+<pre class="text"><code>nvwgf2umx!AsyncDevice::processJob+0x6d
+nvwgf2umx!AsyncDevice::serverThreadBody+0x3c0
+nvwgf2umx!AsyncDevice::AsyncServerThread::body+0xd
+nvwgf2umx!WorkerThread::WorkerThreadBody+0x1a
+nvwgf2umx!thread_start+0x5a
+kernel32!BaseThreadInitThunk
+ntdll!RtlUserThreadStart</code></pre>
+</section>
+<section id="steam-frame-november-18-three-crashes" class="level2">
+<h2 class="anchored" data-anchor-id="steam-frame-november-18-three-crashes">Steam Frame, November 18 — three crashes</h2>
+<p>In every case the worker advanced past <code>dsiShadingRatePatternDisable</code> and interpreted the low bits of a resource pointer as its next command ID. Two runs called a null handler. The third faulted at <code>AsyncDevice::processJob+0x6d</code> during the handler lookup. The 22:02 dump contains an intact vertex-buffer command elsewhere in the same job with the <strong>identical buffer pointer, stride, offset, and following command header</strong>. At the damaged location, the first eight bytes instead encode the VRS disable. Another dump shows the same pattern with a shader-resource binding.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Intact vertex-buffer command</th>
+<th style="text-align: left;">Damaged copy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Command header</td>
+<td style="text-align: left;">Bind vertex buffer</td>
+<td style="text-align: left;">Disable variable-rate shading</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Length in the header</td>
+<td style="text-align: left;">24 bytes</td>
+<td style="text-align: left;">8 bytes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Next 16 bytes</td>
+<td style="text-align: left;">Buffer pointer, stride 36, offset 0x4314</td>
+<td style="text-align: left;">Identical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Header at byte 24</td>
+<td style="text-align: left;">Bind index buffer</td>
+<td style="text-align: left;">Identical</td>
+</tr>
+</tbody>
+</table>
+<p>At 21:56 the comparison record was a domain-shader resource binding, start slot 0, count 33. The first 160 payload bytes matched an intact copy in the same job. The next command began at the original binding’s 0x110-byte boundary. At 21:49 the remaining bytes fit a nine-slot constant-buffer binding, but that capture does not establish the original opcode.</p>
+</section>
+<section id="ps-vr2-november-19-live-hang" class="level2">
+<h2 class="anchored" data-anchor-id="ps-vr2-november-19-live-hang">PS VR2, November 19 — live hang</h2>
+<p>The hot thread was in <code>dsiTuringDrawIndexed → PusherIc::doMakeSpace</code>. The draw handler’s command address and its caller’s already-computed <strong>next</strong> command address were the same. The replay loop therefore advanced <strong>zero bytes</strong> on that iteration. Replaying the same draw explains the sustained CPU use. The worker had accumulated 204 seconds of user CPU in a 288-second process.</p>
+<p>In the draw handler, <code>pArgs</code> pointed 0x210 bytes past the start of the replay job. In the caller, <code>pGet</code> already held the cursor for the next iteration. The saved caller register gave the same result.</p>
+<pre class="text"><code>Frame                    Local   Offset from job start
+dsiTuringDrawIndexed     pArgs   +0x210
+AsyncDevice::processJob  pGet    +0x210</code></pre>
+<p>The job was 0x470 bytes long. An indexed-draw record normally consumes 16 bytes, which would put the next cursor at +0x220. The dump omitted the header page, so the zero length is inferred from the two frames.</p>
+<section id="gpu-timeout" class="level3">
+<h3 class="anchored" data-anchor-id="gpu-timeout">GPU timeout</h3>
+<p>At 17:56:26 the NVIDIA driver logged <strong>Xid 69</strong> on an indexed-draw method. SteamVR reported a failed GPU wait 110 milliseconds later. The hot-thread snapshot followed four minutes later. The captures cannot establish that they show the same draw. The 18:22 crash was a separate Falcon process, with no new GPU timeout in the event log.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Windows watchdog</td>
+<td style="text-align: left;"><code>VIDEO_ENGINE_TIMEOUT_DETECTED (0x141)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NVIDIA GPU journal</td>
+<td style="text-align: left;">Xid 69 on <code>DRAW_INDEX_BUFFER_BEGIN_END_B</code>. Class status <code>0xbd</code> indicates an illegal shader-enable configuration.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SteamVR compositor</td>
+<td style="text-align: left;"><code>17:56:26.115 [Error] - Failed to wait for GPU work</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ps-vr2-crash-after-restart" class="level2">
+<h2 class="anchored" data-anchor-id="ps-vr2-crash-after-restart">PS VR2 — crash after restart</h2>
+<p>This capture directly shows an invalid command ID and a length of zero. Both the Falcon and Windows captures confirm an <strong>execute</strong> access violation, with <code>AsyncDevice::processJob+0x7f</code> as the return address. The preceding command was <code>IASetInputLayout</code>. The VRS-disable overlap seen on Steam Frame remains unconfirmed in this capture.</p>
+<pre class="text"><code>ExceptionCode: c0000005 (Access violation)
+Parameter[0]:  0000000000000008
+
+[invalid call target]
+nvwgf2umx!AsyncDevice::processJob+0x7f
+nvwgf2umx!AsyncDevice::serverThreadBody+0x3c0</code></pre>
+<p>The two captures record the same exception. The smaller Falcon capture also preserved the command header.</p>
+</section>
+<section id="falcon-render-thread-and-d3d11-lock-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="falcon-render-thread-and-d3d11-lock-ownership">Falcon render thread and D3D11 lock ownership</h2>
+<p>In the PS VR2 hang, Falcon’s render thread was blocked in <code>OMSetRenderTargets</code> while SteamVR’s client thread was in <code>AcquireSync → Flush → AsyncDevice::clientWaitForServer</code>. In the 22:02 Steam Frame crash and the 18:22 PS VR2 crash, the critical section identifies the SteamVR flush thread as its owner. The live hang capture omitted the lock’s owner field.</p>
+<pre class="text"><code>bp::RendererD3D11::renderThreadCB+0x130
+  bp::RendererD3D11::executeFrameDrawList+0x456
+    bp::RendererD3D11::executeCameraDrawList+0xfc
+      bp::DeviceContextProxyPassthrough::resetStates+0x520
+        d3d11!CContext::TID3D11DeviceContext_OMSetRenderTargets_Amortized&lt;0&gt;
+          d3d11!CDevice::CondObjectLock::CondObjectLock
+            ntdll!RtlEnterCriticalSection</code></pre>
+<p>In this build, line 1829 in <code>executeCameraDrawList</code> calls <code>resetStates</code>. Line 538 in <code>resetStates</code> calls <code>OMSetRenderTargets</code>. The render thread was waiting at that same call site in all four crash captures.</p>
+</section>
+<section id="bms-settings-at-capture" class="level2">
+<h2 class="anchored" data-anchor-id="bms-settings-at-capture">BMS settings at capture</h2>
+<p>The process globals showed <code>g_nVRFoveatedRenderingMode=1</code> and <code>g_bVRParallelRenderThread=1</code> throughout. <code>g_bVRNoPresent</code> was 0 in the three Steam Frame crashes and the PS VR2 hang. It was 1 in the subsequent PS VR2 crash.</p>
+</section>
+<section id="where-id-instrument-falcon" class="level2">
+<h2 class="anchored" data-anchor-id="where-id-instrument-falcon">Where I’d instrument Falcon</h2>
+<p>In build 4.38.2.4003, <code>bp::RendererD3D11::executeCameraDrawList</code> calls <code>NvFoveatedRenderingHelper::DisableFoveatedRendering</code> at lines 2050 and 2290. I’d trace the enable/disable calls and adjacent D3D11 bindings with the frame, camera pass, thread ID, and device-context identity. That would establish their order on the Falcon side. The corresponding driver-side trace point is where <code>dsiShadingRatePatternDisable</code> and the state-binding commands are queued, upstream of the replay worker that faulted.</p>
+</section>
+<section id="system-and-driver-versions" class="level2">
+<h2 class="anchored" data-anchor-id="system-and-driver-versions">System and driver versions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">November 18–19 test system</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Falcon BMS</td>
+<td style="text-align: left;">4.38.2.4003, 64-bit, Direct3D 11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GPU and driver</td>
+<td style="text-align: left;">NVIDIA GeForce RTX 5090 (32,607 MiB reported by <code>nvidia-smi</code>), driver 621.24 (Windows file version 32.0.16.2124). The D3D11 replay stack is in <code>nvwgf2umx.dll</code>. The GPU timeout involves the kernel driver <code>nvlddmkm.sys</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Windows</td>
+<td style="text-align: left;">Windows 11 Pro for Workstations, build 26300.9974. Windows Error Reporting recorded the same build in the crash reports.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CPU and memory</td>
+<td style="text-align: left;">Intel Core i9-14900K, 24 cores / 32 logical processors, 128 GiB RAM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Steam Frame, November 18</td>
+<td style="text-align: left;">SteamVR 2.19.3, <code>vrlink</code> headset driver. First crash at 120 Hz, second and third at 90 Hz. Falcon reported a recommended render target of 3036 × 3036 on both 90 Hz runs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PS VR2, November 19</td>
+<td style="text-align: left;">SteamVR 2.19.4, <code>playstation_vr2</code> plug-in <code>04110006</code>, USB driver 1.0.1.4, headset firmware <code>07000102</code>. Both the hang and the crash occurred at 90 Hz.</td>
+</tr>
+</tbody>
+</table>
+<p>The SteamVR versions come from Falcon’s VR client log for each session. The PS VR2 driver and firmware versions come from the SteamVR server log at 17:55, immediately before the hang.</p>
+</section>
+<section id="configuration-files" class="level2">
+<h2 class="anchored" data-anchor-id="configuration-files">Configuration files</h2>
+<p>These are all three active <code>.cfg</code> files in Falcon’s <code>User\Config</code> directory. Each matched the archived copy byte for byte when I checked the installation. The snapshot was taken after I disabled FFR. The base file sets <code>g_nVRFoveatedRenderingMode</code> to <code>1</code>. The VR file and the VR override block in the user file both set it to <code>0</code>. In the crash and hang dumps, the effective value was <code>1</code>. One comment in the downloadable user file has a local machine name removed.</p>
+<style>
+#configuration-files details { margin-block: .5rem; }
+#configuration-files summary { cursor: pointer; }
+#configuration-files details pre { max-height: 24rem; overflow: auto; white-space: pre; }
+</style>
+<details>
+<summary>
+<code>Falcon BMS.cfg</code> — base settings
+</summary>
+<p><a href="config/falcon-bms.cfg.txt" download="Falcon BMS.cfg">Download</a> · <a href="config/falcon-bms.cfg.txt">Raw text</a></p>
+<pre class="text"><code>///////////////////////////////////////////////////////////////////////
+// Settings for Falcon 4.38.2                                        //
+//                                                                   //
+// WARNING: this file will be overwritten by future updates!         //
+//                                                                   //
+// Place all user-defined config params in Falcon BMS User.cfg       //
+//                                                                   //
+///////////////////////////////////////////////////////////////////////
+
+
+///////////////////////////////////////////////////
+// GENERAL                                       //
+///////////////////////////////////////////////////
+
+
+set g_bBarcapNoBarcap 0                              // For 2D combat : A BARCAP flight will not engage an enemy BARCAP flight.
+set g_nPrintToFile 1                                 // Enables output of detailed briefing data to "briefing.txt" file.
+set g_bAppendToBriefingFile 0                        // Appends new briefings to "briefing.txt" instead of overwriting old ones.
+set g_bBriefHTML 0                                   // Generates Briefings using HTML tags.
+set g_bLogEvents 1                                   // Enables output of detailed debriefing data to "debrief.txt" file. Output is appended at the end of the file each time.
+set g_bPngScreenshots 1                              // Save screenshots as PNG instead of JPG.
+set g_bPlayIntroMovie 1                              // Select to enable the start up intro movie.
+set g_bRampTaxiStart 0                               // Enables taxi at parking spot instead of taxiway.
+
+
+///////////////////////////////////////////////////
+// AVIONICS                                      //
+///////////////////////////////////////////////////
+
+
+set g_fCursorSpeed 1.0                               // Customizes the cursor control speed for various MFD controls (FCR, HSD, HAD, WPN, TGP, etc). Applies to both analog and discrete cursor-inputs. Range: [0.5-2.0, by 0.25]
+set g_bMFDHighContrast 0                             // Uses different colors on color MFD (helps with blindness distinction)
+set g_fRadarScale 0.75                               // Changes the size of the radar blips. Default 0.75; Values: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+set g_bHSD_HAD_FCR_Font 1                            // Enable the realistic/smaller font (same as Bullseye) for HSD/HAD (PPTs, IDM wingmen, etc) &amp; FCR (bugged tgts, IDM wingmen, DLZ). Enable for less display clutter, disable for better readibility.
+set g_fHADSymbolSize 0.020                           // Scales the waypoint symbols on the HAD display down to more realistic sizes. May be too small for lower resolutions. Edit with caution.
+set g_fHSDSymbolSize 0.020                           // Scales the waypoint symbols on the HSD display down to more realistic sizes. May be too small for lower resolutions. Edit with caution.
+set g_bNoDTCForRampStart 1                           // Suppress loading of the DTC ini file content when the player selects Ramp Starts.
+set g_bCalibrationHg 1                               // Select Hg for Altimeter (North American).
+set g_bEnableRandomFailures 0                        // Enables random failures.
+set g_fMeanTimeBetweenFailures 0                     // The MTBF in hours. If set to 0, uses the value in ac.dat
+set g_bEnableWIPF18Avionics 0                        // F-18C Work In Progress Avionics (disabled by default)
+set g_bFLIRCircularMask 0                            // Mask the FLIR on HUD image to the circular HUD projection; default = 0 (square)
+set g_fFLIRMaskRadius 1.1                            // Radius of the circular FLIR mask in canvas units (1.0 = inscribed circle, ~1.41 = no masking); default 1.1, clamped 1.0-1.414
+
+
+///////////////////////////////////////////////////
+// MULTIPLAYER                                   //
+///////////////////////////////////////////////////
+
+
+set g_nTaxiLaunchTime 4                              // Time before Takeoff Time to launch to TAXI (in min). Clock counts down to 1 min prior to set value then loads 3d world.
+set g_nRampMinutes 25                                // Time before Takeoff Time to launch to RAMP (in min). Clock counts down to 1 min prior to set value then loads 3d world.
+set g_nReagTimerCamp 10                              // Airbase A/C despawn in Campaign -&gt; delay before disappearing (in min).
+set g_nDeagTimerCamp 10                              // Airbase A/C spawn in Campaign -&gt; lead time before taxiing (in min).
+set g_nReagTimerTE 20                                // Airbase A/C despawn in Tactical Engagement -&gt; delay before disappearing (in min).
+set g_nDeagTimerTE 20                                // Airbase A/C spawn in Tactical Engagement -&gt; lead time before taxiing (in min).
+set g_nRespawnTimeforStuckAI 6                       // Improved method to allow servers to despawn stuck AI on airbases automatically.
+set g_npercentage_available_aircraft 75              // Determines what proportion of your squadron's roster will be available (in %).
+set g_nminimum_available_aircraft 4                  // Setting allows you to limit the effect of a low "percentage" setting (lower-limit of available aircraft).
+set g_bEnableABRelocation 1                          // Airbase relocation. Allows a squadron to relocate to other airbases if their own base is damaged to a certain level.
+set g_nForceMinClientBwSetting 2048                  // Allows the MP host to specify a minimum client bandwidth setting (default 0 = no value forced).
+set g_bNoAiForHumanControlledSqd 0                   // Allows the MP host to specify whether AI pilots can be assigned for player controlled squadrons (default 0 = false).
+set g_bFogOfWarSave 0                                // If set, a client can save only the units of his team or allied, and the enemy spotted units (default 0 = false).
+set g_nRemoteControlSurfacesInterval 200             // Time in ms between control surface updates, valid range 20-1000 (default 200), 0 = disabled.
+set g_bHostDisableP2pForDubiousConnections 0         // If activated, dubious connections will automatically be forced to CS although they would work as P2P (default 0 = false).
+set g_bEnforceBandwidthLimits 0                      // If set, the network transfer rates set in the UI will be enforced - BMS usually does limiting based on "best effort" only (default 0/false).
+set g_fAmbientmin 0.01                               // Allows to tweak sky brightness at night
+set g_bEnableGtraining 1                             // Enables G training mechanism for human player (G warmup).
+set g_bRequireSameCloudsMP 0                         // Allow MP hosts to enforce same cloud-model (billboard vs volumetric). Useful for TvT events where different cloud model may provide tactical advantage.
+set g_bRequireSimilarTreesMP 0                       // Allow MP hosts to enforce similar trees (g_bNewTerrainRenderTrees, g_fTreesMinDensityFactor).
+set g_bAllowMP_Freeze 0                              // Allows the MP host to specify whether "freeze" pause can be used.
+set g_bAllowMP_NVG 1                                 // Allows the MP host to specify whether NVGs can be used.
+set g_bAllowMP_NVGFullscreen 1                       // Allows the MP host to specify whether NVGs can be used in fullscreen mode.
+set g_bRequireSameAcdataMP 0                         // Allows the MP host to specify whether ACDATA files need to be the same in MP. Basically it is an Anti-Cheat system.
+set g_bRequireSameTileSetMP 1                        // Allows the MP host to specify whether clients have to use the same tileset.
+set g_bAllowMP_Smoke 1                               // Allows the MP host to specify whether smoke can be used (like Thunderbird aircraft smoke).
+set g_nMPStartRestricted 0                           // Allows the MP host to specify which startup options are allowed (RAMP/TAXI/TAKEOFF). Values: [All, Ramp/Taxi, Ramp] 
+set g_bTacviewRealTime 0                             // Enables Tacview RealTime server
+set g_nTacviewPort 42674                             // TCP port on which Tacview server listens for new connections
+set g_bTacviewIpv6 0                                 // Host Tacview server on IPV6 protocol
+set g_sTacviewPassword ""                            // Tacview server password (character string)
+set g_bMPTacviewRtAllowedByServer 1                  // Tacview server allows clients to use Tacview RealTime
+
+
+/////////////////////////////////////////////////////
+// RADIO &amp; COMMS                                   //
+/////////////////////////////////////////////////////
+
+
+set g_nF1TeamUiFreq 339750                           // Frequency for F1 UI voice comms (for Force on Force type missions).
+set g_nF2TeamUiFreq 1234                             // Frequency for F2 UI voice comms (for Force on Force type missions).
+set g_bInitBUPfromDTC 1                              // If set, the UHF Backup presets will be initialized with the UFC DTC values instead of the usual hardcoded internal values.
+set g_bUseIvcUiVolume 1                              // UI IVC Volume is controlled independently from the COMM1/2/UHF/VHF volume sliders.
+set g_nIvcUiVolume 5                                 // UI IVC Volume in db, range -6 to +6 (if controlled independently).
+set g_fRadioBalance 0.0                              // The value in DB on how much to shift the UHF/VHF playback volume out of center (into opposite directions), range +/-100.0
+set g_nDynamicVoices 128                             // Maximum number of voices allocated by the sound code.
+set g_nSoundUpdateMS 10                              // How many milliseconds must elapse before the sound code updates.
+set g_nSoundSwitchFix 1                              // This patch may fix the problem of AI comms disappearing.
+set g_nMaxBRAARange 25                               // This determine the distance at which the radio communications will use BRAA instead of BE, default 25.
+set g_bDisableCommsMenu 0                            // If set, the comms menu (Tower/Awacs/Wingman ... etc ...) will no longer be drawn.
+set g_nRadioMenuAlpha 25                             // Transparency level of the Comm's menu window in %, 0% is fully transparent, 100% is fully opaque.
+set g_bRingCommMenu 1                                // Uses Ring-style comm menu. Set 0 to use IMGUI comm menu.
+
+
+/////////////////////////////////////////////////////
+// 3D &amp; GRAPHICS                                   //
+/////////////////////////////////////////////////////
+
+set g_sTexturesLODPreset "High"                      // Sets max texture resolution for terrain, procedurals, cockpit, and object models (for "Custom" see technical manual)  Values: [High, Medium, Low, Custom]
+set g_nHdrToneMapMode 11                             // Tone mapping - use ".tmm [0-11]" chat command to tune, in-flight.  Values: [None, Uchimura, Khronos Neutral, ACES, ACES Hill, UC2, Hejl 2015, Filmic, Reinard Jodie, AGX, Lottes, GT7]
+set g_nPostAAMode 0                                  // Shader-based antialiasing mode (similar results as MSAA but may increase FPS). Values: [Off, FXAA (Nvidia-only)]
+set g_bEjectFirstPersonView 0                        // Enables first-person point of view from the ejected pilot's head. TIR, VR, or mouse look control the view within natural head limits. Disabled uses the orbit camera on the pilot in the chute.
+set g_bCanopyOpenForRampStarts 1                     // Option to have the canopy open at mission start when you choose "RAMP".
+set g_bFullScreenNVG 0                               // Enables full screen Night Vision Goggles. NOTE: It is not possible to read instruments on NVGs except the HUD. This option will prevent the pilot from reading MFDs, switches and gauges completely.
+set g_bEnableDisplacementCam 1                       // Makes the orbit view 'wobble' around a bit around the viewed (airborne) aircraft.
+set g_nActionCameraTimer 8000                        // Sets the duration in ms for the action camera before switching views. (default is 8000, i.e. 8 seconds).
+set g_bUseTracerColors 1                             // Any aircraft from a Red team will have green tracers.
+set g_nJetHeatShaderMaxSpeed 250                     // Jet Heat Exhaust will disappears when speed (in knots) exceed this value (default 250 knots).
+set g_bVolumetricCloud 1                             // Renders new volumetric clouds. Disable to use old 2d billboards.
+set g_fVolumetricCloudResolutionMultiplier 1.0       // Changes the volumetric cloud resolution multiplier. Range: [0.5-1.41]
+set g_bNewTerrainRenderTrees 1                       // If you want Trees to be rendered.  WARNING: may affect multiplayer compatiblity (see g_bRequireSimilarTreesMP)
+set g_fTreesMinDensityFactor 1.0                     // Allow tree-range slider to control density as well as range.  WARNING: may affect multiplayer compatibility.  Values: [0.25, 0.5, 0.75, 1.0]
+set g_bNewTerrainRenderShrubs 1                      // If you want Shrubs and rocks to be rendered
+set g_bNewTerrainRenderGrass 0                       // If you want Grass to be rendered
+set g_bPBRCanopyRain 1                               // Enable or disable the canopy rain effects. Disabling may improve fps.
+set g_fCanopyRainBlur 1                              // Canopy and camera lens rain: how much the water blurs the view through it. Range from 0 to 1.0 (0: it only bends the view)
+set g_bReducePSFires 0                               // Reduce by 50% (average) the number of some main PS effects like ground units and features Burning-stacks and explosions in order to reduce FPS hit.
+set g_bHdrLighting 1                                 // Enables HDR (High Dynamic Range) lighting and blending effects.
+set g_bHdrLightingStar 1                             // Enables the HDR light star effect.
+set g_bUseHeatHazeShader 1                           // Enables the jet exhaust heat effect.
+set g_bShowFarRain 1                                 // Use shaders to render additional rain.                              
+set g_bShowRainDrops 1                               // Show rain drops on the canopy.
+set g_bShowRainRings 1                               // Show rain rings on the ground.
+set g_bCameraLensRain 1                              // External camera views: the canopy's simulated water on the camera lens instead of the sprite drops
+set g_bShadowMapping 1                               // Enables shadows for the cockpit and a small area around the viewer. Always ON when Volumetric clouds are ON.
+set g_bShadowOnSmoke 0                               // Renders shadows on particles. Warning : use with caution, this option has a huge FPS impact.
+set g_bEnvMapRenderClouds 1                          // Render the clouds into the environment map.
+set g_bEnvMapRenderFocusObject 1                     // Renders the focused object into the environment map.
+set g_bDxgiFlipModel 1                               // Use newer DXGI flip-discard mode (reduces latency on windowed and borderless modes, enables VRR support, and is more reliable for headless MP servers - but currently breaks fullscreen-exclusive mode).  Tip: make sure Triple Buffering is enabled, using this!
+set g_bEnableVRR 0                                   // Enables VRR (variable refresh rate, aka G-Sync/FreeSync) when v-sync is disabled - to allow uncapped fps with absolute minimum input-to-render latency.  (May result in screen-tearing artifacts if used on a non-VRR display.)  Requires g_bDxgiFlipModel.
+set g_bExportRTTTextures 0                           // Enables the shared texture memory area for HUD/MFDs/HMS/RWR/DED/PFL. May impact fps. (Note: this setting will be overridden by the Launcher)
+set g_nRTTExport_FPS 30                              // This determines the desired update-rate for shared texture memory. Range: [1-60]
+set g_fSmartScalingThreshold 1.0                     // If SmartScaling is enabled via the UI, the distance-offset (in nautical miles) from your camera position, where scaling will begin (default 1.0).
+set g_nAnisotropicValue 0                            // The anisotropic filtering level to use, if anisotropic filtering is ON in the setup UI. (0 = max available, according to your driver) Values: [0, 2, 4, 8, 16]
+set g_bHiResTextures 1                               // Use high resolution textures located in KoreaObj_HiRes and Misctex_HiRes.
+set g_fNewTerrainProceduralDistance 12.0             // Distance radius (in km) for procedural texturing - this may heavily effect performance of the terrain shader, especially at low altitude. Range: [0-12]
+set g_nNewTerrainHiresTilesDistKM 32                 // Distance at which Hires tiles (airbases, cities, etc) will appear. Values: [0, 16, 32]
+set g_nCockpitDepthMaskMode 1                        // Avoid drawing pixels which are occluded by the opaque 3D cockpit. Recommend "Mono-VR" if using VR with mono terrain rendering. Values: [Disabled, Enabled, Mono-VR]
+set g_nNewTreesDepthPrepassMode 0                    // New trees depth prepass. Values: [Disabled, All sectors, Close sectors]
+set g_nNewShrubsDepthPrepassMode 0                   // New shrubs depth prepass (only runs below 300 ft AGL).  Values: [Disabled, All sectors, Close sectors]
+
+/////////////////////////////////////////////////////
+// 3D OVERLAYS                                     //
+/////////////////////////////////////////////////////
+
+
+set g_nNumberOfSubTitles 10                          // Determines the maximum number of simultaneously displayed subtitles.
+set g_nSubTitleTTL 10000                             // Governs the time a radio subtitle is drawn.
+set g_fSubtitleWrapWidth 0.6                         // Radio subtitle text line width before it gets wrapped, 0.0 (nothing) to 2.0 (full view width).
+set g_bWindowedRadioSubtitles 0                      // Use IMGUI to display radio subtitles in a window that will allow more controls for message display options.
+set g_nMessageScrollTime 15                          // Time in seconds until a chat message scrolls out of view.
+set g_bWindowedChat 1                                // The Chat function (Shift T) -- Messages sent to the player and the line being typed on use an IMGUI window. In VR, it then rides the IMGUI quad with the subtitles.
+set g_bNoPadlockBoxes 0                              // Removes padlock boxes completly.
+set g_nPadlockBoxSize 2                              // Adjusts the size of the padlock box. Values: [0, 2]
+set g_nPadlockBoxThickness 1                         // Determines the thickness of the padlock box.
+set g_fPadlockBoxTimeout 3                           // Number in seconds for how long the box should be displayed over any one padlock subject before it disappears (-1 turns it off).
+set g_bOnlinePlayersDisplayDefault 0                 // Specifies whether the OnlinePlayersDisplay overlay should be ON(1) or OFF(0) by default when entering 3D.
+set g_bShowFrameRateDefault 0                        // Specifies whether the frame rate overlay should be ON(1) or OFF(0) by default when entering 3D.
+set g_bACMIRecordMsgOff 1                            // Turns off the ACMI RECORDING message.
+set g_sRadioStandardCol "0xFFFF0000"                 // Sets radio standard comm subtitles to bright blue.
+set g_sRadioTowerCol "0xFF00FF00"                    // Sets radio tower comm subtitles to bright green.
+set g_sRadioflightCol "0xFF0000FF"                   // Sets radio flight comm subtitles to bright red.
+
+
+
+/////////////////////////////////////////////////////
+// HOTAS, FOV &amp; KEY                                //
+/////////////////////////////////////////////////////
+
+
+set g_bUseXInput 1                                   // Use XInput plug and play, default 1. If disabled, use controller/device as pure DXInput device.
+set g_bVibrateXInput 1                               // Vibrate Gamepad
+set g_nHotasShiftQuickPressTimeLimit 150             // Timeout (milliseconds) for disambiguating pinky-switch (tap) vs DX-shift (hold).
+set g_nKnobAccelerationDelta 150                     // Timeout (milliseconds) for invoking knob-acceleration on repeated clicks (eg. CRS/HDG knob).  Useful for encoder-wheels.
+set g_fMouseSensitivity 1.0                          // Mouse-cursor speed in 3D. Values: [0.5, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0]
+set g_bMouseWheelKnobs 1                             // Allows mouse wheel to turn knobs in 3d pit.
+set g_bEnableExclusiveMouseCapture 1                 // Captures the mouse when in 3D so that you don't click something on the desktop when running windowed mode.
+set g_bMouseButton4TogglesClickablePit 0             // If set, the 4th mouse button (if available) will toggle between mouselook and clickable pit.
+set g_fDefaultFOV 60                                 // Changes your default field of view (FOV) setting (degrees). Values: [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120]
+set g_fFOVIncrement 5                                // Sets how much the field of view should change for each keypress (degrees).
+set g_fMaximumFOV 120                                // Maximum limit for field of view (degrees).
+set g_fMinimumFOV 20                                 // Minimum limit for field of view (degrees).
+set g_fNarrowFOV 20                                  // Defines the narrow field of view used by the "Look Closer" view command.
+set g_bExternalTrackIR 0                             // TrackIR input will slew the orbit view. If you own the vector expansion, it will also control zoom.
+set g_bInvertExternalTrackIR 0                       // TrackIR azimuthal input in external view will be inverted.
+set g_bAfterburnerDetentClick 0                      // Makes the same clicks when the throttle passes the afterburner detent as it does when passing the Idle detent.
+set g_bUseVirtualRudder 0                            // This is ONLY for people who use racing wheel pedals and are NOT able to combine them into one axis via the wheel's drivers.
+set g_bUseDeprRetAsBrake 0                           // For use with g_bUseVirtualRudder true only: make it possible to have analog brake input as well.
+set g_b3DClickableCursorAnchored 1                   // If enabled, the cursor is anchored on hotspot while moving view.
+set g_b3DClickableCursorChange 1                     // Setting this enables the cursor to let the pilot know he is over a clickable area of the 3D pit.
+set g_bHotasDgftSelfCancel 0                         // If set, the Dogfight/Missile Override callbacks (SRM/MRM) will call "override cancel" automatically upon release. Useful for controllers where the override switch on the throttle is a 3-position switch, but only the 2 outwards positions actually create a DX button input.
+set g_bUseAnalogIdleCutoff 0                         // Enables the OFF-IDLE throttle range. (Note: this is not needed by most modern throttle devices, which report 0% and signal a button-press when in their cutoff-range)
+
+
+/////////////////////////////////////////////////////
+// USER INTERFACE                                  //
+/////////////////////////////////////////////////////
+
+
+set g_bNoAAAEventRecords 0                           // This option, set to 1, removes AAA shots from debrief.
+set g_sThreatCircleColor_RadarHigh "0xFF0000"        // The color of the UI map thread circle for "Radar High", set as hex, "0xBBGGRR".
+set g_sThreatCircleColor_RadarLow "0xFF0000"         // The color of the UI map thread circle for "Radar Low", set as hex, "0xBBGGRR".
+set g_sThreatCircleColor_ADAHigh "0xFF00FF"          // The color of the UI map thread circle for "ADA High", set as hex, "0xBBGGRR".
+set g_sThreatCircleColor_ADALow "0xFF00FF"           // The color of the UI map thread circle for "ADA Low", set as hex, "0xBBGGRR".
+set g_nThreatCircleContrast_RadarHigh 40             // The strength of the color mixing if 2 or more threat circles of type "Radar High" overlap. Range 0-100
+set g_nThreatCircleContrast_RadarLow 40              // The strength of the color mixing if 2 or more threat circles of type "Radar Low" overlap. Range 0-100
+set g_nThreatCircleContrast_ADAHigh 40               // The strength of the color mixing if 2 or more threat circles of type "ADA High" overlap. Range 0-100
+set g_nThreatCircleContrast_ADALow 40                // The strength of the color mixing if 2 or more threat circles of type "ADA Low" overlap. Range 0-100
+set g_bAutoLoadCommPlanToDTC 1                       // Enables auto-loading of the Comm Plan frequencies associated with your flight in the DTC.
+
+
+/////////////////////////////////////////////////////
+// AUTO SAVE                                       //
+/////////////////////////////////////////////////////
+
+
+set g_nTacPeriodicSaveMinutes 0                      // TE time in minutes between automatic cyclic game saves (0 = disabled).
+set g_nCampPeriodicSaveMinutes 0                     // Campaign time in minutes between automatic cyclic game saves (0 = disabled).
+set g_sCampPeriodicSaveName "Auto"                   // Prefix for the automatic cyclic save name (campaign date and time will be added automatically).
+
+
+/////////////////////////////////////////////////////
+// DIRECTORIES                                     //
+/////////////////////////////////////////////////////
+
+
+set g_sLogsDirectory ""                              // If set, redirects the logfile output from &lt;BMS&gt;\User\Logs to the specified directory.
+set g_sAcmiDirectory ""                              // If set, redirects the ACMI directory from &lt;BMS&gt;\User\Acmi to the specified directory.
+set g_sPicturesDirectory ""                          // If set, redirects the pictures directory from &lt;BMS&gt;\User\Pictures to the specified directory.
+set g_sBriefingsDirectory ""                         // If set, redirects the briefing output from &lt;BMS&gt;\User\Briefings to the specified directory.
+set g_sPatchesDirectory ""                           // If set, redirects the patches directory from &lt;BMS&gt;\User\Patches to the specified directory.
+
+
+/////////////////////////////////////////////////////
+// OTHER                                           //
+/////////////////////////////////////////////////////
+
+
+set g_bPreventScreensaver 1                          // Prevent activation of screensaver/powersave mode (1 = prevent, 0 = do not prevent).
+set g_bPrettyScreenShot 0                            // If set, "PrtScr" key will make pretty screenshots (no overlays) instead of normal ones (1 = pretty, 0 = normal).
+set g_nJpegCompression 90                            // Sets the compression level for JPEG screenshots, 0-100 (default 90).
+set g_bF16MfdHasRwr 0                                // Enables the RWR MFD page back for the F16s (unrealistic feature).
+set g_bhudAOA 1                                      // Enables the HUD AOA for non-F16 aircraft.
+set g_bPilotEntertainment 0                          // Enables the user to control WinAmp.
+set g_nWinAmpInitVolume 204                          // Sets the initial WimAmp volume.
+set g_nBumpIntensityMinTime 100                      // This determines the minimum bump intensity "peak time", i.e how long a value is visible in shared memory (default 100).
+set g_bPlayDogfightBits 1                            // Enables playback of the various sound comments in the dogfight scores menu.
+set g_fViewlimitPitchDown 0.0                        // Overrides all A/C "viewlimit pitch down" values from the 3dckpit.dat files, max. 90.0, only higher values take effect.
+set g_bExternalTacview 0                             // Tacview is filtered and saved by an external program; requires tacview-server.exe, a 3rd party tool.
+
+
+////////////////////////////////////////////////////
+// DEV SETTINGS                                   //
+////////////////////////////////////////////////////
+
+
+// set g_sPathFlightModelManager "...\Flight Model Manager\Flight Model Manager.exe" // Allows to open acdata with FMM from editor. Uncomment and set to corresponding program folder to enable.
+// set g_sPathMissileDataManager "...\Missile Data Manager\Missile Data Manager.exe" // Allows to open misdata with MDM from editor. Uncomment and set to corresponding program folder to enable.
+// set g_sPathVehicleDataManager "...\Vehicle Data Manager\Vehicle Data Manager.exe" // Allows to open veh files with VDM from editor. Uncomment and set to corresponding program folder to enable.
+set g_bLabelShowDistance 1                           // When turned On, labels also display distance in nm.
+set g_bSmartCombatAP 1                               // Enables the Combat Autopilot to shoot AA missiles.
+set g_bNoRPMOnHud 1                                  // Removes the RPM indication on your HUD, as in the real aircraft.
+set g_fAIRefuelSpeed 1                               // Sets a multiplier factor so AI refuel faster on the boom.
+set g_bAnyWaypointTask 1                             // Allows you to assign any task to any waypoint.
+set g_bAIGloc 1                                      // Toggles AI g-LOC (g-Force-Induced Loss of Consciousness)
+set g_bAIjamLogic 0                                  // Changes to the AI jamming usage (no support).
+set g_bScramble 1                                    // Allows scramble missions.
+set g_bExternalTrackIROrientation 1                  // Control camera pov direction instead of position, with TrackIR (mouse controls position)
+set g_nTrackIRTimeout 1000                           // The time (in ms) without input after which TrackIR deactivates itself and relinquishes control to alternative devices.
+set g_bSaveLegacyDb 0                                // Synchronize the bin files to match the xml files when the game/editor is started.
+set g_bEnableTTS 1                                   // If set, globally enables the Text-To-Speech (TTS) functionality.
+set g_nTTSSpeedAdjust 0                              // Sets the TTS talking speed, default speed is 0, range -10 to 10.
+set g_sPPTRingColor "0x0000FF"                       // The color of the UI map PPT rings, set as hex, "0xBBGGRR".
+set g_nPPTRingWidth 1                                // The width in pixels of the UI map PPT rings.
+set g_bEnableNewTerrain 1                            // Obsolete (always true) but some external software (such as MC) may scan for this.
+
+
+//////////////////////////////////////////////////////////
+// DEBUG SETTINGS                                       //
+//////////////////////////////////////////////////////////
+
+
+set g_bLogInputFunctions 1                           // Debug setting - logs key presses in .xlog file
+set g_bActivateDebugStuff 0                          // Debug Setting - Master setting for all subsequent settings, host controlled in MP.
+set g_nShowDebugLabels 0                             // Debug Setting - Displays info labels.
+set g_bCampLabels 0                                  // Debug Setting
+set g_bAIprofile 0                                   // Debug Setting
+set g_bShowMipUsage 0                                // Debug Setting
+set g_b3DClickableCockpitDebug 0                     // Debug Setting
+set g_bFake3dpit6DOF 0                               // Debug Setting
+set g_bAI_AG_Debug 1                                 // Debug Setting - when AI fails a Ground attack, displays info in the monolog
+set g_bDevelopmentCallbacks 0                        // Dev Setting
+set g_bEnableCombatAP 0                              // Dev Setting - Enables Combat Autopilot for developement and tests purposes. This is not equal to a pure AI!
+set g_bMultiHitboxEnable 1                           // Dev Setting - Enables multiple hitboxes located in Parent and aicraft.dat
+set g_sCpuPerfOptimizations "all"                    // Dev Setting
+set g_sPriorityFixes "all"                           // Dev Setting
+set g_sCompatibleChanges "all"                       // Dev Setting
+set g_sNonCompatibleChanges "none+NEW_LOADING_SCREEN_LOGIC+FUEL_TRANSFER_UPGRADE+HEAD_TRANSLATION_OFFSET+MAG_VARIATION+PREPARE_PROTOFY_FM+NEW_CAMPAIGN_TERRAIN+DISPLAY_PLAYERS_COUNTDOWN+REMOVABLE_CFT+READ_STORES_GC_FROM_AFM+RUNWAY_MARKING" // Dev Setting
+set g_nObjectiveDataReadMode 0                       // Dev Setting - 0 Read from split up files, 1 Read the data from the aggregated files.
+set g_nObjectiveDataWriteMode 0                      // Dev Setting - 0 Write split up only, 1 Write aggregated files only, 2 Write both the split up and aggregated files.
+
+
+/////////////////////////////////////////////////////
+// VR SETTINGS                                     //
+/////////////////////////////////////////////////////
+
+
+set g_fVRZoom 2.0                                    // Factor to reduce field-of-view in VR, for LookCloser callback.
+set g_nVRHMCSEYE 0                                   // HMCS renders, 0 right eye, 1 left eye, -1 both eyes.
+set g_nVRLineOfSightOffset 0                         // Allow HMCS, NVGs and Flashlight center point to be lowered if headset center view point is elevated above actual eye level (i.e., Quest 3). Default 0 (unchanged). Range: 0 to 30, in 5 deg increments. Recommended 5 for Quest 3. This allows proper HMCS blanking (no double symbology) while looking directly at the HUD, and centers the NVGs and flashlight at the pilot's natural eye level.
+set g_nVRExternalRenderingMode 0                     // Rendering of outside-cockpit world - 0: mixed (default); 1: always mono; 2: always stereo
+set g_fVRAltitudeFeetToRenderMono 30.0               // For 'mixed' rendering, the AGL transition altitude - below=stereo; above=mono (default: 30 ft)
+set g_fVRResolution 1.0                              // VR resolution multiplier.
+set g_fVRIPDMultiplier 1.0                           // VR interpupillary distance (IPD) factor.
+set g_bVRParallelRenderThread 1                      // Enable multi-threaded rendering for VR (1: higher throughput; 0: lower latency).
+set g_bVRPredictFutureHeadMatrices 0                 // Predict future head matrices for SteamVR. Only works with g_bVRParallelRenderThread enabled.
+set g_bVRNoPresent 0                                 // This will not display the companion window in VR (only HMD will show image in 3d).
+set g_bVrFitWindowToMonitor 1                        // Fit the VR desktop window into its monitor (default 1); 0 keeps the full eye-sized mirror window. 
+set g_bMixedRealityCockpitCoverEnabled 0             // Setting this will default the Mixed Reality Cockpit Cover on (1) or off (0). Can still be toggled in game.
+set g_b3DClickableCursorFixToCenterIfVR 0            // Option to keep mouse cursor centered on display (use SimToggleCursorCenter to toggle this, in-flight)
+set g_nVRFoveatedRenderingMode 1                     // 0 = Off (stereo), 1 = Fixed Foveated Rendering (FFR), 2 = Dynamic (eye-tracked) Foveated Rendering, 3 = Quad Views.
+set g_fVRInnermostRadiiFFR 0.7                       // Inner most FFR radii; default 0.7 - see VR Guide for details
+set g_fVRMiddleRadiiFFR 0.75                         // Middle FFR radii; default 0.75
+set g_fVRPeripheralRadiiFFR 1.0                      // Peripheral FFR radii; default 1.0
+set g_nVrSubtitlesFontSize 16                        // VR subtitles and chat quad text size. Size in points as seen at 50cm.
+set g_fVolumetricCloudResolutionMultiplierVR 1.0     // Changes the Volumetric Cloud resolution (in VR) via multiplier. Default 1.0; range 0.5 - 1.41.
+
+
+/////////////////////////////////////////////////////
+// SPECIAL VR SETTINGS                             //
+/////////////////////////////////////////////////////
+
+
+set g_fVrFocusGazeDeadzoneDeg 0.0                    // Degrees gaze must move before focus inset follows (dead zone). Quad views only.
+set g_fVolumetricCloudFocusResolutionMultiplierVR 1.0  // Volumetric cloud resolution multiplier for quad-views FOCUS pair (0.5..1.41); VolumetricCloudResolutionMultiplierVR covers periphery only. Quad views only.
+set g_bXrVisibilityMask 1                            // XR_KHR_visibility_mask: rejects lens-hidden view corners in depth before draw. OpenXR only; ignored if runtime lacks the mask.
+set g_bVrControllers 0                               // OpenXR controllers in 3D cockpit: beam picks switches, trigger clicks, thumbstick turns knobs/holds mouse button, A/X opens ring comm menu, B/Y recenters HMD.
+set g_bVrRayLabel 1                                  // Prints each cockpit switch name under beam next to endpoint glyph.
+set g_fVrCursorFreeNear 0.75                         // VR cursor depth-off distance (pit units, ft) from nearest switch where depth starts leaving the panel.
+set g_fVrCursorFreeFar 2.0                           // Distance (pit units, ft) where cursor depth is fully at the world seat.
+set g_fVrCursorFarLen 500.0                          // Depth of that world seat.
+set g_bVrHandTracking 0                              // On enables skinned gloves on tracked hands.
+set g_bVrHandRay 0                                   // A tracked hand points a ray from the index fingertip, a pinch clicks
+set g_bVrHandRayRuntimeAim 0                         // The ray from the runtime's own aim pose, not along the palm (default 0).
+set g_bVrHandSwitchInvert 0                          // Flip which way a grabbed switch steps (default OFF).
+set g_bVrHandKnobInvert 0                            // Flip which way a grabbed knob turns (default OFF).
+set g_fVrHandTouchScale 1.0                          // Fingertip reach against the hotspot size (1.0 = hotspot size, larger = easier to hit)
+set g_fVrHandSwitchDragCm 0.5                        // Hand travel per switch step, in centimeters.
+set g_fVrHandKnobStepDeg 15                          // Wrist turn per knob notch, in degrees.
+set g_fVrHandModelScale 1.0                          // Glove size on top of the measured hand (default 1.0).
+set g_bVrMouseRay 1                                  // Under quad views the mouse picks switches as a RAY; the stock search measures against the view being drawn, not the cursor's own. Stereo mode keeps the stock path either way; 0/OFF disables the ray entirely.
+set g_bVrTextQuads 1                                 // Show VR text (chat, subtitles, messages, exit and ring menus) on OpenXR quads; OFF draws it into the scene as before.
+set g_bVrTextQuadsInCockpit 1                        // If enabled, text quads will be positioned in the forward part of the cockpit (you can look away from them). OFF setting = move with the VR head POV.
+set g_bVrImGuiQuadInCockpit 0                        // If enabled, ImGui text boxes will be positioned in the forward part of the cockpit (where you can look away from them). OFF setting = move with the VR head POV.
+set g_sVrSubtitlesFontName ""                        // The VR quads' subtitle and chat font family--set between ""; with optional trailing "Bold" / "Italic" -- e.g., "Arial Bold", "Times New Roman Bold". Blank = default font.
+set g_bVrSubtitlesQuadMovable 0                      // The VR chat/subtitle quad as a window -- moved by its title bar, sized from its bottom corners; layout is kept in /Config/VrChatQuad.xml
+set g_bVrKeepOpenXrInstance 1                        // Keep the OpenXR instance for the life of the process instead of destroying and recreating it with every session change (menu &lt;-&gt; 3D). 0 restores the old behaviour, for comparing VRAM use across missions.
+set g_fVRRenderOffsetBackward 0.0                    // Adjust render offset for mixed reality, lateral drifting
+set g_fVRRenderOffsetUp 0.0                          // Adjust render offset for mixed reality, pitch drifting
+</code></pre>
+</details>
+<details>
+<summary>
+<code>Falcon BMS User.cfg</code> — user and launcher overrides
+</summary>
+<p><a href="config/falcon-bms-user.cfg.txt" download="Falcon BMS User.cfg">Download</a> · <a href="config/falcon-bms-user.cfg.txt">Raw text</a></p>
+<pre class="text"><code>///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Configuration lines here will override settings in Falcon BMS.cfg; and this file will not be overwritten by future updates.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Preserve the pre-4.38.2 cockpit field of view.
+set g_fDefaultFOV 75
+set g_fMaximumFOV 80
+
+// Native Tacview real-time telemetry.
+set g_bTacviewRealTime 0
+set g_nTacviewPort 42674
+set g_bTacviewIpv6 0
+
+// Enable variable refresh for the 4K/120 Hz display.
+set g_bEnableVRR 1
+
+set g_nKnobAccelerationDelta 350
+set g_nHotasShiftQuickPressTimeLimit 300
+
+// LAUNCHER OVERRIDES BEGIN HERE - DO NOT EDIT OR ADD BELOW THIS LINE
+set g_nButtonsPerDevice 128 // LAUNCHER OVERRIDE
+set g_nHotasPinkyShiftMagnitude 512 // LAUNCHER OVERRIDE
+set g_nNumOfPOVs 2 // LAUNCHER OVERRIDE
+set g_nPOV1DeviceID 3 // LAUNCHER OVERRIDE
+set g_nPOV1ID 0 // LAUNCHER OVERRIDE
+set g_nPOV2DeviceID 2 // LAUNCHER OVERRIDE
+set g_nPOV2ID 0 // LAUNCHER OVERRIDE
+set g_bExportRTTTextures 0 // LAUNCHER OVERRIDE
+
+// VR OVERRIDES BEGIN HERE - EDITS MUST BE MADE IN 'Falcon BMS VR.cfg' - DO NOT EDIT THIS DIRECTLY
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Configuration lines here will override settings in Falcon BMS.cfg and Falcon BMS User.cfg, when launched in VR or XR mode. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+set g_fVRZoom 2.0 // Reduce FOV by this factor, when zoomed in. // SETUP OVERRIDE
+set g_nVRHMCSEYE 0 // HMCS renders, 0 right eye, 1 left eye, -1 both eyes. // SETUP OVERRIDE
+set g_nVRExternalRenderingMode 0 // Rendering of outside-cockpit world - 0: mixed (default); 1: always mono; 2: always stereo // SETUP OVERRIDE
+set g_fVRAltitudeFeetToRenderMono 30.0 // For 'mixed' rendering, the AGL transition altitude - below=stereo; above=mono (default: 30 ft) // SETUP OVERRIDE
+set g_fVRResolution 1.0 // VR resolution multiplier. // SETUP OVERRIDE
+set g_fVRIPDMultiplier 1.0 // VR interpupillary distance (IPD) factor. // SETUP OVERRIDE
+set g_bVRParallelRenderThread 1 // Enable multi-threaded rendering for VR (1: higher throughput; 0: lower latency). // SETUP OVERRIDE
+set g_bVRPredictFutureHeadMatrices 0 // Predict future head matrices for SteamVR. Only works with g_bVRParallelRenderThread enabled. // SETUP OVERRIDE
+set g_bVRNoPresent 1 // This will not display the companion window in VR (only HMD will show image in 3d). // SETUP OVERRIDE
+set g_nVRFoveatedRenderingMode 0 // SETUP OVERRIDE
+set g_bMixedRealityCockpitCoverEnabled 0 // Setting this will default the Mixed Reality Cockpit Cover on (1) or off (0). Can still be toggled in game. // SETUP OVERRIDE
+set g_b3DClickableCursorFixToCenterIfVR 0 // Option to keep mouse cursor centered on display (use SimToggleCursorCenter to toggle this, in-flight) // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Enable these lines (remove the // prefix) for a "Medium" balance of appearance and performance. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop // SETUP OVERRIDE
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory // SETUP OVERRIDE
+// set g_sTexturesLODPreset "Medium"         // or try "Low" -- this applies to texture resolutions for terrain, cockpit, and models // SETUP OVERRIDE
+// set g_nNewTerrainHiresTilesDistKM 16      // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32 // SETUP OVERRIDE
+// set g_fNewTerrainProceduralDistance 10    // render distance for procedural texturing // SETUP OVERRIDE
+// set g_bNewTerrainRenderShrubs 1           // don't draw shrubs // SETUP OVERRIDE
+// set g_bNewTerrainRenderGrass 0            // don't draw grass // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Enable these lines (remove the // prefix) for to bias for performance, over appearance. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop // SETUP OVERRIDE
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory // SETUP OVERRIDE
+// set g_sTexturesLODPreset "Low"            // applies to texture resolutions for terrain, cockpit, and models // SETUP OVERRIDE
+// set g_nNewTerrainHiresTilesDistKM 0       // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32 // SETUP OVERRIDE
+// set g_fNewTerrainProceduralDistance 8     // render distance for procedural texturing // SETUP OVERRIDE
+// set g_bNewTerrainRenderShrubs 0           // don't draw shrubs // SETUP OVERRIDE
+// set g_bNewTerrainRenderGrass 0            // don't draw grass // SETUP OVERRIDE
+</code></pre>
+</details>
+<details>
+<summary>
+<code>Falcon BMS VR.cfg</code> — VR overrides
+</summary>
+<p><a href="config/falcon-bms-vr.cfg.txt" download="Falcon BMS VR.cfg">Download</a> · <a href="config/falcon-bms-vr.cfg.txt">Raw text</a></p>
+<pre class="text"><code>///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Configuration lines here will override settings in Falcon BMS.cfg and Falcon BMS User.cfg, when launched in VR or XR mode.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+set g_fVRZoom 2.0                                    // Reduce FOV by this factor, when zoomed in.
+set g_nVRHMCSEYE 0                                   // HMCS renders, 0 right eye, 1 left eye, -1 both eyes.
+set g_nVRExternalRenderingMode 0                     // Rendering of outside-cockpit world - 0: mixed (default); 1: always mono; 2: always stereo
+set g_fVRAltitudeFeetToRenderMono 30.0               // For 'mixed' rendering, the AGL transition altitude - below=stereo; above=mono (default: 30 ft)
+set g_fVRResolution 1.0                              // VR resolution multiplier.
+set g_fVRIPDMultiplier 1.0                           // VR interpupillary distance (IPD) factor.
+set g_bVRParallelRenderThread 1                      // Enable multi-threaded rendering for VR (1: higher throughput; 0: lower latency).
+set g_bVRPredictFutureHeadMatrices 0                 // Predict future head matrices for SteamVR. Only works with g_bVRParallelRenderThread enabled.
+set g_bVRNoPresent 1                                 // This will not display the companion window in VR (only HMD will show image in 3d).
+set g_nVRFoveatedRenderingMode 0
+set g_bMixedRealityCockpitCoverEnabled 0             // Setting this will default the Mixed Reality Cockpit Cover on (1) or off (0). Can still be toggled in game.
+set g_b3DClickableCursorFixToCenterIfVR 0            // Option to keep mouse cursor centered on display (use SimToggleCursorCenter to toggle this, in-flight)
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Enable these lines (remove the // prefix) for a "Medium" balance of appearance and performance.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory
+
+// set g_sTexturesLODPreset "Medium"         // or try "Low" -- this applies to texture resolutions for terrain, cockpit, and models
+
+// set g_nNewTerrainHiresTilesDistKM 16      // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32
+// set g_fNewTerrainProceduralDistance 10    // render distance for procedural texturing
+
+// set g_bNewTerrainRenderShrubs 1           // don't draw shrubs
+// set g_bNewTerrainRenderGrass 0            // don't draw grass
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Enable these lines (remove the // prefix) for to bias for performance, over appearance.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory
+
+// set g_sTexturesLODPreset "Low"            // applies to texture resolutions for terrain, cockpit, and models
+
+// set g_nNewTerrainHiresTilesDistKM 0       // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32
+// set g_fNewTerrainProceduralDistance 8     // render distance for procedural texturing
+
+// set g_bNewTerrainRenderShrubs 0           // don't draw shrubs
+// set g_bNewTerrainRenderGrass 0            // don't draw grass
+</code></pre>
+</details>
+<section id="steamvr-render-settings" class="level3">
+<h3 class="anchored" data-anchor-id="steamvr-render-settings">SteamVR render settings</h3>
+<p>The archived SteamVR settings include Falcon’s per-application resolution and motion-smoothing overrides. The 120 Hz preference shown here was set after the successful PS VR2 flight. The excerpt contains only the headset model, driver name, and render settings.</p>
+<details>
+<summary>
+<code>steamvr.vrsettings</code> — render settings excerpt
+</summary>
+<p><a href="config/steamvr-render-settings.json.txt" download="steamvr-render-settings.json">Download</a> · <a href="config/steamvr-render-settings.json.txt">Raw text</a></p>
+<pre class="text"><code>{
+  "LastKnown": {
+    "ActualHMDDriver": "playstation_vr2",
+    "HMDManufacturer": "SIE",
+    "HMDModel": "PS VR2"
+  },
+  "steamvr": {
+    "preferredRefreshRate": 120,
+    "showMirrorView": false,
+    "supersampleScale": 0.42
+  },
+  "system.generated.falcon bms.exe": {
+    "motionSmoothingOverride": 2,
+    "resolutionOverride": 2944,
+    "resolutionScale": 50
+  }
+}
+</code></pre>
+</details>
+</section>
+<section id="additional-falcon-display-files" class="level3">
+<h3 class="anchored" data-anchor-id="additional-falcon-display-files">Additional Falcon display files</h3>
+<p>I retrieved these three files from the same installation after the tests. The original collection did not capture them. The Direct3D 11 display profile is 136 bytes. Its download preserves the binary format. The two INI files contain the desktop and VR window positions and sizes.</p>
+<details>
+<summary>
+<code>d3d11.dsp</code> — Direct3D 11 display profile
+</summary>
+<p><a href="config/d3d11.dsp" download="d3d11.dsp">Download</a> · <a href="config/d3d11.dsp.hex.txt">Raw hex</a></p>
+<pre class="text"><code>0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010  00 00 00 00 00 0f 00 00 70 08 00 00 78 00 00 00
+0020  01 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00
+0030  01 00 00 00 57 00 00 00 02 00 00 00 01 00 00 00
+0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0050  00 00 00 00 00 0f 00 00 70 08 00 00 78 00 00 00
+0060  01 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00
+0070  01 00 00 00 57 00 00 00 03 00 00 00 00 00 00 00
+0080  01 01 01 01 01 01 01 01
+</code></pre>
+</details>
+<details>
+<summary>
+<code>3DUiSettings.ini</code> — desktop window layout
+</summary>
+<p><a href="config/3d-ui-settings.ini.txt" download="3DUiSettings.ini">Download</a> · <a href="config/3d-ui-settings.ini.txt">Raw text</a></p>
+<pre class="text"><code>[Window][Debug##Default]
+Pos=60,60
+Size=400,400
+Collapsed=0
+
+[Window][mini HUD]
+Pos=60,60
+Size=133,133
+Collapsed=0
+
+[Window][Chat]
+Pos=60,60
+Size=520,160
+Collapsed=0
+
+[Docking][Data]
+
+</code></pre>
+</details>
+<details>
+<summary>
+<code>3DUiSettingsVr.ini</code> — VR window layout
+</summary>
+<p><a href="config/3d-ui-settings-vr.ini.txt" download="3DUiSettingsVr.ini">Download</a> · <a href="config/3d-ui-settings-vr.ini.txt">Raw text</a></p>
+<pre class="text"><code>[Window][Debug##Default]
+Pos=60,60
+Size=400,400
+Collapsed=0
+
+[Window][mini HUD]
+Pos=60,60
+Size=133,133
+Collapsed=0
+
+[Window][Chat]
+Pos=60,60
+Size=520,160
+Collapsed=0
+
+[Docking][Data]
+
+</code></pre>
+</details>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/trent\.me");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/falcon-bms-4382u2-vr-ffr-crash/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

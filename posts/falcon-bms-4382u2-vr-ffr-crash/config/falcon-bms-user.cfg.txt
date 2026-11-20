@@ -1,0 +1,64 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Configuration lines here will override settings in Falcon BMS.cfg; and this file will not be overwritten by future updates.
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Preserve the pre-4.38.2 cockpit field of view.
+set g_fDefaultFOV 75
+set g_fMaximumFOV 80
+
+// Native Tacview real-time telemetry.
+set g_bTacviewRealTime 0
+set g_nTacviewPort 42674
+set g_bTacviewIpv6 0
+
+// Enable variable refresh for the 4K/120 Hz display.
+set g_bEnableVRR 1
+
+set g_nKnobAccelerationDelta 350
+set g_nHotasShiftQuickPressTimeLimit 300
+
+// LAUNCHER OVERRIDES BEGIN HERE - DO NOT EDIT OR ADD BELOW THIS LINE
+set g_nButtonsPerDevice 128 // LAUNCHER OVERRIDE
+set g_nHotasPinkyShiftMagnitude 512 // LAUNCHER OVERRIDE
+set g_nNumOfPOVs 2 // LAUNCHER OVERRIDE
+set g_nPOV1DeviceID 3 // LAUNCHER OVERRIDE
+set g_nPOV1ID 0 // LAUNCHER OVERRIDE
+set g_nPOV2DeviceID 2 // LAUNCHER OVERRIDE
+set g_nPOV2ID 0 // LAUNCHER OVERRIDE
+set g_bExportRTTTextures 0 // LAUNCHER OVERRIDE
+
+// VR OVERRIDES BEGIN HERE - EDITS MUST BE MADE IN 'Falcon BMS VR.cfg' - DO NOT EDIT THIS DIRECTLY
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Configuration lines here will override settings in Falcon BMS.cfg and Falcon BMS User.cfg, when launched in VR or XR mode. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+set g_fVRZoom 2.0 // Reduce FOV by this factor, when zoomed in. // SETUP OVERRIDE
+set g_nVRHMCSEYE 0 // HMCS renders, 0 right eye, 1 left eye, -1 both eyes. // SETUP OVERRIDE
+set g_nVRExternalRenderingMode 0 // Rendering of outside-cockpit world - 0: mixed (default); 1: always mono; 2: always stereo // SETUP OVERRIDE
+set g_fVRAltitudeFeetToRenderMono 30.0 // For 'mixed' rendering, the AGL transition altitude - below=stereo; above=mono (default: 30 ft) // SETUP OVERRIDE
+set g_fVRResolution 1.0 // VR resolution multiplier. // SETUP OVERRIDE
+set g_fVRIPDMultiplier 1.0 // VR interpupillary distance (IPD) factor. // SETUP OVERRIDE
+set g_bVRParallelRenderThread 1 // Enable multi-threaded rendering for VR (1: higher throughput; 0: lower latency). // SETUP OVERRIDE
+set g_bVRPredictFutureHeadMatrices 0 // Predict future head matrices for SteamVR. Only works with g_bVRParallelRenderThread enabled. // SETUP OVERRIDE
+set g_bVRNoPresent 1 // This will not display the companion window in VR (only HMD will show image in 3d). // SETUP OVERRIDE
+set g_nVRFoveatedRenderingMode 0 // SETUP OVERRIDE
+set g_bMixedRealityCockpitCoverEnabled 0 // Setting this will default the Mixed Reality Cockpit Cover on (1) or off (0). Can still be toggled in game. // SETUP OVERRIDE
+set g_b3DClickableCursorFixToCenterIfVR 0 // Option to keep mouse cursor centered on display (use SimToggleCursorCenter to toggle this, in-flight) // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Enable these lines (remove the // prefix) for a "Medium" balance of appearance and performance. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop // SETUP OVERRIDE
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory // SETUP OVERRIDE
+// set g_sTexturesLODPreset "Medium"         // or try "Low" -- this applies to texture resolutions for terrain, cockpit, and models // SETUP OVERRIDE
+// set g_nNewTerrainHiresTilesDistKM 16      // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32 // SETUP OVERRIDE
+// set g_fNewTerrainProceduralDistance 10    // render distance for procedural texturing // SETUP OVERRIDE
+// set g_bNewTerrainRenderShrubs 1           // don't draw shrubs // SETUP OVERRIDE
+// set g_bNewTerrainRenderGrass 0            // don't draw grass // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// Enable these lines (remove the // prefix) for to bias for performance, over appearance. // SETUP OVERRIDE
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// // SETUP OVERRIDE
+// set g_bVRNoPresent 1                      // don't draw to the companion window on the desktop // SETUP OVERRIDE
+// set g_bExportRTTTextures 0                // don't render RTT textures to shared-memory // SETUP OVERRIDE
+// set g_sTexturesLODPreset "Low"            // applies to texture resolutions for terrain, cockpit, and models // SETUP OVERRIDE
+// set g_nNewTerrainHiresTilesDistKM 0       // render distance for hires (airbase) tiles; possible values = 0 (off), 16, or 32 // SETUP OVERRIDE
+// set g_fNewTerrainProceduralDistance 8     // render distance for procedural texturing // SETUP OVERRIDE
+// set g_bNewTerrainRenderShrubs 0           // don't draw shrubs // SETUP OVERRIDE
+// set g_bNewTerrainRenderGrass 0            // don't draw grass // SETUP OVERRIDE

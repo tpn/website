@@ -1,0 +1,17 @@
+{
+  "LastKnown": {
+    "ActualHMDDriver": "playstation_vr2",
+    "HMDManufacturer": "SIE",
+    "HMDModel": "PS VR2"
+  },
+  "steamvr": {
+    "preferredRefreshRate": 120,
+    "showMirrorView": false,
+    "supersampleScale": 0.42
+  },
+  "system.generated.falcon bms.exe": {
+    "motionSmoothingOverride": 2,
+    "resolutionOverride": 2944,
+    "resolutionScale": 50
+  }
+}
