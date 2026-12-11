@@ -1,8 +1,9 @@
 [
   {
-    "listing": "/posts/index.html",
+    "listing": "/articles/index.html",
     "items": [
-      "/posts/falcon-bms-4382u2-vr-ffr-crash/index.html"
+      "/articles/pytorch-and-python-free-threading/index.html",
+      "/articles/is-prefix-of-string-in-table/index.html"
     ]
   },
   {
@@ -13,10 +14,10 @@
     ]
   },
   {
-    "listing": "/articles/index.html",
+    "listing": "/posts/index.html",
     "items": [
-      "/articles/pytorch-and-python-free-threading/index.html",
-      "/articles/is-prefix-of-string-in-table/index.html"
+      "/posts/perfecthash-2026-sota-benchmarks/index.html",
+      "/posts/falcon-bms-4382u2-vr-ffr-crash/index.html"
     ]
   }
 ]

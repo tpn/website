@@ -1,0 +1,681 @@
+---
+title: "PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study"
+subtitle: |
+  Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf,
+  RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, and PGO Across x86-64, ARM64, and Six NVIDIA GPUs
+author: "Trent Nelson"
+date: 2026-12-11
+categories:
+  - PerfectHash
+  - C
+  - SIMD
+  - JIT
+  - CUDA
+  - ARM64
+  - x86-64
+  - PGO
+  - Benchmarks
+image: "figures/hero-preview.png"
+description: |
+  A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack
+  (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux & Windows 11),
+  72-core NVIDIA Grace A02P (Windows 11 & WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell,
+  and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.
+resources:
+  - "data/*"
+  - "figures/*"
+  - "scripts/*"
+lightbox:
+  match: auto
+comments: false
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    include-in-header:
+      text: |
+        <style>
+        body.quarto-light code:not(.sourceCode),
+        body.quarto-light p code:not(.sourceCode),
+        body.quarto-light li code:not(.sourceCode),
+        body.quarto-light td code:not(.sourceCode) {
+          background-color: #eef2f7;
+          color: #5b21b6;
+          border-radius: 3px;
+          padding: 0.12em 0.32em;
+        }
+        body.quarto-light a code:not(.sourceCode) {
+          color: #0b5cab;
+        }
+        </style>
+---
+
+::: {.callout-tip}
+
+Toggle the theme button in the top navigation bar to switch between native
+*Light Mode* and *Dark Mode*. Every chart in this post renders from paired
+vector SVGs tuned for both palettes, and clicking any figure opens a zoomable
+full-resolution lightbox.
+
+:::
+
+# 1. Overview & Homelab Fleet Topology
+
+Commits [`1ed2404`](https://github.com/tpn/perfecthash/commit/1ed2404) through
+[`eabf487`](https://github.com/tpn/perfecthash/commit/eabf487) (PRs `#108`–`#112`)
+overhauled every layer of [PerfectHash](https://github.com/tpn/perfecthash):
+
+1. **`GraphImpl3` CPU Solver & Full SIMD `HashKeys` (`#108`)**: Dirty-tracked
+   `Vertices3` resets, packed 32-bit `(Degree << 24) | Edges` vertex state,
+   single-pass `O(V + E)` chain-following degree-1 peeling, `VisitedVerticesBitmap`-free
+   `GraphAssign3`, and vectorized AVX2, AVX-512, and ARM64 NEON `HashKeys` /
+   `HashKeys16` implementations for all six curated hashes
+   (`MultiplyShiftR`, `MultiplyShiftRX`, `Mulshrolate1RX`, `Mulshrolate2RX`,
+   `Mulshrolate3RX`, `Mulshrolate4RX`).
+2. **Parallel CUDA `Chm02` GPU Peeling & Assignment (`#109`)**: Replaced the
+   legacy serial `<<<1, 1>>>` `GraphCuAssignKernel` and lock-heavy peeling path
+   with dual ping-pong frontier degree-1 peeling and parallel reverse level-order
+   assignment on device, plus dirty-reset skips for failed vertex-collision attempts.
+3. **RawDog Inline-Immediate & Loop-in-JIT Pointer-Batch Emitter (`#110`)**:
+   Eliminated per-call constant-table memory loads by baking seeds, masks, shifts,
+   and `Assigned` base pointers directly into x86-64 (Scalar / AVX / AVX2 / AVX-512)
+   and ARM64 (Scalar / NEON) machine-code immediates, and added a zero-call-overhead
+   loop-in-JIT `Index32Batch` pointer-batch emitter.
+4. **Bipartite 2-Graph CHM & Lemire `FastRange` Sizing (`#111`)**: Partitioned
+   vertices into $v_1 \in [0, V/2)$ and $v_2 \in [V/2, V)$ to eliminate self-loops
+   ($v_1 = v_2$) and natively solve key sets containing literal `0`, while
+   replacing power-of-two table sizing with smooth non-power-of-two Lemire
+   `FastRange32` sizing ($\approx 2.10 N$ vertices) and `uint16_t` / `uint32_t`
+   modular wraparound assignment (`Assigned16` extended all the way to $N = 65,536$).
+5. **Compact 8-Bit Sharded `PilotMphf` & 2-Stage Software-Prefetched Streaming (`#112`)**:
+   Added a PtrHash-inspired sharded 8-bit pilot MPHF (`~2.55–2.62 bits/key`,
+   supporting both 32-bit and full non-downsized 64-bit keys) alongside a
+   32-slot (`64` cache lines ahead) 2-stage ring-buffer software prefetch kernel
+   for LLC- and DRAM-resident batch streaming.
+
+To evaluate these changes rigorously, including Profile-Guided Optimization (PGO)
+versus standard `Release` builds, we executed an automated six-suite benchmark
+campaign across all seven machines in our homelab fleet:
+
+| Host | CPU / Microarchitecture | Cores / Threads | Cache Hierarchy (L1d / L2 / L3) | ISA Tier | GPU(s) Tested | OS & Compiler / LLVM |
+|:-----|:------------------------|:----------------|:--------------------------------|:---------|:--------------|:---------------------|
+| `nv1` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5080 (16 GB, SM 12.0) | Ubuntu 24.04.4, GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
+| `nv4` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5070 (12 GB, SM 12.0) | Windows 11 (26200), MSVC 19.44, LLVM 21.1.8, CUDA 13.5 |
+| `bolt` | NVIDIA Grace A02P (ARM Neoverse-V2) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
+| `bolt-wsl2` | NVIDIA Grace A02P (same physical host as `bolt`) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA) | WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4 |
+| `n1x` | NVIDIA RTX Spark N1X | 20C / 20T | 1.28 MiB / 25 MiB / 24 MiB | ARM64 NEON / SVE2 | RTX Spark N1X Integrated Blackwell (64 GB unified, SM 12.1) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
+| `air` | Apple M1 (4 Firestorm P + 4 Icestorm E) | 8C / 8T | 128K P L1d / 12 MiB P L2 + SLC | ARM64 NEON | CPU-only | macOS 15.7.4 (Darwin 24.6), Apple Clang 17.0, LLVM 21.1.8 |
+| `dgx` | Intel Xeon E5-2698 v4 (Broadwell) | 20C / 40T | 640 KiB / 5 MiB / 50 MiB | x86-64 AVX2 + BMI2 | Tesla V100-DGXS-32GB (HBM2, SM 7.0) | Ubuntu 24.10, GCC 14.2.0, LLVM 19.1.1, CUDA 12.9 |
+
+### Measurement Protocol & Statistical Hygiene
+
+- **Consistent Portable Release & PGO Builds**: Every host built isolated
+  trees for pre-SOTA baseline `1ed2404` (`Release`), SOTA `eabf487` (`Release`),
+  and SOTA `eabf487` (**PGO**) using `-DCMAKE_BUILD_TYPE=Release -DPERFECTHASH_ENABLE_NATIVE_ARCH=OFF`
+  with native `CMAKE_CUDA_ARCHITECTURES` (`120`, `121`, `103;120`, `70`) and
+  `PerfectHashLLVM` enabled on all seven machines.
+- **Zero Hardware Contention on Shared Silicon**: Because `bolt` (Windows 11 host)
+  and `bolt-wsl2` (WSL2 Linux guest) share the **exact same physical 72-core Grace A02P
+  processor and Blackwell/GB300 GPUs**, our orchestrator strictly serialized
+  `bolt` followed by `bolt-wsl2` so the two OS environments never contended for
+  cores, L3 cache, or PCIe/NVLink bandwidth.
+- **No Silent Fallback Contamination**: Every JIT benchmark inspected
+  `PERFECT_HASH_TABLE_JIT_INFO` (`BackendRawDog` / `BackendLlvm`, `Index32xNCompiled`,
+  and `Index32xNVector`) or `PhOnlineJitCompileTableEx` effective backend/width
+  outputs; unsupported widths (such as 16-lane AVX-512 on Broadwell `dgx`) were
+  verified as cleanly skipped rather than recorded via scalar fallback.
+- **Archived Data & Reproduction Bundle**: All synthesized per-host JSON datasets,
+  hardware inventories, and orchestration/plotting scripts are archived alongside
+  this post in [`data/fleet_benchmark_results.json`](data/fleet_benchmark_results.json),
+  [`data/fleet_inventory.json`](data/fleet_inventory.json), and [`scripts/`](scripts/generate_post_visuals.py).
+
+
+# 2. Eliminating the 4x Power-of-Two Memory Cliff
+
+Classic CHM (`Chm01` with `And` masking) rounds vertex count $V$ up to a power
+of two satisfying $V \ge 2N$, and historically required `Assigned16` (`uint16_t`
+vertex weights) to switch to `Assigned32` (`uint32_t`) whenever $V > 65,535$.
+Crossing $N = 32,768 \to 32,769$ (+1 single key!) triggered a **double penalty**:
+the vertex array doubled from $65,536 \to 131,072$ elements *and* widened from
+2 bytes to 4 bytes per vertex, jumping from `32.0 bits/key` (`128 KiB`) to
+**`128.0 bits/key` (`512 KiB`)**, an immediate 4.00x memory cliff.
+
+::: {.theme-light}
+![Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs. fleet L1/L2/L3 cache tiers (bottom).](figures/fig-01-memory-cliff-light.svg)
+:::
+
+::: {.theme-dark}
+![Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs. fleet L1/L2/L3 cache tiers (bottom).](figures/fig-01-memory-cliff-dark.svg)
+:::
+
+PRs `#111` and `#112` attack this footprint from two complementary angles:
+
+| Key Count ($N$) | Dataset | Standard CHM (`And`) | Bipartite `FastRange` (`#111`) | Sharded 8-bit `PilotMphf` (`#112`) | Footprint Reduction (`FastRange` / `PilotMphf`) |
+|----------------:|:--------|---------------------:|-------------------------------:|-----------------------------------:|:------------------------------------------------|
+| **1,000** | `Uniform32` | `32.77 bpk` (`4.0 KiB`) | `34.30 bpk` (`4.2 KiB`) | `2.58 bpk` (`322 B`) | `0.96x` / `12.7x` |
+| **31,016** | `HologramWorld` | `33.81 bpk` (`128 KiB`) | `42.03 bpk` (`159 KiB`) | `2.55 bpk` (`9.6 KiB`) | `0.80x` / `13.3x` |
+| **32,768** | `Uniform32` ($2^{15}$) | `64.00 bpk` (`256 KiB`) | `33.61 bpk` (`134 KiB`) | `2.55 bpk` (`10.2 KiB`) | `1.90x` / `25.1x` |
+| **32,769** | `Uniform32` ($2^{15}+1$) | `128.00 bpk` (`512 KiB`) | `33.61 bpk` (`134 KiB`) | `2.55 bpk` (`10.2 KiB`) | `3.81x` / `50.3x` |
+| **65,535** | `Uniform32` ($2^{16}-1$) | `64.00 bpk` (`512 KiB`) | `33.61 bpk` (`269 KiB`) | `2.55 bpk` (`20.4 KiB`) | `1.90x` / `25.1x` |
+| **65,536** | `Uniform32` ($2^{16}$) | `64.00 bpk` (`512 KiB`) | `33.61 bpk` (`269 KiB`) | `2.55 bpk` (`20.4 KiB`) | `1.90x` / `25.1x` |
+| **65,537** | `Uniform32` ($2^{16}+1$) | `128.00 bpk` (`1.00 MiB`) | `67.22 bpk` (`538 KiB`) | `2.55 bpk` (`20.4 KiB`) | `1.90x` / `50.3x` |
+| **100,000** | `Uniform32` | `83.89 bpk` (`1.00 MiB`) | `67.21 bpk` (`820 KiB`) | `2.55 bpk` (`31.1 KiB`) | `1.25x` / `32.9x` |
+| **1,000,000** | `Uniform32` | `67.11 bpk` (`8.00 MiB`) | `67.20 bpk` (`8.01 MiB`) | `2.62 bpk` (`319.7 KiB`) | `1.00x` / `25.6x` |
+| **10,000,000** | `Uniform32` | `107.4+ bpk` (`128+ MiB`) | `67.20 bpk` (`80.1 MiB` steady) | `2.62 bpk` (`3.13 MiB`) | `1.60x` / `41.0x` |
+
+### Why Bipartite `FastRange` Needs Zero `% N` Division and Zero Extra Instructions
+
+A subtle question arises when replacing power-of-two `And` masking with
+non-power-of-two Lemire `FastRange32`:
+
+$$
+v_1 = \left\lfloor \frac{h_1(k) \cdot H}{2^{32}} \right\rfloor \in [0, H), \qquad
+v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), \qquad H = \lceil 1.05 N \rceil
+$$
+
+In classic power-of-two CHM, the final lookup step masks the vertex sum with
+`Index = (Assigned[v1] + Assigned[v2]) & IndexMask`. When $N$ is *not* a power of
+two, how do we recover an exact minimal index in $[0, N)$ without an expensive
+30-cycle integer `% N` division?
+
+Two design tricks in `GraphAssign3` and `ChmOnline01RawDogEmit.c` make the
+combine step **faster** than power-of-two masking:
+
+1. **Modular Wraparound Direct-Sum Assignment**: During tree traversal in
+   `GraphAssign3`, each component root is initialized to `0`, and each child
+   vertex across edge $e$ with target index $t \in [0, N)$ is assigned
+   `(uint16_t)(t - Assigned16[parent])` (for $N \le 65,536$) or
+   `(uint32_t)(t - Assigned32[parent])` (for $N > 65,536$). At lookup time,
+   unsigned 16-bit or 32-bit addition wraps modulo $2^{16}$ or $2^{32}$ back to
+   the exact target index $t \in [0, N)$ with **zero modulus and zero `and IndexMask`**
+   (`Spec->OmitIndexMask = TRUE`).
+2. **Pre-Offset Bipartite Partition Base (`Assigned2Delta`)**: Rather than emitting
+   an `add edx, HalfVertices` instruction on every lookup to shift $v_2$ into the
+   upper partition $[H, 2H)$, the RawDog JIT emitter computes the byte delta
+   `Assigned2Delta = Assigned2Base - AssignedBase` at compile time and folds it
+   directly into the x86-64 SIB `disp32` displacement (or ARM64's dedicated `x10`
+   second-partition base register):
+
+```c
+// From src/PerfectHash/ChmOnline01RawDogEmit.c (X64EmitLookupAndCombineFromRaxRdx):
+if (!Spec->UseAssigned16) {
+    // mov eax, dword [r10 + rax*4]
+    RawDogEmitBytes(Buf, "\x41\x8B\x04\x82", 4);
+    // Bipartite partition offset folded directly into SIB disp32 — zero extra ALU ops:
+    // add eax, dword [r10 + rdx*4 + Assigned2Delta]
+    RawDogEmitBytes(Buf, "\x41\x03\x84\x92", 4);
+    RawDogEmitU32(Buf, (uint32_t)(int32_t)Assigned2Delta);
+    // Spec->OmitIndexMask == TRUE: uint32_t modular wraparound needs NO `and eax, mask`!
+} else {
+    // movzx eax, word [r10 + rax*2]
+    // movzx edx, word [r10 + rdx*2 + Assigned2Delta]
+    // add   eax, edx
+    // movzx eax, ax  -> 0F B7 C0 (1-cycle uint16_t modular wraparound up to N = 65,536!)
+}
+```
+
+
+# 3. CPU Solver Deep Dive: `GraphImpl3`, Full SIMD `HashKeys`, Bipartite Key-`0`, & `PilotMphf`
+
+## 3.1 `GraphImpl3` Overhaul & Vectorized `HashKeys` (`1ed2404` vs. `eabf487`)
+
+Prior to PR `#108`, failed seed attempts paid to zero entire multi-megabyte
+`First`/`Next`/`VisitedVerticesBitmap` structures even when an early vertex
+collision aborted `HashKeys`, and several `Mulshrolate*RX` hash variants fell
+back to scalar loops during bulk vertex generation.
+
+`GraphImpl3` at `eabf487` packs `(Degree << 24) | EdgeXorSum` into a single
+32-bit `Vertices3[v]` word (halving random-access memory traffic during degree-1
+peeling), tracks a `Vertices3Dirty` flag so early collision rejections skip
+vertex clearing, eliminates `VisitedVerticesBitmap` during reverse assignment
+(walking the peeled edge stack directly in reverse), and vectorizes `HashKeys` /
+`HashKeys16` across AVX-512, AVX2, and ARM64 NEON for all six curated hash
+functions.
+
+::: {.theme-light}
+![End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).](figures/fig-02-cpu-sota-delta-light.svg)
+:::
+
+::: {.theme-dark}
+![End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).](figures/fig-02-cpu-sota-delta-dark.svg)
+:::
+
+Across our 7-host fleet, end-to-end `Chm01` solving accelerated by a median
+**`1.30x`–`1.81x` single-threaded** (peaking at `2.56x` on `nv1` Zen 4 and
+`2.31x` on `dgx` Broadwell) and **`1.13x`–`1.93x` all-core multi-threaded**
+(peaking at `4.66x` on 72-core `bolt` and `3.64x` on 20-core `n1x`).
+Isolating the `HashKeys` kernel on `Uniform32-100000` reveals massive SIMD gains
+on the rotation-heavy `MultiplyShiftR` and `Mulshrolate2RX`/`3RX`/`4RX` kernels:
+
+- **Zen 4 AVX-512 (`nv1` GCC / `nv4` MSVC)**: **`17.9x`–`18.9x`** on `MultiplyShiftR`,
+  **`15.6x`–`23.0x`** on `Mulshrolate2RX`, **`18.6x`–`23.2x`** on `Mulshrolate3RX`
+  (using hardware `vprord`), and **`5.8x`–`11.7x`** on 5-seed `Mulshrolate4RX`.
+- **Broadwell AVX2 (`dgx` GCC 14.2)**: `8.29x` on `MultiplyShiftR`, `6.96x`
+  on `Mulshrolate2RX`, `6.64x` on `Mulshrolate3RX`, and `4.53x` on `Mulshrolate4RX`.
+- **ARM64 NEON (`air` Apple M1, `n1x` Spark, `bolt` / `bolt-wsl2` Neoverse-V2)**:
+  **`4.18x`–`5.03x`** on `MultiplyShiftR` and **`2.85x`–`5.15x`** across
+  `Mulshrolate2RX`–`4RX` (`128-bit` 4-lane NEON).
+
+## 3.2 Bipartite Self-Loop Elimination, Native Key-`0` Solvability & `PreserveKeyOrder`
+
+Every multiplicative-shift-rotate hash in PerfectHash's curated set computes
+products of the form `Key * Seed`. When an input set contains literal key `0`,
+`0 * Seed == 0` regardless of seed or rotation. In a non-bipartite graph where
+both $v_1, v_2 \in [0, V)$, literal key `0` *always* hashes to $v_1 = 0$ and
+$v_2 = 0$, creating an immediate self-loop ($v_1 = v_2$) on vertex `0` that renders the
+key set **100% unsolvable** across every seed (`0 / 180` trials solved across all
+six hashes).
+
+Partitioning the graph into $v_1 \in [0, V/2)$ and $v_2 \in [V/2, V)$ maps key
+`0` to the valid cross-partition edge $(0, V/2)$, eliminating self-loops and
+odd-length cycles simultaneously.
+
+::: {.theme-light}
+![Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs. order-free FastRange construction cost (right).](figures/fig-03-bipartite-attempts-order-light.svg)
+:::
+
+::: {.theme-dark}
+![Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs. order-free FastRange construction cost (right).](figures/fig-03-bipartite-attempts-order-dark.svg)
+:::
+
+Key takeaways from the 30-seed trial distributions and order-preservation sweep:
+
+- **100% Key-`0` Solvability**: Both `Bipartite_And` and `Bipartite_FastRange`
+  solved **100% of trials** on `Uniform32_WithKey0_32768` and
+  `HologramWorld_WithKey0_31016` for all six curated hashes.
+- **Dramatic Seed-Attempt Collapse**: At the tight $N = 32,768$ boundary
+  ($V = 65,536$, load factor $2N/V = 1.00$), `Standard_And` required a median of
+  `267` attempts on `MultiplyShiftR` (`35` on `Mulshrolate2RX`). `Bipartite_And`
+  cut `MultiplyShiftR` attempts by `6.7x` (`267 -> 40`) by eliminating self-loops
+  and odd cycles, and `Bipartite_FastRange` ($\approx 2.10 N = 68,814$ vertices)
+  reduced median attempts to **`2`–`8` attempts across every hash** (`2.0` median
+  attempts on `Mulshrolate3RX` and `2.5` on `Mulshrolate4RX`).
+- **Zero-Footprint `PreserveKeyOrder`**: Enabling `PH_ONLINE_JIT_CREATE_FLAG_PRESERVE_KEY_ORDER`
+  on unsorted keys assigns `Assigned[v1] + Assigned[v2] = i` directly to input
+  position `i`, preserving caller key ordering with **`0.00` extra bits/key**
+  and identical lookup instructions (adding only ~10–35% construction time for
+  duplicate-check sorting without rewriting caller arrays).
+
+## 3.3 Multi-Core `PilotMphf` Scaling & A Windows 11 >64-Core Processor Group Catch
+
+For workloads beyond $10^6$ keys where even `FastRange`'s `67.2 bits/key` spills
+out of L2/L3 cache, PR `#112` introduced `PilotMphf` (`src/PerfectHash/PilotMphf.c`):
+keys are partitioned via branch-free multiplicative sharding into independent
+shards ($\sim 262\text{K}$ keys/shard $\implies 4$ shards at $10^6$ keys, $39$
+shards at $10^7$ keys), skewed-bucketed by size, and solved in parallel for compact
+8-bit per-bucket pilots (`uint8_t Pilots[]`) plus a tiny `uint32_t Remap[]` array
+for the `<1%` overflow holes, achieving `2.55–2.62 bits/key`.
+
+::: {.theme-light}
+![Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt.](figures/fig-04-pilot-scaling-light.svg)
+:::
+
+::: {.theme-dark}
+![Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt.](figures/fig-04-pilot-scaling-dark.svg)
+:::
+
+Look closely at the two scaling regimes in Figure 4:
+
+1. **Shard-Count Knee (`1M` vs. `10M` Keys)**: At $N = 1,000,000$ (`4` shards),
+   throughput scales linearly from `1 -> 4` threads (`4.86 -> 14.75 Mkeys/s`,
+   `67.8 ms` on `nv1`; `5.44 -> 16.79 Mkeys/s`, `59.6 ms` on Apple M1 `air`) and
+   plateaus cleanly at 4 threads because shard construction is the unit of thread
+   dispatch. At $N = 10,000,000$ (`39` shards), scaling continues all the way to
+   32–64 threads, reaching **`77.89 Mkeys/s` (`128.4 ms`, `2.6222 bits/key` = `3.13 MiB`)**
+   on `nv1` (Zen 4 Linux) and **`71.67 Mkeys/s` (`139.5 ms`)** on `bolt-wsl2`
+   (72-core Grace Linux).
+2. **Windows 11 Processor Group Discovery on 72-Core `bolt`**: When we benchmarked
+   `threads = 0` (default auto-concurrency) vs. explicit thread counts on `bolt`
+   (Windows 11 ARM64 on 72-core Grace A02P), `threads = 32` hit **`69.23 Mkeys/s`
+   (`144.4 ms`)** (within `3%` of Linux on the same silicon), yet `threads = 0`
+   dropped by `2.14x` to `32.34 Mkeys/s` (`309.2 ms`, red `X` in Figure 4)!
+   Tracing `PilotMphf.c` explained why: Windows splits `bolt`'s 72 Neoverse-V2
+   cores into **Processor Group 0 (64 cores)** and **Processor Group 1 (8 cores)**.
+   When `MaximumConcurrency == 0`, `PilotMphf.c` queried legacy Win32
+   `GetSystemInfo().dwNumberOfProcessors`, which returns the core count of the
+   *calling thread's current processor group* (`8` when scheduled into Group 1!),
+   whereas `PerfectHashContext.c` uses `GetMaximumProcessorCount(ALL_PROCESSOR_GROUPS)`
+   (`72`). Passing explicit concurrency (`PhOnlineJitSetMaxConcurrency(ctx, 32..64)`)
+   immediately uses all 72 cores on Windows 11, and switching `PilotMphf.c`'s
+   default query to `GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)` is a clean
+   one-line follow-up fix.
+
+
+# 4. Profile-Guided Optimization (PGO) vs. Standard Release
+
+Historically on Windows, MSVC Profile-Guided Optimization (`/GL` + `/LTCG /GENPROFILE`
+$\to$ `pgomgr /merge` $\to$ `/LTCG /USEPROFILE`) delivered noticeable gains on
+PerfectHash's table-creation and C-runtime lookup paths. To test whether PGO still
+pays off on the 2026 SOTA stack across modern compilers and architectures, we
+built dedicated PGO toolchains on **all seven hosts**:
+
+- **Windows MSVC (`nv4` x64 MSVC 19.44; `bolt` & `n1x` ARM64 MSVC 19.52)**:
+  Whole-program `/GL` + `/LTCG` link-time code generation trained across all six
+  curated hashes and all four solver/lookup modes (`Chm01`, `Bipartite`, `FastRange`,
+  `PilotMphf`, scalar & batch lookups). *(Engineering note: because `PerfectHash.dll`
+  links with `/NODEFAULTLIB` and a custom `_DllMainCRTStartup`, MSVC's `pgort.lib`
+  instrumentation runtime needs a 4-line `atexit -> __imp__crt_atexit` shim
+  during the `/GENPROFILE` training phase so `.pgc` profile buffers flush cleanly
+  at process exit; `/USEPROFILE` then links completely standalone.)*
+- **Linux GCC (`nv1` & `bolt-wsl2` GCC 13.3; `dgx` GCC 14.2)**:
+  `-fprofile-generate -fprofile-update=atomic` $\to$ `-fprofile-use -fprofile-correction`.
+- **macOS Apple Clang (`air` Apple Clang 17.0)**:
+  `-fprofile-instr-generate` $\to$ `llvm-profdata merge` $\to$ `-fprofile-instr-use`.
+
+::: {.theme-light}
+![Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts.](figures/fig-05-pgo-vs-release-light.svg)
+:::
+
+::: {.theme-dark}
+![Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts.](figures/fig-05-pgo-vs-release-dark.svg)
+:::
+
+The PGO results confirm the historical Windows behavior and separate
+C-compiled dispatch paths from JIT-emitted machine code:
+
+1. **Windows MSVC PGO Shines on Multi-TU Graph Solving (`+39%` to `+70%` on `nv4`)**:
+   On `nv4` (Windows 11 Zen 4, MSVC 19.44), PGO accelerated `BM_Solve_Bipartite_ST`
+   by **`1.394x` (+39.4%)**, `BM_Solve_FastRange_ST` by **`1.702x` (+70.2%)**,
+   `BM_Solve_ST/MS2RX` by **`1.091x` (+9.1%)**, and `PilotMphf` scalar lookup by
+   **`1.076x` (+7.6%)**. On `n1x` (Windows 11 ARM64, MSVC 19.52), PGO sped up CLI
+   `FastRange` 100K solving by **`1.095x` (+9.5%)** and `CHM_Prefetch_Batch` by
+   **`1.203x` (+20.3%)**; on `bolt` (Windows 11 ARM64), PGO boosted `PilotMphf`
+   scalar lookup by **`1.124x` (+12.4%)** and `PilotMphf` ST build by `1.073x`.
+   Without `/GL /LTCG`, MSVC compiles `GraphImpl3.c`, `Chm01.c`, and seeded hash
+   helpers as separate translation units without cross-file hot-path inlining or
+   branch-probability layout; `/USEPROFILE` fuses the hot degree-1 peeling and
+   `FastRange` vertex-reduction loops and hoists cold resize/error checks out of line.
+2. **Linux GCC PGO Boosts Vtbl / Switch-Dispatched `CRuntime` Scalar Lookups (`+21%` to `+28%`)**:
+   On `bolt-wsl2` (Grace ARM64, GCC 13.3), PGO improved CLI 100K/1M solving by
+   **`1.080x`–`1.084x`** and `BM_Lookup_CRuntime_Scalar` by **`1.212x` (+21.2%)**.
+   On `dgx` (Xeon Broadwell, GCC 14.2), PGO improved `PilotMphf` construction by
+   **`1.158x`–`1.165x`** and `BM_Lookup_CRuntime_Scalar` by **`1.283x` (+28.3%)**
+   (up to `1.72x` on 31K `Assigned16`), because profile feedback speculatively
+   devirtualizes COM `Vtbl->Index()` and orders the hot hash-ID switch cases first.
+3. **Why RawDog JIT & Hand-Unrolled SIMD Kernels Are Compiler-PGO-Invariant**:
+   Once a table is compiled via RawDog JIT (`PhOnlineJitIndex32Batch`), steady-state
+   lookups execute directly inside RawDog's runtime-allocated executable page;
+   zero compiler-generated C instructions sit in the inner loop. Similarly, on
+   Apple Clang 17 (`air`), aggressive default LLVM optimization left PGO neutral
+   (`0.92x`–`1.02x`, with slight regressions when instrumentation layout perturbed
+   M1 loop alignment). **Bottom line**: ship **PGO (`MSVC /GL /LTCG /USEPROFILE` and
+   `GCC -fprofile-use`)** for Windows binaries, CLI solvers, `PilotMphf`, and
+   non-JIT `CRuntime` consumers!
+
+
+# 5. Parallel GPU (`Chm02` CUDA) Peeling & CPU vs. GPU Crossover
+
+At baseline `1ed2404`, the `Chm02` CUDA bring-up path (`docs/chm02-cuda-mainline.md`)
+was explicitly correctness-first: `GraphCuIsAcyclic` serialized vertex-lock updates
+and `GraphCuAssign` launched a single-thread `<<<1, 1>>>` `GraphCuAssignKernel`
+that walked all $N$ edges sequentially on a single GPU thread! Worse, our campaign
+uncovered a latent bug in `1ed2404`'s `GraphCuReset` (`src/PerfectHash/GraphCu.c`):
+when `--SkipMemoryCoverageInFirstGraphWinsMode` was passed, `goto End` bypassed
+`MemcpyHtoDAsync`, leaving stale `DeviceGraph` metadata on the GPU.
+
+PR `#109` (`a54b028`) fixed the `CopyGraphToDevice` reset target, replaced device
+lock arrays with ping-pong 32-bit frontier queues (`2 * V` words) for iterative
+parallel degree-1 peeling, recorded level boundaries so `GraphCuAssign` assigns
+each peeling wave in parallel in reverse level order, and skipped `Vertices3`
+device `Memset` on attempts that already failed `HashKeys` collision checks.
+
+To benchmark **100% pure GPU solving** without CPU threads racing ahead during
+CUDA context initialization, we ran `PerfectHashCreate ... Chm02 ... 1 --CuConcurrency=1`
+(`MaximumConcurrency == CuConcurrency == 1` $\implies$ `0` CPU solver threads)
+across every NVIDIA GPU in the fleet, covering six GPU architectures spanning
+Volta (`SM 7.0`) through Blackwell Workstation (`SM 12.0`), Spark (`SM 12.1`),
+and Data-Center Blackwell (`GB300`, `SM 10.3`):
+
+::: {.theme-light}
+![PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs. Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).](figures/fig-06-cuda-chm02-crossover-light.svg)
+:::
+
+::: {.theme-dark}
+![PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs. Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).](figures/fig-06-cuda-chm02-crossover-dark.svg)
+:::
+
+### Known-Seed Single-Graph Phase Breakdown at $N = 1,000,000$ Keys (`2,097,152` Vertices)
+
+| Host & NVIDIA GPU | `1ed2404` `CuIsAcyclic` | `eabf487` `CuIsAcyclic` | **Peeling Speedup** | `1ed2404` `CuAssign` (`<<<1,1>>>`) | `eabf487` `CuAssign` (Parallel) | **Assign Speedup** | Total Solve (`1ed2404` $\to$ `eabf487`) |
+|:------------------|------------------------:|------------------------:|--------------------:|-----------------------------------:|--------------------------------:|-------------------:|----------------------------------------:|
+| **`bolt` — RTX PRO 6000 Blackwell** (98 GB, SM 12.0) | `17,689.8 ms` | `17.32 ms` | `1,021.6x` | `2,098.3 ms` | `4.43 ms` | `473.9x` | `19,833 ms` $\to$ **`57.2 ms` (`346.7x`)** |
+| **`nv1` — GeForce RTX 5080** (16 GB, SM 12.0) | `8,981.7 ms` | `12.01 ms` | `747.7x` | `1,022.1 ms` | `8.72 ms` | `117.2x` | `10,043 ms` $\to$ **`50.7 ms` (`198.1x`)** |
+| **`bolt` — NVIDIA GB300** (257 GB, SM 10.3) | `22,546.8 ms` | `34.05 ms` | `662.2x` | `3,690.9 ms` | `107.25 ms` | `34.4x` | `26,333 ms` $\to$ **`185.0 ms` (`142.4x`)** |
+| **`n1x` — RTX Spark N1X** (64 GB, SM 12.1) | `9,587.3 ms` | `20.10 ms` | `477.0x` | `935.4 ms` | `4.20 ms` | `222.7x` | `10,593 ms` $\to$ **`69.0 ms` (`153.5x`)** |
+| **`dgx` — Tesla V100-DGXS-32GB** (HBM2, SM 7.0) | `9,019.7 ms` | `26.25 ms` | `343.6x` | `806.8 ms` | `9.14 ms` | `88.3x` | `9,873 ms` $\to$ **`64.8 ms` (`152.4x`)** |
+| **`nv4` — GeForce RTX 5070** (12 GB, SM 12.0) | `4,570.8 ms` | `37.50 ms` | `121.9x` | `574.5 ms` | `59.16 ms` | `9.7x` | `5,236 ms` $\to$ **`181.7 ms` (`28.8x`)** |
+
+### CPU `Chm01` vs. Pure-GPU `Chm02` Multi-Attempt Crossover & Tradeoffs
+
+- **Small Tables ($N \le 10^5$) Favor Multi-Core CPU `Chm01`**: On `HologramWorld-31016`
+  (`1,750` attempts with `Mulshrolate3RX`), 64-thread Zen 4 CPU `Chm01` solves in
+  `21.6 ms` versus `452.5 ms` on a single `Chm02` GPU stream (`RTX 5080`),
+  because `Chm02` currently evaluates one seed attempt per stream sequentially
+  while 64 CPU threads test 64 seeds concurrently inside L2 cache.
+- **Large Tables ($N \ge 2.5\times 10^5 \to 2.5\times 10^6$) Cross Over Decisively to GPU `Chm02`**:
+  Once the graph exceeds L2 cache (`500K`–`2.5M` keys, `1M`–`8.39M` vertices),
+  parallel GPU frontier peeling dominates *both* single-threaded and all-core
+  workstation CPUs:
+  - At **$N = 1,000,000$** (`46` attempts): `nv1`'s **RTX 5080** solves in `87.8 ms`
+    — **`7.3x` faster than 1 Zen 4 thread** (`640 ms`) and **`3.0x` faster than
+    all 64 Zen 4 threads** (`265 ms`)! On `dgx`, a single **Tesla V100** solves
+    `1M` keys in `150.7 ms` — **`3.5x` faster than all 40 Xeon Broadwell threads**
+    (`530 ms`) and **`10.7x` faster than 1 Xeon thread** (`1,608 ms`).
+  - At **$N = 2,500,000$** (`8,388,608` vertices): **RTX 5080** solves in `260.6 ms`
+    versus `795 ms` on 64 Zen 4 threads (**`3.05x` faster than 64 Zen 4 threads**,
+    **`20.2x` faster than 1 Zen 4 thread** at `5,260 ms`), while `dgx`'s **Tesla V100**
+    solves in `498.1 ms` versus `1,610 ms` on 40 Xeon threads (**`3.23x` faster**).
+- **Interesting Outlier — Why Bare-Metal Linux `RTX 5080` & `Tesla V100` Beat Windows `GB300` on Multi-Attempt `Chm02`**:
+  Notice that on single-graph `CuIsAcyclic` peeling at `1M` keys, `RTX PRO 6000 Blackwell`
+  (`17.3 ms`) and `GB300` (`34.0 ms`) are blistering fast, yet on `1,750`-attempt
+  `HologramWorld-31016`, `GB300` took `6.9 s` (`~3.9 ms/attempt`) vs. `RTX 5080`'s
+  `452 ms` (`~0.26 ms/attempt`). Why? Each `Chm02` peeling wave synchronizes a
+  host/managed frontier counter across the Windows driver / coherent NVLink-C2C
+  boundary, so thousands of tiny kernel launches expose per-launch driver latency
+  on Windows `GB300`, whereas large graphs (`1M`–`2.5M` keys) amortize launch
+  overhead across massive device memory bandwidth. Furthermore, because `Chm02.c`
+  does not yet implement automatic GPU table resizing (`InitialResizes > 0`),
+  non-bipartite `Chm02` `And` tables hit their practical single-size ceiling around
+  $N \approx 2.5\times 10^6$ keys — making batched multi-seed GPU
+  evaluation and Bipartite `FastRange` on `Chm02` the clear next GPU step.
+
+
+# 6. End-Result Lookup Throughput, Compile-Time Pareto, & DRAM Streaming
+
+Once a PerfectHash table is constructed, consumers can query it through five
+execution tiers:
+
+1. **Native C `Vtbl->Index()`**: Generic compiled C dispatch reading `TableInfoOnDisk`
+   fields from memory (`Chm01`, `FastRange`, or `PilotMphf`).
+2. **RawDog JIT (`Index32` / `Index32x4` / `Index32x8` / `Index32x16`)**: Dependency-free
+   in-house machine-code emitter baking table seeds, masks, shifts, and `Assigned`
+   base pointers directly into immediate operands (`#110`).
+3. **RawDog Loop-in-JIT Pointer Batch (`PhOnlineJitIndex32Batch`)**: Emits the
+   *entire* pointer-walk loop (`Keys[0..Count)` $\to$ `Indexes[0..Count)`) inside
+   a single JIT buffer, vectorizing the hash computation (`AVX2` / `AVX-512` / `NEON`)
+   with unrolled scalar/gather table loads and zero per-element function-call overhead.
+4. **LLVM OrcJIT (`PerfectHashLLVM`, `Index32` .. `Index32x16`)**: Full LLVM IR
+   lowering + target backend optimization (`AVX2`, `AVX-512`, `NEON`, `SVE`, `SVE2`).
+5. **Ahead-of-Time (AOT) C++17 Header-Only & Rust Codegen**: Zero-dependency
+   `_CppHeaderOnly.hpp` (`constexpr` `table_data[]` + inline `index(key)`) and
+   `Cargo.toml` Rust crate emitted by `PerfectHashCreate`, compiled with `-O3 -march=native` /
+   `cl /O2 /GL /LTCG` / `cargo run --release`.
+
+::: {.theme-light}
+![Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs. lookup throughput Pareto frontier (right).](figures/fig-07-lookup-matrix-pareto-light.svg)
+:::
+
+::: {.theme-dark}
+![Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs. lookup throughput Pareto frontier (right).](figures/fig-07-lookup-matrix-pareto-dark.svg)
+:::
+
+### Cross-Fleet Lookup & Compile-Latency Matrix (`HologramWorld-31016`, 16-bit `Assigned16`)
+
+| Host | Native C `Index()` | RawDog Scalar (`x1`) | LLVM Best Vector (`x8`/`x16`) | **RawDog `Index32Batch`** | **AOT C++17 / Rust (`-O3`)** | RawDog Compile vs. LLVM OrcJIT Compile (Warm / Cold) |
+|:-----|-------------------:|---------------------:|------------------------------:|--------------------------:|-----------------------------:|:-----------------------------------------------------|
+| `nv1` (Zen 4 Linux) | `219 M/s` (`4.58 ns`) | `316 M/s` (`3.17 ns`) | `742 M/s` (`1.35 ns`, AVX-512) | `1,290 M/s` (`0.78 ns`\*) | `1,036 M/s` C++ / `1,099 M/s` Rust | `52 µs` warm (`173 µs` cold) vs. `5,689 µs` (`17.3 ms` cold) — **`100x`–`109x` faster** |
+| `nv4` (Zen 4 Win11) | `221 M/s` (`4.52 ns`) | `297 M/s` (`3.37 ns`) | `693 M/s` (`1.44 ns`, AVX-512) | `1,368 M/s` (`0.73 ns`\*) | `1,278 M/s` C++ / `806 M/s` Rust | `74 µs` warm vs. `3,539 µs` — **`48x`–`135x` faster** |
+| `bolt` (Grace Win11) | `144 M/s` (`6.94 ns`) | `259 M/s` (`3.85 ns`) | `567 M/s` (`1.76 ns`, NEON x16) | `1,170 M/s` (`0.85 ns`\*) | `1,078 M/s` C++ / `1,124 M/s` Rust | `61 µs` warm vs. `7,562 µs` — **`124x` faster** |
+| `bolt-wsl2` (Grace Linux) | `205 M/s` (`4.87 ns`) | `265 M/s` (`3.78 ns`) | `652 M/s` (`1.54 ns`, NEON x16) | `1,168 M/s` (`0.86 ns`\*) | `1,387 M/s` C++ / `763 M/s` Rust | `32 µs` warm vs. `6,923 µs` — **`218x` faster** |
+| `n1x` (Spark Win11) | `62 M/s` (`16.09 ns`) | `95 M/s` (`10.52 ns`) | `218 M/s` (`4.59 ns`, NEON x16) | `411 M/s` (`2.43 ns`\*) | `369 M/s` C++ (`2.71 ns`) | `86 µs` warm vs. `12,814 µs` — **`148x` faster** |
+| `air` (Apple M1 macOS) | `245 M/s` (`4.08 ns`) | `325 M/s` (`3.08 ns`) | `624 M/s` (`1.60 ns`, SVE/NEON x8) | `1,505 M/s` (`0.66 ns`\*) | `1,522 M/s` C++ (`0.66 ns`) / `877 M/s` Rust | `14 µs` warm vs. `4,306 µs` — **`319x` faster** |
+| `dgx` (Broadwell Linux) | `55 M/s` (`18.22 ns`) | `60 M/s` (`16.82 ns`) | `166 M/s` (`6.01 ns`, AVX2 x8) | `481 M/s` (`2.08 ns`\*) | `528 M/s` C++ (`1.90 ns`) | `84 µs` warm vs. `6,610 µs` — **`79x` faster** |
+
+*\*Peak across curated hashes on `HologramWorld-31016` (`MultiplyShiftR`, `MultiplyShiftRX`, `Mulshrolate1RX`, `Mulshrolate4RX`).*
+
+Three architectural insights stand out in Figure 7:
+
+1. **RawDog `Index32Batch` Dominates the Online JIT Pareto Frontier**:
+   Even when LLVM OrcJIT auto-vectorizes `Index32x8` or `Index32x16` (or targets
+   ARM64 `SVE`/`SVE2` on Grace Neoverse-V2 at `494`–`548 Mkeys/s`), callers must
+   still marshall 8 or 16 arguments/pointers across an indirect `Vtbl` call every
+   8–16 keys (`~1.35–1.76 ns/key`), *after* paying **12–19 ms (`4–13 ms` warm)
+   of LLVM pass-pipeline latency**. RawDog's loop-in-JIT `Index32Batch` compiles in
+   **`14–86 µs` warm (`150–180 µs` cold fresh-process)** — **`79x` to `319x` faster
+   compilation** — while keeping the entire pointer loop inside the JIT body to
+   hit **`1.17–1.51 Billion keys/sec` (`0.66–0.86 ns/key`)** on desktop/server silicon,
+   matching `-O3` ahead-of-time C++17 and Rust!
+2. **Apple M1 Firestorm Wide Out-of-Order Execution Hits `1.51–1.52 Gkeys/s` (`0.66 ns/key`)**:
+   On `air`, both RawDog 4-lane NEON `Index32Batch` (`1,505 Mkeys/s`, `0.664 ns/key`,
+   compiled in `17.4 µs`) and Apple Clang 17 `-O3 -mcpu=native` `_CppHeaderOnly.hpp`
+   (`1,522 Mkeys/s`, `0.657 ns/key`) saturate Firestorm's 8-wide decode and triple
+   load/store pipelines on an L2-resident 128 KiB table.
+3. **64-Bit BMI2 `pext` Hardware vs. ARM64 Software Bit-Extract (`23x`–`60x` Gap)**:
+   For 64-bit keys downsized to 32 bits via a 64-bit active-bit mask (`Downsized64_100K`),
+   Zen 4's single-cycle hardware BMI2 `pext` instruction enables RawDog `Index64Batch`
+   to sustain **`592.8 Mkeys/s` (`1.69 ns/key`)** on `nv1` and **`535.4 Mkeys/s`
+   (`1.87 ns/key`)** on `nv4` (`194.2 Mkeys/s` on Broadwell `dgx`). On ARM64, which
+   has no general-purpose scalar `pext` equivalent in baseline AArch64, software
+   bit-extraction drops `Downsized64_100K` to `9.9–25.5 Mkeys/s` (`39.1–101.0 ns/key`
+   across `bolt-wsl2`, `bolt`, `air`, and `n1x`) (`23x`–`60x` slower). That hardware
+   asymmetry is why PR `#112` built `PhPilotMphfCreate64` / `PhPilotMphfIndex64BatchPrefetch`
+   to hash **full 64-bit keys natively** without 64-to-32 `pext` downsizing.
+
+## 6.1 Paired-Silicon OS Twins (`bolt` vs. `bolt-wsl2`, `nv4` vs. `nv1`) & DRAM Streaming Prefetch
+
+Because our fleet includes two identical-silicon OS pairs (`bolt` Windows 11
+ARM64 + `bolt-wsl2` WSL2 Linux ARM64 on the same 72-core Grace A02P
+motherboard, and `nv4` Windows 11 x64 + `nv1` Ubuntu 24.04 x64 on identical
+32-core Threadripper PRO 7975WX processors), we can isolate OS, compiler, and
+virtual-memory effects directly, alongside large-table ($10^5 \to 10^7$) DRAM
+streaming behavior:
+
+::: {.theme-light}
+![Identical-silicon Windows vs. Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).](figures/fig-08-dram-prefetch-twins-light.svg)
+:::
+
+::: {.theme-dark}
+![Identical-silicon Windows vs. Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).](figures/fig-08-dram-prefetch-twins-dark.svg)
+:::
+
+### Two Gems from the Paired-Silicon & Large-Table Streaming Experiments
+
+1. **2-Stage Ring-Buffer Software Prefetching Doubles L3/DRAM Boundary Throughput**:
+   In `PhChm01Index32BatchPrefetchInternal` (`src/PerfectHash/PerfectHashOnlineJit.c`),
+   a 32-element circular buffer (`RingV1[32]`, `RingV2[32]`) decouples vertex
+   hash computation from `Assigned[]` memory loads, issuing two L1 prefetches
+   (`64` random cache lines in flight!) 32 keys ahead of the consumer stage:
+
+```c
+// From src/PerfectHash/PerfectHashOnlineJit.c (PhChm01Index32BatchPrefetchInternal):
+#define PH_CHM_PREFETCH_DISTANCE 32u
+#define PH_CHM_PREFETCH_MASK     (PH_CHM_PREFETCH_DISTANCE - 1u)
+
+for (Index = 0; Index < MainLimit; Index++) {
+    // Stage 1 (Producer): compute vertices 32 keys ahead & issue dual L1 prefetches
+    PhChm01ComputeVerticesFastInline(Keys[Index + PH_CHM_PREFETCH_DISTANCE],
+                                     ..., &NextV1, &NextV2);
+    PH_JIT_PREFETCH_L1(&Assigned32[NextV1]);
+    PH_JIT_PREFETCH_L1(&Assigned32[NextV2]);
+
+    // Stage 2 (Consumer): retire prefetched lookup from 32 iterations ago
+    Slot = Index & PH_CHM_PREFETCH_MASK;
+    CurV1 = RingV1[Slot];  CurV2 = RingV2[Slot];
+    RingV1[Slot] = NextV1; RingV2[Slot] = NextV2;
+    Indexes[Index] = (Assigned32[CurV1] + Assigned32[CurV2]) & IndexMask;
+}
+```
+
+   At $N = 100,000$ (`672–820 KiB`, L2-resident), unprefetched RawDog SIMD batching
+   wins (`750–940 Mkeys/s`) because `PREFETCHT0` instructions add superfluous load-port
+   uops when every load already hits L1/L2. Crossing $N = 1,000,000$ (`8.01 MiB`
+   `FastRange`), unprefetched batching stalls on L3 latency (`4.47 ns/key` = `224 Mkeys/s`
+   on `nv1`; `6.07 ns` = `165 Mkeys/s` on `nv4`), whereas the 2-stage prefetch ring
+   surges to **`2.14 ns/key` (`467 Mkeys/s`, `+109%` speedup!)** on `nv1` and
+   **`3.82 ns/key` (`262 Mkeys/s`, `+59%` speedup)** on `nv4` — and boosts 10M-key
+   DRAM streaming by `+25.5%` on `air` (`10.44 -> 8.32 ns/key`) and `+16.4%` on
+   `dgx` (`34.21 -> 29.39 ns/key`).
+
+2. **Why `PilotMphf` Immunizes Virtualized Guests (`bolt-wsl2`) Against 2D Nested-Paging TLB Thrashing**:
+   Look at the $N = 10,000,000$ row comparing bare-metal Windows 11 (`bolt`) against
+   WSL2 Ubuntu (`bolt-wsl2`) on the **exact same Grace A02P processor**:
+   - On cache-resident RawDog JIT batching (`31K` keys), `bolt` (`1.062 ns/key`,
+     `941.6 Mkeys/s`) and `bolt-wsl2` (`1.070 ns/key`, `934.9 Mkeys/s`) agree to
+     within `0.7%`, running identical machine code on the same Neoverse-V2 pipelines.
+   - On a massive DRAM-resident 10M-key CHM table (`~1.07 GB` across `262,144`
+     4-KiB pages), bare-metal `bolt` averages `22.72 ns/key`, while virtualized
+     `bolt-wsl2` drops `2.0x` to `45.08 ns/key`! Every random probe into a
+     1 GB array misses the L2 TLB; on bare-metal Windows, a TLB miss performs a
+     1D hardware page walk (`4` memory steps), whereas inside Hyper-V/WSL2 a TLB
+     miss triggers a **2D nested Stage-1 Guest + Stage-2 SLAT page walk** (up to
+     `24` memory references!).
+   - Now look at **8-bit `PilotMphf` at $N = 10,000,000$ keys (`2.6222 bits/key` =
+     `3.13 MiB`, spanning just `783` 4-KiB pages / `<2` 2-MiB hugepages)**:
+     `bolt` runs at **`4.40 ns/key` (`227.3 Mkeys/s`)** and `bolt-wsl2` runs at
+     **`4.40 ns/key` (`227.3 Mkeys/s`)**! Fitting the entire 10-million-key MPHF
+     inside 3.13 MiB keeps **both the data and its page-table entries 100% resident
+     in L3 cache and the L2 TLB**, delivering a **`5.2x` speedup on bare-metal
+     Grace** and a **`10.2x` speedup inside WSL2** over DRAM-resident CHM!
+
+
+# 7. Practical Decision Guide: Choosing the Right Mode in 2026
+
+| Workload Profile | Recommended PerfectHash Mode | Expected Footprint | Expected Solve & Lookup Profile |
+|:-----------------|:-----------------------------|:-------------------|:--------------------------------|
+| **$N \le 65,536$, static AOT binary** | `PerfectHashCreate --Bipartite --UseFastRange` (`_CppHeaderOnly.hpp` / Rust crate) | `33.6 bits/key` (`Assigned16` all the way to `65,536`, zero 4x cliff) | Sub-15 ms solve; **`0.66–0.99 ns/key` (`1.01–1.52 Gkeys/s`)** inline AOT lookup; native key `0` support |
+| **$N \le 250,000$, dynamic runtime key set** | `PhOnlineJitCreateTable32Ex` (`BIPARTITE \| FASTRANGE`) + **RawDog `Index32Batch`** | `33.6–67.2 bits/key` | **`14–86 µs` JIT compile** (`79x–319x` faster than LLVM); **`0.66–1.20 ns/key` (`830–1,505 Mkeys/s`)** batch lookup |
+| **$2.5\times 10^5 \le N \le 2.5\times 10^6$, CHM table with GPU available** | **`Chm02` CUDA** (`Mulshrolate3RX` / `4RX`) + **2-Stage Prefetch** (`PhOnlineJitIndex32BatchPrefetch`) | `53.7–67.1 bits/key` | **`52–260 ms` GPU solve** (`3x` faster than 64-thread Zen 4 / 40-thread Xeon); **`2.1–3.8 ns/key` (`260–467 Mkeys/s`)** prefetched streaming |
+| **$N \ge 10^6 \to 10^7+$ or 64-bit keys on ARM64 / VMs** | **Compact 8-Bit `PilotMphf`** (`PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT` + `Prefetch`) | `2.55–2.62 bits/key` (`3.13 MiB` at `10M` keys, 41x–50x smaller) | **`128–144 ms` 10M-key build** on 32–72 cores; **`3.46–5.55 ns/key` (`180–289 Mkeys/s`)** L3 & TLB-resident lookup even at `10M` keys |
+| **Shipping Windows / Linux C binaries & `PerfectHash.dll`** | **Enable PGO** (`MSVC /GL /LTCG /USEPROFILE`, `GCC -fprofile-use`) | Zero binary overhead | Up to **`1.39x–1.70x` faster** MSVC Bipartite/`FastRange` solving and **`1.21x–1.72x` faster** GCC `CRuntime` scalar lookups |
+
+
+# 8. Concrete `PerfectHash` Source Findings & Follow-Up PR Candidates
+
+Exercising every solver, JIT backend, AOT generator, and PGO toolchain across
+seven heterogeneous hosts surfaced four targeted follow-up items for `PerfectHash`:
+
+1. **Windows >64-Core Processor Group Concurrency in `PilotMphf.c` (`src/PerfectHash/PilotMphf.c:276–298`, `1136–1165`)**:
+   - When `MaximumConcurrency == 0`, `PhPilotClampConcurrency()` calls legacy
+     `GetSystemInfo(&SysInfo)`, returning only the current processor group's
+     logical core count (`8` when scheduled into Processor Group 1 on 72-core
+     `bolt`, costing `2.14x` at $N = 10^7$). Querying
+     `GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)` fixes default thread
+     detection immediately.
+   - Raising the `32u` worker cap (`HANDLE Handles[32]` / `pthread_t Threads[32]`)
+     to `64u` and assigning spawned Windows workers round-robin across active
+     processor groups via `SetThreadGroupAffinity` enables full 72-core+
+     scaling on 39-shard (`10M`) and 390-shard (`100M`) builds.
+2. **16-Bit Preset Seed Selection in `PerfectHashBenchmarks.cpp` (`tests/PerfectHashBenchmarks.cpp:326–344`)**:
+   - `--preset=hologramworld-msr` hardcodes the 32-bit `HashKeys` seed triple
+     `{0xD5557D96u, 0x37BC1058u, 0x1010u}`, which fails with
+     `PH_E_ONLINE_CREATE_TABLE_ROUTINE_FAILED_TO_FIND_SOLUTION` when combined
+     with `--allow-assigned16 --fixed-attempts=1`. Selecting the shipped 16-bit
+     `HashKeys16` seed `{0x41AD0EDFu, 0x5F8D672Du, 0x0D09u}` whenever
+     `allow_assigned16` is set makes `--compare-backends-process` single-attempt
+     16-bit benchmarks work out of the box.
+3. **First-Class CMake PGO Build Options (`CMakeLists.txt` + `/NODEFAULTLIB` `pgort.lib` Shim)**:
+   - Adding optional `PERFECTHASH_ENABLE_PGO_GENERATE` and
+     `PERFECTHASH_ENABLE_PGO_USE` CMake options (including the 4-line
+     `atexit -> __imp__crt_atexit` shim needed only while `/GENPROFILE` links
+     MSVC's `pgort.lib` into `/NODEFAULTLIB` `PerfectHash.dll`) makes the
+     **`1.39x`–`1.70x`** MSVC Bipartite/`FastRange` solver win and **`1.21x`–`1.72x`**
+     GCC `CRuntime` lookup win reproducible in release CI.
+4. **Device-Resident `Chm02` Frontier Loop & Bipartite `FastRange` on CUDA (`src/PerfectHashCuda/`, `Chm02.c`)**:
+   - Defaulting `CMAKE_CUDA_ARCHITECTURES` to `"native"` when unset avoids SM
+     mismatches on newer GPUs (`SM 10.3`, `SM 12.0`, `SM 12.1`).
+   - Keeping the `CuIsAcyclic` ping-pong frontier loop resident on device (via
+     cooperative launch or CUDA Dynamic Parallelism / Graph conditional nodes)
+     will eliminate per-wave host counter synchronization overhead on high-latency
+     driver paths (`GB300` on Windows), while adding Bipartite `FastRange` +
+     table-resize support to `Chm02` removes the single-size $2.5\times 10^6$-key
+     non-bipartite `And` ceiling.

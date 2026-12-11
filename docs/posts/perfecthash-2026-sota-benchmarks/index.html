@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Trent Nelson">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
+
+<title>PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-40828428fa0c6c28108c42cde9e24629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c45604112743c005120f41cf16ce1345.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": true,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8RPR4XKPEW"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
+</script>
+<style>
+body.quarto-light code:not(.sourceCode),
+body.quarto-light p code:not(.sourceCode),
+body.quarto-light li code:not(.sourceCode),
+body.quarto-light td code:not(.sourceCode) {
+  background-color: #eef2f7;
+  color: #5b21b6;
+  border-radius: 3px;
+  padding: 0.12em 0.32em;
+}
+body.quarto-light a code:not(.sourceCode) {
+  color: #0b5cab;
+}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson">
+<meta property="og:description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
+<meta property="og:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
+<meta property="og:site_name" content="Trent Nelson">
+<meta property="og:image:height" content="1046">
+<meta property="og:image:width" content="1800">
+<meta name="twitter:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson">
+<meta name="twitter:description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
+<meta name="twitter:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Trent Nelson</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles/index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../decks/index.html"> 
+<span class="menu-text">Decks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects &amp; Repos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../tools/index.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/tpn" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/trentnelson" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="https://www.linkedin.com/in/trent-p-nelson" title="LinkedIn" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview-homelab-fleet-topology" id="toc-overview-homelab-fleet-topology" class="nav-link active" data-scroll-target="#overview-homelab-fleet-topology">1. Overview &amp; Homelab Fleet Topology</a>
+  <ul>
+  <li><a href="#measurement-protocol-statistical-hygiene" id="toc-measurement-protocol-statistical-hygiene" class="nav-link" data-scroll-target="#measurement-protocol-statistical-hygiene">Measurement Protocol &amp; Statistical Hygiene</a></li>
+  </ul></li>
+  <li><a href="#eliminating-the-4x-power-of-two-memory-cliff" id="toc-eliminating-the-4x-power-of-two-memory-cliff" class="nav-link" data-scroll-target="#eliminating-the-4x-power-of-two-memory-cliff">2. Eliminating the 4x Power-of-Two Memory Cliff</a>
+  <ul>
+  <li><a href="#why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" id="toc-why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" class="nav-link" data-scroll-target="#why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions">Why Bipartite <code>FastRange</code> Needs Zero <code>% N</code> Division and Zero Extra Instructions</a></li>
+  </ul></li>
+  <li><a href="#cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf" id="toc-cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf" class="nav-link" data-scroll-target="#cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf">3. CPU Solver Deep Dive: <code>GraphImpl3</code>, Full SIMD <code>HashKeys</code>, Bipartite Key-<code>0</code>, &amp; <code>PilotMphf</code></a>
+  <ul>
+  <li><a href="#graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487" id="toc-graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487" class="nav-link" data-scroll-target="#graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487">3.1 <code>GraphImpl3</code> Overhaul &amp; Vectorized <code>HashKeys</code> (<code>1ed2404</code> vs.&nbsp;<code>eabf487</code>)</a></li>
+  <li><a href="#bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder" id="toc-bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder" class="nav-link" data-scroll-target="#bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder">3.2 Bipartite Self-Loop Elimination, Native Key-<code>0</code> Solvability &amp; <code>PreserveKeyOrder</code></a></li>
+  <li><a href="#multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" id="toc-multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" class="nav-link" data-scroll-target="#multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch">3.3 Multi-Core <code>PilotMphf</code> Scaling &amp; A Windows 11 &gt;64-Core Processor Group Catch</a></li>
+  </ul></li>
+  <li><a href="#profile-guided-optimization-pgo-vs.-standard-release" id="toc-profile-guided-optimization-pgo-vs.-standard-release" class="nav-link" data-scroll-target="#profile-guided-optimization-pgo-vs.-standard-release">4. Profile-Guided Optimization (PGO) vs.&nbsp;Standard Release</a></li>
+  <li><a href="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" id="toc-parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" class="nav-link" data-scroll-target="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover">5. Parallel GPU (<code>Chm02</code> CUDA) Peeling &amp; CPU vs.&nbsp;GPU Crossover</a>
+  <ul>
+  <li><a href="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" id="toc-known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" class="nav-link" data-scroll-target="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</a></li>
+  <li><a href="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" id="toc-cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" class="nav-link" data-scroll-target="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</a></li>
+  </ul></li>
+  <li><a href="#end-result-lookup-throughput-compile-time-pareto-dram-streaming" id="toc-end-result-lookup-throughput-compile-time-pareto-dram-streaming" class="nav-link" data-scroll-target="#end-result-lookup-throughput-compile-time-pareto-dram-streaming">6. End-Result Lookup Throughput, Compile-Time Pareto, &amp; DRAM Streaming</a>
+  <ul>
+  <li><a href="#cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" id="toc-cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" class="nav-link" data-scroll-target="#cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16">Cross-Fleet Lookup &amp; Compile-Latency Matrix (<code>HologramWorld-31016</code>, 16-bit <code>Assigned16</code>)</a></li>
+  <li><a href="#paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch" id="toc-paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch" class="nav-link" data-scroll-target="#paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch">6.1 Paired-Silicon OS Twins (<code>bolt</code> vs.&nbsp;<code>bolt-wsl2</code>, <code>nv4</code> vs.&nbsp;<code>nv1</code>) &amp; DRAM Streaming Prefetch</a>
+  <ul class="collapse">
+  <li><a href="#two-gems-from-the-paired-silicon-large-table-streaming-experiments" id="toc-two-gems-from-the-paired-silicon-large-table-streaming-experiments" class="nav-link" data-scroll-target="#two-gems-from-the-paired-silicon-large-table-streaming-experiments">Two Gems from the Paired-Silicon &amp; Large-Table Streaming Experiments</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#practical-decision-guide-choosing-the-right-mode-in-2026" id="toc-practical-decision-guide-choosing-the-right-mode-in-2026" class="nav-link" data-scroll-target="#practical-decision-guide-choosing-the-right-mode-in-2026">7. Practical Decision Guide: Choosing the Right Mode in 2026</a></li>
+  <li><a href="#concrete-perfecthash-source-findings-follow-up-pr-candidates" id="toc-concrete-perfecthash-source-findings-follow-up-pr-candidates" class="nav-link" data-scroll-target="#concrete-perfecthash-source-findings-follow-up-pr-candidates">8. Concrete <code>PerfectHash</code> Source Findings &amp; Follow-Up PR Candidates</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/perfecthash-2026-sota-benchmarks/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study</h1>
+<p class="subtitle lead">Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf, RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, and PGO Across x86-64, ARM64, and Six NVIDIA GPUs</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">PerfectHash</div>
+    <div class="quarto-category">C</div>
+    <div class="quarto-category">SIMD</div>
+    <div class="quarto-category">JIT</div>
+    <div class="quarto-category">CUDA</div>
+    <div class="quarto-category">ARM64</div>
+    <div class="quarto-category">x86-64</div>
+    <div class="quarto-category">PGO</div>
+    <div class="quarto-category">Benchmarks</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    <p>A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.</p>
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Trent Nelson </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
+    <h2 id="toc-title-body">Contents</h2>
+   
+  <ul>
+  <li><a href="#overview-homelab-fleet-topology" id="toc-overview-homelab-fleet-topology-body">1. Overview &amp; Homelab Fleet Topology</a>
+  <ul>
+  <li><a href="#measurement-protocol-statistical-hygiene" id="toc-measurement-protocol-statistical-hygiene-body">Measurement Protocol &amp; Statistical Hygiene</a></li>
+  </ul></li>
+  <li><a href="#eliminating-the-4x-power-of-two-memory-cliff" id="toc-eliminating-the-4x-power-of-two-memory-cliff-body">2. Eliminating the 4x Power-of-Two Memory Cliff</a>
+  <ul>
+  <li><a href="#why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" id="toc-why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions-body">Why Bipartite <code>FastRange</code> Needs Zero <code>% N</code> Division and Zero Extra Instructions</a></li>
+  </ul></li>
+  <li><a href="#cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf" id="toc-cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf-body">3. CPU Solver Deep Dive: <code>GraphImpl3</code>, Full SIMD <code>HashKeys</code>, Bipartite Key-<code>0</code>, &amp; <code>PilotMphf</code></a>
+  <ul>
+  <li><a href="#graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487" id="toc-graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487-body">3.1 <code>GraphImpl3</code> Overhaul &amp; Vectorized <code>HashKeys</code> (<code>1ed2404</code> vs.&nbsp;<code>eabf487</code>)</a></li>
+  <li><a href="#bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder" id="toc-bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder-body">3.2 Bipartite Self-Loop Elimination, Native Key-<code>0</code> Solvability &amp; <code>PreserveKeyOrder</code></a></li>
+  <li><a href="#multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" id="toc-multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch-body">3.3 Multi-Core <code>PilotMphf</code> Scaling &amp; A Windows 11 &gt;64-Core Processor Group Catch</a></li>
+  </ul></li>
+  <li><a href="#profile-guided-optimization-pgo-vs.-standard-release" id="toc-profile-guided-optimization-pgo-vs.-standard-release-body">4. Profile-Guided Optimization (PGO) vs.&nbsp;Standard Release</a></li>
+  <li><a href="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" id="toc-parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover-body">5. Parallel GPU (<code>Chm02</code> CUDA) Peeling &amp; CPU vs.&nbsp;GPU Crossover</a>
+  <ul>
+  <li><a href="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" id="toc-known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices-body">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</a></li>
+  <li><a href="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" id="toc-cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs-body">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</a></li>
+  </ul></li>
+  <li><a href="#end-result-lookup-throughput-compile-time-pareto-dram-streaming" id="toc-end-result-lookup-throughput-compile-time-pareto-dram-streaming-body">6. End-Result Lookup Throughput, Compile-Time Pareto, &amp; DRAM Streaming</a>
+  <ul>
+  <li><a href="#cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" id="toc-cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16-body">Cross-Fleet Lookup &amp; Compile-Latency Matrix (<code>HologramWorld-31016</code>, 16-bit <code>Assigned16</code>)</a></li>
+  <li><a href="#paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch" id="toc-paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch-body">6.1 Paired-Silicon OS Twins (<code>bolt</code> vs.&nbsp;<code>bolt-wsl2</code>, <code>nv4</code> vs.&nbsp;<code>nv1</code>) &amp; DRAM Streaming Prefetch</a>
+  <ul>
+  <li><a href="#two-gems-from-the-paired-silicon-large-table-streaming-experiments" id="toc-two-gems-from-the-paired-silicon-large-table-streaming-experiments-body">Two Gems from the Paired-Silicon &amp; Large-Table Streaming Experiments</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#practical-decision-guide-choosing-the-right-mode-in-2026" id="toc-practical-decision-guide-choosing-the-right-mode-in-2026-body">7. Practical Decision Guide: Choosing the Right Mode in 2026</a></li>
+  <li><a href="#concrete-perfecthash-source-findings-follow-up-pr-candidates" id="toc-concrete-perfecthash-source-findings-follow-up-pr-candidates-body">8. Concrete <code>PerfectHash</code> Source Findings &amp; Follow-Up PR Candidates</a></li>
+  </ul>
+</nav>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Toggle the theme button in the top navigation bar to switch between native <em>Light Mode</em> and <em>Dark Mode</em>. Every chart in this post renders from paired vector SVGs tuned for both palettes, and clicking any figure opens a zoomable full-resolution lightbox.</p>
+</div>
+</div>
+<section id="overview-homelab-fleet-topology" class="level1">
+<h1>1. Overview &amp; Homelab Fleet Topology</h1>
+<p>Commits <a href="https://github.com/tpn/perfecthash/commit/1ed2404"><code>1ed2404</code></a> through <a href="https://github.com/tpn/perfecthash/commit/eabf487"><code>eabf487</code></a> (PRs <code>#108</code>–<code>#112</code>) overhauled every layer of <a href="https://github.com/tpn/perfecthash">PerfectHash</a>:</p>
+<ol type="1">
+<li><strong><code>GraphImpl3</code> CPU Solver &amp; Full SIMD <code>HashKeys</code> (<code>#108</code>)</strong>: Dirty-tracked <code>Vertices3</code> resets, packed 32-bit <code>(Degree &lt;&lt; 24) | Edges</code> vertex state, single-pass <code>O(V + E)</code> chain-following degree-1 peeling, <code>VisitedVerticesBitmap</code>-free <code>GraphAssign3</code>, and vectorized AVX2, AVX-512, and ARM64 NEON <code>HashKeys</code> / <code>HashKeys16</code> implementations for all six curated hashes (<code>MultiplyShiftR</code>, <code>MultiplyShiftRX</code>, <code>Mulshrolate1RX</code>, <code>Mulshrolate2RX</code>, <code>Mulshrolate3RX</code>, <code>Mulshrolate4RX</code>).</li>
+<li><strong>Parallel CUDA <code>Chm02</code> GPU Peeling &amp; Assignment (<code>#109</code>)</strong>: Replaced the legacy serial <code>&lt;&lt;&lt;1, 1&gt;&gt;&gt;</code> <code>GraphCuAssignKernel</code> and lock-heavy peeling path with dual ping-pong frontier degree-1 peeling and parallel reverse level-order assignment on device, plus dirty-reset skips for failed vertex-collision attempts.</li>
+<li><strong>RawDog Inline-Immediate &amp; Loop-in-JIT Pointer-Batch Emitter (<code>#110</code>)</strong>: Eliminated per-call constant-table memory loads by baking seeds, masks, shifts, and <code>Assigned</code> base pointers directly into x86-64 (Scalar / AVX / AVX2 / AVX-512) and ARM64 (Scalar / NEON) machine-code immediates, and added a zero-call-overhead loop-in-JIT <code>Index32Batch</code> pointer-batch emitter.</li>
+<li><strong>Bipartite 2-Graph CHM &amp; Lemire <code>FastRange</code> Sizing (<code>#111</code>)</strong>: Partitioned vertices into <span class="math inline">\(v_1 \in [0, V/2)\)</span> and <span class="math inline">\(v_2 \in [V/2, V)\)</span> to eliminate self-loops (<span class="math inline">\(v_1 = v_2\)</span>) and natively solve key sets containing literal <code>0</code>, while replacing power-of-two table sizing with smooth non-power-of-two Lemire <code>FastRange32</code> sizing (<span class="math inline">\(\approx 2.10 N\)</span> vertices) and <code>uint16_t</code> / <code>uint32_t</code> modular wraparound assignment (<code>Assigned16</code> extended all the way to <span class="math inline">\(N = 65,536\)</span>).</li>
+<li><strong>Compact 8-Bit Sharded <code>PilotMphf</code> &amp; 2-Stage Software-Prefetched Streaming (<code>#112</code>)</strong>: Added a PtrHash-inspired sharded 8-bit pilot MPHF (<code>~2.55–2.62 bits/key</code>, supporting both 32-bit and full non-downsized 64-bit keys) alongside a 32-slot (<code>64</code> cache lines ahead) 2-stage ring-buffer software prefetch kernel for LLC- and DRAM-resident batch streaming.</li>
+</ol>
+<p>To evaluate these changes rigorously, including Profile-Guided Optimization (PGO) versus standard <code>Release</code> builds, we executed an automated six-suite benchmark campaign across all seven machines in our homelab fleet:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 25%">
+<col style="width: 7%">
+<col style="width: 11%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Host</th>
+<th style="text-align: left;">CPU / Microarchitecture</th>
+<th style="text-align: left;">Cores / Threads</th>
+<th style="text-align: left;">Cache Hierarchy (L1d / L2 / L3)</th>
+<th style="text-align: left;">ISA Tier</th>
+<th style="text-align: left;">GPU(s) Tested</th>
+<th style="text-align: left;">OS &amp; Compiler / LLVM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>nv1</code></td>
+<td style="text-align: left;">AMD Ryzen Threadripper PRO 7975WX (Zen 4)</td>
+<td style="text-align: left;">32C / 64T</td>
+<td style="text-align: left;">1 MiB / 32 MiB / 128 MiB</td>
+<td style="text-align: left;">x86-64 AVX-512 + BMI2</td>
+<td style="text-align: left;">GeForce RTX 5080 (16 GB, SM 12.0)</td>
+<td style="text-align: left;">Ubuntu 24.04.4, GCC 13.3.0, LLVM 18.1.3, CUDA 13.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>nv4</code></td>
+<td style="text-align: left;">AMD Ryzen Threadripper PRO 7975WX (Zen 4)</td>
+<td style="text-align: left;">32C / 64T</td>
+<td style="text-align: left;">1 MiB / 32 MiB / 128 MiB</td>
+<td style="text-align: left;">x86-64 AVX-512 + BMI2</td>
+<td style="text-align: left;">GeForce RTX 5070 (12 GB, SM 12.0)</td>
+<td style="text-align: left;">Windows 11 (26200), MSVC 19.44, LLVM 21.1.8, CUDA 13.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bolt</code></td>
+<td style="text-align: left;">NVIDIA Grace A02P (ARM Neoverse-V2)</td>
+<td style="text-align: left;">72C / 72T</td>
+<td style="text-align: left;">4.5 MiB / 72 MiB / 114 MiB</td>
+<td style="text-align: left;">ARM64 NEON / SVE2</td>
+<td style="text-align: left;">RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3)</td>
+<td style="text-align: left;">Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bolt-wsl2</code></td>
+<td style="text-align: left;">NVIDIA Grace A02P (same physical host as <code>bolt</code>)</td>
+<td style="text-align: left;">72C / 72T</td>
+<td style="text-align: left;">4.5 MiB / 72 MiB / 114 MiB</td>
+<td style="text-align: left;">ARM64 NEON / SVE2</td>
+<td style="text-align: left;">RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA)</td>
+<td style="text-align: left;">WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>n1x</code></td>
+<td style="text-align: left;">NVIDIA RTX Spark N1X</td>
+<td style="text-align: left;">20C / 20T</td>
+<td style="text-align: left;">1.28 MiB / 25 MiB / 24 MiB</td>
+<td style="text-align: left;">ARM64 NEON / SVE2</td>
+<td style="text-align: left;">RTX Spark N1X Integrated Blackwell (64 GB unified, SM 12.1)</td>
+<td style="text-align: left;">Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>air</code></td>
+<td style="text-align: left;">Apple M1 (4 Firestorm P + 4 Icestorm E)</td>
+<td style="text-align: left;">8C / 8T</td>
+<td style="text-align: left;">128K P L1d / 12 MiB P L2 + SLC</td>
+<td style="text-align: left;">ARM64 NEON</td>
+<td style="text-align: left;">CPU-only</td>
+<td style="text-align: left;">macOS 15.7.4 (Darwin 24.6), Apple Clang 17.0, LLVM 21.1.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dgx</code></td>
+<td style="text-align: left;">Intel Xeon E5-2698 v4 (Broadwell)</td>
+<td style="text-align: left;">20C / 40T</td>
+<td style="text-align: left;">640 KiB / 5 MiB / 50 MiB</td>
+<td style="text-align: left;">x86-64 AVX2 + BMI2</td>
+<td style="text-align: left;">Tesla V100-DGXS-32GB (HBM2, SM 7.0)</td>
+<td style="text-align: left;">Ubuntu 24.10, GCC 14.2.0, LLVM 19.1.1, CUDA 12.9</td>
+</tr>
+</tbody>
+</table>
+<section id="measurement-protocol-statistical-hygiene" class="level3">
+<h3 class="anchored" data-anchor-id="measurement-protocol-statistical-hygiene">Measurement Protocol &amp; Statistical Hygiene</h3>
+<ul>
+<li><strong>Consistent Portable Release &amp; PGO Builds</strong>: Every host built isolated trees for pre-SOTA baseline <code>1ed2404</code> (<code>Release</code>), SOTA <code>eabf487</code> (<code>Release</code>), and SOTA <code>eabf487</code> (<strong>PGO</strong>) using <code>-DCMAKE_BUILD_TYPE=Release -DPERFECTHASH_ENABLE_NATIVE_ARCH=OFF</code> with native <code>CMAKE_CUDA_ARCHITECTURES</code> (<code>120</code>, <code>121</code>, <code>103;120</code>, <code>70</code>) and <code>PerfectHashLLVM</code> enabled on all seven machines.</li>
+<li><strong>Zero Hardware Contention on Shared Silicon</strong>: Because <code>bolt</code> (Windows 11 host) and <code>bolt-wsl2</code> (WSL2 Linux guest) share the <strong>exact same physical 72-core Grace A02P processor and Blackwell/GB300 GPUs</strong>, our orchestrator strictly serialized <code>bolt</code> followed by <code>bolt-wsl2</code> so the two OS environments never contended for cores, L3 cache, or PCIe/NVLink bandwidth.</li>
+<li><strong>No Silent Fallback Contamination</strong>: Every JIT benchmark inspected <code>PERFECT_HASH_TABLE_JIT_INFO</code> (<code>BackendRawDog</code> / <code>BackendLlvm</code>, <code>Index32xNCompiled</code>, and <code>Index32xNVector</code>) or <code>PhOnlineJitCompileTableEx</code> effective backend/width outputs; unsupported widths (such as 16-lane AVX-512 on Broadwell <code>dgx</code>) were verified as cleanly skipped rather than recorded via scalar fallback.</li>
+<li><strong>Archived Data &amp; Reproduction Bundle</strong>: All synthesized per-host JSON datasets, hardware inventories, and orchestration/plotting scripts are archived alongside this post in <a href="data/fleet_benchmark_results.json"><code>data/fleet_benchmark_results.json</code></a>, <a href="data/fleet_inventory.json"><code>data/fleet_inventory.json</code></a>, and <a href="scripts/generate_post_visuals.py"><code>scripts/</code></a>.</li>
+</ul>
+</section>
+</section>
+<section id="eliminating-the-4x-power-of-two-memory-cliff" class="level1">
+<h1>2. Eliminating the 4x Power-of-Two Memory Cliff</h1>
+<p>Classic CHM (<code>Chm01</code> with <code>And</code> masking) rounds vertex count <span class="math inline">\(V\)</span> up to a power of two satisfying <span class="math inline">\(V \ge 2N\)</span>, and historically required <code>Assigned16</code> (<code>uint16_t</code> vertex weights) to switch to <code>Assigned32</code> (<code>uint32_t</code>) whenever <span class="math inline">\(V &gt; 65,535\)</span>. Crossing <span class="math inline">\(N = 32,768 \to 32,769\)</span> (+1 single key!) triggered a <strong>double penalty</strong>: the vertex array doubled from <span class="math inline">\(65,536 \to 131,072\)</span> elements <em>and</em> widened from 2 bytes to 4 bytes per vertex, jumping from <code>32.0 bits/key</code> (<code>128 KiB</code>) to <strong><code>128.0 bits/key</code> (<code>512 KiB</code>)</strong>, an immediate 4.00x memory cliff.</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-01-memory-cliff-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."><img src="figures/fig-01-memory-cliff-light.svg" class="img-fluid figure-img" alt="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."></a></p>
+<figcaption>Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-01-memory-cliff-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."><img src="figures/fig-01-memory-cliff-dark.svg" class="img-fluid figure-img" alt="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."></a></p>
+<figcaption>Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom).</figcaption>
+</figure>
+</div>
+</div>
+<p>PRs <code>#111</code> and <code>#112</code> attack this footprint from two complementary angles:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 13%">
+<col style="width: 19%">
+<col style="width: 21%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Key Count (<span class="math inline">\(N\)</span>)</th>
+<th style="text-align: left;">Dataset</th>
+<th style="text-align: right;">Standard CHM (<code>And</code>)</th>
+<th style="text-align: right;">Bipartite <code>FastRange</code> (<code>#111</code>)</th>
+<th style="text-align: right;">Sharded 8-bit <code>PilotMphf</code> (<code>#112</code>)</th>
+<th style="text-align: left;">Footprint Reduction (<code>FastRange</code> / <code>PilotMphf</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><strong>1,000</strong></td>
+<td style="text-align: left;"><code>Uniform32</code></td>
+<td style="text-align: right;"><code>32.77 bpk</code> (<code>4.0 KiB</code>)</td>
+<td style="text-align: right;"><code>34.30 bpk</code> (<code>4.2 KiB</code>)</td>
+<td style="text-align: right;"><code>2.58 bpk</code> (<code>322 B</code>)</td>
+<td style="text-align: left;"><code>0.96x</code> / <code>12.7x</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>31,016</strong></td>
+<td style="text-align: left;"><code>HologramWorld</code></td>
+<td style="text-align: right;"><code>33.81 bpk</code> (<code>128 KiB</code>)</td>
+<td style="text-align: right;"><code>42.03 bpk</code> (<code>159 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>9.6 KiB</code>)</td>
+<td style="text-align: left;"><code>0.80x</code> / <code>13.3x</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><strong>32,768</strong></td>
+<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{15}\)</span>)</td>
+<td style="text-align: right;"><code>64.00 bpk</code> (<code>256 KiB</code>)</td>
+<td style="text-align: right;"><code>33.61 bpk</code> (<code>134 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>10.2 KiB</code>)</td>
+<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>32,769</strong></td>
+<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{15}+1\)</span>)</td>
+<td style="text-align: right;"><code>128.00 bpk</code> (<code>512 KiB</code>)</td>
+<td style="text-align: right;"><code>33.61 bpk</code> (<code>134 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>10.2 KiB</code>)</td>
+<td style="text-align: left;"><code>3.81x</code> / <code>50.3x</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><strong>65,535</strong></td>
+<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}-1\)</span>)</td>
+<td style="text-align: right;"><code>64.00 bpk</code> (<code>512 KiB</code>)</td>
+<td style="text-align: right;"><code>33.61 bpk</code> (<code>269 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
+<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>65,536</strong></td>
+<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}\)</span>)</td>
+<td style="text-align: right;"><code>64.00 bpk</code> (<code>512 KiB</code>)</td>
+<td style="text-align: right;"><code>33.61 bpk</code> (<code>269 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
+<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><strong>65,537</strong></td>
+<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}+1\)</span>)</td>
+<td style="text-align: right;"><code>128.00 bpk</code> (<code>1.00 MiB</code>)</td>
+<td style="text-align: right;"><code>67.22 bpk</code> (<code>538 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
+<td style="text-align: left;"><code>1.90x</code> / <code>50.3x</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>100,000</strong></td>
+<td style="text-align: left;"><code>Uniform32</code></td>
+<td style="text-align: right;"><code>83.89 bpk</code> (<code>1.00 MiB</code>)</td>
+<td style="text-align: right;"><code>67.21 bpk</code> (<code>820 KiB</code>)</td>
+<td style="text-align: right;"><code>2.55 bpk</code> (<code>31.1 KiB</code>)</td>
+<td style="text-align: left;"><code>1.25x</code> / <code>32.9x</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><strong>1,000,000</strong></td>
+<td style="text-align: left;"><code>Uniform32</code></td>
+<td style="text-align: right;"><code>67.11 bpk</code> (<code>8.00 MiB</code>)</td>
+<td style="text-align: right;"><code>67.20 bpk</code> (<code>8.01 MiB</code>)</td>
+<td style="text-align: right;"><code>2.62 bpk</code> (<code>319.7 KiB</code>)</td>
+<td style="text-align: left;"><code>1.00x</code> / <code>25.6x</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>10,000,000</strong></td>
+<td style="text-align: left;"><code>Uniform32</code></td>
+<td style="text-align: right;"><code>107.4+ bpk</code> (<code>128+ MiB</code>)</td>
+<td style="text-align: right;"><code>67.20 bpk</code> (<code>80.1 MiB</code> steady)</td>
+<td style="text-align: right;"><code>2.62 bpk</code> (<code>3.13 MiB</code>)</td>
+<td style="text-align: left;"><code>1.60x</code> / <code>41.0x</code></td>
+</tr>
+</tbody>
+</table>
+<section id="why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" class="level3">
+<h3 class="anchored" data-anchor-id="why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions">Why Bipartite <code>FastRange</code> Needs Zero <code>% N</code> Division and Zero Extra Instructions</h3>
+<p>A subtle question arises when replacing power-of-two <code>And</code> masking with non-power-of-two Lemire <code>FastRange32</code>:</p>
+<p><span class="math display">\[
+v_1 = \left\lfloor \frac{h_1(k) \cdot H}{2^{32}} \right\rfloor \in [0, H), \qquad
+v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), \qquad H = \lceil 1.05 N \rceil
+\]</span></p>
+<p>In classic power-of-two CHM, the final lookup step masks the vertex sum with <code>Index = (Assigned[v1] + Assigned[v2]) &amp; IndexMask</code>. When <span class="math inline">\(N\)</span> is <em>not</em> a power of two, how do we recover an exact minimal index in <span class="math inline">\([0, N)\)</span> without an expensive 30-cycle integer <code>% N</code> division?</p>
+<p>Two design tricks in <code>GraphAssign3</code> and <code>ChmOnline01RawDogEmit.c</code> make the combine step <strong>faster</strong> than power-of-two masking:</p>
+<ol type="1">
+<li><strong>Modular Wraparound Direct-Sum Assignment</strong>: During tree traversal in <code>GraphAssign3</code>, each component root is initialized to <code>0</code>, and each child vertex across edge <span class="math inline">\(e\)</span> with target index <span class="math inline">\(t \in [0, N)\)</span> is assigned <code>(uint16_t)(t - Assigned16[parent])</code> (for <span class="math inline">\(N \le 65,536\)</span>) or <code>(uint32_t)(t - Assigned32[parent])</code> (for <span class="math inline">\(N &gt; 65,536\)</span>). At lookup time, unsigned 16-bit or 32-bit addition wraps modulo <span class="math inline">\(2^{16}\)</span> or <span class="math inline">\(2^{32}\)</span> back to the exact target index <span class="math inline">\(t \in [0, N)\)</span> with <strong>zero modulus and zero <code>and IndexMask</code></strong> (<code>Spec-&gt;OmitIndexMask = TRUE</code>).</li>
+<li><strong>Pre-Offset Bipartite Partition Base (<code>Assigned2Delta</code>)</strong>: Rather than emitting an <code>add edx, HalfVertices</code> instruction on every lookup to shift <span class="math inline">\(v_2\)</span> into the upper partition <span class="math inline">\([H, 2H)\)</span>, the RawDog JIT emitter computes the byte delta <code>Assigned2Delta = Assigned2Base - AssignedBase</code> at compile time and folds it directly into the x86-64 SIB <code>disp32</code> displacement (or ARM64’s dedicated <code>x10</code> second-partition base register):</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// From src/PerfectHash/ChmOnline01RawDogEmit.c (X64EmitLookupAndCombineFromRaxRdx):</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(!</span>Spec<span class="op">-&gt;</span>UseAssigned16<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// mov eax, dword [r10 + rax*4]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    RawDogEmitBytes<span class="op">(</span>Buf<span class="op">,</span> <span class="st">"</span><span class="sc">\x41\x8B\x04\x82</span><span class="st">"</span><span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Bipartite partition offset folded directly into SIB disp32 — zero extra ALU ops:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// add eax, dword [r10 + rdx*4 + Assigned2Delta]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    RawDogEmitBytes<span class="op">(</span>Buf<span class="op">,</span> <span class="st">"</span><span class="sc">\x41\x03\x84\x92</span><span class="st">"</span><span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    RawDogEmitU32<span class="op">(</span>Buf<span class="op">,</span> <span class="op">(</span><span class="dt">uint32_t</span><span class="op">)(</span><span class="dt">int32_t</span><span class="op">)</span>Assigned2Delta<span class="op">);</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Spec-&gt;OmitIndexMask == TRUE: uint32_t modular wraparound needs NO `and eax, mask`!</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// movzx eax, word [r10 + rax*2]</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// movzx edx, word [r10 + rdx*2 + Assigned2Delta]</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// add   eax, edx</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// movzx eax, ax  -&gt; 0F B7 C0 (1-cycle uint16_t modular wraparound up to N = 65,536!)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf" class="level1">
+<h1>3. CPU Solver Deep Dive: <code>GraphImpl3</code>, Full SIMD <code>HashKeys</code>, Bipartite Key-<code>0</code>, &amp; <code>PilotMphf</code></h1>
+<section id="graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487" class="level2">
+<h2 class="anchored" data-anchor-id="graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487">3.1 <code>GraphImpl3</code> Overhaul &amp; Vectorized <code>HashKeys</code> (<code>1ed2404</code> vs.&nbsp;<code>eabf487</code>)</h2>
+<p>Prior to PR <code>#108</code>, failed seed attempts paid to zero entire multi-megabyte <code>First</code>/<code>Next</code>/<code>VisitedVerticesBitmap</code> structures even when an early vertex collision aborted <code>HashKeys</code>, and several <code>Mulshrolate*RX</code> hash variants fell back to scalar loops during bulk vertex generation.</p>
+<p><code>GraphImpl3</code> at <code>eabf487</code> packs <code>(Degree &lt;&lt; 24) | EdgeXorSum</code> into a single 32-bit <code>Vertices3[v]</code> word (halving random-access memory traffic during degree-1 peeling), tracks a <code>Vertices3Dirty</code> flag so early collision rejections skip vertex clearing, eliminates <code>VisitedVerticesBitmap</code> during reverse assignment (walking the peeled edge stack directly in reverse), and vectorizes <code>HashKeys</code> / <code>HashKeys16</code> across AVX-512, AVX2, and ARM64 NEON for all six curated hash functions.</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-02-cpu-sota-delta-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."><img src="figures/fig-02-cpu-sota-delta-light.svg" class="img-fluid figure-img" alt="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."></a></p>
+<figcaption>End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-02-cpu-sota-delta-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."><img src="figures/fig-02-cpu-sota-delta-dark.svg" class="img-fluid figure-img" alt="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."></a></p>
+<figcaption>End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).</figcaption>
+</figure>
+</div>
+</div>
+<p>Across our 7-host fleet, end-to-end <code>Chm01</code> solving accelerated by a median <strong><code>1.30x</code>–<code>1.81x</code> single-threaded</strong> (peaking at <code>2.56x</code> on <code>nv1</code> Zen 4 and <code>2.31x</code> on <code>dgx</code> Broadwell) and <strong><code>1.13x</code>–<code>1.93x</code> all-core multi-threaded</strong> (peaking at <code>4.66x</code> on 72-core <code>bolt</code> and <code>3.64x</code> on 20-core <code>n1x</code>). Isolating the <code>HashKeys</code> kernel on <code>Uniform32-100000</code> reveals massive SIMD gains on the rotation-heavy <code>MultiplyShiftR</code> and <code>Mulshrolate2RX</code>/<code>3RX</code>/<code>4RX</code> kernels:</p>
+<ul>
+<li><strong>Zen 4 AVX-512 (<code>nv1</code> GCC / <code>nv4</code> MSVC)</strong>: <strong><code>17.9x</code>–<code>18.9x</code></strong> on <code>MultiplyShiftR</code>, <strong><code>15.6x</code>–<code>23.0x</code></strong> on <code>Mulshrolate2RX</code>, <strong><code>18.6x</code>–<code>23.2x</code></strong> on <code>Mulshrolate3RX</code> (using hardware <code>vprord</code>), and <strong><code>5.8x</code>–<code>11.7x</code></strong> on 5-seed <code>Mulshrolate4RX</code>.</li>
+<li><strong>Broadwell AVX2 (<code>dgx</code> GCC 14.2)</strong>: <code>8.29x</code> on <code>MultiplyShiftR</code>, <code>6.96x</code> on <code>Mulshrolate2RX</code>, <code>6.64x</code> on <code>Mulshrolate3RX</code>, and <code>4.53x</code> on <code>Mulshrolate4RX</code>.</li>
+<li><strong>ARM64 NEON (<code>air</code> Apple M1, <code>n1x</code> Spark, <code>bolt</code> / <code>bolt-wsl2</code> Neoverse-V2)</strong>: <strong><code>4.18x</code>–<code>5.03x</code></strong> on <code>MultiplyShiftR</code> and <strong><code>2.85x</code>–<code>5.15x</code></strong> across <code>Mulshrolate2RX</code>–<code>4RX</code> (<code>128-bit</code> 4-lane NEON).</li>
+</ul>
+</section>
+<section id="bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder" class="level2">
+<h2 class="anchored" data-anchor-id="bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder">3.2 Bipartite Self-Loop Elimination, Native Key-<code>0</code> Solvability &amp; <code>PreserveKeyOrder</code></h2>
+<p>Every multiplicative-shift-rotate hash in PerfectHash’s curated set computes products of the form <code>Key * Seed</code>. When an input set contains literal key <code>0</code>, <code>0 * Seed == 0</code> regardless of seed or rotation. In a non-bipartite graph where both <span class="math inline">\(v_1, v_2 \in [0, V)\)</span>, literal key <code>0</code> <em>always</em> hashes to <span class="math inline">\(v_1 = 0\)</span> and <span class="math inline">\(v_2 = 0\)</span>, creating an immediate self-loop (<span class="math inline">\(v_1 = v_2\)</span>) on vertex <code>0</code> that renders the key set <strong>100% unsolvable</strong> across every seed (<code>0 / 180</code> trials solved across all six hashes).</p>
+<p>Partitioning the graph into <span class="math inline">\(v_1 \in [0, V/2)\)</span> and <span class="math inline">\(v_2 \in [V/2, V)\)</span> maps key <code>0</code> to the valid cross-partition edge <span class="math inline">\((0, V/2)\)</span>, eliminating self-loops and odd-length cycles simultaneously.</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-03-bipartite-attempts-order-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."><img src="figures/fig-03-bipartite-attempts-order-light.svg" class="img-fluid figure-img" alt="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."></a></p>
+<figcaption>Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-03-bipartite-attempts-order-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."><img src="figures/fig-03-bipartite-attempts-order-dark.svg" class="img-fluid figure-img" alt="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."></a></p>
+<figcaption>Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right).</figcaption>
+</figure>
+</div>
+</div>
+<p>Key takeaways from the 30-seed trial distributions and order-preservation sweep:</p>
+<ul>
+<li><strong>100% Key-<code>0</code> Solvability</strong>: Both <code>Bipartite_And</code> and <code>Bipartite_FastRange</code> solved <strong>100% of trials</strong> on <code>Uniform32_WithKey0_32768</code> and <code>HologramWorld_WithKey0_31016</code> for all six curated hashes.</li>
+<li><strong>Dramatic Seed-Attempt Collapse</strong>: At the tight <span class="math inline">\(N = 32,768\)</span> boundary (<span class="math inline">\(V = 65,536\)</span>, load factor <span class="math inline">\(2N/V = 1.00\)</span>), <code>Standard_And</code> required a median of <code>267</code> attempts on <code>MultiplyShiftR</code> (<code>35</code> on <code>Mulshrolate2RX</code>). <code>Bipartite_And</code> cut <code>MultiplyShiftR</code> attempts by <code>6.7x</code> (<code>267 -&gt; 40</code>) by eliminating self-loops and odd cycles, and <code>Bipartite_FastRange</code> (<span class="math inline">\(\approx 2.10 N = 68,814\)</span> vertices) reduced median attempts to <strong><code>2</code>–<code>8</code> attempts across every hash</strong> (<code>2.0</code> median attempts on <code>Mulshrolate3RX</code> and <code>2.5</code> on <code>Mulshrolate4RX</code>).</li>
+<li><strong>Zero-Footprint <code>PreserveKeyOrder</code></strong>: Enabling <code>PH_ONLINE_JIT_CREATE_FLAG_PRESERVE_KEY_ORDER</code> on unsorted keys assigns <code>Assigned[v1] + Assigned[v2] = i</code> directly to input position <code>i</code>, preserving caller key ordering with <strong><code>0.00</code> extra bits/key</strong> and identical lookup instructions (adding only ~10–35% construction time for duplicate-check sorting without rewriting caller arrays).</li>
+</ul>
+</section>
+<section id="multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" class="level2">
+<h2 class="anchored" data-anchor-id="multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch">3.3 Multi-Core <code>PilotMphf</code> Scaling &amp; A Windows 11 &gt;64-Core Processor Group Catch</h2>
+<p>For workloads beyond <span class="math inline">\(10^6\)</span> keys where even <code>FastRange</code>’s <code>67.2 bits/key</code> spills out of L2/L3 cache, PR <code>#112</code> introduced <code>PilotMphf</code> (<code>src/PerfectHash/PilotMphf.c</code>): keys are partitioned via branch-free multiplicative sharding into independent shards (<span class="math inline">\(\sim 262\text{K}\)</span> keys/shard <span class="math inline">\(\implies 4\)</span> shards at <span class="math inline">\(10^6\)</span> keys, <span class="math inline">\(39\)</span> shards at <span class="math inline">\(10^7\)</span> keys), skewed-bucketed by size, and solved in parallel for compact 8-bit per-bucket pilots (<code>uint8_t Pilots[]</code>) plus a tiny <code>uint32_t Remap[]</code> array for the <code>&lt;1%</code> overflow holes, achieving <code>2.55–2.62 bits/key</code>.</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-04-pilot-scaling-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."><img src="figures/fig-04-pilot-scaling-light.svg" class="img-fluid figure-img" alt="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."></a></p>
+<figcaption>Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 &gt;64-core Processor Group auto-concurrency cliff on 72-core bolt.</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-04-pilot-scaling-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."><img src="figures/fig-04-pilot-scaling-dark.svg" class="img-fluid figure-img" alt="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."></a></p>
+<figcaption>Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 &gt;64-core Processor Group auto-concurrency cliff on 72-core bolt.</figcaption>
+</figure>
+</div>
+</div>
+<p>Look closely at the two scaling regimes in Figure 4:</p>
+<ol type="1">
+<li><strong>Shard-Count Knee (<code>1M</code> vs.&nbsp;<code>10M</code> Keys)</strong>: At <span class="math inline">\(N = 1,000,000\)</span> (<code>4</code> shards), throughput scales linearly from <code>1 -&gt; 4</code> threads (<code>4.86 -&gt; 14.75 Mkeys/s</code>, <code>67.8 ms</code> on <code>nv1</code>; <code>5.44 -&gt; 16.79 Mkeys/s</code>, <code>59.6 ms</code> on Apple M1 <code>air</code>) and plateaus cleanly at 4 threads because shard construction is the unit of thread dispatch. At <span class="math inline">\(N = 10,000,000\)</span> (<code>39</code> shards), scaling continues all the way to 32–64 threads, reaching <strong><code>77.89 Mkeys/s</code> (<code>128.4 ms</code>, <code>2.6222 bits/key</code> = <code>3.13 MiB</code>)</strong> on <code>nv1</code> (Zen 4 Linux) and <strong><code>71.67 Mkeys/s</code> (<code>139.5 ms</code>)</strong> on <code>bolt-wsl2</code> (72-core Grace Linux).</li>
+<li><strong>Windows 11 Processor Group Discovery on 72-Core <code>bolt</code></strong>: When we benchmarked <code>threads = 0</code> (default auto-concurrency) vs.&nbsp;explicit thread counts on <code>bolt</code> (Windows 11 ARM64 on 72-core Grace A02P), <code>threads = 32</code> hit <strong><code>69.23 Mkeys/s</code> (<code>144.4 ms</code>)</strong> (within <code>3%</code> of Linux on the same silicon), yet <code>threads = 0</code> dropped by <code>2.14x</code> to <code>32.34 Mkeys/s</code> (<code>309.2 ms</code>, red <code>X</code> in Figure 4)! Tracing <code>PilotMphf.c</code> explained why: Windows splits <code>bolt</code>’s 72 Neoverse-V2 cores into <strong>Processor Group 0 (64 cores)</strong> and <strong>Processor Group 1 (8 cores)</strong>. When <code>MaximumConcurrency == 0</code>, <code>PilotMphf.c</code> queried legacy Win32 <code>GetSystemInfo().dwNumberOfProcessors</code>, which returns the core count of the <em>calling thread’s current processor group</em> (<code>8</code> when scheduled into Group 1!), whereas <code>PerfectHashContext.c</code> uses <code>GetMaximumProcessorCount(ALL_PROCESSOR_GROUPS)</code> (<code>72</code>). Passing explicit concurrency (<code>PhOnlineJitSetMaxConcurrency(ctx, 32..64)</code>) immediately uses all 72 cores on Windows 11, and switching <code>PilotMphf.c</code>’s default query to <code>GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)</code> is a clean one-line follow-up fix.</li>
+</ol>
+</section>
+</section>
+<section id="profile-guided-optimization-pgo-vs.-standard-release" class="level1">
+<h1>4. Profile-Guided Optimization (PGO) vs.&nbsp;Standard Release</h1>
+<p>Historically on Windows, MSVC Profile-Guided Optimization (<code>/GL</code> + <code>/LTCG /GENPROFILE</code> <span class="math inline">\(\to\)</span> <code>pgomgr /merge</code> <span class="math inline">\(\to\)</span> <code>/LTCG /USEPROFILE</code>) delivered noticeable gains on PerfectHash’s table-creation and C-runtime lookup paths. To test whether PGO still pays off on the 2026 SOTA stack across modern compilers and architectures, we built dedicated PGO toolchains on <strong>all seven hosts</strong>:</p>
+<ul>
+<li><strong>Windows MSVC (<code>nv4</code> x64 MSVC 19.44; <code>bolt</code> &amp; <code>n1x</code> ARM64 MSVC 19.52)</strong>: Whole-program <code>/GL</code> + <code>/LTCG</code> link-time code generation trained across all six curated hashes and all four solver/lookup modes (<code>Chm01</code>, <code>Bipartite</code>, <code>FastRange</code>, <code>PilotMphf</code>, scalar &amp; batch lookups). <em>(Engineering note: because <code>PerfectHash.dll</code> links with <code>/NODEFAULTLIB</code> and a custom <code>_DllMainCRTStartup</code>, MSVC’s <code>pgort.lib</code> instrumentation runtime needs a 4-line <code>atexit -&gt; __imp__crt_atexit</code> shim during the <code>/GENPROFILE</code> training phase so <code>.pgc</code> profile buffers flush cleanly at process exit; <code>/USEPROFILE</code> then links completely standalone.)</em></li>
+<li><strong>Linux GCC (<code>nv1</code> &amp; <code>bolt-wsl2</code> GCC 13.3; <code>dgx</code> GCC 14.2)</strong>: <code>-fprofile-generate -fprofile-update=atomic</code> <span class="math inline">\(\to\)</span> <code>-fprofile-use -fprofile-correction</code>.</li>
+<li><strong>macOS Apple Clang (<code>air</code> Apple Clang 17.0)</strong>: <code>-fprofile-instr-generate</code> <span class="math inline">\(\to\)</span> <code>llvm-profdata merge</code> <span class="math inline">\(\to\)</span> <code>-fprofile-instr-use</code>.</li>
+</ul>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-05-pgo-vs-release-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts."><img src="figures/fig-05-pgo-vs-release-light.svg" class="img-fluid figure-img" alt="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts."></a></p>
+<figcaption>Paired PGO speedup over standard Release builds (Release / PGO, &gt; 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts.</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-05-pgo-vs-release-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts."><img src="figures/fig-05-pgo-vs-release-dark.svg" class="img-fluid figure-img" alt="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts."></a></p>
+<figcaption>Paired PGO speedup over standard Release builds (Release / PGO, &gt; 1.0x means PGO is faster) across solver and lookup workloads on all seven fleet hosts.</figcaption>
+</figure>
+</div>
+</div>
+<p>The PGO results confirm the historical Windows behavior and separate C-compiled dispatch paths from JIT-emitted machine code:</p>
+<ol type="1">
+<li><strong>Windows MSVC PGO Shines on Multi-TU Graph Solving (<code>+39%</code> to <code>+70%</code> on <code>nv4</code>)</strong>: On <code>nv4</code> (Windows 11 Zen 4, MSVC 19.44), PGO accelerated <code>BM_Solve_Bipartite_ST</code> by <strong><code>1.394x</code> (+39.4%)</strong>, <code>BM_Solve_FastRange_ST</code> by <strong><code>1.702x</code> (+70.2%)</strong>, <code>BM_Solve_ST/MS2RX</code> by <strong><code>1.091x</code> (+9.1%)</strong>, and <code>PilotMphf</code> scalar lookup by <strong><code>1.076x</code> (+7.6%)</strong>. On <code>n1x</code> (Windows 11 ARM64, MSVC 19.52), PGO sped up CLI <code>FastRange</code> 100K solving by <strong><code>1.095x</code> (+9.5%)</strong> and <code>CHM_Prefetch_Batch</code> by <strong><code>1.203x</code> (+20.3%)</strong>; on <code>bolt</code> (Windows 11 ARM64), PGO boosted <code>PilotMphf</code> scalar lookup by <strong><code>1.124x</code> (+12.4%)</strong> and <code>PilotMphf</code> ST build by <code>1.073x</code>. Without <code>/GL /LTCG</code>, MSVC compiles <code>GraphImpl3.c</code>, <code>Chm01.c</code>, and seeded hash helpers as separate translation units without cross-file hot-path inlining or branch-probability layout; <code>/USEPROFILE</code> fuses the hot degree-1 peeling and <code>FastRange</code> vertex-reduction loops and hoists cold resize/error checks out of line.</li>
+<li><strong>Linux GCC PGO Boosts Vtbl / Switch-Dispatched <code>CRuntime</code> Scalar Lookups (<code>+21%</code> to <code>+28%</code>)</strong>: On <code>bolt-wsl2</code> (Grace ARM64, GCC 13.3), PGO improved CLI 100K/1M solving by <strong><code>1.080x</code>–<code>1.084x</code></strong> and <code>BM_Lookup_CRuntime_Scalar</code> by <strong><code>1.212x</code> (+21.2%)</strong>. On <code>dgx</code> (Xeon Broadwell, GCC 14.2), PGO improved <code>PilotMphf</code> construction by <strong><code>1.158x</code>–<code>1.165x</code></strong> and <code>BM_Lookup_CRuntime_Scalar</code> by <strong><code>1.283x</code> (+28.3%)</strong> (up to <code>1.72x</code> on 31K <code>Assigned16</code>), because profile feedback speculatively devirtualizes COM <code>Vtbl-&gt;Index()</code> and orders the hot hash-ID switch cases first.</li>
+<li><strong>Why RawDog JIT &amp; Hand-Unrolled SIMD Kernels Are Compiler-PGO-Invariant</strong>: Once a table is compiled via RawDog JIT (<code>PhOnlineJitIndex32Batch</code>), steady-state lookups execute directly inside RawDog’s runtime-allocated executable page; zero compiler-generated C instructions sit in the inner loop. Similarly, on Apple Clang 17 (<code>air</code>), aggressive default LLVM optimization left PGO neutral (<code>0.92x</code>–<code>1.02x</code>, with slight regressions when instrumentation layout perturbed M1 loop alignment). <strong>Bottom line</strong>: ship <strong>PGO (<code>MSVC /GL /LTCG /USEPROFILE</code> and <code>GCC -fprofile-use</code>)</strong> for Windows binaries, CLI solvers, <code>PilotMphf</code>, and non-JIT <code>CRuntime</code> consumers!</li>
+</ol>
+</section>
+<section id="parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" class="level1">
+<h1>5. Parallel GPU (<code>Chm02</code> CUDA) Peeling &amp; CPU vs.&nbsp;GPU Crossover</h1>
+<p>At baseline <code>1ed2404</code>, the <code>Chm02</code> CUDA bring-up path (<code>docs/chm02-cuda-mainline.md</code>) was explicitly correctness-first: <code>GraphCuIsAcyclic</code> serialized vertex-lock updates and <code>GraphCuAssign</code> launched a single-thread <code>&lt;&lt;&lt;1, 1&gt;&gt;&gt;</code> <code>GraphCuAssignKernel</code> that walked all <span class="math inline">\(N\)</span> edges sequentially on a single GPU thread! Worse, our campaign uncovered a latent bug in <code>1ed2404</code>’s <code>GraphCuReset</code> (<code>src/PerfectHash/GraphCu.c</code>): when <code>--SkipMemoryCoverageInFirstGraphWinsMode</code> was passed, <code>goto End</code> bypassed <code>MemcpyHtoDAsync</code>, leaving stale <code>DeviceGraph</code> metadata on the GPU.</p>
+<p>PR <code>#109</code> (<code>a54b028</code>) fixed the <code>CopyGraphToDevice</code> reset target, replaced device lock arrays with ping-pong 32-bit frontier queues (<code>2 * V</code> words) for iterative parallel degree-1 peeling, recorded level boundaries so <code>GraphCuAssign</code> assigns each peeling wave in parallel in reverse level order, and skipped <code>Vertices3</code> device <code>Memset</code> on attempts that already failed <code>HashKeys</code> collision checks.</p>
+<p>To benchmark <strong>100% pure GPU solving</strong> without CPU threads racing ahead during CUDA context initialization, we ran <code>PerfectHashCreate ... Chm02 ... 1 --CuConcurrency=1</code> (<code>MaximumConcurrency == CuConcurrency == 1</code> <span class="math inline">\(\implies\)</span> <code>0</code> CPU solver threads) across every NVIDIA GPU in the fleet, covering six GPU architectures spanning Volta (<code>SM 7.0</code>) through Blackwell Workstation (<code>SM 12.0</code>), Spark (<code>SM 12.1</code>), and Data-Center Blackwell (<code>GB300</code>, <code>SM 10.3</code>):</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-06-cuda-chm02-crossover-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."><img src="figures/fig-06-cuda-chm02-crossover-light.svg" class="img-fluid figure-img" alt="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."></a></p>
+<figcaption>PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-06-cuda-chm02-crossover-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."><img src="figures/fig-06-cuda-chm02-crossover-dark.svg" class="img-fluid figure-img" alt="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."></a></p>
+<figcaption>PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).</figcaption>
+</figure>
+</div>
+</div>
+<section id="known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" class="level3">
+<h3 class="anchored" data-anchor-id="known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 9%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Host &amp; NVIDIA GPU</th>
+<th style="text-align: right;"><code>1ed2404</code> <code>CuIsAcyclic</code></th>
+<th style="text-align: right;"><code>eabf487</code> <code>CuIsAcyclic</code></th>
+<th style="text-align: right;"><strong>Peeling Speedup</strong></th>
+<th style="text-align: right;"><code>1ed2404</code> <code>CuAssign</code> (<code>&lt;&lt;&lt;1,1&gt;&gt;&gt;</code>)</th>
+<th style="text-align: right;"><code>eabf487</code> <code>CuAssign</code> (Parallel)</th>
+<th style="text-align: right;"><strong>Assign Speedup</strong></th>
+<th style="text-align: right;">Total Solve (<code>1ed2404</code> <span class="math inline">\(\to\)</span> <code>eabf487</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>bolt</code> — RTX PRO 6000 Blackwell</strong> (98 GB, SM 12.0)</td>
+<td style="text-align: right;"><code>17,689.8 ms</code></td>
+<td style="text-align: right;"><code>17.32 ms</code></td>
+<td style="text-align: right;"><code>1,021.6x</code></td>
+<td style="text-align: right;"><code>2,098.3 ms</code></td>
+<td style="text-align: right;"><code>4.43 ms</code></td>
+<td style="text-align: right;"><code>473.9x</code></td>
+<td style="text-align: right;"><code>19,833 ms</code> <span class="math inline">\(\to\)</span> <strong><code>57.2 ms</code> (<code>346.7x</code>)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>nv1</code> — GeForce RTX 5080</strong> (16 GB, SM 12.0)</td>
+<td style="text-align: right;"><code>8,981.7 ms</code></td>
+<td style="text-align: right;"><code>12.01 ms</code></td>
+<td style="text-align: right;"><code>747.7x</code></td>
+<td style="text-align: right;"><code>1,022.1 ms</code></td>
+<td style="text-align: right;"><code>8.72 ms</code></td>
+<td style="text-align: right;"><code>117.2x</code></td>
+<td style="text-align: right;"><code>10,043 ms</code> <span class="math inline">\(\to\)</span> <strong><code>50.7 ms</code> (<code>198.1x</code>)</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>bolt</code> — NVIDIA GB300</strong> (257 GB, SM 10.3)</td>
+<td style="text-align: right;"><code>22,546.8 ms</code></td>
+<td style="text-align: right;"><code>34.05 ms</code></td>
+<td style="text-align: right;"><code>662.2x</code></td>
+<td style="text-align: right;"><code>3,690.9 ms</code></td>
+<td style="text-align: right;"><code>107.25 ms</code></td>
+<td style="text-align: right;"><code>34.4x</code></td>
+<td style="text-align: right;"><code>26,333 ms</code> <span class="math inline">\(\to\)</span> <strong><code>185.0 ms</code> (<code>142.4x</code>)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>n1x</code> — RTX Spark N1X</strong> (64 GB, SM 12.1)</td>
+<td style="text-align: right;"><code>9,587.3 ms</code></td>
+<td style="text-align: right;"><code>20.10 ms</code></td>
+<td style="text-align: right;"><code>477.0x</code></td>
+<td style="text-align: right;"><code>935.4 ms</code></td>
+<td style="text-align: right;"><code>4.20 ms</code></td>
+<td style="text-align: right;"><code>222.7x</code></td>
+<td style="text-align: right;"><code>10,593 ms</code> <span class="math inline">\(\to\)</span> <strong><code>69.0 ms</code> (<code>153.5x</code>)</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>dgx</code> — Tesla V100-DGXS-32GB</strong> (HBM2, SM 7.0)</td>
+<td style="text-align: right;"><code>9,019.7 ms</code></td>
+<td style="text-align: right;"><code>26.25 ms</code></td>
+<td style="text-align: right;"><code>343.6x</code></td>
+<td style="text-align: right;"><code>806.8 ms</code></td>
+<td style="text-align: right;"><code>9.14 ms</code></td>
+<td style="text-align: right;"><code>88.3x</code></td>
+<td style="text-align: right;"><code>9,873 ms</code> <span class="math inline">\(\to\)</span> <strong><code>64.8 ms</code> (<code>152.4x</code>)</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>nv4</code> — GeForce RTX 5070</strong> (12 GB, SM 12.0)</td>
+<td style="text-align: right;"><code>4,570.8 ms</code></td>
+<td style="text-align: right;"><code>37.50 ms</code></td>
+<td style="text-align: right;"><code>121.9x</code></td>
+<td style="text-align: right;"><code>574.5 ms</code></td>
+<td style="text-align: right;"><code>59.16 ms</code></td>
+<td style="text-align: right;"><code>9.7x</code></td>
+<td style="text-align: right;"><code>5,236 ms</code> <span class="math inline">\(\to\)</span> <strong><code>181.7 ms</code> (<code>28.8x</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" class="level3">
+<h3 class="anchored" data-anchor-id="cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</h3>
+<ul>
+<li><strong>Small Tables (<span class="math inline">\(N \le 10^5\)</span>) Favor Multi-Core CPU <code>Chm01</code></strong>: On <code>HologramWorld-31016</code> (<code>1,750</code> attempts with <code>Mulshrolate3RX</code>), 64-thread Zen 4 CPU <code>Chm01</code> solves in <code>21.6 ms</code> versus <code>452.5 ms</code> on a single <code>Chm02</code> GPU stream (<code>RTX 5080</code>), because <code>Chm02</code> currently evaluates one seed attempt per stream sequentially while 64 CPU threads test 64 seeds concurrently inside L2 cache.</li>
+<li><strong>Large Tables (<span class="math inline">\(N \ge 2.5\times 10^5 \to 2.5\times 10^6\)</span>) Cross Over Decisively to GPU <code>Chm02</code></strong>: Once the graph exceeds L2 cache (<code>500K</code>–<code>2.5M</code> keys, <code>1M</code>–<code>8.39M</code> vertices), parallel GPU frontier peeling dominates <em>both</em> single-threaded and all-core workstation CPUs:
+<ul>
+<li>At <strong><span class="math inline">\(N = 1,000,000\)</span></strong> (<code>46</code> attempts): <code>nv1</code>’s <strong>RTX 5080</strong> solves in <code>87.8 ms</code> — <strong><code>7.3x</code> faster than 1 Zen 4 thread</strong> (<code>640 ms</code>) and <strong><code>3.0x</code> faster than all 64 Zen 4 threads</strong> (<code>265 ms</code>)! On <code>dgx</code>, a single <strong>Tesla V100</strong> solves <code>1M</code> keys in <code>150.7 ms</code> — <strong><code>3.5x</code> faster than all 40 Xeon Broadwell threads</strong> (<code>530 ms</code>) and <strong><code>10.7x</code> faster than 1 Xeon thread</strong> (<code>1,608 ms</code>).</li>
+<li>At <strong><span class="math inline">\(N = 2,500,000\)</span></strong> (<code>8,388,608</code> vertices): <strong>RTX 5080</strong> solves in <code>260.6 ms</code> versus <code>795 ms</code> on 64 Zen 4 threads (<strong><code>3.05x</code> faster than 64 Zen 4 threads</strong>, <strong><code>20.2x</code> faster than 1 Zen 4 thread</strong> at <code>5,260 ms</code>), while <code>dgx</code>’s <strong>Tesla V100</strong> solves in <code>498.1 ms</code> versus <code>1,610 ms</code> on 40 Xeon threads (<strong><code>3.23x</code> faster</strong>).</li>
+</ul></li>
+<li><strong>Interesting Outlier — Why Bare-Metal Linux <code>RTX 5080</code> &amp; <code>Tesla V100</code> Beat Windows <code>GB300</code> on Multi-Attempt <code>Chm02</code></strong>: Notice that on single-graph <code>CuIsAcyclic</code> peeling at <code>1M</code> keys, <code>RTX PRO 6000 Blackwell</code> (<code>17.3 ms</code>) and <code>GB300</code> (<code>34.0 ms</code>) are blistering fast, yet on <code>1,750</code>-attempt <code>HologramWorld-31016</code>, <code>GB300</code> took <code>6.9 s</code> (<code>~3.9 ms/attempt</code>) vs.&nbsp;<code>RTX 5080</code>’s <code>452 ms</code> (<code>~0.26 ms/attempt</code>). Why? Each <code>Chm02</code> peeling wave synchronizes a host/managed frontier counter across the Windows driver / coherent NVLink-C2C boundary, so thousands of tiny kernel launches expose per-launch driver latency on Windows <code>GB300</code>, whereas large graphs (<code>1M</code>–<code>2.5M</code> keys) amortize launch overhead across massive device memory bandwidth. Furthermore, because <code>Chm02.c</code> does not yet implement automatic GPU table resizing (<code>InitialResizes &gt; 0</code>), non-bipartite <code>Chm02</code> <code>And</code> tables hit their practical single-size ceiling around <span class="math inline">\(N \approx 2.5\times 10^6\)</span> keys — making batched multi-seed GPU evaluation and Bipartite <code>FastRange</code> on <code>Chm02</code> the clear next GPU step.</li>
+</ul>
+</section>
+</section>
+<section id="end-result-lookup-throughput-compile-time-pareto-dram-streaming" class="level1">
+<h1>6. End-Result Lookup Throughput, Compile-Time Pareto, &amp; DRAM Streaming</h1>
+<p>Once a PerfectHash table is constructed, consumers can query it through five execution tiers:</p>
+<ol type="1">
+<li><strong>Native C <code>Vtbl-&gt;Index()</code></strong>: Generic compiled C dispatch reading <code>TableInfoOnDisk</code> fields from memory (<code>Chm01</code>, <code>FastRange</code>, or <code>PilotMphf</code>).</li>
+<li><strong>RawDog JIT (<code>Index32</code> / <code>Index32x4</code> / <code>Index32x8</code> / <code>Index32x16</code>)</strong>: Dependency-free in-house machine-code emitter baking table seeds, masks, shifts, and <code>Assigned</code> base pointers directly into immediate operands (<code>#110</code>).</li>
+<li><strong>RawDog Loop-in-JIT Pointer Batch (<code>PhOnlineJitIndex32Batch</code>)</strong>: Emits the <em>entire</em> pointer-walk loop (<code>Keys[0..Count)</code> <span class="math inline">\(\to\)</span> <code>Indexes[0..Count)</code>) inside a single JIT buffer, vectorizing the hash computation (<code>AVX2</code> / <code>AVX-512</code> / <code>NEON</code>) with unrolled scalar/gather table loads and zero per-element function-call overhead.</li>
+<li><strong>LLVM OrcJIT (<code>PerfectHashLLVM</code>, <code>Index32</code> .. <code>Index32x16</code>)</strong>: Full LLVM IR lowering + target backend optimization (<code>AVX2</code>, <code>AVX-512</code>, <code>NEON</code>, <code>SVE</code>, <code>SVE2</code>).</li>
+<li><strong>Ahead-of-Time (AOT) C++17 Header-Only &amp; Rust Codegen</strong>: Zero-dependency <code>_CppHeaderOnly.hpp</code> (<code>constexpr</code> <code>table_data[]</code> + inline <code>index(key)</code>) and <code>Cargo.toml</code> Rust crate emitted by <code>PerfectHashCreate</code>, compiled with <code>-O3 -march=native</code> / <code>cl /O2 /GL /LTCG</code> / <code>cargo run --release</code>.</li>
+</ol>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-07-lookup-matrix-pareto-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."><img src="figures/fig-07-lookup-matrix-pareto-light.svg" class="img-fluid figure-img" alt="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."></a></p>
+<figcaption>Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-07-lookup-matrix-pareto-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."><img src="figures/fig-07-lookup-matrix-pareto-dark.svg" class="img-fluid figure-img" alt="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."></a></p>
+<figcaption>Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right).</figcaption>
+</figure>
+</div>
+</div>
+<section id="cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" class="level3">
+<h3 class="anchored" data-anchor-id="cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16">Cross-Fleet Lookup &amp; Compile-Latency Matrix (<code>HologramWorld-31016</code>, 16-bit <code>Assigned16</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 15%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Host</th>
+<th style="text-align: right;">Native C <code>Index()</code></th>
+<th style="text-align: right;">RawDog Scalar (<code>x1</code>)</th>
+<th style="text-align: right;">LLVM Best Vector (<code>x8</code>/<code>x16</code>)</th>
+<th style="text-align: right;"><strong>RawDog <code>Index32Batch</code></strong></th>
+<th style="text-align: right;"><strong>AOT C++17 / Rust (<code>-O3</code>)</strong></th>
+<th style="text-align: left;">RawDog Compile vs.&nbsp;LLVM OrcJIT Compile (Warm / Cold)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>nv1</code> (Zen 4 Linux)</td>
+<td style="text-align: right;"><code>219 M/s</code> (<code>4.58 ns</code>)</td>
+<td style="text-align: right;"><code>316 M/s</code> (<code>3.17 ns</code>)</td>
+<td style="text-align: right;"><code>742 M/s</code> (<code>1.35 ns</code>, AVX-512)</td>
+<td style="text-align: right;"><code>1,290 M/s</code> (<code>0.78 ns</code>*)</td>
+<td style="text-align: right;"><code>1,036 M/s</code> C++ / <code>1,099 M/s</code> Rust</td>
+<td style="text-align: left;"><code>52 µs</code> warm (<code>173 µs</code> cold) vs.&nbsp;<code>5,689 µs</code> (<code>17.3 ms</code> cold) — <strong><code>100x</code>–<code>109x</code> faster</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>nv4</code> (Zen 4 Win11)</td>
+<td style="text-align: right;"><code>221 M/s</code> (<code>4.52 ns</code>)</td>
+<td style="text-align: right;"><code>297 M/s</code> (<code>3.37 ns</code>)</td>
+<td style="text-align: right;"><code>693 M/s</code> (<code>1.44 ns</code>, AVX-512)</td>
+<td style="text-align: right;"><code>1,368 M/s</code> (<code>0.73 ns</code>*)</td>
+<td style="text-align: right;"><code>1,278 M/s</code> C++ / <code>806 M/s</code> Rust</td>
+<td style="text-align: left;"><code>74 µs</code> warm vs.&nbsp;<code>3,539 µs</code> — <strong><code>48x</code>–<code>135x</code> faster</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>bolt</code> (Grace Win11)</td>
+<td style="text-align: right;"><code>144 M/s</code> (<code>6.94 ns</code>)</td>
+<td style="text-align: right;"><code>259 M/s</code> (<code>3.85 ns</code>)</td>
+<td style="text-align: right;"><code>567 M/s</code> (<code>1.76 ns</code>, NEON x16)</td>
+<td style="text-align: right;"><code>1,170 M/s</code> (<code>0.85 ns</code>*)</td>
+<td style="text-align: right;"><code>1,078 M/s</code> C++ / <code>1,124 M/s</code> Rust</td>
+<td style="text-align: left;"><code>61 µs</code> warm vs.&nbsp;<code>7,562 µs</code> — <strong><code>124x</code> faster</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bolt-wsl2</code> (Grace Linux)</td>
+<td style="text-align: right;"><code>205 M/s</code> (<code>4.87 ns</code>)</td>
+<td style="text-align: right;"><code>265 M/s</code> (<code>3.78 ns</code>)</td>
+<td style="text-align: right;"><code>652 M/s</code> (<code>1.54 ns</code>, NEON x16)</td>
+<td style="text-align: right;"><code>1,168 M/s</code> (<code>0.86 ns</code>*)</td>
+<td style="text-align: right;"><code>1,387 M/s</code> C++ / <code>763 M/s</code> Rust</td>
+<td style="text-align: left;"><code>32 µs</code> warm vs.&nbsp;<code>6,923 µs</code> — <strong><code>218x</code> faster</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>n1x</code> (Spark Win11)</td>
+<td style="text-align: right;"><code>62 M/s</code> (<code>16.09 ns</code>)</td>
+<td style="text-align: right;"><code>95 M/s</code> (<code>10.52 ns</code>)</td>
+<td style="text-align: right;"><code>218 M/s</code> (<code>4.59 ns</code>, NEON x16)</td>
+<td style="text-align: right;"><code>411 M/s</code> (<code>2.43 ns</code>*)</td>
+<td style="text-align: right;"><code>369 M/s</code> C++ (<code>2.71 ns</code>)</td>
+<td style="text-align: left;"><code>86 µs</code> warm vs.&nbsp;<code>12,814 µs</code> — <strong><code>148x</code> faster</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>air</code> (Apple M1 macOS)</td>
+<td style="text-align: right;"><code>245 M/s</code> (<code>4.08 ns</code>)</td>
+<td style="text-align: right;"><code>325 M/s</code> (<code>3.08 ns</code>)</td>
+<td style="text-align: right;"><code>624 M/s</code> (<code>1.60 ns</code>, SVE/NEON x8)</td>
+<td style="text-align: right;"><code>1,505 M/s</code> (<code>0.66 ns</code>*)</td>
+<td style="text-align: right;"><code>1,522 M/s</code> C++ (<code>0.66 ns</code>) / <code>877 M/s</code> Rust</td>
+<td style="text-align: left;"><code>14 µs</code> warm vs.&nbsp;<code>4,306 µs</code> — <strong><code>319x</code> faster</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dgx</code> (Broadwell Linux)</td>
+<td style="text-align: right;"><code>55 M/s</code> (<code>18.22 ns</code>)</td>
+<td style="text-align: right;"><code>60 M/s</code> (<code>16.82 ns</code>)</td>
+<td style="text-align: right;"><code>166 M/s</code> (<code>6.01 ns</code>, AVX2 x8)</td>
+<td style="text-align: right;"><code>481 M/s</code> (<code>2.08 ns</code>*)</td>
+<td style="text-align: right;"><code>528 M/s</code> C++ (<code>1.90 ns</code>)</td>
+<td style="text-align: left;"><code>84 µs</code> warm vs.&nbsp;<code>6,610 µs</code> — <strong><code>79x</code> faster</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>*Peak across curated hashes on <code>HologramWorld-31016</code> (<code>MultiplyShiftR</code>, <code>MultiplyShiftRX</code>, <code>Mulshrolate1RX</code>, <code>Mulshrolate4RX</code>).</em></p>
+<p>Three architectural insights stand out in Figure 7:</p>
+<ol type="1">
+<li><strong>RawDog <code>Index32Batch</code> Dominates the Online JIT Pareto Frontier</strong>: Even when LLVM OrcJIT auto-vectorizes <code>Index32x8</code> or <code>Index32x16</code> (or targets ARM64 <code>SVE</code>/<code>SVE2</code> on Grace Neoverse-V2 at <code>494</code>–<code>548 Mkeys/s</code>), callers must still marshall 8 or 16 arguments/pointers across an indirect <code>Vtbl</code> call every 8–16 keys (<code>~1.35–1.76 ns/key</code>), <em>after</em> paying <strong>12–19 ms (<code>4–13 ms</code> warm) of LLVM pass-pipeline latency</strong>. RawDog’s loop-in-JIT <code>Index32Batch</code> compiles in <strong><code>14–86 µs</code> warm (<code>150–180 µs</code> cold fresh-process)</strong> — <strong><code>79x</code> to <code>319x</code> faster compilation</strong> — while keeping the entire pointer loop inside the JIT body to hit <strong><code>1.17–1.51 Billion keys/sec</code> (<code>0.66–0.86 ns/key</code>)</strong> on desktop/server silicon, matching <code>-O3</code> ahead-of-time C++17 and Rust!</li>
+<li><strong>Apple M1 Firestorm Wide Out-of-Order Execution Hits <code>1.51–1.52 Gkeys/s</code> (<code>0.66 ns/key</code>)</strong>: On <code>air</code>, both RawDog 4-lane NEON <code>Index32Batch</code> (<code>1,505 Mkeys/s</code>, <code>0.664 ns/key</code>, compiled in <code>17.4 µs</code>) and Apple Clang 17 <code>-O3 -mcpu=native</code> <code>_CppHeaderOnly.hpp</code> (<code>1,522 Mkeys/s</code>, <code>0.657 ns/key</code>) saturate Firestorm’s 8-wide decode and triple load/store pipelines on an L2-resident 128 KiB table.</li>
+<li><strong>64-Bit BMI2 <code>pext</code> Hardware vs.&nbsp;ARM64 Software Bit-Extract (<code>23x</code>–<code>60x</code> Gap)</strong>: For 64-bit keys downsized to 32 bits via a 64-bit active-bit mask (<code>Downsized64_100K</code>), Zen 4’s single-cycle hardware BMI2 <code>pext</code> instruction enables RawDog <code>Index64Batch</code> to sustain <strong><code>592.8 Mkeys/s</code> (<code>1.69 ns/key</code>)</strong> on <code>nv1</code> and <strong><code>535.4 Mkeys/s</code> (<code>1.87 ns/key</code>)</strong> on <code>nv4</code> (<code>194.2 Mkeys/s</code> on Broadwell <code>dgx</code>). On ARM64, which has no general-purpose scalar <code>pext</code> equivalent in baseline AArch64, software bit-extraction drops <code>Downsized64_100K</code> to <code>9.9–25.5 Mkeys/s</code> (<code>39.1–101.0 ns/key</code> across <code>bolt-wsl2</code>, <code>bolt</code>, <code>air</code>, and <code>n1x</code>) (<code>23x</code>–<code>60x</code> slower). That hardware asymmetry is why PR <code>#112</code> built <code>PhPilotMphfCreate64</code> / <code>PhPilotMphfIndex64BatchPrefetch</code> to hash <strong>full 64-bit keys natively</strong> without 64-to-32 <code>pext</code> downsizing.</li>
+</ol>
+</section>
+<section id="paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch" class="level2">
+<h2 class="anchored" data-anchor-id="paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch">6.1 Paired-Silicon OS Twins (<code>bolt</code> vs.&nbsp;<code>bolt-wsl2</code>, <code>nv4</code> vs.&nbsp;<code>nv1</code>) &amp; DRAM Streaming Prefetch</h2>
+<p>Because our fleet includes two identical-silicon OS pairs (<code>bolt</code> Windows 11 ARM64 + <code>bolt-wsl2</code> WSL2 Linux ARM64 on the same 72-core Grace A02P motherboard, and <code>nv4</code> Windows 11 x64 + <code>nv1</code> Ubuntu 24.04 x64 on identical 32-core Threadripper PRO 7975WX processors), we can isolate OS, compiler, and virtual-memory effects directly, alongside large-table (<span class="math inline">\(10^5 \to 10^7\)</span>) DRAM streaming behavior:</p>
+<div class="theme-light">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-08-dram-prefetch-twins-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."><img src="figures/fig-08-dram-prefetch-twins-light.svg" class="img-fluid figure-img" alt="Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."></a></p>
+<figcaption>Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).</figcaption>
+</figure>
+</div>
+</div>
+<div class="theme-dark">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/fig-08-dram-prefetch-twins-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."><img src="figures/fig-08-dram-prefetch-twins-dark.svg" class="img-fluid figure-img" alt="Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."></a></p>
+<figcaption>Identical-silicon Windows vs.&nbsp;Linux throughput comparison on Zen 4 and 72-core Grace (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).</figcaption>
+</figure>
+</div>
+</div>
+<section id="two-gems-from-the-paired-silicon-large-table-streaming-experiments" class="level3">
+<h3 class="anchored" data-anchor-id="two-gems-from-the-paired-silicon-large-table-streaming-experiments">Two Gems from the Paired-Silicon &amp; Large-Table Streaming Experiments</h3>
+<ol type="1">
+<li><strong>2-Stage Ring-Buffer Software Prefetching Doubles L3/DRAM Boundary Throughput</strong>: In <code>PhChm01Index32BatchPrefetchInternal</code> (<code>src/PerfectHash/PerfectHashOnlineJit.c</code>), a 32-element circular buffer (<code>RingV1[32]</code>, <code>RingV2[32]</code>) decouples vertex hash computation from <code>Assigned[]</code> memory loads, issuing two L1 prefetches (<code>64</code> random cache lines in flight!) 32 keys ahead of the consumer stage:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// From src/PerfectHash/PerfectHashOnlineJit.c (PhChm01Index32BatchPrefetchInternal):</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PH_CHM_PREFETCH_DISTANCE </span><span class="dv">32</span><span class="bu">u</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PH_CHM_PREFETCH_MASK     </span><span class="op">(</span><span class="pp">PH_CHM_PREFETCH_DISTANCE </span><span class="op">-</span><span class="pp"> </span><span class="dv">1</span><span class="bu">u</span><span class="op">)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Index <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> Index <span class="op">&lt;</span> MainLimit<span class="op">;</span> Index<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Stage 1 (Producer): compute vertices 32 keys ahead &amp; issue dual L1 prefetches</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    PhChm01ComputeVerticesFastInline<span class="op">(</span>Keys<span class="op">[</span>Index <span class="op">+</span> PH_CHM_PREFETCH_DISTANCE<span class="op">],</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                                     <span class="op">...,</span> <span class="op">&amp;</span>NextV1<span class="op">,</span> <span class="op">&amp;</span>NextV2<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    PH_JIT_PREFETCH_L1<span class="op">(&amp;</span>Assigned32<span class="op">[</span>NextV1<span class="op">]);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    PH_JIT_PREFETCH_L1<span class="op">(&amp;</span>Assigned32<span class="op">[</span>NextV2<span class="op">]);</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Stage 2 (Consumer): retire prefetched lookup from 32 iterations ago</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    Slot <span class="op">=</span> Index <span class="op">&amp;</span> PH_CHM_PREFETCH_MASK<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    CurV1 <span class="op">=</span> RingV1<span class="op">[</span>Slot<span class="op">];</span>  CurV2 <span class="op">=</span> RingV2<span class="op">[</span>Slot<span class="op">];</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    RingV1<span class="op">[</span>Slot<span class="op">]</span> <span class="op">=</span> NextV1<span class="op">;</span> RingV2<span class="op">[</span>Slot<span class="op">]</span> <span class="op">=</span> NextV2<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    Indexes<span class="op">[</span>Index<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>Assigned32<span class="op">[</span>CurV1<span class="op">]</span> <span class="op">+</span> Assigned32<span class="op">[</span>CurV2<span class="op">])</span> <span class="op">&amp;</span> IndexMask<span class="op">;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>At <span class="math inline">\(N = 100,000\)</span> (<code>672–820 KiB</code>, L2-resident), unprefetched RawDog SIMD batching wins (<code>750–940 Mkeys/s</code>) because <code>PREFETCHT0</code> instructions add superfluous load-port uops when every load already hits L1/L2. Crossing <span class="math inline">\(N = 1,000,000\)</span> (<code>8.01 MiB</code> <code>FastRange</code>), unprefetched batching stalls on L3 latency (<code>4.47 ns/key</code> = <code>224 Mkeys/s</code> on <code>nv1</code>; <code>6.07 ns</code> = <code>165 Mkeys/s</code> on <code>nv4</code>), whereas the 2-stage prefetch ring surges to <strong><code>2.14 ns/key</code> (<code>467 Mkeys/s</code>, <code>+109%</code> speedup!)</strong> on <code>nv1</code> and <strong><code>3.82 ns/key</code> (<code>262 Mkeys/s</code>, <code>+59%</code> speedup)</strong> on <code>nv4</code> — and boosts 10M-key DRAM streaming by <code>+25.5%</code> on <code>air</code> (<code>10.44 -&gt; 8.32 ns/key</code>) and <code>+16.4%</code> on <code>dgx</code> (<code>34.21 -&gt; 29.39 ns/key</code>).</p>
+<ol start="2" type="1">
+<li><strong>Why <code>PilotMphf</code> Immunizes Virtualized Guests (<code>bolt-wsl2</code>) Against 2D Nested-Paging TLB Thrashing</strong>: Look at the <span class="math inline">\(N = 10,000,000\)</span> row comparing bare-metal Windows 11 (<code>bolt</code>) against WSL2 Ubuntu (<code>bolt-wsl2</code>) on the <strong>exact same Grace A02P processor</strong>:
+<ul>
+<li>On cache-resident RawDog JIT batching (<code>31K</code> keys), <code>bolt</code> (<code>1.062 ns/key</code>, <code>941.6 Mkeys/s</code>) and <code>bolt-wsl2</code> (<code>1.070 ns/key</code>, <code>934.9 Mkeys/s</code>) agree to within <code>0.7%</code>, running identical machine code on the same Neoverse-V2 pipelines.</li>
+<li>On a massive DRAM-resident 10M-key CHM table (<code>~1.07 GB</code> across <code>262,144</code> 4-KiB pages), bare-metal <code>bolt</code> averages <code>22.72 ns/key</code>, while virtualized <code>bolt-wsl2</code> drops <code>2.0x</code> to <code>45.08 ns/key</code>! Every random probe into a 1 GB array misses the L2 TLB; on bare-metal Windows, a TLB miss performs a 1D hardware page walk (<code>4</code> memory steps), whereas inside Hyper-V/WSL2 a TLB miss triggers a <strong>2D nested Stage-1 Guest + Stage-2 SLAT page walk</strong> (up to <code>24</code> memory references!).</li>
+<li>Now look at <strong>8-bit <code>PilotMphf</code> at <span class="math inline">\(N = 10,000,000\)</span> keys (<code>2.6222 bits/key</code> = <code>3.13 MiB</code>, spanning just <code>783</code> 4-KiB pages / <code>&lt;2</code> 2-MiB hugepages)</strong>: <code>bolt</code> runs at <strong><code>4.40 ns/key</code> (<code>227.3 Mkeys/s</code>)</strong> and <code>bolt-wsl2</code> runs at <strong><code>4.40 ns/key</code> (<code>227.3 Mkeys/s</code>)</strong>! Fitting the entire 10-million-key MPHF inside 3.13 MiB keeps <strong>both the data and its page-table entries 100% resident in L3 cache and the L2 TLB</strong>, delivering a <strong><code>5.2x</code> speedup on bare-metal Grace</strong> and a <strong><code>10.2x</code> speedup inside WSL2</strong> over DRAM-resident CHM!</li>
+</ul></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="practical-decision-guide-choosing-the-right-mode-in-2026" class="level1">
+<h1>7. Practical Decision Guide: Choosing the Right Mode in 2026</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 29%">
+<col style="width: 19%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Workload Profile</th>
+<th style="text-align: left;">Recommended PerfectHash Mode</th>
+<th style="text-align: left;">Expected Footprint</th>
+<th style="text-align: left;">Expected Solve &amp; Lookup Profile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">\(N \le 65,536\)</span>, static AOT binary</strong></td>
+<td style="text-align: left;"><code>PerfectHashCreate --Bipartite --UseFastRange</code> (<code>_CppHeaderOnly.hpp</code> / Rust crate)</td>
+<td style="text-align: left;"><code>33.6 bits/key</code> (<code>Assigned16</code> all the way to <code>65,536</code>, zero 4x cliff)</td>
+<td style="text-align: left;">Sub-15 ms solve; <strong><code>0.66–0.99 ns/key</code> (<code>1.01–1.52 Gkeys/s</code>)</strong> inline AOT lookup; native key <code>0</code> support</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">\(N \le 250,000\)</span>, dynamic runtime key set</strong></td>
+<td style="text-align: left;"><code>PhOnlineJitCreateTable32Ex</code> (<code>BIPARTITE \| FASTRANGE</code>) + <strong>RawDog <code>Index32Batch</code></strong></td>
+<td style="text-align: left;"><code>33.6–67.2 bits/key</code></td>
+<td style="text-align: left;"><strong><code>14–86 µs</code> JIT compile</strong> (<code>79x–319x</code> faster than LLVM); <strong><code>0.66–1.20 ns/key</code> (<code>830–1,505 Mkeys/s</code>)</strong> batch lookup</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">\(2.5\times 10^5 \le N \le 2.5\times 10^6\)</span>, CHM table with GPU available</strong></td>
+<td style="text-align: left;"><strong><code>Chm02</code> CUDA</strong> (<code>Mulshrolate3RX</code> / <code>4RX</code>) + <strong>2-Stage Prefetch</strong> (<code>PhOnlineJitIndex32BatchPrefetch</code>)</td>
+<td style="text-align: left;"><code>53.7–67.1 bits/key</code></td>
+<td style="text-align: left;"><strong><code>52–260 ms</code> GPU solve</strong> (<code>3x</code> faster than 64-thread Zen 4 / 40-thread Xeon); <strong><code>2.1–3.8 ns/key</code> (<code>260–467 Mkeys/s</code>)</strong> prefetched streaming</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">\(N \ge 10^6 \to 10^7+\)</span> or 64-bit keys on ARM64 / VMs</strong></td>
+<td style="text-align: left;"><strong>Compact 8-Bit <code>PilotMphf</code></strong> (<code>PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT</code> + <code>Prefetch</code>)</td>
+<td style="text-align: left;"><code>2.55–2.62 bits/key</code> (<code>3.13 MiB</code> at <code>10M</code> keys, 41x–50x smaller)</td>
+<td style="text-align: left;"><strong><code>128–144 ms</code> 10M-key build</strong> on 32–72 cores; <strong><code>3.46–5.55 ns/key</code> (<code>180–289 Mkeys/s</code>)</strong> L3 &amp; TLB-resident lookup even at <code>10M</code> keys</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Shipping Windows / Linux C binaries &amp; <code>PerfectHash.dll</code></strong></td>
+<td style="text-align: left;"><strong>Enable PGO</strong> (<code>MSVC /GL /LTCG /USEPROFILE</code>, <code>GCC -fprofile-use</code>)</td>
+<td style="text-align: left;">Zero binary overhead</td>
+<td style="text-align: left;">Up to <strong><code>1.39x–1.70x</code> faster</strong> MSVC Bipartite/<code>FastRange</code> solving and <strong><code>1.21x–1.72x</code> faster</strong> GCC <code>CRuntime</code> scalar lookups</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="concrete-perfecthash-source-findings-follow-up-pr-candidates" class="level1">
+<h1>8. Concrete <code>PerfectHash</code> Source Findings &amp; Follow-Up PR Candidates</h1>
+<p>Exercising every solver, JIT backend, AOT generator, and PGO toolchain across seven heterogeneous hosts surfaced four targeted follow-up items for <code>PerfectHash</code>:</p>
+<ol type="1">
+<li><strong>Windows &gt;64-Core Processor Group Concurrency in <code>PilotMphf.c</code> (<code>src/PerfectHash/PilotMphf.c:276–298</code>, <code>1136–1165</code>)</strong>:
+<ul>
+<li>When <code>MaximumConcurrency == 0</code>, <code>PhPilotClampConcurrency()</code> calls legacy <code>GetSystemInfo(&amp;SysInfo)</code>, returning only the current processor group’s logical core count (<code>8</code> when scheduled into Processor Group 1 on 72-core <code>bolt</code>, costing <code>2.14x</code> at <span class="math inline">\(N = 10^7\)</span>). Querying <code>GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)</code> fixes default thread detection immediately.</li>
+<li>Raising the <code>32u</code> worker cap (<code>HANDLE Handles[32]</code> / <code>pthread_t Threads[32]</code>) to <code>64u</code> and assigning spawned Windows workers round-robin across active processor groups via <code>SetThreadGroupAffinity</code> enables full 72-core+ scaling on 39-shard (<code>10M</code>) and 390-shard (<code>100M</code>) builds.</li>
+</ul></li>
+<li><strong>16-Bit Preset Seed Selection in <code>PerfectHashBenchmarks.cpp</code> (<code>tests/PerfectHashBenchmarks.cpp:326–344</code>)</strong>:
+<ul>
+<li><code>--preset=hologramworld-msr</code> hardcodes the 32-bit <code>HashKeys</code> seed triple <code>{0xD5557D96u, 0x37BC1058u, 0x1010u}</code>, which fails with <code>PH_E_ONLINE_CREATE_TABLE_ROUTINE_FAILED_TO_FIND_SOLUTION</code> when combined with <code>--allow-assigned16 --fixed-attempts=1</code>. Selecting the shipped 16-bit <code>HashKeys16</code> seed <code>{0x41AD0EDFu, 0x5F8D672Du, 0x0D09u}</code> whenever <code>allow_assigned16</code> is set makes <code>--compare-backends-process</code> single-attempt 16-bit benchmarks work out of the box.</li>
+</ul></li>
+<li><strong>First-Class CMake PGO Build Options (<code>CMakeLists.txt</code> + <code>/NODEFAULTLIB</code> <code>pgort.lib</code> Shim)</strong>:
+<ul>
+<li>Adding optional <code>PERFECTHASH_ENABLE_PGO_GENERATE</code> and <code>PERFECTHASH_ENABLE_PGO_USE</code> CMake options (including the 4-line <code>atexit -&gt; __imp__crt_atexit</code> shim needed only while <code>/GENPROFILE</code> links MSVC’s <code>pgort.lib</code> into <code>/NODEFAULTLIB</code> <code>PerfectHash.dll</code>) makes the <strong><code>1.39x</code>–<code>1.70x</code></strong> MSVC Bipartite/<code>FastRange</code> solver win and <strong><code>1.21x</code>–<code>1.72x</code></strong> GCC <code>CRuntime</code> lookup win reproducible in release CI.</li>
+</ul></li>
+<li><strong>Device-Resident <code>Chm02</code> Frontier Loop &amp; Bipartite <code>FastRange</code> on CUDA (<code>src/PerfectHashCuda/</code>, <code>Chm02.c</code>)</strong>:
+<ul>
+<li>Defaulting <code>CMAKE_CUDA_ARCHITECTURES</code> to <code>"native"</code> when unset avoids SM mismatches on newer GPUs (<code>SM 10.3</code>, <code>SM 12.0</code>, <code>SM 12.1</code>).</li>
+<li>Keeping the <code>CuIsAcyclic</code> ping-pong frontier loop resident on device (via cooperative launch or CUDA Dynamic Parallelism / Graph conditional nodes) will eliminate per-wave host counter synchronization overhead on high-latency driver paths (<code>GB300</code> on Windows), while adding Bipartite <code>FastRange</code> + table-resize support to <code>Chm02</code> removes the single-size <span class="math inline">\(2.5\times 10^6\)</span>-key non-bipartite <code>And</code> ceiling.</li>
+</ul></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/trent\.me");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/perfecthash-2026-sota-benchmarks/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
