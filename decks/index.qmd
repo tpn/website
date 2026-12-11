@@ -1,10 +1,16 @@
 ---
 title: Decks
+subtitle: Conference talks and technical presentations
 listing:
   sort: "date desc"
   contents: "*/index.qmd"
+  type: grid
+  grid-columns: 2
   categories: true
+  image-placeholder: /resources/card-placeholder.svg
+  fields: [image, date, title, description, categories]
 page-layout: full
+toc: false
 comments: false
 format: html
 ---

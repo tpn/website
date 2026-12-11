@@ -32,22 +32,6 @@ format:
   html:
     toc: true
     toc-depth: 4
-    include-in-header:
-      text: |
-        <style>
-        body.quarto-light code:not(.sourceCode),
-        body.quarto-light p code:not(.sourceCode),
-        body.quarto-light li code:not(.sourceCode),
-        body.quarto-light td code:not(.sourceCode) {
-          background-color: #eef2f7;
-          color: #5b21b6;
-          border-radius: 3px;
-          padding: 0.12em 0.32em;
-        }
-        body.quarto-light a code:not(.sourceCode) {
-          color: #0b5cab;
-        }
-        </style>
 ---
 
 ::: {.callout-tip}

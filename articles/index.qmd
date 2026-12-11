@@ -1,12 +1,17 @@
 ---
 title: Articles
-subtitles: In-depth articles on various technical topics
+subtitle: Long-form deep dives on SIMD algorithms, parallel runtimes, and free-threaded Python
 listing:
   sort: "date desc"
   contents: "*/index.qmd"
+  type: grid
+  grid-columns: 2
   categories: true
   feed: true
+  image-placeholder: /resources/card-placeholder.svg
+  fields: [image, date, title, description, categories]
 page-layout: full
+toc: false
 comments: false
 format: html
 ---

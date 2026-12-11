@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1016"/>
+      <stop offset="55%" stop-color="#111b22"/>
+      <stop offset="100%" stop-color="#132217"/>
+    </linearGradient>
+    <pattern id="p3" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#76b900" stroke-opacity="0.13" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#g3)"/>
+  <rect width="800" height="420" fill="url(#p3)"/>
+  <circle cx="650" cy="95" r="140" fill="#76b900" fill-opacity="0.10"/>
+  <circle cx="170" cy="330" r="160" fill="#38bdf8" fill-opacity="0.08"/>
+  <g stroke="#76b900" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+    <rect x="56" y="64" width="688" height="292" rx="10"/>
+    <line x1="56" y1="104" x2="744" y2="104" stroke-opacity="0.25"/>
+  </g>
+  <circle cx="80" cy="84" r="5" fill="#76b900"/>
+  <circle cx="98" cy="84" r="5" fill="#38bdf8" fill-opacity="0.7"/>
+  <text x="122" y="89" fill="#9ae62e" font-family="monospace" font-size="14">SYS.DIAGNOSTICS // HARDWARE &amp; SIMD</text>
+  <text x="84" y="218" fill="#e2e8f0" font-family="monospace" font-size="22" font-weight="bold">0x00007FF6  vpshufb / AsyncDevice</text>
+  <text x="84" y="256" fill="#8b9bb0" font-family="monospace" font-size="16">trent.me · low-level systems investigation</text>
+</svg>

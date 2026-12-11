@@ -1,9 +1,16 @@
 ---
 title: Posts
+subtitle: Benchmark studies, crash root-cause analyses, and engineering dispatches
 listing:
-  contents: "*/index.qmd"
   sort: "date desc"
-  fields: [date, title, description]
+  contents: "*/index.qmd"
+  type: grid
+  grid-columns: 2
+  categories: true
+  image-placeholder: /resources/card-placeholder.svg
+  fields: [image, date, title, description, categories]
+page-layout: full
+toc: false
 comments: false
 format: html
 ---

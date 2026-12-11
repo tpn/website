@@ -18,7 +18,7 @@
     "href": "posts/perfecthash-2026-sota-benchmarks/index.html",
     "title": "PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study",
     "section": "",
-    "text": "1. Overview & Homelab Fleet Topology\n  \n  Measurement Protocol & Statistical Hygiene\n  \n  2. Eliminating the 4x Power-of-Two Memory Cliff\n  \n  Why Bipartite FastRange Needs Zero % N Division and Zero Extra Instructions\n  \n  3. CPU Solver Deep Dive: GraphImpl3, Full SIMD HashKeys, Bipartite Key-0, & PilotMphf\n  \n  3.1 GraphImpl3 Overhaul & Vectorized HashKeys (1ed2404 vs. eabf487)\n  3.2 Bipartite Self-Loop Elimination, Native Key-0 Solvability & PreserveKeyOrder\n  3.3 Multi-Core PilotMphf Scaling & A Windows 11 &gt;64-Core Processor Group Catch\n  \n  4. Profile-Guided Optimization (PGO) vs. Standard Release\n  5. Parallel GPU (Chm02 CUDA) Peeling & CPU vs. GPU Crossover\n  \n  Known-Seed Single-Graph Phase Breakdown at \\(N = 1,000,000\\) Keys (2,097,152 Vertices)\n  CPU Chm01 vs. Pure-GPU Chm02 Multi-Attempt Crossover & Tradeoffs\n  \n  6. End-Result Lookup Throughput, Compile-Time Pareto, & DRAM Streaming\n  \n  Cross-Fleet Lookup & Compile-Latency Matrix (HologramWorld-31016, 16-bit Assigned16)\n  6.1 Paired-Silicon OS Twins (bolt vs. bolt-wsl2, nv4 vs. nv1) & DRAM Streaming Prefetch\n  \n  Two Gems from the Paired-Silicon & Large-Table Streaming Experiments\n  \n  \n  7. Practical Decision Guide: Choosing the Right Mode in 2026\n  8. Concrete PerfectHash Source Findings & Follow-Up PR Candidates"
+    "text": "Tip\n\n\n\nToggle the theme button in the top navigation bar to switch between native Light Mode and Dark Mode. Every chart in this post renders from paired vector SVGs tuned for both palettes, and clicking any figure opens a zoomable full-resolution lightbox."
   },
   {
     "objectID": "posts/perfecthash-2026-sota-benchmarks/index.html#graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487",
@@ -732,7 +732,7 @@
     "href": "articles/is-prefix-of-string-in-table/index.html",
     "title": "Is Prefix Of String In Table?",
     "section": "",
-    "text": "TL;DR\n  Overview\n  The Background\n  \n  The Tracer Project\n  Baseline C Implementation\n  The Proposed Interface\n  \n  The IsPrefixOfStringInTable Function\n  The STRING_MATCH Structure\n  \n  The Test Data\n  \n  NTFS Reserved Names\n  \n  \n  Requirements and Design Decisions\n  The Data Structures\n  \n  STRING_TABLE\n  STRING_ARRAY\n  STRING_SLOT\n  SLOT_INDEX\n  String Table Construction\n  \n  The Benchmark\n  \n  Release vs PGO Oddities\n  \n  The Implementations\n  \n  Round 1\n  \n  C Implementations\n  \n  IsPrefixOfCStrInArray\n  IsPrefixOfStringInTable_1\n  IsPrefixMatch\n  IsPrefixMatchAvx2\n  IsPrefixOfStringInTable_2\n  IsPrefixOfStringInTable_3\n  IsPrefixOfStringInTable_4\n  IsPrefixOfStringInTable_5\n  IsPrefixOfStringInTable_6\n  IsPrefixOfStringInTable_7\n  IsPrefixOfStringInTable_8\n  IsPrefixOfStringInTable_9\n  IsPrefixOfStringInTable_10\n  \n  Speeding Up Negative Matches with Assembly\n  \n  Windows x64 ABI Calling Conventions\n  \n  NESTED_ENTRY\n  LEAF_ENTRY\n  \n  \n  Assembly Implementations\n  \n  IsPrefixOfStringInTable_x64_1\n  IsPrefixOfStringInTable_x64_2\n  IsPrefixOfStringInTable_x64_3\n  \n  Internet Feedback\n  \n  Round 2—Post-Internet Feedback\n  \n  IsPrefixOfStringInTable_11\n  IsPrefixOfStringInTable_x64_4\n  IsPrefixOfStringInTable_12\n  IsPrefixOfStringInTable_13\n  IsPrefixOfStringInTable_14\n  IsPrefixOfStringInTable_x64_5\n  \n  \n  Reviewing x64 v3…\n  \n  IsPrefixOfStringInTable_x64_8\n  IsPrefixOfStringInTable_x64_9\n  IsPrefixOfStringInTable_x64_10\n  IsPrefixOfStringInTable_x64_11\n  IsPrefixOfStringInTable_x64_12\n  \n  Other Applications\n  Appendix\n  \n  Implementation Considerations\n  Release Build versus Profile Guided Optimization Build\n  Typedefs\n  \n  Colophon\n  \n  Quarto & Markdown\n  Data Visualization\n  \n  Algorithm Diagrams\n  Benchmarks\n  \n  \n  Comments\nPublished: 4th May, 2018. Last updated: 1st November, 2024.\nHacker News discussion | Reddit discussion"
+    "text": "Published: 4th May, 2018. Last updated: 1st November, 2024.\nHacker News discussion | Reddit discussion"
   },
   {
     "objectID": "articles/is-prefix-of-string-in-table/index.html#the-tracer-project",
@@ -858,14 +858,14 @@
     "href": "articles/index.html",
     "title": "Articles",
     "section": "",
-    "text": "PyTorch and Python Free-Threading\n\n\nUnlocking multi-threaded parallel inference on PyTorch models \n\n\n\nPyTorch\n\nPython\n\nFree-Threading\n\nNo-GIL\n\nLLM\n\nGPT2\n\n\n\n\nThis post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.\n\n\n\n\n\n\nFeb 13, 2025\n\n\nTrent Nelson\n\n\n\n\n\n\n\n\n\n\n\n\nIs Prefix Of String In Table?\n\n\nA Journey Into SIMD String Processing\n\n\n\nAVX2\n\nSIMD\n\nC\n\nAssembly\n\nMASM\n\n\n\n\nThis article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.\n\n\n\n\n\n\nMay 4, 2018\n\n\nTrent Nelson\n\n\n\n\n\nNo matching items"
+    "text": "PyTorch and Python Free-Threading\n\n\n\nPyTorch\n\nPython\n\nFree-Threading\n\nNo-GIL\n\nLLM\n\nGPT2\n\n\n\nThis post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model…\n\n\n\nFeb 13, 2025\n\n\n\n\n\n\n\n\n\n\n\nIs Prefix Of String In Table?\n\n\n\nAVX2\n\nSIMD\n\nC\n\nAssembly\n\nMASM\n\n\n\nThis article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the…\n\n\n\nMay 4, 2018\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "articles/pytorch-and-python-free-threading/index.html",
     "href": "articles/pytorch-and-python-free-threading/index.html",
     "title": "PyTorch and Python Free-Threading",
     "section": "",
-    "text": "Introduction\n  Getting Started\n  PyTorch and LLM Crash Course\n  \n  Training GPT-2 (124M) Locally\n  \n  PyTorch GPT-2 Implementation\n  \n  Initial Implementation\n  Loading the Model\n  Generating Text\n  \n  Parallel PyTorch Inference\n  \n  Pure Python Multi-threaded HTTP Server\n  GPT2 HTTP App\n  \n  Synchronous Up-Front Generation\n  Our Goals\n  Asynchronous Token-by-Token Generation\n  \n  Step 1: Have generate() enqueue an async generate_response().\n  Step 2: Implement an async generate_response()\n  Step 3: Implement an async GPT.async_generate_for()\n  \n  \n  Test Drive!\n  \n  Launching the HTTP Server\n  Visualizing Chunked-Encoding\n  Verifying via Curl\n  Launching the React Bootstrap UI\n  \n  Parallel Generation\n  \n  Netcat Example\n  Curl Example\n  \n  Let’s Load Test This Sucker!\n  \n  Parallel Load Testing (No GIL)\n  Ablation Test: Re-enable the GIL\n  Parallel Load Testing: No GIL vs GIL\n  Parallel Load Testing: How does Plaintext Fare?\n  Parallel Load Test Summary\n  \n  \n  Finishing Up\n  \n  Reviewing Initial Implementation\n  \n  Skipping Weight Initialization\n  Can We Load Other Checkpoints?\n  Multi-GPU Support\n  \n  Model Optimization\n  \n  TorchScript\n  Torch Dynamo (torch.compile)\n  \n  Performance Comparison\n  Free-Threaded Python (py313t)\n  Normal Python (py313)\n  Explicit @torch.compile Decorator\n  \n  \n  \n  Conclusion\nThis post is sponsored in part by Meta in collaboration with Quansight and OpenTeams."
+    "text": "This post is sponsored in part by Meta in collaboration with Quansight and OpenTeams."
   },
   {
     "objectID": "articles/pytorch-and-python-free-threading/index.html#environments",
@@ -970,55 +970,55 @@
     "href": "decks/index.html",
     "title": "Decks",
     "section": "",
-    "text": "Unlocking Parallel PyTorch Inference (and More!) with Python Free-Threading\n\n\nFrom the speaker who got kicked off the stage after 54 minutes of his 45-minute PyParallel talk at PyData NYC 2013, comes a new talk foaming about the virtues of Python’s new free-threaded support! \n\n\n\nThis talk will explore how free-threading unlocks cool new practical ways to enhance the next generation of Python programs. We introduce Parallelopedia: a multi-threaded, asyncio-based HTTP server that can do PyTorch model inference in parallel within a single Python process; first against a GPT-2 model we trained ourselves, and then on more contemporary models via HuggingFace (GPT-OSS, Qwen, etc.).\nThen, because why not, we straight up just include the entirety of Wikipedia in the same process. Granted, it’s an XML dump from 2015, but it’s a 50GB dump, and using some simple NumPy and datrie data structures (that we can load super-fast in parallel now thanks to free-threading), we can expose a very responsive web interface for keyword searching the entirety of Wikipedia, all within the same Python asyncio HTTP server doing PyTorch model inference in parallel.\nPractically speaking, attendees can expect to leave the session with a handful of pragmatic techniques for leveraging Python free-threading today, as well as an appreciation for what’s possible tomorrow.\n\n\n\n\n\n\nNov 8, 2025\n\n\nTrent Nelson\n\n\n\n\n\n\n\n\n\n\n\n\nGit Carpentry\n\n\nCrafting PRs Reviewers Will Love\n\n\n\n\n\n\n\n\n\n\nJun 22, 2025\n\n\nTrent Nelson\n\n\n\n\n\nNo matching items"
+    "text": "Unlocking Parallel PyTorch Inference (and More!) with Python Free-Threading\n\n\nThis talk will explore how free-threading unlocks cool new practical ways to enhance the next generation of Python programs. We introduce Parallelopedia: a multi-threaded…\n\n\n\nNov 8, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nGit Carpentry\n\n\n\n\n\n\nJun 22, 2025\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Trent Nelson",
     "section": "",
-    "text": "Principal Software Engineer @ NVIDIA.\nPrivate Pilot (tailwheel, complex, high-performance, aerobatics).\nE-mail: trent@trent.me.\n\nPosts | Articles | Decks | Projects & Repositories | Tools"
+    "text": "$ whoami --verbose\n    Trent Nelson\n    \n      Principal Software Engineer @ NVIDIA. CPython Committer. Private Pilot\n      (tailwheel, complex, high-performance, aerobatics).\n    \n    \n      Building & benchmarking high-throughput systems across CUDA GPUs, AVX-512 & ARM64 NEON SIMD,\n      JIT compilers, minimal perfect hashing, and free-threaded parallel Python.\n    \n    \n       github/tpn\n       @trentnelson\n       linkedin\n      HN\n      reddit\n      speakerdeck\n      trent@trent.me\n    \n  \n  \n    \n    \n      N419CA · C150G\n      PILOT IN COMMAND\n    \n  \n\n\n\n  \n    01 // GPU Compute\n    CUDA · CCCL · cuPhoton\n  \n  \n    02 // Vector & JIT\n    AVX-512 · NEON · LLVM\n  \n  \n    03 // Parallel Python\n    PyParallel & Free-Threading\n  \n  \n    04 // Flight\n    Tailwheel & Aerobatics\n  \n\n\n\n  Featured Posts & Technical Articles\n  View All Posts →\n\n\n\n\n\n\n\n\n\n\n\nPerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study\n\n33 min\n\nA rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux & Windows…\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\nFalcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame\n\n8 min\n\nWinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.\n\n\n\nNov 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPyTorch and Python Free-Threading\n\n131 min\n\nThis post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model…\n\n\n\nFeb 13, 2025\n\n\n\n\n\n\n\n\n\n\n\nIs Prefix Of String In Table?\n\n784 min\n\nThis article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the…\n\n\n\nMay 4, 2018\n\n\n\n\n\n\nNo matching items\n\n\n  Open-Source Systems & Repositories\n  All Repositories →\n\n\n  \n    NVIDIA CCCL\n    CUDA C++ · CUB · Thrust · libcudacxx\n    CUDA Core Compute Libraries delivering foundational parallel algorithms and standard C++ primitives for CUDA.\n  \n  \n    cuPhoton\n    CUDA · Python · Astronomical Imaging & X-Ray\n    GPU-accelerated reference workflows for astronomical imaging, PSF scene reconstruction, difference imaging, and X-ray trace analysis.\n  \n  \n    PerfectHash\n    C · CUDA · SIMD · RawDog/LLVM JIT\n    SOTA minimal perfect hash generator, 2.6 bits/key sharded PilotMphf, and online JIT lookup engine across x86-64, ARM64, and GPUs.\n  \n  \n    PyParallel\n    CPython · C · Zero-GIL Runtime\n    Experimental multi-core parallel Python runtime unlocking simultaneous thread execution without GIL contention.\n  \n  \n    Tracer\n    C · x64 Assembly · SIMD / ETW\n    Low-level Windows execution tracing, 6-cycle AVX2 prefix string tables, and microarchitecture experimentation.\n  \n  \n    Sneeze & sneeze-plugin-tpn\n    Python · CLI Framework · GPU OCR Pipelines\n    Lightweight plugin-oriented CLI runner (sne) paired with qualified local GPU PDF-to-Markdown OCR and workflow plugins.\n  \n\n\n\n  Slide Decks & Talks\n  All Decks →\n\n\n\n\n\n\n\n\n\n\n\nUnlocking Parallel PyTorch Inference (and More!) with Python Free-Threading\n\n\nFrom the speaker who got kicked off the stage after 54 minutes of his 45-minute PyParallel talk at PyData NYC 2013, comes a new talk foaming about the virtues of Python’s new free-threaded support!\n\n\n\nNov 8, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n\nGit Carpentry\n\n\nCrafting PRs Reviewers Will Love\n\n\n\nJun 22, 2025\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/index.html",
     "href": "posts/index.html",
     "title": "Posts",
     "section": "",
-    "text": "PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study\n\n\n\nA rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux & Windows 11), 72-core NVIDIA Grace A02P (Windows 11 & WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.\n\n\n\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\nFalcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame\n\n\n\nWinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.\n\n\n\n\n\n\nNov 19, 2026\n\n\n\n\n\nNo matching items"
+    "text": "PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study\n\n\n\nPerfectHash\n\nC\n\nSIMD\n\nJIT\n\nCUDA\n\nARM64\n\nx86-64\n\nPGO\n\nBenchmarks\n\n\n\nA rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux & Windows…\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\nFalcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame\n\n\nWinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.\n\n\n\nNov 19, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/index.html",
     "href": "projects/index.html",
     "title": "Projects & Repositories",
     "section": "",
-    "text": "NVIDIA CCCL"
+    "text": "CUDA · C++ · CUB / Thrust / libcudacxx\nCUDA Core Compute Libraries — unified CUB, Thrust, and libcudacxx foundational primitives for high-performance GPU computing at NVIDIA.\n\n\n\nCUDA · Python · Astronomical Imaging & X-Ray Trace Analysis\nGPU-accelerated reference workflows for astronomical imaging and X-ray trace analysis (xDataReader, xRep, xImage, xPois, xFit, xScan, xRay, and cuPhoton xLens).\n\n\n\nC · SIMD · CUDA · LLVM / RawDog JIT\nHigh-performance minimal perfect hash table generator & runtime across x86-64 (AVX2/AVX-512), ARM64 (NEON), and NVIDIA CUDA GPUs.\n\n\n\nCPython · C · Windows x64 · pyparallel.org\nExperimental parallel async/multi-core Python runtime unlocking simultaneous multi-thread execution without GIL contention.\n\n\n\nC · x64 Assembly · ETW / Win32\nSystems tracing, SIMD string table experimentation, and low-level execution analysis infrastructure on Windows."
   },
   {
-    "objectID": "projects/index.html#work-related-nvidia",
-    "href": "projects/index.html#work-related-nvidia",
+    "objectID": "projects/index.html#work-related-open-source",
+    "href": "projects/index.html#work-related-open-source",
     "title": "Projects & Repositories",
     "section": "",
-    "text": "NVIDIA CCCL"
+    "text": "CUDA · C++ · CUB / Thrust / libcudacxx\nCUDA Core Compute Libraries — unified CUB, Thrust, and libcudacxx foundational primitives for high-performance GPU computing at NVIDIA.\n\n\n\nCUDA · Python · Astronomical Imaging & X-Ray Trace Analysis\nGPU-accelerated reference workflows for astronomical imaging and X-ray trace analysis (xDataReader, xRep, xImage, xPois, xFit, xScan, xRay, and cuPhoton xLens).\n\n\n\nC · SIMD · CUDA · LLVM / RawDog JIT\nHigh-performance minimal perfect hash table generator & runtime across x86-64 (AVX2/AVX-512), ARM64 (NEON), and NVIDIA CUDA GPUs.\n\n\n\nCPython · C · Windows x64 · pyparallel.org\nExperimental parallel async/multi-core Python runtime unlocking simultaneous multi-thread execution without GIL contention.\n\n\n\nC · x64 Assembly · ETW / Win32\nSystems tracing, SIMD string table experimentation, and low-level execution analysis infrastructure on Windows."
   },
   {
-    "objectID": "projects/index.html#recent",
-    "href": "projects/index.html#recent",
+    "objectID": "projects/index.html#personal-libraries",
+    "href": "projects/index.html#personal-libraries",
     "title": "Projects & Repositories",
-    "section": "Recent",
-    "text": "Recent\n\nPerfectHash\nTracer\nPyParallel (GitHub)"
+    "section": "Personal Libraries",
+    "text": "Personal Libraries\n\n\nSneeze (sneeze)\nPython · sne CLI\nLightweight plugin-oriented CLI command framework providing structured run execution, run logging, run-history, and plugin management.\n\n\nsneeze-plugin-tpn\nPython · sneeze.tpn · GPU OCR\nPublic Sneeze plugin package for sneeze.tpn, featuring qualified local GPU PDF-to-Markdown OCR pipelines (DeepSeek-OCR + MinerU2.5-Pro) and developer utilities.\n\n\ntpn Personal Python Library\nAssorted personal utilities, CLI helpers, and workflow automation modules.\n\n\nEnversion\nSubversion repository archaeology, visualization, and enterprise SCM analysis framework.\n\n\nCQ Python\nConcurrent and queue-oriented Python experimentation."
   },
   {
-    "objectID": "projects/index.html#not-so-recent",
-    "href": "projects/index.html#not-so-recent",
+    "objectID": "projects/index.html#reference-asset-collections",
+    "href": "projects/index.html#reference-asset-collections",
     "title": "Projects & Repositories",
-    "section": "Not So Recent",
-    "text": "Not So Recent\n\nEnversion\nCQ Python\nPersonal Python Library ‘tpn’"
+    "section": "Reference & Asset Collections",
+    "text": "Reference & Asset Collections\n\n\nWindows 10 SDKs (winsdk-10)\nCurated archive of include headers and debugger definitions across Windows 10 DDK/SDK releases.\n\n\nAgner Fog’s Tools (agner)\nMaintained mirror of Agner Fog’s microarchitecture optimization manuals, objconv, and instruction timing tools.\n\n\nFonts (tpn/fonts) & Wallpapers\nCurated developer typefaces (including Comic Mono NF) and high-resolution desktop wallpapers collected over the years.\n\n\nTechnical & Aviation PDF Libraries\nSoftware & Systems PDFs · General Aviation PDFs · Flight Simulation PDFs"
   },
   {
     "objectID": "tools/index.html",
     "href": "tools/index.html",
-    "title": "Tools",
+    "title": "Tools & Reference",
     "section": "",
-    "text": "Intel Intrinsics Guide\n\nIntel Intrinsics Guide.\n\n\n\nOak Ridge National Laboratory CUDA Training Series\n\nCUDA Training Series\nPDFs of the slides"
+    "text": "Intel Intrinsics Guide\nx86 / x86-64 · SSE · AVX2 · AVX-512\nFast self-hosted mirror of the interactive Intel Intrinsics reference for vector instruction encodings, latencies, and C intrinsics.\n\n\nORNL NVIDIA CUDA Training Series\nCUDA · GPU Architecture · Combined Slide Deck PDF\nOak Ridge Leadership Computing Facility’s comprehensive multi-part CUDA curriculum, plus the complete compiled slide archive."
   }
 ]

@@ -1,38 +1,136 @@
 ---
 title: "Trent Nelson"
+pagetitle: "Trent Nelson — GPU & Systems Architecture"
+title-block-banner: false
+page-layout: full
+toc: false
 comments: false
-about:
-  template: jolla
-  image: resources/solo-9ca.jpg
-  links:
-    - icon: github
-      href: https://github.com/tpn
-      text: GitHub
-    - icon: twitter
-      href: https://twitter.com/trentnelson
-      text: Twitter
-    - icon: reddit
-      href: https://www.reddit.com/u/trentnelson/
-      text: Reddit
-    - icon: linkedin
-      href: https://www.linkedin.com/in/trent-p-nelson
-      text: LinkedIn
-    - icon: ycombinator
-      href: https://news.ycombinator.com/user?id=trentnelson
-      text: Hacker News
-    - icon: speaker-deck
-      href: https://speakerdeck.com/trent
-      text: SpeakerDeck
+listing:
+  - id: bento-writing
+    contents:
+      - "posts/*/index.qmd"
+      - "articles/*/index.qmd"
+    sort: "date desc"
+    type: grid
+    grid-columns: 2
+    max-items: 6
+    image-placeholder: /resources/card-placeholder.svg
+    fields: [image, date, title, description, reading-time]
+  - id: bento-decks
+    contents:
+      - "decks/*/index.qmd"
+    sort: "date desc"
+    type: grid
+    grid-columns: 2
+    image-placeholder: /resources/card-placeholder.svg
+    fields: [image, date, title, subtitle]
 format: html
 ---
 
+```{=html}
+<style>#title-block-header { display: none; }</style>
+<div class="tpn-bento-hero">
+  <div class="tpn-bento-card glow">
+    <div class="tpn-term-bar"><span class="tpn-term-dot"></span><span>$ whoami --verbose</span></div>
+    <h1 class="tpn-bento-name">Trent Nelson</h1>
+    <p style="font-size: 1.06rem; line-height: 1.68; margin-bottom: 0.85rem;">
+      Principal Software Engineer @ <strong>NVIDIA</strong>. CPython Committer. Private Pilot
+      (tailwheel, complex, high-performance, aerobatics).
+    </p>
+    <p style="color: var(--tpn-text-muted); font-size: 0.96rem; margin-bottom: 0;">
+      Building &amp; benchmarking high-throughput systems across CUDA GPUs, AVX-512 &amp; ARM64 NEON SIMD,
+      JIT compilers, minimal perfect hashing, and free-threaded parallel Python.
+    </p>
+    <div class="tpn-pill-links">
+      <a href="https://github.com/tpn"><i class="bi bi-github"></i> github/tpn</a>
+      <a href="https://twitter.com/trentnelson"><i class="bi bi-twitter"></i> @trentnelson</a>
+      <a href="https://www.linkedin.com/in/trent-p-nelson"><i class="bi bi-linkedin"></i> linkedin</a>
+      <a href="https://news.ycombinator.com/user?id=trentnelson">HN</a>
+      <a href="https://www.reddit.com/u/trentnelson/">reddit</a>
+      <a href="https://speakerdeck.com/trent">speakerdeck</a>
+      <a href="mailto:trent@trent.me">trent@trent.me</a>
+    </div>
+  </div>
+  <div class="tpn-bento-card tpn-bento-photo">
+    <img src="resources/solo-9ca.jpg" alt="Trent Nelson in Cessna 150G N419CA">
+    <div class="tpn-bento-photo-bar">
+      <span>N419CA · C150G</span>
+      <span>PILOT IN COMMAND</span>
+    </div>
+  </div>
+</div>
 
-Principal Software Engineer @ NVIDIA.
+<div class="tpn-bento-domains">
+  <div class="tpn-domain-tile">
+    <div class="label">01 // GPU Compute</div>
+    <div class="val">CUDA · CCCL · cuPhoton</div>
+  </div>
+  <div class="tpn-domain-tile">
+    <div class="label">02 // Vector &amp; JIT</div>
+    <div class="val">AVX-512 · NEON · LLVM</div>
+  </div>
+  <div class="tpn-domain-tile">
+    <div class="label">03 // Parallel Python</div>
+    <div class="val">PyParallel &amp; Free-Threading</div>
+  </div>
+  <div class="tpn-domain-tile">
+    <div class="label">04 // Flight</div>
+    <div class="val">Tailwheel &amp; Aerobatics</div>
+  </div>
+</div>
 
-Private Pilot (tailwheel, complex, high-performance, aerobatics).
+<div class="tpn-section-head">
+  <h2>Featured Posts &amp; Technical Articles</h2>
+  <a href="posts/index.html">View All Posts →</a>
+</div>
+```
 
-E-mail: [&#116;&#114;&#101;&#110;&#116;&#64;&#116;&#114;&#101;&#110;&#116;&#46;&#109;&#101;](mailto:&#116;&#114;&#101;&#110;&#116;&#64;&#116;&#114;&#101;&#110;&#116;&#46;&#109;&#101;).
+::: {#bento-writing}
+:::
 
----
+```{=html}
+<div class="tpn-section-head">
+  <h2>Open-Source Systems &amp; Repositories</h2>
+  <a href="projects/index.html">All Repositories →</a>
+</div>
+<div class="tpn-section-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));">
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/NVIDIA/cccl">NVIDIA CCCL</a></h3>
+    <p><code>CUDA C++</code> · <code>CUB</code> · <code>Thrust</code> · <code>libcudacxx</code></p>
+    <p>CUDA Core Compute Libraries delivering foundational parallel algorithms and standard C++ primitives for CUDA.</p>
+  </div>
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/NVIDIA/cuPhoton">cuPhoton</a></h3>
+    <p><code>CUDA</code> · <code>Python</code> · <code>Astronomical Imaging &amp; X-Ray</code></p>
+    <p>GPU-accelerated reference workflows for astronomical imaging, PSF scene reconstruction, difference imaging, and X-ray trace analysis.</p>
+  </div>
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/tpn/perfecthash">PerfectHash</a></h3>
+    <p><code>C</code> · <code>CUDA</code> · <code>SIMD</code> · <code>RawDog/LLVM JIT</code></p>
+    <p>SOTA minimal perfect hash generator, 2.6 bits/key sharded PilotMphf, and online JIT lookup engine across x86-64, ARM64, and GPUs.</p>
+  </div>
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/pyparallel/pyparallel">PyParallel</a></h3>
+    <p><code>CPython</code> · <code>C</code> · <code>Zero-GIL Runtime</code></p>
+    <p>Experimental multi-core parallel Python runtime unlocking simultaneous thread execution without GIL contention.</p>
+  </div>
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/tpn/tracer">Tracer</a></h3>
+    <p><code>C</code> · <code>x64 Assembly</code> · <code>SIMD / ETW</code></p>
+    <p>Low-level Windows execution tracing, 6-cycle AVX2 prefix string tables, and microarchitecture experimentation.</p>
+  </div>
+  <div class="tpn-project-card">
+    <h3><a href="https://github.com/tpn/sneeze">Sneeze</a> &amp; <a href="https://github.com/tpn/sneeze-plugin-tpn">sneeze-plugin-tpn</a></h3>
+    <p><code>Python</code> · <code>CLI Framework</code> · <code>GPU OCR Pipelines</code></p>
+    <p>Lightweight plugin-oriented CLI runner (<code>sne</code>) paired with qualified local GPU PDF-to-Markdown OCR and workflow plugins.</p>
+  </div>
+</div>
 
-[Posts](posts/index.qmd) | [Articles](articles) | [Decks](decks) | [Projects & Repositories](projects) | [Tools](tools)
+<div class="tpn-section-head">
+  <h2>Slide Decks &amp; Talks</h2>
+  <a href="decks/index.html">All Decks →</a>
+</div>
+```
+
+::: {#bento-decks}
+:::

@@ -1,42 +1,110 @@
 ---
 title: Projects & Repositories
+subtitle: Open-source GPU & systems software, parallel runtimes, personal Python libraries, and reference archives
 page-layout: full
 toc: false
 comments: false
 format: html
 ---
 
-## Work-Related (NVIDIA)
+## Work-Related & Open Source
 
-* [NVIDIA CCCL](https://github.com/NVIDIA/cccl)
+::: {.tpn-section-grid}
 
-## Recent
+::: {.tpn-project-card .tpn-project-featured}
+### [NVIDIA CCCL](https://github.com/NVIDIA/cccl) {.tpn-card-title}
+`CUDA` · `C++` · `CUB / Thrust / libcudacxx`
 
-* [PerfectHash](https://github.com/tpn/perfecthash)
-* [Tracer](https://github.com/tpn/tracer)
-* [PyParallel](http://pyparallel.org) ([GitHub](https://github.com/pyparallel/pyparallel))
+CUDA Core Compute Libraries — unified CUB, Thrust, and `libcudacxx` foundational primitives for high-performance GPU computing at NVIDIA.
+:::
 
-## Not So Recent
+::: {.tpn-project-card .tpn-project-featured}
+### [cuPhoton](https://github.com/NVIDIA/cuPhoton) {.tpn-card-title}
+`CUDA` · `Python` · `Astronomical Imaging & X-Ray Trace Analysis`
 
-- [Enversion](https://github.com/tpn/enversion)
-- [CQ Python](https://github.com/tpn/cqpython)
-- [Personal Python Library 'tpn'](https://github.com/tpn/tpn)
+GPU-accelerated reference workflows for astronomical imaging and X-ray trace analysis (`xDataReader`, `xRep`, `xImage`, `xPois`, `xFit`, `xScan`, `xRay`, and `cuPhoton xLens`).
+:::
 
-# Miscellaneous Repos
+::: {.tpn-project-card .tpn-project-featured}
+### [PerfectHash](https://github.com/tpn/perfecthash) {.tpn-card-title}
+`C` · `SIMD` · `CUDA` · `LLVM / RawDog JIT`
 
-- [Windows 10 SDKs](https://github.com/tpn/winsdk-10): handy collection of
-  mostly the include files (and some debugger stuff) for Windows 10 DDKs/SDKs.
-- [Agner](https://github.com/tpn/agner): collection of Agner Fog's tools that I
-  try and keep up-to-date.
-- [Fonts](https://github.com/tpn/fonts): My favorite fonts.
-- [Wallpapers](https://github.com/tpn/wallpapers): collection of desktop
-  wallpapers I've accumulated over the years.
+High-performance minimal perfect hash table generator & runtime across x86-64 (AVX2/AVX-512), ARM64 (NEON), and NVIDIA CUDA GPUs.
+:::
 
----
+::: {.tpn-project-card .tpn-project-featured}
+### [PyParallel](https://github.com/pyparallel/pyparallel) {.tpn-card-title}
+`CPython` · `C` · `Windows x64` · [pyparallel.org](http://pyparallel.org)
 
-# PDF Collections
+Experimental parallel async/multi-core Python runtime unlocking simultaneous multi-thread execution without GIL contention.
+:::
 
-- [Software/Technical](https://github.com/tpn/pdfs)
-- [General Aviation](https://github.com/tpn/pdfs-general-aviation)
-- [Flight Sim](https://github.com/tpn/pdfs-flightsim)
+::: {.tpn-project-card .tpn-project-featured}
+### [Tracer](https://github.com/tpn/tracer) {.tpn-card-title}
+`C` · `x64 Assembly` · `ETW / Win32`
 
+Systems tracing, SIMD string table experimentation, and low-level execution analysis infrastructure on Windows.
+:::
+
+:::
+
+## Personal Libraries
+
+::: {.tpn-section-grid .tpn-grid-compact}
+
+::: {.tpn-project-card}
+#### [Sneeze (`sneeze`)](https://github.com/tpn/sneeze)
+`Python` · `sne CLI`
+
+Lightweight plugin-oriented CLI command framework providing structured run execution, run logging, `run-history`, and plugin management.
+:::
+
+::: {.tpn-project-card}
+#### [`sneeze-plugin-tpn`](https://github.com/tpn/sneeze-plugin-tpn)
+`Python` · `sneeze.tpn` · `GPU OCR`
+
+Public Sneeze plugin package for `sneeze.tpn`, featuring qualified local GPU PDF-to-Markdown OCR pipelines (DeepSeek-OCR + MinerU2.5-Pro) and developer utilities.
+:::
+
+::: {.tpn-project-card}
+#### [`tpn` Personal Python Library](https://github.com/tpn/tpn)
+Assorted personal utilities, CLI helpers, and workflow automation modules.
+:::
+
+::: {.tpn-project-card}
+#### [Enversion](https://github.com/tpn/enversion)
+Subversion repository archaeology, visualization, and enterprise SCM analysis framework.
+:::
+
+::: {.tpn-project-card}
+#### [CQ Python](https://github.com/tpn/cqpython)
+Concurrent and queue-oriented Python experimentation.
+:::
+
+:::
+
+## Reference & Asset Collections
+
+::: {.tpn-section-grid .tpn-grid-compact}
+
+::: {.tpn-project-card}
+#### [Windows 10 SDKs (`winsdk-10`)](https://github.com/tpn/winsdk-10)
+Curated archive of include headers and debugger definitions across Windows 10 DDK/SDK releases.
+:::
+
+::: {.tpn-project-card}
+#### [Agner Fog's Tools (`agner`)](https://github.com/tpn/agner)
+Maintained mirror of Agner Fog's microarchitecture optimization manuals, `objconv`, and instruction timing tools.
+:::
+
+::: {.tpn-project-card}
+#### [Fonts (`tpn/fonts`)](https://github.com/tpn/fonts) & [Wallpapers](https://github.com/tpn/wallpapers)
+Curated developer typefaces (including Comic Mono NF) and high-resolution desktop wallpapers collected over the years.
+:::
+
+::: {.tpn-project-card}
+#### Technical & Aviation PDF Libraries
+[Software & Systems PDFs](https://github.com/tpn/pdfs) · [General Aviation PDFs](https://github.com/tpn/pdfs-general-aviation) · [Flight Simulation PDFs](https://github.com/tpn/pdfs-flightsim)
+:::
+
+:::

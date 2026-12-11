@@ -1,17 +1,26 @@
 ---
-title: Tools
-subtitles: Assorted tools and utilities
+title: Tools & Reference
+subtitle: Hosted developer references and GPU computing training resources
+page-layout: full
 toc: false
 comments: false
 format: html
 ---
 
-# Intel Intrinsics Guide
+::: {.tpn-section-grid}
 
- - [Intel Intrinsics Guide](/intel-intrinsics-guide).
+::: {.tpn-project-card .tpn-project-featured}
+### [Intel Intrinsics Guide](/intel-intrinsics-guide) {.tpn-card-title}
+`x86 / x86-64` · `SSE` · `AVX2` · `AVX-512`
 
-# Oak Ridge National Laboratory CUDA Training Series
+Fast self-hosted mirror of the interactive Intel Intrinsics reference for vector instruction encodings, latencies, and C intrinsics.
+:::
 
- - [CUDA Training Series](https://www.olcf.ornl.gov/cuda-training-series/)
- - [PDFs of the slides](https://github.com/tpn/pdfs/blob/master/CUDA%20Training%20Series%20-%20All%20%282020-2021%29.pdf)
+::: {.tpn-project-card .tpn-project-featured}
+### [ORNL NVIDIA CUDA Training Series](https://www.olcf.ornl.gov/cuda-training-series/) {.tpn-card-title}
+`CUDA` · `GPU Architecture` · [Combined Slide Deck PDF](https://github.com/tpn/pdfs/blob/master/CUDA%20Training%20Series%20-%20All%20%282020-2021%29.pdf)
 
+Oak Ridge Leadership Computing Facility's comprehensive multi-part CUDA curriculum, plus the complete compiled slide archive.
+:::
+
+:::

@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2018-05-04">
 <meta name="description" content="This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.">
 
-<title>Is Prefix Of String In Table? – Trent Nelson</title>
+<title>Is Prefix Of String In Table? – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -68,7 +68,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
@@ -82,12 +81,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-77edfd102fa7646e68dd9f79b7079b27.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-d9e55decf8e107c7af58bb3d8b73609c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3cbb92127a4fc27a8fe660313c18e8a0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ec3b47686ceb86d97283c22a04fdae1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -124,14 +123,15 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="Is Prefix Of String In Table? – Trent Nelson">
+<meta property="og:title" content="Is Prefix Of String In Table? – trent.me">
 <meta property="og:description" content="This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.">
 <meta property="og:image" content="https://trent.me/articles/is-prefix-of-string-in-table/resources/StringTable.svg">
-<meta property="og:site_name" content="Trent Nelson">
-<meta name="twitter:title" content="Is Prefix Of String In Table? – Trent Nelson">
+<meta property="og:site_name" content="trent.me">
+<meta name="twitter:title" content="Is Prefix Of String In Table? – trent.me">
 <meta name="twitter:description" content="This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.">
 <meta name="twitter:image" content="https://trent.me/articles/is-prefix-of-string-in-table/resources/StringTable.svg">
 <meta name="twitter:card" content="summary_large_image">
@@ -308,12 +308,12 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -335,7 +335,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../tools/index.html"> 
@@ -359,12 +359,53 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Is Prefix Of String In Table?</h1>
+            <p class="subtitle lead">A Journey Into SIMD String Processing</p>
+                  <div>
+        <div class="description">
+          <p>This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">AVX2</div>
+                <div class="quarto-category">SIMD</div>
+                <div class="quarto-category">C</div>
+                <div class="quarto-category">Assembly</div>
+                <div class="quarto-category">MASM</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Trent Nelson </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">May 4, 2018</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+    <h2 id="toc-title">Sections</h2>
    
   <ul>
   <li><a href="#tldr" id="toc-tldr" class="nav-link active" data-scroll-target="#tldr">TL;DR</a></li>
@@ -374,12 +415,12 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#the-tracer-project" id="toc-the-tracer-project" class="nav-link" data-scroll-target="#the-tracer-project">The Tracer Project</a></li>
   <li><a href="#baseline-c-implementation" id="toc-baseline-c-implementation" class="nav-link" data-scroll-target="#baseline-c-implementation">Baseline C Implementation</a></li>
   <li><a href="#the-proposed-interface" id="toc-the-proposed-interface" class="nav-link" data-scroll-target="#the-proposed-interface">The Proposed Interface</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#the-isprefixofstringintable-function" id="toc-the-isprefixofstringintable-function" class="nav-link" data-scroll-target="#the-isprefixofstringintable-function">The IsPrefixOfStringInTable Function</a></li>
   <li><a href="#the-string_match-structure" id="toc-the-string_match-structure" class="nav-link" data-scroll-target="#the-string_match-structure">The STRING_MATCH Structure</a></li>
   </ul></li>
   <li><a href="#the-test-data" id="toc-the-test-data" class="nav-link" data-scroll-target="#the-test-data">The Test Data</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#ntfs-reserved-names" id="toc-ntfs-reserved-names" class="nav-link" data-scroll-target="#ntfs-reserved-names">NTFS Reserved Names</a></li>
   </ul></li>
   </ul></li>
@@ -399,7 +440,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#implementations" id="toc-implementations" class="nav-link" data-scroll-target="#implementations">The Implementations</a>
   <ul>
   <li><a href="#round1" id="toc-round1" class="nav-link" data-scroll-target="#round1">Round 1</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#c-implementations" id="toc-c-implementations" class="nav-link" data-scroll-target="#c-implementations">C Implementations</a>
   <ul class="collapse">
   <li><a href="#isprefixofcstrinarray" id="toc-isprefixofcstrinarray" class="nav-link" data-scroll-target="#isprefixofcstrinarray">IsPrefixOfCStrInArray</a></li>
@@ -418,11 +459,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </ul></li>
   <li><a href="#speeding-up-negative-matches-with-assembly" id="toc-speeding-up-negative-matches-with-assembly" class="nav-link" data-scroll-target="#speeding-up-negative-matches-with-assembly">Speeding Up Negative Matches with Assembly</a>
   <ul class="collapse">
-  <li><a href="#windows-x64-abi-calling-conventions" id="toc-windows-x64-abi-calling-conventions" class="nav-link" data-scroll-target="#windows-x64-abi-calling-conventions">Windows x64 ABI Calling Conventions</a>
-  <ul class="collapse">
-  <li><a href="#nested_entry" id="toc-nested_entry" class="nav-link" data-scroll-target="#nested_entry">NESTED_ENTRY</a></li>
-  <li><a href="#leaf_entry" id="toc-leaf_entry" class="nav-link" data-scroll-target="#leaf_entry">LEAF_ENTRY</a></li>
-  </ul></li>
+  <li><a href="#windows-x64-abi-calling-conventions" id="toc-windows-x64-abi-calling-conventions" class="nav-link" data-scroll-target="#windows-x64-abi-calling-conventions">Windows x64 ABI Calling Conventions</a></li>
   </ul></li>
   <li><a href="#assembly-implementations" id="toc-assembly-implementations" class="nav-link" data-scroll-target="#assembly-implementations">Assembly Implementations</a>
   <ul class="collapse">
@@ -433,7 +470,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#internet-feedback" id="toc-internet-feedback" class="nav-link" data-scroll-target="#internet-feedback">Internet Feedback</a></li>
   </ul></li>
   <li><a href="#round2" id="toc-round2" class="nav-link" data-scroll-target="#round2">Round 2—Post-Internet Feedback</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#isprefixofstringintable_11" id="toc-isprefixofstringintable_11" class="nav-link" data-scroll-target="#isprefixofstringintable_11">IsPrefixOfStringInTable_11</a></li>
   <li><a href="#isprefixofstringintable_x64_4" id="toc-isprefixofstringintable_x64_4" class="nav-link" data-scroll-target="#isprefixofstringintable_x64_4">IsPrefixOfStringInTable_x64_4</a></li>
   <li><a href="#isprefixofstringintable_12" id="toc-isprefixofstringintable_12" class="nav-link" data-scroll-target="#isprefixofstringintable_12">IsPrefixOfStringInTable_12</a></li>
@@ -461,7 +498,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <ul>
   <li><a href="#quarto-markdown" id="toc-quarto-markdown" class="nav-link" data-scroll-target="#quarto-markdown">Quarto &amp; Markdown</a></li>
   <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#algorithm-diagrams" id="toc-algorithm-diagrams" class="nav-link" data-scroll-target="#algorithm-diagrams">Algorithm Diagrams</a></li>
   <li><a href="#benchmarks" id="toc-benchmarks" class="nav-link" data-scroll-target="#benchmarks">Benchmarks</a></li>
   </ul></li>
@@ -471,158 +508,13 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/is-prefix-of-string-in-table/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Is Prefix Of String In Table?</h1>
-<p class="subtitle lead">A Journey Into SIMD String Processing</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">AVX2</div>
-    <div class="quarto-category">SIMD</div>
-    <div class="quarto-category">C</div>
-    <div class="quarto-category">Assembly</div>
-    <div class="quarto-category">MASM</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    <p>This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.</p>
-  </div>
-</div>
 
 
-<div class="quarto-title-meta">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Trent Nelson </p>
-          </div>
-  </div>
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">May 4, 2018</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
 
 
-</header>
-
-<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
-    <h2 id="toc-title-body">Contents</h2>
-   
-  <ul>
-  <li><a href="#tldr" id="toc-tldr-body">TL;DR</a></li>
-  <li><a href="#overview" id="toc-overview-body">Overview</a></li>
-  <li><a href="#the-background" id="toc-the-background-body">The Background</a>
-  <ul>
-  <li><a href="#the-tracer-project" id="toc-the-tracer-project-body">The Tracer Project</a></li>
-  <li><a href="#baseline-c-implementation" id="toc-baseline-c-implementation-body">Baseline C Implementation</a></li>
-  <li><a href="#the-proposed-interface" id="toc-the-proposed-interface-body">The Proposed Interface</a>
-  <ul>
-  <li><a href="#the-isprefixofstringintable-function" id="toc-the-isprefixofstringintable-function-body">The IsPrefixOfStringInTable Function</a></li>
-  <li><a href="#the-string_match-structure" id="toc-the-string_match-structure-body">The STRING_MATCH Structure</a></li>
-  </ul></li>
-  <li><a href="#the-test-data" id="toc-the-test-data-body">The Test Data</a>
-  <ul>
-  <li><a href="#ntfs-reserved-names" id="toc-ntfs-reserved-names-body">NTFS Reserved Names</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#requirements-and-design-decisions" id="toc-requirements-and-design-decisions-body">Requirements and Design Decisions</a></li>
-  <li><a href="#the-data-structures" id="toc-the-data-structures-body">The Data Structures</a>
-  <ul>
-  <li><a href="#string_table" id="toc-string_table-body">STRING_TABLE</a></li>
-  <li><a href="#string_array" id="toc-string_array-body">STRING_ARRAY</a></li>
-  <li><a href="#string_slot" id="toc-string_slot-body">STRING_SLOT</a></li>
-  <li><a href="#slot_index" id="toc-slot_index-body">SLOT_INDEX</a></li>
-  <li><a href="#createstringtable" id="toc-createstringtable-body">String Table Construction</a></li>
-  </ul></li>
-  <li><a href="#the-benchmark" id="toc-the-benchmark-body">The Benchmark</a>
-  <ul>
-  <li><a href="#release-vs-pgo-oddities" id="toc-release-vs-pgo-oddities-body">Release vs PGO Oddities</a></li>
-  </ul></li>
-  <li><a href="#implementations" id="toc-implementations-body">The Implementations</a>
-  <ul>
-  <li><a href="#round1" id="toc-round1-body">Round 1</a>
-  <ul>
-  <li><a href="#c-implementations" id="toc-c-implementations-body">C Implementations</a>
-  <ul>
-  <li><a href="#isprefixofcstrinarray" id="toc-isprefixofcstrinarray-body">IsPrefixOfCStrInArray</a></li>
-  <li><a href="#isprefixofstringintable_1" id="toc-isprefixofstringintable_1-body">IsPrefixOfStringInTable_1</a></li>
-  <li><a href="#isprefixmatch" id="toc-isprefixmatch-body">IsPrefixMatch</a></li>
-  <li><a href="#isprefixmatchavx2" id="toc-isprefixmatchavx2-body">IsPrefixMatchAvx2</a></li>
-  <li><a href="#isprefixofstringintable_2" id="toc-isprefixofstringintable_2-body">IsPrefixOfStringInTable_2</a></li>
-  <li><a href="#isprefixofstringintable_3" id="toc-isprefixofstringintable_3-body">IsPrefixOfStringInTable_3</a></li>
-  <li><a href="#isprefixofstringintable_4" id="toc-isprefixofstringintable_4-body">IsPrefixOfStringInTable_4</a></li>
-  <li><a href="#isprefixofstringintable_5" id="toc-isprefixofstringintable_5-body">IsPrefixOfStringInTable_5</a></li>
-  <li><a href="#isprefixofstringintable_6" id="toc-isprefixofstringintable_6-body">IsPrefixOfStringInTable_6</a></li>
-  <li><a href="#isprefixofstringintable_7" id="toc-isprefixofstringintable_7-body">IsPrefixOfStringInTable_7</a></li>
-  <li><a href="#isprefixofstringintable_8" id="toc-isprefixofstringintable_8-body">IsPrefixOfStringInTable_8</a></li>
-  <li><a href="#isprefixofstringintable_9" id="toc-isprefixofstringintable_9-body">IsPrefixOfStringInTable_9</a></li>
-  <li><a href="#isprefixofstringintable_10" id="toc-isprefixofstringintable_10-body">IsPrefixOfStringInTable_10</a></li>
-  </ul></li>
-  <li><a href="#speeding-up-negative-matches-with-assembly" id="toc-speeding-up-negative-matches-with-assembly-body">Speeding Up Negative Matches with Assembly</a>
-  <ul>
-  <li><a href="#windows-x64-abi-calling-conventions" id="toc-windows-x64-abi-calling-conventions-body">Windows x64 ABI Calling Conventions</a>
-  <ul>
-  <li><a href="#nested_entry" id="toc-nested_entry-body">NESTED_ENTRY</a></li>
-  <li><a href="#leaf_entry" id="toc-leaf_entry-body">LEAF_ENTRY</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#assembly-implementations" id="toc-assembly-implementations-body">Assembly Implementations</a>
-  <ul>
-  <li><a href="#isprefixofstringintable_x64_1" id="toc-isprefixofstringintable_x64_1-body">IsPrefixOfStringInTable_x64_1</a></li>
-  <li><a href="#isprefixofstringintable_x64_2" id="toc-isprefixofstringintable_x64_2-body">IsPrefixOfStringInTable_x64_2</a></li>
-  <li><a href="#isprefixofstringintable_x64_3" id="toc-isprefixofstringintable_x64_3-body">IsPrefixOfStringInTable_x64_3</a></li>
-  </ul></li>
-  <li><a href="#internet-feedback" id="toc-internet-feedback-body">Internet Feedback</a></li>
-  </ul></li>
-  <li><a href="#round2" id="toc-round2-body">Round 2—Post-Internet Feedback</a>
-  <ul>
-  <li><a href="#isprefixofstringintable_11" id="toc-isprefixofstringintable_11-body">IsPrefixOfStringInTable_11</a></li>
-  <li><a href="#isprefixofstringintable_x64_4" id="toc-isprefixofstringintable_x64_4-body">IsPrefixOfStringInTable_x64_4</a></li>
-  <li><a href="#isprefixofstringintable_12" id="toc-isprefixofstringintable_12-body">IsPrefixOfStringInTable_12</a></li>
-  <li><a href="#isprefixofstringintable_13" id="toc-isprefixofstringintable_13-body">IsPrefixOfStringInTable_13</a></li>
-  <li><a href="#isprefixofstringintable_14" id="toc-isprefixofstringintable_14-body">IsPrefixOfStringInTable_14</a></li>
-  <li><a href="#isprefixofstringintable_x64_5" id="toc-isprefixofstringintable_x64_5-body">IsPrefixOfStringInTable_x64_5</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#reviewing-x64-v3" id="toc-reviewing-x64-v3-body">Reviewing x64 v3…</a>
-  <ul>
-  <li><a href="#isprefixofstringintable_x64_8" id="toc-isprefixofstringintable_x64_8-body">IsPrefixOfStringInTable_x64_8</a></li>
-  <li><a href="#isprefixofstringintable_x64_9" id="toc-isprefixofstringintable_x64_9-body">IsPrefixOfStringInTable_x64_9</a></li>
-  <li><a href="#isprefixofstringintable_x64_10" id="toc-isprefixofstringintable_x64_10-body">IsPrefixOfStringInTable_x64_10</a></li>
-  <li><a href="#isprefixofstringintable_x64_11" id="toc-isprefixofstringintable_x64_11-body">IsPrefixOfStringInTable_x64_11</a></li>
-  <li><a href="#isprefixofstringintable_x64_12" id="toc-isprefixofstringintable_x64_12-body">IsPrefixOfStringInTable_x64_12</a></li>
-  </ul></li>
-  <li><a href="#other-applications" id="toc-other-applications-body">Other Applications</a></li>
-  <li><a href="#appendix" id="toc-appendix-body">Appendix</a>
-  <ul>
-  <li><a href="#implementation-considerations" id="toc-implementation-considerations-body">Implementation Considerations</a></li>
-  <li><a href="#release-build-versus-profile-guided-optimization-build" id="toc-release-build-versus-profile-guided-optimization-build-body">Release Build versus Profile Guided Optimization Build</a></li>
-  <li><a href="#typedefs" id="toc-typedefs-body">Typedefs</a></li>
-  </ul></li>
-  <li><a href="#colophon" id="toc-colophon-body">Colophon</a>
-  <ul>
-  <li><a href="#quarto-markdown" id="toc-quarto-markdown-body">Quarto &amp; Markdown</a></li>
-  <li><a href="#data-visualization" id="toc-data-visualization-body">Data Visualization</a>
-  <ul>
-  <li><a href="#algorithm-diagrams" id="toc-algorithm-diagrams-body">Algorithm Diagrams</a></li>
-  <li><a href="#benchmarks" id="toc-benchmarks-body">Benchmarks</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#comments" id="toc-comments-body">Comments</a></li>
-  </ul>
-</nav>
 <p><small> Published: 4th May, 2018. Last updated: 1st November, 2024.</small></p><small>
 <p>Thanks to <a href="https://twitter.com/rygorous">Fabian Giesen</a>, <a href="https://twitter.com/pshufb">Wojciech Muła</a>, <a href="https://twitter.com/geofflangdale">Geoff Langdale</a>, <a href="https://twitter.com/lemire">Daniel Lemire</a>, and <a href="https://twitter.com/KendallWillets">Kendall Willets</a> for their valuable <a href="https://twitter.com/trentnelson/status/985715037934440448">feedback</a> on an early draft of this article.</p>
 <!-- 15.6 + 48.53 + 2.42 + 33.85 + 42 + 49.67 + 11.55 + 9.12 + 12.95 + 4.87 -->
@@ -17040,8 +16932,41 @@ Note
   loadGiscus();
 </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/is-prefix-of-string-in-table/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/is-prefix-of-string-in-table/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

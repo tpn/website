@@ -1,32 +1,14 @@
 /*-- scss:defaults --*/
-
-$body-bg: #181818;
-$body-color: white;
-$code-not-sourceCode-bg: $body-bg;
-$code-not-sourceCode-color: plum;
+$body-bg: #090c10;
+$body-color: #dce4ee;
+$headings-color: #ffffff;
+$link-color: #9ae62e;
+$link-hover-color: #bef264;
+$navbar-bg: #090c10;
+$navbar-fg: #f8fafc;
+$navbar-hl: #9ae62e;
+$code-bg: #121921;
+$code-color: #86efac;
+$border-color: #1d2632;
 
 /*-- scss:rules --*/
-
-/* Override background color to inherit */
-/*
-p code:not(.sourceCode),li code:not(.sourceCode),td code:not(.sourceCode) {
-    background-color: #333333;
-    padding: .2em
-}
-*/
-
-:root {
-    --bs-code-color: "plum";
-}
-
-kbd,
-samp,
-pre:not(.sourceCode),
-code:not(.sourceCode),
-p code:not(.sourceCode),
-li code:not(.sourceCode),
-td code:not(.sourceCode) {
-    background-color: $code-not-sourceCode-bg;
-    color: $code-not-sourceCode-color;
-}
-

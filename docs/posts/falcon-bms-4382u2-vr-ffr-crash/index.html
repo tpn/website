@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-11-19">
 <meta name="description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
 
-<title>Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson</title>
+<title>Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -32,7 +32,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
@@ -46,12 +45,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40828428fa0c6c28108c42cde9e24629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-c45604112743c005120f41cf16ce1345.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-10dc4403b535fefbcb6cb02ad83e95fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-aedc633a73dcd7fcb95d1d2eb42e935b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,13 +87,14 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson">
+<meta property="og:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – trent.me">
 <meta property="og:description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
-<meta property="og:site_name" content="Trent Nelson">
-<meta name="twitter:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – Trent Nelson">
+<meta property="og:site_name" content="trent.me">
+<meta name="twitter:title" content="Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame – trent.me">
 <meta name="twitter:description" content="WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.">
 <meta name="twitter:card" content="summary">
 </head>
@@ -270,12 +270,12 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -297,7 +297,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../tools/index.html"> 
@@ -321,42 +321,43 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame</h1>
+                  <div>
+        <div class="description">
+          WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.
+        </div>
+      </div>
+                </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">November 19, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame</h1>
-</div>
-
-<div>
-  <div class="description">
-    WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.
-  </div>
-</div>
 
 
-<div class="quarto-title-meta">
-
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">November 19, 2026</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <p>I saw three Falcon BMS crashes on Steam Frame, then a hang and a fourth crash on PS VR2. Both headsets ran Falcon BMS <strong>4.38.2.4003</strong> on the same RTX 5090 with NVIDIA driver <strong>621.24</strong>. Fixed foveated rendering (FFR) was enabled in every crash and hang capture. <strong>With FFR off, the PS VR2 worked normally</strong> and I completed a flight without a crash or hang. We didn’t test Steam Frame with FFR off. Times below are Pacific.</p>
@@ -1671,8 +1672,41 @@ Collapsed=0
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/falcon-bms-4382u2-vr-ffr-crash/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/falcon-bms-4382u2-vr-ffr-crash/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

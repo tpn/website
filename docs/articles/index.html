@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Articles – Trent Nelson</title>
+<title>Articles – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -46,12 +45,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-40828428fa0c6c28108c42cde9e24629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c45604112743c005120f41cf16ce1345.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-10dc4403b535fefbcb6cb02ad83e95fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-aedc633a73dcd7fcb95d1d2eb42e935b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -89,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -111,6 +110,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -143,12 +143,14 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
-<link rel="alternate" type="application/rss+xml" title="Trent Nelson" href="index.xml" data-external="1"><meta property="og:title" content="Articles – Trent Nelson">
+<link rel="alternate" type="application/rss+xml" title="trent.me" href="index.xml" data-external="1"><meta property="og:title" content="Articles – trent.me">
+<meta property="og:description" content="Long-form deep dives on SIMD algorithms, parallel runtimes, and free-threaded Python">
 <meta property="og:image" content="https://trent.me/articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png">
-<meta property="og:site_name" content="Trent Nelson">
+<meta property="og:site_name" content="trent.me">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:width" content="1024">
-<meta name="twitter:title" content="Articles – Trent Nelson">
+<meta name="twitter:title" content="Articles – trent.me">
+<meta name="twitter:description" content="Long-form deep dives on SIMD algorithms, parallel runtimes, and free-threaded Python">
 <meta name="twitter:image" content="https://trent.me/articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -324,12 +326,12 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -351,7 +353,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../tools/index.html"> 
@@ -375,54 +377,52 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">Articles</h1>
+            <p class="subtitle lead">Long-form deep dives on SIMD algorithms, parallel runtimes, and free-threaded Python</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta column-page-left">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QXNzZW1ibHk=">Assembly <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QVZYMg==">AVX2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Qw==">C <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RnJlZS1UaHJlYWRpbmc=">Free-Threading <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R1BUMg==">GPT2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TExN">LLM <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TUFTTQ==">MASM <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Tm8tR0lM">No-GIL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHlUb3JjaA==">PyTorch <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0lNRA==">SIMD <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Articles</h1>
-</div>
-
-
-
-<div class="quarto-title-meta column-page-left">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="UHlUb3JjaCUyQ1B5dGhvbiUyQ0ZyZWUtVGhyZWFkaW5nJTJDTm8tR0lMJTJDTExNJTJDR1BUMg==" data-listing-date-sort="1739433600000" data-listing-file-modified-sort="1764208417941" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="131" data-listing-word-count-sort="26043">
-<div class="thumbnail"><a href="../articles/pytorch-and-python-free-threading/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png" class="thumbnail-image">
 
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../articles/pytorch-and-python-free-threading/index.html" class="no-external-icon">PyTorch and Python Free-Threading</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../articles/pytorch-and-python-free-threading/index.html" class="no-external-icon">Unlocking multi-threaded parallel inference on PyTorch models </a>
-</div>
+
+
+<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="UHlUb3JjaCUyQ1B5dGhvbiUyQ0ZyZWUtVGhyZWFkaW5nJTJDTm8tR0lMJTJDTExNJTJDR1BUMg==" data-listing-date-sort="1739433600000" data-listing-file-modified-sort="1764208417941" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="131" data-listing-word-count-sort="26043">
+<a href="../articles/pytorch-and-python-free-threading/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+PyTorch and Python Free-Threading
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UHlUb3JjaA=='); return false;">PyTorch</div>
@@ -438,36 +438,25 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('R1BUMg=='); return false;">GPT2</div>
 
 </div>
-<div class="listing-description">
-<a href="../articles/pytorch-and-python-free-threading/index.html" class="no-external-icon">
-<p>This post examines multi-threaded parallel inference on PyTorch models using the new <em>No-GIL</em>, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.</p>
-</a>
+<div class="card-text listing-description">
+<p>This post examines multi-threaded parallel inference on PyTorch models using the new <em>No-GIL</em>, free-threaded version of Python. Using a simple 124M parameter GPT2 model…</p>
 </div>
-</div>
-<div class="metadata">
-<a href="../articles/pytorch-and-python-free-threading/index.html" class="no-external-icon">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Feb 13, 2025
 </div>
-<div class="listing-author">
-Trent Nelson
-</div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="QVZYMiUyQ1NJTUQlMkNDJTJDQXNzZW1ibHklMkNNQVNN" data-listing-date-sort="1525417200000" data-listing-file-modified-sort="1764208417940" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="784" data-listing-word-count-sort="156664">
-<div class="thumbnail"><a href="../articles/is-prefix-of-string-in-table/index.html" class="no-external-icon">
-
-<p class="card-img-top"><img loading='lazy' src="is-prefix-of-string-in-table/resources/StringTable.svg"  class="thumbnail-image card-img"/></p>
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../articles/is-prefix-of-string-in-table/index.html" class="no-external-icon">Is Prefix Of String In Table?</a>
-</h3>
-<div class="listing-subtitle">
-<a href="../articles/is-prefix-of-string-in-table/index.html" class="no-external-icon">A Journey Into SIMD String Processing</a>
+</div></a>
 </div>
+<div class="g-col-1" data-index="1" data-categories="QVZYMiUyQ1NJTUQlMkNDJTJDQXNzZW1ibHklMkNNQVNN" data-listing-date-sort="1525417200000" data-listing-file-modified-sort="1764208417940" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="784" data-listing-word-count-sort="156664">
+<a href="../articles/is-prefix-of-string-in-table/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top"><img loading='lazy' src="is-prefix-of-string-in-table/resources/StringTable.svg" style="height: 150px;"  class="thumbnail-image card-img"/></p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Is Prefix Of String In Table?
+</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('QVZYMg=='); return false;">AVX2</div>
@@ -481,22 +470,16 @@ Trent Nelson
 <div class="listing-category" onclick="window.quartoListingCategory('TUFTTQ=='); return false;">MASM</div>
 
 </div>
-<div class="listing-description">
-<a href="../articles/is-prefix-of-string-in-table/index.html" class="no-external-icon">
-<p>This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.</p>
-</a>
+<div class="card-text listing-description">
+<p>This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the…</p>
 </div>
-</div>
-<div class="metadata">
-<a href="../articles/is-prefix-of-string-in-table/index.html" class="no-external-icon">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 May 4, 2018
 </div>
-<div class="listing-author">
-Trent Nelson
 </div>
-</a>
 </div>
+</div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
@@ -1026,8 +1009,41 @@ Trent Nelson
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

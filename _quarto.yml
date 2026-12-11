@@ -1,6 +1,6 @@
 project:
   type: website
-  output-dir: docs # Github Pages requires this
+  output-dir: docs
   preview:
     host: 0.0.0.0
     port: 8080
@@ -11,12 +11,11 @@ project:
     - "!*pyscript.qmd"
 
 website:
-  title: "Trent Nelson"
+  title: "trent.me"
   favicon: "favicon.ico"
   site-url: "https://trent.me"
   repo-url: "https://github.com/tpn/website"
   issue-url: "https://github.com/tpn/website/issues/new/choose"
-  #google-analytics: "UA-24686252-1"
   google-analytics:
     tracking-id: "G-8RPR4XKPEW"
     anonymize-ip: false
@@ -27,7 +26,6 @@ website:
   page-navigation: true
   bread-crumbs: true
   reader-mode: true
-  #draft-mode: visible
   search:
     show-item-context: true
     type: overlay
@@ -37,7 +35,17 @@ website:
       category: Announcements
       mapping: pathname
       theme: dark
+  page-footer:
+    left: "Trent Nelson · Set in NVIDIA Sans & Comic Mono NF"
+    right:
+      - icon: github
+        href: https://github.com/tpn
+      - icon: twitter
+        href: https://twitter.com/trentnelson
+      - icon: linkedin
+        href: https://www.linkedin.com/in/trent-p-nelson
   navbar:
+    pinned: true
     left:
       - text: Posts
         href: posts/index.qmd
@@ -45,7 +53,7 @@ website:
         href: articles/index.qmd
       - text: Decks
         href: decks/index.qmd
-      - text: Projects & Repos
+      - text: Projects
         href: projects/index.qmd
       - text: Tools
         href: tools/index.qmd
@@ -63,27 +71,29 @@ website:
 format:
   html:
     anchor-sections: true
+    title-block-banner: true
+    smooth-scroll: true
     syntax-definitions:
       - asm.xml
+      - fasm.xml
       - c.xml
       - python.xml
-    highlight-style: tpn.theme.json
-    #fig-cap-location: margin
-    #reference-location: margin
-    #citation-location: margin
+    highlight-style:
+      dark: code-dark.theme
+      light: code-light.theme
     theme:
-      #dark: [journal, theme-dark.scss]
-      #light: journal
       dark: [darkly, theme.scss, theme-dark.scss]
       light: [flatly, theme.scss, theme-light.scss]
     css: styles.css
     toc: true
-    toc-depth: 5
-    #toc-expand: true
-    toc-location: right-body
-    toc-title: Contents
+    toc-depth: 4
+    toc-location: right
+    toc-title: "Sections"
     grid:
-      margin-width: 380px
+      sidebar-width: 230px
+      body-width: 880px
+      margin-width: 300px
+      gutter-width: 2rem
   revealjs:
     slide-number: true
     chalkboard:
@@ -94,18 +104,11 @@ format:
     theme: [default, nvidia.scss, nvidia-reveal-dark.scss, nvidia-reveal.scss]
     syntax-definitions:
       - asm.xml
+      - fasm.xml
       - c.xml
       - python.xml
     highlight-style: "tpn.theme"
-    #highlight-style: github
     center-slides: false
     title-slide-attributes:
       data-background-image: /images/background.jpg
       data-background-size: cover
-
-
-#filters:
-  #- auto-dark
-
-
-# vim:set ts=8 sw=2 sts=2 expandtab textwidth=79

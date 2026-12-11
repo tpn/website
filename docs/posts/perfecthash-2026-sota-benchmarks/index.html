@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-12-11">
 <meta name="description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
 
-<title>PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson</title>
+<title>PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -68,7 +68,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
@@ -82,12 +81,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40828428fa0c6c28108c42cde9e24629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-c45604112743c005120f41cf16ce1345.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-10dc4403b535fefbcb6cb02ad83e95fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-aedc633a73dcd7fcb95d1d2eb42e935b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -127,20 +126,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
-<style>
-body.quarto-light code:not(.sourceCode),
-body.quarto-light p code:not(.sourceCode),
-body.quarto-light li code:not(.sourceCode),
-body.quarto-light td code:not(.sourceCode) {
-  background-color: #eef2f7;
-  color: #5b21b6;
-  border-radius: 3px;
-  padding: 0.12em 0.32em;
-}
-body.quarto-light a code:not(.sourceCode) {
-  color: #0b5cab;
-}
-</style>
+<style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -173,13 +159,13 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson">
+<meta property="og:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – trent.me">
 <meta property="og:description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
 <meta property="og:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
-<meta property="og:site_name" content="Trent Nelson">
+<meta property="og:site_name" content="trent.me">
 <meta property="og:image:height" content="1046">
 <meta property="og:image:width" content="1800">
-<meta name="twitter:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – Trent Nelson">
+<meta name="twitter:title" content="PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study – trent.me">
 <meta name="twitter:description" content="A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.">
 <meta name="twitter:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -356,12 +342,12 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -383,7 +369,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../tools/index.html"> 
@@ -407,12 +393,57 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study</h1>
+            <p class="subtitle lead">Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf, RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, and PGO Across x86-64, ARM64, and Six NVIDIA GPUs</p>
+                  <div>
+        <div class="description">
+          <p>A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">PerfectHash</div>
+                <div class="quarto-category">C</div>
+                <div class="quarto-category">SIMD</div>
+                <div class="quarto-category">JIT</div>
+                <div class="quarto-category">CUDA</div>
+                <div class="quarto-category">ARM64</div>
+                <div class="quarto-category">x86-64</div>
+                <div class="quarto-category">PGO</div>
+                <div class="quarto-category">Benchmarks</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Trent Nelson </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 11, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+    <h2 id="toc-title">Sections</h2>
    
   <ul>
   <li><a href="#overview-homelab-fleet-topology" id="toc-overview-homelab-fleet-topology" class="nav-link active" data-scroll-target="#overview-homelab-fleet-topology">1. Overview &amp; Homelab Fleet Topology</a>
@@ -449,92 +480,13 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/perfecthash-2026-sota-benchmarks/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study</h1>
-<p class="subtitle lead">Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf, RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, and PGO Across x86-64, ARM64, and Six NVIDIA GPUs</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">PerfectHash</div>
-    <div class="quarto-category">C</div>
-    <div class="quarto-category">SIMD</div>
-    <div class="quarto-category">JIT</div>
-    <div class="quarto-category">CUDA</div>
-    <div class="quarto-category">ARM64</div>
-    <div class="quarto-category">x86-64</div>
-    <div class="quarto-category">PGO</div>
-    <div class="quarto-category">Benchmarks</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    <p>A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.</p>
-  </div>
-</div>
 
 
-<div class="quarto-title-meta">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Trent Nelson </p>
-          </div>
-  </div>
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">December 11, 2026</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
 
 
-</header>
-
-<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
-    <h2 id="toc-title-body">Contents</h2>
-   
-  <ul>
-  <li><a href="#overview-homelab-fleet-topology" id="toc-overview-homelab-fleet-topology-body">1. Overview &amp; Homelab Fleet Topology</a>
-  <ul>
-  <li><a href="#measurement-protocol-statistical-hygiene" id="toc-measurement-protocol-statistical-hygiene-body">Measurement Protocol &amp; Statistical Hygiene</a></li>
-  </ul></li>
-  <li><a href="#eliminating-the-4x-power-of-two-memory-cliff" id="toc-eliminating-the-4x-power-of-two-memory-cliff-body">2. Eliminating the 4x Power-of-Two Memory Cliff</a>
-  <ul>
-  <li><a href="#why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" id="toc-why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions-body">Why Bipartite <code>FastRange</code> Needs Zero <code>% N</code> Division and Zero Extra Instructions</a></li>
-  </ul></li>
-  <li><a href="#cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf" id="toc-cpu-solver-deep-dive-graphimpl3-full-simd-hashkeys-bipartite-key-0-pilotmphf-body">3. CPU Solver Deep Dive: <code>GraphImpl3</code>, Full SIMD <code>HashKeys</code>, Bipartite Key-<code>0</code>, &amp; <code>PilotMphf</code></a>
-  <ul>
-  <li><a href="#graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487" id="toc-graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487-body">3.1 <code>GraphImpl3</code> Overhaul &amp; Vectorized <code>HashKeys</code> (<code>1ed2404</code> vs.&nbsp;<code>eabf487</code>)</a></li>
-  <li><a href="#bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder" id="toc-bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder-body">3.2 Bipartite Self-Loop Elimination, Native Key-<code>0</code> Solvability &amp; <code>PreserveKeyOrder</code></a></li>
-  <li><a href="#multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" id="toc-multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch-body">3.3 Multi-Core <code>PilotMphf</code> Scaling &amp; A Windows 11 &gt;64-Core Processor Group Catch</a></li>
-  </ul></li>
-  <li><a href="#profile-guided-optimization-pgo-vs.-standard-release" id="toc-profile-guided-optimization-pgo-vs.-standard-release-body">4. Profile-Guided Optimization (PGO) vs.&nbsp;Standard Release</a></li>
-  <li><a href="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" id="toc-parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover-body">5. Parallel GPU (<code>Chm02</code> CUDA) Peeling &amp; CPU vs.&nbsp;GPU Crossover</a>
-  <ul>
-  <li><a href="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" id="toc-known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices-body">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</a></li>
-  <li><a href="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" id="toc-cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs-body">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</a></li>
-  </ul></li>
-  <li><a href="#end-result-lookup-throughput-compile-time-pareto-dram-streaming" id="toc-end-result-lookup-throughput-compile-time-pareto-dram-streaming-body">6. End-Result Lookup Throughput, Compile-Time Pareto, &amp; DRAM Streaming</a>
-  <ul>
-  <li><a href="#cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" id="toc-cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16-body">Cross-Fleet Lookup &amp; Compile-Latency Matrix (<code>HologramWorld-31016</code>, 16-bit <code>Assigned16</code>)</a></li>
-  <li><a href="#paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch" id="toc-paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-dram-streaming-prefetch-body">6.1 Paired-Silicon OS Twins (<code>bolt</code> vs.&nbsp;<code>bolt-wsl2</code>, <code>nv4</code> vs.&nbsp;<code>nv1</code>) &amp; DRAM Streaming Prefetch</a>
-  <ul>
-  <li><a href="#two-gems-from-the-paired-silicon-large-table-streaming-experiments" id="toc-two-gems-from-the-paired-silicon-large-table-streaming-experiments-body">Two Gems from the Paired-Silicon &amp; Large-Table Streaming Experiments</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#practical-decision-guide-choosing-the-right-mode-in-2026" id="toc-practical-decision-guide-choosing-the-right-mode-in-2026-body">7. Practical Decision Guide: Choosing the Right Mode in 2026</a></li>
-  <li><a href="#concrete-perfecthash-source-findings-follow-up-pr-candidates" id="toc-concrete-perfecthash-source-findings-follow-up-pr-candidates-body">8. Concrete <code>PerfectHash</code> Source Findings &amp; Follow-Up PR Candidates</a></li>
-  </ul>
-</nav>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1824,7 +1776,39 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/perfecthash-2026-sota-benchmarks/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/perfecthash-2026-sota-benchmarks/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
@@ -1860,4 +1844,5 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 
 
 
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

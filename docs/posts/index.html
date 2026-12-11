@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Posts – Trent Nelson</title>
+<title>Posts – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -46,12 +45,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-40828428fa0c6c28108c42cde9e24629.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-c45604112743c005120f41cf16ce1345.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-10dc4403b535fefbcb6cb02ad83e95fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-aedc633a73dcd7fcb95d1d2eb42e935b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -89,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -111,6 +110,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -143,10 +143,16 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="Posts – Trent Nelson">
-<meta property="og:site_name" content="Trent Nelson">
-<meta name="twitter:title" content="Posts – Trent Nelson">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Posts – trent.me">
+<meta property="og:description" content="Benchmark studies, crash root-cause analyses, and engineering dispatches">
+<meta property="og:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
+<meta property="og:site_name" content="trent.me">
+<meta property="og:image:height" content="1046">
+<meta property="og:image:width" content="1800">
+<meta name="twitter:title" content="Posts – trent.me">
+<meta name="twitter:description" content="Benchmark studies, crash root-cause analyses, and engineering dispatches">
+<meta name="twitter:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -320,12 +326,12 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -347,7 +353,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../tools/index.html"> 
@@ -371,78 +377,102 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">Posts</h1>
+            <p class="subtitle lead">Benchmark studies, crash root-cause analyses, and engineering dispatches</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta column-page-left">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QVJNNjQ=">ARM64 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QmVuY2htYXJrcw==">Benchmarks <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Qw==">C <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q1VEQQ==">CUDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SklU">JIT <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGVyZmVjdEhhc2g=">PerfectHash <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UEdP">PGO <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0lNRA==">SIMD <span class="quarto-category-count">(1)</span></div><div class="category" data-category="eDg2LTY0">x86-64 <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Posts</h1>
+
+
+
+
+
+
+
+
+<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="UGVyZmVjdEhhc2glMkNDJTJDU0lNRCUyQ0pJVCUyQ0NVREElMkNBUk02NCUyQ3g4Ni02NCUyQ1BHTyUyQ0JlbmNobWFya3M=" data-listing-date-sort="1796976000000" data-listing-file-modified-sort="1797029644572" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6413">
+<a href="../posts/perfecthash-2026-sota-benchmarks/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="../posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('UGVyZmVjdEhhc2g='); return false;">PerfectHash</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Qw=='); return false;">C</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U0lNRA=='); return false;">SIMD</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('SklU'); return false;">JIT</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q1VEQQ=='); return false;">CUDA</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QVJNNjQ='); return false;">ARM64</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('eDg2LTY0'); return false;">x86-64</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UEdP'); return false;">PGO</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmVuY2htYXJrcw=='); return false;">Benchmarks</div>
+
 </div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="UGVyZmVjdEhhc2glMkNDJTJDU0lNRCUyQ0pJVCUyQ0NVREElMkNBUk02NCUyQ3g4Ni02NCUyQ1BHTyUyQ0JlbmNobWFya3M=" data-listing-date-sort="1796976000000" data-listing-file-modified-sort="1797024847686" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="33" data-listing-word-count-sort="6413">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../posts/perfecthash-2026-sota-benchmarks/index.html" class="no-external-icon">PerfectHash 2026 SOTA Architecture: Seven-Host Homelab Benchmark Study</a>
-</h3>
-<div class="listing-description">
-<a href="../posts/perfecthash-2026-sota-benchmarks/index.html" class="no-external-icon">
-<p>A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows 11), 72-core NVIDIA Grace A02P (Windows 11 &amp; WSL2), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell, and six GPUs from Tesla V100 to RTX PRO 6000 Blackwell and GB300.</p>
-</a>
+<div class="card-text listing-description">
+<p>A rigorous seven-machine benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112, commits 1ed2404 -&gt; eabf487) across Zen 4 Threadripper PRO (Linux &amp; Windows…</p>
 </div>
-</div>
-<div class="metadata">
-<a href="../posts/perfecthash-2026-sota-benchmarks/index.html" class="no-external-icon">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Dec 11, 2026
 </div>
-</a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1795075200000" data-listing-file-modified-sort="1797012819524" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1538">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="../posts/falcon-bms-4382u2-vr-ffr-crash/index.html" class="no-external-icon">Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame</a>
-</h3>
-<div class="listing-description">
-<a href="../posts/falcon-bms-4382u2-vr-ffr-crash/index.html" class="no-external-icon">
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-listing-date-sort="1795075200000" data-listing-file-modified-sort="1797012819524" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1538">
+<a href="../posts/falcon-bms-4382u2-vr-ffr-crash/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top"><img loading='lazy' src="/resources/card-placeholder.svg" style="height: 150px;"  class="thumbnail-image card-img"/></p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame
+</h5>
+<div class="card-text listing-description">
 <p>WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.</p>
-</a>
 </div>
-</div>
-<div class="metadata">
-<a href="../posts/falcon-bms-4382u2-vr-ffr-crash/index.html" class="no-external-icon">
+<div class="card-attribution card-text-small end">
 <div class="listing-date">
 Nov 19, 2026
 </div>
-</a>
 </div>
+</div>
+</div></a>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
@@ -972,8 +1002,41 @@ Nov 19, 2026
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -9,7 +9,7 @@
 <meta name="author" content="Trent Nelson">
 <meta name="description" content="This article takes a look at the new no-GIL, free-threading functionality introduced in Python 3.13, as well as how it compares and performs against PyParallel’s attempt at exploiting multiple CPU cores over ten years ago. Using a demo project named Parallelopedia, we demonstrate the benefits afforded by the new functionality, whereby large data structures (tens to hundreds of gigabytes) are loaded in main memory and then accessed in parallel from Python—a feat not previously possible with the contemporary multiprocessing approach.">
 
-<title>DRAFT: From PyParallel to Python Free-Threading – Trent Nelson</title>
+<title>DRAFT: From PyParallel to Python Free-Threading – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -67,7 +67,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
@@ -81,12 +80,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-77edfd102fa7646e68dd9f79b7079b27.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-d9e55decf8e107c7af58bb3d8b73609c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4dee0e807b4d14dd1aabb6c9e6f31e8a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c88fb08c34e776f0cb95f0f116f8b2f8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -126,17 +125,18 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 <meta name="quarto:status" content="draft">
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="DRAFT: From PyParallel to Python Free-Threading – Trent Nelson">
+<meta property="og:title" content="DRAFT: From PyParallel to Python Free-Threading – trent.me">
 <meta property="og:description" content="This article takes a look at the new no-GIL, free-threading functionality introduced in Python 3.13, as well as how it compares and performs against PyParallel’s attempt at exploiting multiple CPU cores over ten years ago. Using a demo project named Parallelopedia, we demonstrate the benefits afforded by the new functionality, whereby large data structures (tens to hundreds of gigabytes) are loaded in main memory and then accessed in parallel from Python—a feat not previously possible with the contemporary multiprocessing approach.">
 <meta property="og:image" content="https://trent.me/articles/from-pyparallel-to-python-free-threading/images/python-free-threading.png">
-<meta property="og:site_name" content="Trent Nelson">
+<meta property="og:site_name" content="trent.me">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:width" content="1792">
-<meta name="twitter:title" content="DRAFT: From PyParallel to Python Free-Threading – Trent Nelson">
+<meta name="twitter:title" content="DRAFT: From PyParallel to Python Free-Threading – trent.me">
 <meta name="twitter:description" content="This article takes a look at the new no-GIL, free-threading functionality introduced in Python 3.13, as well as how it compares and performs against PyParallel’s attempt at exploiting multiple CPU cores over ten years ago. Using a demo project named Parallelopedia, we demonstrate the benefits afforded by the new functionality, whereby large data structures (tens to hundreds of gigabytes) are loaded in main memory and then accessed in parallel from Python—a feat not previously possible with the contemporary multiprocessing approach.">
 <meta name="twitter:image" content="https://trent.me/articles/from-pyparallel-to-python-free-threading/images/python-free-threading.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -313,12 +313,12 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -340,7 +340,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../tools/index.html"> 
@@ -364,19 +364,55 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">DRAFT: From PyParallel to Python Free-Threading</h1>
+            <p class="subtitle lead">Optimally Exploiting Multiple Cores with Python</p>
+                  <div>
+        <div class="description">
+          <p>This article takes a look at the new no-GIL, free-threading functionality introduced in Python 3.13, as well as how it compares and performs against PyParallel’s attempt at exploiting multiple CPU cores over ten years ago. Using a demo project named Parallelopedia, we demonstrate the benefits afforded by the new functionality, whereby large data structures (tens to hundreds of gigabytes) are loaded in main memory and then accessed in parallel from Python—a feat not previously possible with the contemporary <code>multiprocessing</code> approach.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Python</div>
+                <div class="quarto-category">PyParallel</div>
+                <div class="quarto-category">Free-threading</div>
+                <div class="quarto-category">No-GIL</div>
+                <div class="quarto-category">PyTorch</div>
+                <div class="quarto-category">asyncio</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Trent Nelson </p>
+            </div>
+    </div>
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+    <h2 id="toc-title">Sections</h2>
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a>
   <ul>
   <li><a href="#greg-steins-free-threaded-patch-1996" id="toc-greg-steins-free-threaded-patch-1996" class="nav-link" data-scroll-target="#greg-steins-free-threaded-patch-1996">Greg Stein’s Free Threaded Patch (1996)</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#python-1.4" id="toc-python-1.4" class="nav-link" data-scroll-target="#python-1.4">Python 1.4</a>
   <ul class="collapse">
   <li><a href="#objects-and-varobjects" id="toc-objects-and-varobjects" class="nav-link" data-scroll-target="#objects-and-varobjects">Objects and VarObjects</a></li>
@@ -385,7 +421,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#gregs-free-threaded-approach" id="toc-gregs-free-threaded-approach" class="nav-link" data-scroll-target="#gregs-free-threaded-approach">Greg’s Free-Threaded Approach</a></li>
   </ul></li>
   <li><a href="#pyparallel" id="toc-pyparallel" class="nav-link" data-scroll-target="#pyparallel">PyParallel</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#genesis" id="toc-genesis" class="nav-link" data-scroll-target="#genesis">Genesis</a>
   <ul class="collapse">
   <li><a href="#the-python-ideas-asyncore-discussion" id="toc-the-python-ideas-asyncore-discussion" class="nav-link" data-scroll-target="#the-python-ideas-asyncore-discussion">The python-ideas@ asyncore discussion</a></li>
@@ -409,11 +445,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#you-couldnt-do-a-lot-of-things-in-parallel-callbacks" id="toc-you-couldnt-do-a-lot-of-things-in-parallel-callbacks" class="nav-link" data-scroll-target="#you-couldnt-do-a-lot-of-things-in-parallel-callbacks">You Couldn’t Do A Lot Of Things In Parallel Callbacks</a></li>
   <li><a href="#third-party-libraries-required-recompilation" id="toc-third-party-libraries-required-recompilation" class="nav-link" data-scroll-target="#third-party-libraries-required-recompilation">Third-Party Libraries Required Recompilation</a></li>
   <li><a href="#the-code-was-hideous" id="toc-the-code-was-hideous" class="nav-link" data-scroll-target="#the-code-was-hideous">The Code Was… Hideous</a></li>
-  <li><a href="#it-was-windows-only" id="toc-it-was-windows-only" class="nav-link" data-scroll-target="#it-was-windows-only">It Was Windows-only</a>
-  <ul class="collapse">
-  <li><a href="#thread-pool-apis-and-asynchronous-io" id="toc-thread-pool-apis-and-asynchronous-io" class="nav-link" data-scroll-target="#thread-pool-apis-and-asynchronous-io">Thread Pool APIs and Asynchronous I/O</a></li>
-  <li><a href="#visual-studio-debugger" id="toc-visual-studio-debugger" class="nav-link" data-scroll-target="#visual-studio-debugger">Visual Studio Debugger</a></li>
-  </ul></li>
+  <li><a href="#it-was-windows-only" id="toc-it-was-windows-only" class="nav-link" data-scroll-target="#it-was-windows-only">It Was Windows-only</a></li>
   </ul></li>
   <li><a href="#performance" id="toc-performance" class="nav-link" data-scroll-target="#performance">Performance</a></li>
   <li><a href="#more-information" id="toc-more-information" class="nav-link" data-scroll-target="#more-information">More Information</a></li>
@@ -422,17 +454,11 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#python-free-threading" id="toc-python-free-threading" class="nav-link" data-scroll-target="#python-free-threading">Python Free-Threading</a>
   <ul>
   <li><a href="#implementation-1" id="toc-implementation-1" class="nav-link" data-scroll-target="#implementation-1">Implementation</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#changes-to-pyobject-1" id="toc-changes-to-pyobject-1" class="nav-link" data-scroll-target="#changes-to-pyobject-1">Changes to PyObject</a>
   <ul class="collapse">
   <li><a href="#python-3.13-pyobject" id="toc-python-3.13-pyobject" class="nav-link" data-scroll-target="#python-3.13-pyobject">Python 3.13 PyObject</a></li>
-  <li><a href="#free-threaded-pyobject" id="toc-free-threaded-pyobject" class="nav-link" data-scroll-target="#free-threaded-pyobject">Free-Threaded PyObject</a>
-  <ul class="collapse">
-  <li><a href="#object-thread-id-uintptr_t-ob_tid" id="toc-object-thread-id-uintptr_t-ob_tid" class="nav-link" data-scroll-target="#object-thread-id-uintptr_t-ob_tid">Object Thread ID: <code>uintptr_t ob_tid</code></a></li>
-  <li><a href="#reference-counts-ob_ref_local-and-ob_ref_shared" id="toc-reference-counts-ob_ref_local-and-ob_ref_shared" class="nav-link" data-scroll-target="#reference-counts-ob_ref_local-and-ob_ref_shared">Reference Counts: <code>ob_ref_local</code> and <code>ob_ref_shared</code></a></li>
-  <li><a href="#per-object-locking-pymutex-ob_mutex" id="toc-per-object-locking-pymutex-ob_mutex" class="nav-link" data-scroll-target="#per-object-locking-pymutex-ob_mutex">Per-Object Locking: <code>PyMutex ob_mutex</code></a></li>
-  <li><a href="#garbage-collection-state-ob_gc_bits" id="toc-garbage-collection-state-ob_gc_bits" class="nav-link" data-scroll-target="#garbage-collection-state-ob_gc_bits">Garbage Collection State: <code>ob_gc_bits</code></a></li>
-  </ul></li>
+  <li><a href="#free-threaded-pyobject" id="toc-free-threaded-pyobject" class="nav-link" data-scroll-target="#free-threaded-pyobject">Free-Threaded PyObject</a></li>
   </ul></li>
   </ul></li>
   </ul></li>
@@ -449,7 +475,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a>
   <ul>
   <li><a href="#pyparallel-backstory" id="toc-pyparallel-backstory" class="nav-link" data-scroll-target="#pyparallel-backstory">PyParallel Backstory</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#becoming-a-python-committer" id="toc-becoming-a-python-committer" class="nav-link" data-scroll-target="#becoming-a-python-committer">Becoming a Python Committer</a></li>
   </ul></li>
   </ul></li>
@@ -457,7 +483,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <ul>
   <li><a href="#quarto-markdown" id="toc-quarto-markdown" class="nav-link" data-scroll-target="#quarto-markdown">Quarto &amp; Markdown</a></li>
   <li><a href="#ai-tooling" id="toc-ai-tooling" class="nav-link" data-scroll-target="#ai-tooling">AI Tooling</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#lm-studio" id="toc-lm-studio" class="nav-link" data-scroll-target="#lm-studio">LM Studio</a></li>
   <li><a href="#aider" id="toc-aider" class="nav-link" data-scroll-target="#aider">Aider</a></li>
   </ul></li>
@@ -468,145 +494,13 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/from-pyparallel-to-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">DRAFT: From PyParallel to Python Free-Threading</h1>
-<p class="subtitle lead">Optimally Exploiting Multiple Cores with Python</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">Python</div>
-    <div class="quarto-category">PyParallel</div>
-    <div class="quarto-category">Free-threading</div>
-    <div class="quarto-category">No-GIL</div>
-    <div class="quarto-category">PyTorch</div>
-    <div class="quarto-category">asyncio</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    <p>This article takes a look at the new no-GIL, free-threading functionality introduced in Python 3.13, as well as how it compares and performs against PyParallel’s attempt at exploiting multiple CPU cores over ten years ago. Using a demo project named Parallelopedia, we demonstrate the benefits afforded by the new functionality, whereby large data structures (tens to hundreds of gigabytes) are loaded in main memory and then accessed in parallel from Python—a feat not previously possible with the contemporary <code>multiprocessing</code> approach.</p>
-  </div>
-</div>
 
 
-<div class="quarto-title-meta">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Trent Nelson </p>
-          </div>
-  </div>
-    
-  
-    
-  </div>
-  
 
 
-</header>
-
-<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
-    <h2 id="toc-title-body">Contents</h2>
-   
-  <ul>
-  <li><a href="#introduction" id="toc-introduction-body">Introduction</a></li>
-  <li><a href="#background" id="toc-background-body">Background</a>
-  <ul>
-  <li><a href="#greg-steins-free-threaded-patch-1996" id="toc-greg-steins-free-threaded-patch-1996-body">Greg Stein’s Free Threaded Patch (1996)</a>
-  <ul>
-  <li><a href="#python-1.4" id="toc-python-1.4-body">Python 1.4</a>
-  <ul>
-  <li><a href="#objects-and-varobjects" id="toc-objects-and-varobjects-body">Objects and VarObjects</a></li>
-  <li><a href="#reference-counting" id="toc-reference-counting-body">Reference Counting</a></li>
-  </ul></li>
-  <li><a href="#gregs-free-threaded-approach" id="toc-gregs-free-threaded-approach-body">Greg’s Free-Threaded Approach</a></li>
-  </ul></li>
-  <li><a href="#pyparallel" id="toc-pyparallel-body">PyParallel</a>
-  <ul>
-  <li><a href="#genesis" id="toc-genesis-body">Genesis</a>
-  <ul>
-  <li><a href="#the-python-ideas-asyncore-discussion" id="toc-the-python-ideas-asyncore-discussion-body">The python-ideas@ asyncore discussion</a></li>
-  <li><a href="#reviewing-existing-attempts" id="toc-reviewing-existing-attempts-body">Reviewing Existing Attempts</a></li>
-  <li><a href="#the-hunch" id="toc-the-hunch-body">The Hunch</a></li>
-  </ul></li>
-  <li><a href="#implementation" id="toc-implementation-body">Implementation</a>
-  <ul>
-  <li><a href="#detecting-parallel-threads" id="toc-detecting-parallel-threads-body">Detecting Parallel Threads</a></li>
-  <li><a href="#instrumenting-thread-sensitive-calls" id="toc-instrumenting-thread-sensitive-calls-body">Instrumenting Thread-Sensitive Calls</a></li>
-  <li><a href="#changes-to-pyobject" id="toc-changes-to-pyobject-body">Changes to PyObject</a></li>
-  <li><a href="#reference-counting-1" id="toc-reference-counting-1-body">Reference Counting</a></li>
-  <li><a href="#memory-allocation" id="toc-memory-allocation-body">Memory Allocation</a></li>
-  <li><a href="#memory-reclaimation" id="toc-memory-reclaimation-body">Memory Reclaimation</a></li>
-  <li><a href="#garbage-collection" id="toc-garbage-collection-body">Garbage Collection</a></li>
-  <li><a href="#async-io" id="toc-async-io-body">Async I/O</a></li>
-  </ul></li>
-  <li><a href="#limitations" id="toc-limitations-body">Limitations</a>
-  <ul>
-  <li><a href="#parallel-code-has-to-be-entered-via-protocol-callbacks" id="toc-parallel-code-has-to-be-entered-via-protocol-callbacks-body">Parallel Code Has To Be Entered Via Protocol Callbacks</a></li>
-  <li><a href="#you-couldnt-do-a-lot-of-things-in-parallel-callbacks" id="toc-you-couldnt-do-a-lot-of-things-in-parallel-callbacks-body">You Couldn’t Do A Lot Of Things In Parallel Callbacks</a></li>
-  <li><a href="#third-party-libraries-required-recompilation" id="toc-third-party-libraries-required-recompilation-body">Third-Party Libraries Required Recompilation</a></li>
-  <li><a href="#the-code-was-hideous" id="toc-the-code-was-hideous-body">The Code Was… Hideous</a></li>
-  <li><a href="#it-was-windows-only" id="toc-it-was-windows-only-body">It Was Windows-only</a>
-  <ul>
-  <li><a href="#thread-pool-apis-and-asynchronous-io" id="toc-thread-pool-apis-and-asynchronous-io-body">Thread Pool APIs and Asynchronous I/O</a></li>
-  <li><a href="#visual-studio-debugger" id="toc-visual-studio-debugger-body">Visual Studio Debugger</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#performance" id="toc-performance-body">Performance</a></li>
-  <li><a href="#more-information" id="toc-more-information-body">More Information</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#python-free-threading" id="toc-python-free-threading-body">Python Free-Threading</a>
-  <ul>
-  <li><a href="#implementation-1" id="toc-implementation-1-body">Implementation</a>
-  <ul>
-  <li><a href="#changes-to-pyobject-1" id="toc-changes-to-pyobject-1-body">Changes to PyObject</a>
-  <ul>
-  <li><a href="#python-3.13-pyobject" id="toc-python-3.13-pyobject-body">Python 3.13 PyObject</a></li>
-  <li><a href="#free-threaded-pyobject" id="toc-free-threaded-pyobject-body">Free-Threaded PyObject</a>
-  <ul>
-  <li><a href="#object-thread-id-uintptr_t-ob_tid" id="toc-object-thread-id-uintptr_t-ob_tid-body">Object Thread ID: <code>uintptr_t ob_tid</code></a></li>
-  <li><a href="#reference-counts-ob_ref_local-and-ob_ref_shared" id="toc-reference-counts-ob_ref_local-and-ob_ref_shared-body">Reference Counts: <code>ob_ref_local</code> and <code>ob_ref_shared</code></a></li>
-  <li><a href="#per-object-locking-pymutex-ob_mutex" id="toc-per-object-locking-pymutex-ob_mutex-body">Per-Object Locking: <code>PyMutex ob_mutex</code></a></li>
-  <li><a href="#garbage-collection-state-ob_gc_bits" id="toc-garbage-collection-state-ob_gc_bits-body">Garbage Collection State: <code>ob_gc_bits</code></a></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#parallelopedia" id="toc-parallelopedia-body">Parallelopedia</a>
-  <ul>
-  <li><a href="#http-server" id="toc-http-server-body">HTTP Server</a></li>
-  <li><a href="#wiki-server" id="toc-wiki-server-body">Wiki Server</a></li>
-  </ul></li>
-  <li><a href="#pytorch-and-free-threading" id="toc-pytorch-and-free-threading-body">PyTorch and Free-Threading</a>
-  <ul>
-  <li><a href="#training-a-local-gpt2" id="toc-training-a-local-gpt2-body">Training a local GPT2</a></li>
-  <li><a href="#multi-threaded-inference" id="toc-multi-threaded-inference-body">Multi-threaded Inference</a></li>
-  </ul></li>
-  <li><a href="#appendix" id="toc-appendix-body">Appendix</a>
-  <ul>
-  <li><a href="#pyparallel-backstory" id="toc-pyparallel-backstory-body">PyParallel Backstory</a>
-  <ul>
-  <li><a href="#becoming-a-python-committer" id="toc-becoming-a-python-committer-body">Becoming a Python Committer</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#colophon" id="toc-colophon-body">Colophon</a>
-  <ul>
-  <li><a href="#quarto-markdown" id="toc-quarto-markdown-body">Quarto &amp; Markdown</a></li>
-  <li><a href="#ai-tooling" id="toc-ai-tooling-body">AI Tooling</a>
-  <ul>
-  <li><a href="#lm-studio" id="toc-lm-studio-body">LM Studio</a></li>
-  <li><a href="#aider" id="toc-aider-body">Aider</a></li>
-  </ul></li>
-  <li><a href="#pytorch-deep-neural-networks-llms-and-andrej-karpathys-youtube-series" id="toc-pytorch-deep-neural-networks-llms-and-andrej-karpathys-youtube-series-body">PyTorch, Deep Neural Networks, LLMs, and Andrej Karpathy’s YouTube Series</a></li>
-  </ul></li>
-  <li><a href="#comments" id="toc-comments-body">Comments</a></li>
-  </ul>
-</nav>
 <p>This article is sponsored by <a href="https://meta.com">Meta</a> in collaboration with <a href="https://quansight.com">Quansight</a> and <a href="https://openteams.com">OpenTeams</a>.</p>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
@@ -3529,7 +3423,39 @@ You can use /undo to undo and discard each aider commit.</p>
   loadGiscus();
 </script>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/from-pyparallel-to-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/from-pyparallel-to-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
@@ -3565,4 +3491,5 @@ You can use /undo to undo and discard each aider commit.</p>
 
 
 
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

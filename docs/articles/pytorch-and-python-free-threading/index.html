@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2025-02-13">
 <meta name="description" content="This post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.">
 
-<title>PyTorch and Python Free-Threading – Trent Nelson</title>
+<title>PyTorch and Python Free-Threading – trent.me</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -68,7 +68,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
@@ -82,12 +81,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-13390deded671878d1f523539ebea31e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-77edfd102fa7646e68dd9f79b7079b27.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-d9e55decf8e107c7af58bb3d8b73609c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4dee0e807b4d14dd1aabb6c9e6f31e8a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c88fb08c34e776f0cb95f0f116f8b2f8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -127,16 +126,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="PyTorch and Python Free-Threading – Trent Nelson">
+<meta property="og:title" content="PyTorch and Python Free-Threading – trent.me">
 <meta property="og:description" content="This post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.">
 <meta property="og:image" content="https://trent.me/articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png">
-<meta property="og:site_name" content="Trent Nelson">
+<meta property="og:site_name" content="trent.me">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:width" content="1024">
-<meta name="twitter:title" content="PyTorch and Python Free-Threading – Trent Nelson">
+<meta name="twitter:title" content="PyTorch and Python Free-Threading – trent.me">
 <meta name="twitter:description" content="This post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.">
 <meta name="twitter:image" content="https://trent.me/articles/pytorch-and-python-free-threading/images/pytorch-and-python-free-threading.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -313,12 +313,12 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Trent Nelson</span>
+    <span class="navbar-title">trent.me</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -340,7 +340,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../projects/index.html"> 
-<span class="menu-text">Projects &amp; Repos</span></a>
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../tools/index.html"> 
@@ -364,12 +364,54 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">PyTorch and Python Free-Threading</h1>
+            <p class="subtitle lead">Unlocking multi-threaded parallel inference on PyTorch models</p>
+                  <div>
+        <div class="description">
+          <p>This post examines multi-threaded parallel inference on PyTorch models using the new <em>No-GIL</em>, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">PyTorch</div>
+                <div class="quarto-category">Python</div>
+                <div class="quarto-category">Free-Threading</div>
+                <div class="quarto-category">No-GIL</div>
+                <div class="quarto-category">LLM</div>
+                <div class="quarto-category">GPT2</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Trent Nelson </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">February 13, 2025</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
+    <h2 id="toc-title">Sections</h2>
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
@@ -388,7 +430,7 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <ul>
   <li><a href="#pure-python-multi-threaded-http-server" id="toc-pure-python-multi-threaded-http-server" class="nav-link" data-scroll-target="#pure-python-multi-threaded-http-server">Pure Python Multi-threaded HTTP Server</a></li>
   <li><a href="#gpt2-http-app" id="toc-gpt2-http-app" class="nav-link" data-scroll-target="#gpt2-http-app">GPT2 HTTP App</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#synchronous-up-front-generation" id="toc-synchronous-up-front-generation" class="nav-link" data-scroll-target="#synchronous-up-front-generation">Synchronous Up-Front Generation</a></li>
   <li><a href="#our-goals" id="toc-our-goals" class="nav-link" data-scroll-target="#our-goals">Our Goals</a></li>
   <li><a href="#asynchronous-token-by-token-generation" id="toc-asynchronous-token-by-token-generation" class="nav-link" data-scroll-target="#asynchronous-token-by-token-generation">Asynchronous Token-by-Token Generation</a>
@@ -399,19 +441,19 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   </ul></li>
   </ul></li>
   <li><a href="#test-drive" id="toc-test-drive" class="nav-link" data-scroll-target="#test-drive">Test Drive!</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#launching-the-http-server" id="toc-launching-the-http-server" class="nav-link" data-scroll-target="#launching-the-http-server">Launching the HTTP Server</a></li>
   <li><a href="#visualizing-chunked-encoding" id="toc-visualizing-chunked-encoding" class="nav-link" data-scroll-target="#visualizing-chunked-encoding">Visualizing Chunked-Encoding</a></li>
   <li><a href="#verifying-via-curl" id="toc-verifying-via-curl" class="nav-link" data-scroll-target="#verifying-via-curl">Verifying via Curl</a></li>
   <li><a href="#launching-the-react-bootstrap-ui" id="toc-launching-the-react-bootstrap-ui" class="nav-link" data-scroll-target="#launching-the-react-bootstrap-ui">Launching the React Bootstrap UI</a></li>
   </ul></li>
   <li><a href="#parallel-generation" id="toc-parallel-generation" class="nav-link" data-scroll-target="#parallel-generation">Parallel Generation</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#netcat-example" id="toc-netcat-example" class="nav-link" data-scroll-target="#netcat-example">Netcat Example</a></li>
   <li><a href="#curl-example" id="toc-curl-example" class="nav-link" data-scroll-target="#curl-example">Curl Example</a></li>
   </ul></li>
   <li><a href="#lets-load-test-this-sucker" id="toc-lets-load-test-this-sucker" class="nav-link" data-scroll-target="#lets-load-test-this-sucker">Let’s Load Test This Sucker!</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#parallel-load-testing-no-gil" id="toc-parallel-load-testing-no-gil" class="nav-link" data-scroll-target="#parallel-load-testing-no-gil">Parallel Load Testing (No GIL)</a></li>
   <li><a href="#ablation-test-re-enable-the-gil" id="toc-ablation-test-re-enable-the-gil" class="nav-link" data-scroll-target="#ablation-test-re-enable-the-gil">Ablation Test: Re-enable the GIL</a></li>
   <li><a href="#parallel-load-testing-no-gil-vs-gil" id="toc-parallel-load-testing-no-gil-vs-gil" class="nav-link" data-scroll-target="#parallel-load-testing-no-gil-vs-gil">Parallel Load Testing: No GIL vs GIL</a></li>
@@ -422,13 +464,13 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
   <li><a href="#finishing-up" id="toc-finishing-up" class="nav-link" data-scroll-target="#finishing-up">Finishing Up</a>
   <ul>
   <li><a href="#reviewing-initial-implementation" id="toc-reviewing-initial-implementation" class="nav-link" data-scroll-target="#reviewing-initial-implementation">Reviewing Initial Implementation</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#skipping-weight-initialization" id="toc-skipping-weight-initialization" class="nav-link" data-scroll-target="#skipping-weight-initialization">Skipping Weight Initialization</a></li>
   <li><a href="#can-we-load-other-checkpoints" id="toc-can-we-load-other-checkpoints" class="nav-link" data-scroll-target="#can-we-load-other-checkpoints">Can We Load Other Checkpoints?</a></li>
   <li><a href="#multi-gpu-support" id="toc-multi-gpu-support" class="nav-link" data-scroll-target="#multi-gpu-support">Multi-GPU Support</a></li>
   </ul></li>
   <li><a href="#model-optimization" id="toc-model-optimization" class="nav-link" data-scroll-target="#model-optimization">Model Optimization</a>
-  <ul>
+  <ul class="collapse">
   <li><a href="#torchscript" id="toc-torchscript" class="nav-link" data-scroll-target="#torchscript">TorchScript</a></li>
   <li><a href="#torch-dynamo-torch.compile" id="toc-torch-dynamo-torch.compile" class="nav-link" data-scroll-target="#torch-dynamo-torch.compile">Torch Dynamo (torch.compile)</a>
   <ul class="collapse">
@@ -444,127 +486,13 @@ gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
 <div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/pytorch-and-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="torch-compile-analysis-preview.html"><i class="bi bi-journal-code"></i>Data Visualization: torch.compile</a></li><li><a href="wrk-analysis-preview.html"><i class="bi bi-journal-code"></i>Data Visualization: wrk</a></li><li><a href="gpt2-v1-preview.html"><i class="bi bi-journal-code"></i>GPT2 v1</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">PyTorch and Python Free-Threading</h1>
-<p class="subtitle lead">Unlocking multi-threaded parallel inference on PyTorch models</p>
-  <div class="quarto-categories">
-    <div class="quarto-category">PyTorch</div>
-    <div class="quarto-category">Python</div>
-    <div class="quarto-category">Free-Threading</div>
-    <div class="quarto-category">No-GIL</div>
-    <div class="quarto-category">LLM</div>
-    <div class="quarto-category">GPT2</div>
-  </div>
-  </div>
-
-<div>
-  <div class="description">
-    <p>This post examines multi-threaded parallel inference on PyTorch models using the new <em>No-GIL</em>, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.</p>
-  </div>
-</div>
 
 
-<div class="quarto-title-meta">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Trent Nelson </p>
-          </div>
-  </div>
-    
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">February 13, 2025</p>
-    </div>
-  </div>
-  
-    
-  </div>
-  
 
 
-</header>
-
-<nav id="TOC-body" role="doc-toc" aria-labelledby="toc-title-body">
-    <h2 id="toc-title-body">Contents</h2>
-   
-  <ul>
-  <li><a href="#introduction" id="toc-introduction-body">Introduction</a></li>
-  <li><a href="#getting-started" id="toc-getting-started-body">Getting Started</a></li>
-  <li><a href="#pytorch-and-llm-crash-course" id="toc-pytorch-and-llm-crash-course-body">PyTorch and LLM Crash Course</a>
-  <ul>
-  <li><a href="#training-gpt-2-124m-locally" id="toc-training-gpt-2-124m-locally-body">Training GPT-2 (124M) Locally</a></li>
-  </ul></li>
-  <li><a href="#pytorch-gpt-2-implementation" id="toc-pytorch-gpt-2-implementation-body">PyTorch GPT-2 Implementation</a>
-  <ul>
-  <li><a href="#initial-implementation" id="toc-initial-implementation-body">Initial Implementation</a></li>
-  <li><a href="#loading-the-model" id="toc-loading-the-model-body">Loading the Model</a></li>
-  <li><a href="#generating-text" id="toc-generating-text-body">Generating Text</a></li>
-  </ul></li>
-  <li><a href="#parallel-pytorch-inference" id="toc-parallel-pytorch-inference-body">Parallel PyTorch Inference</a>
-  <ul>
-  <li><a href="#pure-python-multi-threaded-http-server" id="toc-pure-python-multi-threaded-http-server-body">Pure Python Multi-threaded HTTP Server</a></li>
-  <li><a href="#gpt2-http-app" id="toc-gpt2-http-app-body">GPT2 HTTP App</a>
-  <ul>
-  <li><a href="#synchronous-up-front-generation" id="toc-synchronous-up-front-generation-body">Synchronous Up-Front Generation</a></li>
-  <li><a href="#our-goals" id="toc-our-goals-body">Our Goals</a></li>
-  <li><a href="#asynchronous-token-by-token-generation" id="toc-asynchronous-token-by-token-generation-body">Asynchronous Token-by-Token Generation</a>
-  <ul>
-  <li><a href="#step-1-have-generate-enqueue-an-async-generate_response." id="toc-step-1-have-generate-enqueue-an-async-generate_response.-body">Step 1: Have generate() enqueue an async generate_response().</a></li>
-  <li><a href="#step-2-implement-an-async-generate_response" id="toc-step-2-implement-an-async-generate_response-body">Step 2: Implement an async generate_response()</a></li>
-  <li><a href="#step-3-implement-an-async-gpt.async_generate_for" id="toc-step-3-implement-an-async-gpt.async_generate_for-body">Step 3: Implement an async GPT.async_generate_for()</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#test-drive" id="toc-test-drive-body">Test Drive!</a>
-  <ul>
-  <li><a href="#launching-the-http-server" id="toc-launching-the-http-server-body">Launching the HTTP Server</a></li>
-  <li><a href="#visualizing-chunked-encoding" id="toc-visualizing-chunked-encoding-body">Visualizing Chunked-Encoding</a></li>
-  <li><a href="#verifying-via-curl" id="toc-verifying-via-curl-body">Verifying via Curl</a></li>
-  <li><a href="#launching-the-react-bootstrap-ui" id="toc-launching-the-react-bootstrap-ui-body">Launching the React Bootstrap UI</a></li>
-  </ul></li>
-  <li><a href="#parallel-generation" id="toc-parallel-generation-body">Parallel Generation</a>
-  <ul>
-  <li><a href="#netcat-example" id="toc-netcat-example-body">Netcat Example</a></li>
-  <li><a href="#curl-example" id="toc-curl-example-body">Curl Example</a></li>
-  </ul></li>
-  <li><a href="#lets-load-test-this-sucker" id="toc-lets-load-test-this-sucker-body">Let’s Load Test This Sucker!</a>
-  <ul>
-  <li><a href="#parallel-load-testing-no-gil" id="toc-parallel-load-testing-no-gil-body">Parallel Load Testing (No GIL)</a></li>
-  <li><a href="#ablation-test-re-enable-the-gil" id="toc-ablation-test-re-enable-the-gil-body">Ablation Test: Re-enable the GIL</a></li>
-  <li><a href="#parallel-load-testing-no-gil-vs-gil" id="toc-parallel-load-testing-no-gil-vs-gil-body">Parallel Load Testing: No GIL vs GIL</a></li>
-  <li><a href="#parallel-load-testing-how-does-plaintext-fare" id="toc-parallel-load-testing-how-does-plaintext-fare-body">Parallel Load Testing: How does Plaintext Fare?</a></li>
-  <li><a href="#parallel-load-test-summary" id="toc-parallel-load-test-summary-body">Parallel Load Test Summary</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#finishing-up" id="toc-finishing-up-body">Finishing Up</a>
-  <ul>
-  <li><a href="#reviewing-initial-implementation" id="toc-reviewing-initial-implementation-body">Reviewing Initial Implementation</a>
-  <ul>
-  <li><a href="#skipping-weight-initialization" id="toc-skipping-weight-initialization-body">Skipping Weight Initialization</a></li>
-  <li><a href="#can-we-load-other-checkpoints" id="toc-can-we-load-other-checkpoints-body">Can We Load Other Checkpoints?</a></li>
-  <li><a href="#multi-gpu-support" id="toc-multi-gpu-support-body">Multi-GPU Support</a></li>
-  </ul></li>
-  <li><a href="#model-optimization" id="toc-model-optimization-body">Model Optimization</a>
-  <ul>
-  <li><a href="#torchscript" id="toc-torchscript-body">TorchScript</a></li>
-  <li><a href="#torch-dynamo-torch.compile" id="toc-torch-dynamo-torch.compile-body">Torch Dynamo (torch.compile)</a>
-  <ul>
-  <li><a href="#performance-comparison" id="toc-performance-comparison-body">Performance Comparison</a></li>
-  <li><a href="#free-threaded-python-py313t" id="toc-free-threaded-python-py313t-body">Free-Threaded Python (py313t)</a></li>
-  <li><a href="#normal-python-py313" id="toc-normal-python-py313-body">Normal Python (py313)</a></li>
-  <li><a href="#explicit-torch.compile-decorator" id="toc-explicit-torch.compile-decorator-body">Explicit <span class="citation" data-cites="torch.compile">@torch.compile</span> Decorator</a></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion-body">Conclusion</a></li>
-  </ul>
-</nav>
 <p>This post is sponsored in part by <a href="https://meta.com">Meta</a> in collaboration with <a href="https://quansight.com">Quansight</a> and <a href="https://openteams.com">OpenTeams</a>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -7431,7 +7359,39 @@ Transfer/sec:      1.30MB
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/pytorch-and-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/articles/pytorch-and-python-free-threading/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
@@ -7467,4 +7427,5 @@ Transfer/sec:      1.30MB
 
 
 
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
