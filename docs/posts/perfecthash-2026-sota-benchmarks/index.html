@@ -87,9 +87,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-10dc4403b535fefbcb6cb02ad83e95fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-aedc633a73dcd7fcb95d1d2eb42e935b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -159,6 +156,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="post.css">
 <meta property="og:title" content="PerfectHash 2026 SOTA Architecture: 14-System Edge-to-Datacenter &amp; GPU Runtime Benchmark Study – trent.me">
 <meta property="og:description" content="A fourteen-system edge-to-datacenter benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112 and follow-up PRs #129–#139) spanning a live Raspberry Pi 5 gateway, an 8 GB Jetson Orin Nano Super devkit, Apple M1, Core i9-14900K + RTX 5090, Zen 4 Threadripper PRO (Linux &amp; Windows 11), dual NVIDIA GB10 boxes (spark &amp; fuse, Cortex-X925 vs.&nbsp;Cortex-A725), RTX Spark N1X, 72-core to 144-core NVIDIA Grace, 224-thread Xeon + B200, and GB200 NVLink-C2C.">
 <meta property="og:image" content="https://trent.me/posts/perfecthash-2026-sota-benchmarks/figures/hero-preview.png">
@@ -464,7 +462,7 @@ window.Quarto = {
   <li><a href="#profile-guided-optimization-pgo-vs.-standard-release" id="toc-profile-guided-optimization-pgo-vs.-standard-release" class="nav-link" data-scroll-target="#profile-guided-optimization-pgo-vs.-standard-release">4. Profile-Guided Optimization (PGO) vs.&nbsp;Standard Release</a></li>
   <li><a href="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" id="toc-parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover" class="nav-link" data-scroll-target="#parallel-gpu-chm02-cuda-peeling-cpu-vs.-gpu-crossover">5. Parallel GPU (<code>Chm02</code> CUDA) Peeling &amp; CPU vs.&nbsp;GPU Crossover</a>
   <ul>
-  <li><a href="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" id="toc-known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" class="nav-link" data-scroll-target="#known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</a></li>
+  <li><a href="#known-seed-single-graph-phase-breakdown-n-1000000-multi-attempt-crossover" id="toc-known-seed-single-graph-phase-breakdown-n-1000000-multi-attempt-crossover" class="nav-link" data-scroll-target="#known-seed-single-graph-phase-breakdown-n-1000000-multi-attempt-crossover">Known-Seed Single-Graph Phase Breakdown (<span class="math inline">\(N = 1,000,000\)</span>) &amp; Multi-Attempt Crossover</a></li>
   <li><a href="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" id="toc-cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" class="nav-link" data-scroll-target="#cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</a></li>
   </ul></li>
   <li><a href="#end-result-lookup-throughput-compile-time-pareto-dram-streaming" id="toc-end-result-lookup-throughput-compile-time-pareto-dram-streaming" class="nav-link" data-scroll-target="#end-result-lookup-throughput-compile-time-pareto-dram-streaming">6. End-Result Lookup Throughput, Compile-Time Pareto, &amp; DRAM Streaming</a>
@@ -526,8 +524,30 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Toggle the theme button in the top navigation bar to switch between native <em>Light Mode</em> and <em>Dark Mode</em>. Every chart in this post renders from paired vector SVGs tuned for both palettes, and clicking any figure opens a zoomable full-resolution lightbox.</p>
+<p>Every table and figure in this post is rendered as a live <strong>Bokeh <code>DataTable</code> linked directly with an interactive Bokeh chart underneath</strong>. Click any table row (or tap/box-select bars and points on a chart) to cross-highlight selections in both views, toggle the top-bar theme button between native <em>Light Mode</em> and <em>Dark Mode</em>, download any table as CSV, or click <strong><code>Chart ⤢</code></strong> / <strong><code>Table + Chart ⤢</code></strong> to pop any visualization out into a <strong>95%-viewport fullscreen modal</strong> (<code>←</code> / <code>→</code> to step across all 16 visualizations).</p>
 </div>
+</div>
+<div class="ph-kpis">
+  <div class="ph-kpi">
+    <div class="ph-kpi-eyebrow">Peak 1-Core CPU Lookup</div>
+    <div class="ph-kpi-value">1.70 Gkeys/s</div>
+    <div class="ph-kpi-sub">0.59 ns/key on GB10 Cortex-X925 (RawDog Batch: 1.67 G/s in 40 µs JIT)</div>
+  </div>
+  <div class="ph-kpi ph-kpi-blue">
+    <div class="ph-kpi-eyebrow">Memory Cliff Eliminated</div>
+    <div class="ph-kpi-value">50.3× Smaller</div>
+    <div class="ph-kpi-sub">2.55–2.62 bits/key 8-bit PilotMphf (3.13 MiB @ 10M keys; 100% L3-resident)</div>
+  </div>
+  <div class="ph-kpi ph-kpi-amber">
+    <div class="ph-kpi-eyebrow">Pure-Device CUDA Chm02</div>
+    <div class="ph-kpi-value">899.0 ms @ 10M</div>
+    <div class="ph-kpi-sub">Sub-second 10M Key-0 FastRange on GB200 NVLink-C2C (1.48 ms 1M CuAssign)</div>
+  </div>
+  <div class="ph-kpi ph-kpi-purple">
+    <div class="ph-kpi-eyebrow">CUDA Device Runtime</div>
+    <div class="ph-kpi-value">888 Gkeys/s</div>
+    <div class="ph-kpi-sub">1-CTA __shared__ (#135) · 203.1 Gkeys/s @ 24M keys in L2 PilotMphf (#136)</div>
+  </div>
 </div>
 <section id="overview-homelab-fleet-topology" class="level1">
 <h1>1. Overview &amp; Homelab Fleet Topology</h1>
@@ -546,288 +566,22 @@ Tip
 <li><strong>ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>) 64-Bit Key Downsizing (<code>#138</code>)</strong>: Added runtime-detected (<code>AT_HWCAP2</code> <code>HWCAP2_SVE2BITPERM</code>) and compile-time SVE2 <code>BEXT z0.d, z0.d, z1.d</code> hardware bit-extract downsizing across RawDog ARM64 JIT (<code>Index64</code> &amp; 2-lane <code>Index64Batch</code>), <code>Downsize64.h</code> C/prefetch batch paths, and ODR-safe <code>_CppHeaderOnly.hpp</code> sub-namespaces (<code>tbl::isa_sve2_bitperm::index</code>), accelerating 64-bit downsized ARMv9 lookups by <strong><code>14.4x</code>–<code>21.6x</code></strong>.</li>
 </ol>
 <p>To evaluate these changes rigorously, including Profile-Guided Optimization (PGO) versus standard <code>Release</code> builds, heterogeneous ARMv9.2 core scaling, ARMv9 SVE2 <code>BEXT</code> vs.&nbsp;x86-64 BMI2 <code>PEXT</code>, CUDA device runtime lookup optimization, and strict RAM/CPU budgeting on edge devices up through multi-socket Blackwell datacenter nodes, we executed automated benchmark campaigns across <strong>fourteen systems</strong> and <strong>eleven GPU configurations</strong>:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 4%">
-<col style="width: 19%">
-<col style="width: 13%">
-<col style="width: 25%">
-<col style="width: 7%">
-<col style="width: 11%">
-<col style="width: 17%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Host</th>
-<th style="text-align: left;">CPU / Microarchitecture</th>
-<th style="text-align: left;">Cores / Threads</th>
-<th style="text-align: left;">Cache Hierarchy (L1d / L2 / L3)</th>
-<th style="text-align: left;">ISA Tier</th>
-<th style="text-align: left;">GPU(s) Tested</th>
-<th style="text-align: left;">OS &amp; Compiler / LLVM</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>nv1</code></td>
-<td style="text-align: left;">AMD Ryzen Threadripper PRO 7975WX (Zen 4)</td>
-<td style="text-align: left;">32C / 64T</td>
-<td style="text-align: left;">1 MiB / 32 MiB / 128 MiB</td>
-<td style="text-align: left;">x86-64 AVX-512 + BMI2</td>
-<td style="text-align: left;">GeForce RTX 5080 (16 GB, SM 12.0)</td>
-<td style="text-align: left;">Ubuntu 24.04.4, GCC 13.3.0, LLVM 18.1.3, CUDA 13.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>viper</code></td>
-<td style="text-align: left;">Intel Core i9-14900K (Raptor Lake Refresh, 8P+16E)</td>
-<td style="text-align: left;">24C / 32T</td>
-<td style="text-align: left;">896 KiB P+E / 32 MiB / 36 MiB</td>
-<td style="text-align: left;">x86-64 AVX2 + BMI2</td>
-<td style="text-align: left;">GeForce RTX 5090 (32 GB, SM 12.0)</td>
-<td style="text-align: left;">Windows 11 Pro (26300), MSVC 19.52, Clang 22.1, CUDA 13.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>nv4</code></td>
-<td style="text-align: left;">AMD Ryzen Threadripper PRO 7975WX (Zen 4)</td>
-<td style="text-align: left;">32C / 64T</td>
-<td style="text-align: left;">1 MiB / 32 MiB / 128 MiB</td>
-<td style="text-align: left;">x86-64 AVX-512 + BMI2</td>
-<td style="text-align: left;">GeForce RTX 5070 (12 GB, SM 12.0)</td>
-<td style="text-align: left;">Windows 11 (26200), MSVC 19.44, LLVM 21.1.8, CUDA 13.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>bolt</code></td>
-<td style="text-align: left;">NVIDIA Grace A02P (ARM Neoverse-V2)</td>
-<td style="text-align: left;">72C / 72T</td>
-<td style="text-align: left;">4.5 MiB / 72 MiB / 114 MiB</td>
-<td style="text-align: left;">ARM64 NEON / SVE2-BitPerm</td>
-<td style="text-align: left;">RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3)</td>
-<td style="text-align: left;">Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>bolt-wsl2</code></td>
-<td style="text-align: left;">NVIDIA Grace A02P (same physical host as <code>bolt</code>)</td>
-<td style="text-align: left;">72C / 72T</td>
-<td style="text-align: left;">4.5 MiB / 72 MiB / 114 MiB</td>
-<td style="text-align: left;">ARM64 NEON / SVE2-BitPerm</td>
-<td style="text-align: left;">RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA)</td>
-<td style="text-align: left;">WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>spark</code></td>
-<td style="text-align: left;">NVIDIA GB10 (<code>10x</code> Cortex-X925 @ 3.90 GHz + <code>10x</code> Cortex-A725 @ 2.81 GHz)</td>
-<td style="text-align: left;">20C / 20T</td>
-<td style="text-align: left;">64K/core L1d / <code>2 MiB</code> (X925) &amp; <code>512 KiB</code> (A725) L2 / 24 MiB L3</td>
-<td style="text-align: left;">ARM64 NEON / SVE2-BitPerm</td>
-<td style="text-align: left;">NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1)</td>
-<td style="text-align: left;">Ubuntu 24.04.5 (<code>7.0.0-1025-nvidia</code>), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>fuse</code></td>
-<td style="text-align: left;">NVIDIA GB10 (identical hardware twin of <code>spark</code>)</td>
-<td style="text-align: left;">20C / 20T</td>
-<td style="text-align: left;">64K/core L1d / <code>2 MiB</code> (X925) &amp; <code>512 KiB</code> (A725) L2 / 24 MiB L3</td>
-<td style="text-align: left;">ARM64 NEON / SVE2-BitPerm</td>
-<td style="text-align: left;">NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1)</td>
-<td style="text-align: left;">Ubuntu 24.04.5 (<code>7.0.0-1025-nvidia</code>), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>n1x</code></td>
-<td style="text-align: left;">NVIDIA RTX Spark N1X</td>
-<td style="text-align: left;">20C / 20T</td>
-<td style="text-align: left;">1.28 MiB / 25 MiB / 24 MiB</td>
-<td style="text-align: left;">ARM64 NEON / SVE2</td>
-<td style="text-align: left;">RTX Spark N1X Integrated Blackwell (64 GB unified, SM 12.1)</td>
-<td style="text-align: left;">Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>orin</code></td>
-<td style="text-align: left;">ARM Cortex-A78AE (Jetson Orin Nano Super 8 GB)</td>
-<td style="text-align: left;">6C / 6T</td>
-<td style="text-align: left;">384 KiB / 1.5 MiB / 4 MiB</td>
-<td style="text-align: left;">ARM64 NEON</td>
-<td style="text-align: left;">Integrated Orin Ampere (<code>8 GB</code> unified, SM 8.7)</td>
-<td style="text-align: left;">Ubuntu 22.04 JetPack, GCC 13.3.0, LLVM 15.0.7, CUDA 12.6</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>pi</code></td>
-<td style="text-align: left;">Broadcom BCM2712 ARM Cortex-A76 (Raspberry Pi 5 Gateway)</td>
-<td style="text-align: left;"><code>1T</code> pinned of 4C</td>
-<td style="text-align: left;">64K/core L1d / 512 KiB/core L2 / 2 MiB L3</td>
-<td style="text-align: left;">ARM64 NEON</td>
-<td style="text-align: left;">CPU-only (live gateway: off-host build, 1-core lookup only)</td>
-<td style="text-align: left;">Debian 12 Bookworm (<code>16K</code> page), GCC 12.2.0, LLVM 15.0.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>air</code></td>
-<td style="text-align: left;">Apple M1 (4 Firestorm P + 4 Icestorm E)</td>
-<td style="text-align: left;">8C / 8T</td>
-<td style="text-align: left;">128K P L1d / 12 MiB P L2 + SLC</td>
-<td style="text-align: left;">ARM64 NEON</td>
-<td style="text-align: left;">CPU-only</td>
-<td style="text-align: left;">macOS 15.7.4 (Darwin 24.6), Apple Clang 17.0, LLVM 21.1.8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>dgx</code></td>
-<td style="text-align: left;">Intel Xeon E5-2698 v4 (Broadwell)</td>
-<td style="text-align: left;">20C / 40T</td>
-<td style="text-align: left;">640 KiB / 5 MiB / 50 MiB</td>
-<td style="text-align: left;">x86-64 AVX2 + BMI2</td>
-<td style="text-align: left;">Tesla V100-DGXS-32GB (HBM2, SM 7.0)</td>
-<td style="text-align: left;">Ubuntu 24.10, GCC 14.2.0, LLVM 19.1.1, CUDA 12.9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>b200-node</code></td>
-<td style="text-align: left;"><code>2x</code> Intel Xeon Platinum 8570 (Emerald Rapids)</td>
-<td style="text-align: left;">112C / 224T</td>
-<td style="text-align: left;">5.25 MiB / 224 MiB / 600 MiB</td>
-<td style="text-align: left;">x86-64 AVX-512 + BMI2</td>
-<td style="text-align: left;"><code>8x</code> NVIDIA B200 (180 GB HBM3e, SM 10.0, PCIe)</td>
-<td style="text-align: left;">Ubuntu 22.04 Server (<code>2.0 TiB</code> RAM), GCC 11.4, Rust 1.93, CUDA 13.0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>gb200-node</code></td>
-<td style="text-align: left;"><code>2x</code> NVIDIA Grace (ARM Neoverse-V2 Superchip)</td>
-<td style="text-align: left;">144C / 144T</td>
-<td style="text-align: left;">9 MiB / 144 MiB / 228 MiB</td>
-<td style="text-align: left;">ARM64 NEON / SVE2-BitPerm</td>
-<td style="text-align: left;"><code>4x</code> NVIDIA GB200 (188 GB HBM3e, SM 10.0, NVLink-C2C)</td>
-<td style="text-align: left;">Ubuntu 24.04 Server (<code>957 GiB</code> RAM, <code>64K</code> page), GCC 13.3, CUDA 13.0</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-fleet-14"></div>
 <section id="measurement-protocol-statistical-hygiene" class="level3">
 <h3 class="anchored" data-anchor-id="measurement-protocol-statistical-hygiene">Measurement Protocol &amp; Statistical Hygiene</h3>
 <ul>
 <li><strong>Consistent Portable Release &amp; PGO Builds</strong>: Every host built isolated trees for pre-SOTA baseline <code>1ed2404</code> (<code>Release</code>), SOTA <code>eabf487</code> (<code>Release</code>), and SOTA <code>eabf487</code> (<strong>PGO</strong>) using <code>-DCMAKE_BUILD_TYPE=Release -DPERFECTHASH_ENABLE_NATIVE_ARCH=OFF</code> with native <code>CMAKE_CUDA_ARCHITECTURES</code> (<code>120</code>, <code>121</code>, <code>103;120</code>, <code>70</code>), RawDog JIT, and <code>PerfectHashLLVM</code> enabled across all nine machines. On <code>spark</code> and <code>fuse</code>, we deployed bit-for-bit identical compiled binaries to vet box-to-box hardware reproducibility before pinning <code>Cortex-X925</code> vs.&nbsp;<code>Cortex-A725</code> clusters explicitly via <code>taskset</code> and <code>sched_setaffinity</code>.</li>
 <li><strong>Zero Hardware Contention on Shared Silicon</strong>: Because <code>bolt</code> (Windows 11 host) and <code>bolt-wsl2</code> (WSL2 Linux guest) share the <strong>exact same physical 72-core Grace A02P processor and Blackwell/GB300 GPUs</strong>, our orchestrator strictly serialized <code>bolt</code> followed by <code>bolt-wsl2</code> so the two OS environments never contended for cores, L3 cache, or PCIe/NVLink bandwidth.</li>
 <li><strong>No Silent Fallback Contamination</strong>: Every JIT benchmark inspected <code>PERFECT_HASH_TABLE_JIT_INFO</code> (<code>BackendRawDog</code> / <code>BackendLlvm</code>, <code>Index32xNCompiled</code>, and <code>Index32xNVector</code>) or <code>PhOnlineJitCompileTableEx</code> effective backend/width outputs; unsupported widths (such as 16-lane AVX-512 on Broadwell <code>dgx</code>) were verified as cleanly skipped rather than recorded via scalar fallback.</li>
-<li><strong>Archived Data &amp; Reproduction Bundle</strong>: All synthesized per-host JSON datasets, hardware inventories, and orchestration/plotting scripts are archived alongside this post in <a href="data/fleet_benchmark_results.json"><code>data/fleet_benchmark_results.json</code></a>, <a href="data/fleet_inventory.json"><code>data/fleet_inventory.json</code></a>, <a href="data/gpu_runtime_benchmark_results.json"><code>data/gpu_runtime_benchmark_results.json</code></a>, <a href="scripts/generate_post_visuals.py"><code>scripts/generate_post_visuals.py</code></a>, and <a href="scripts/generate_gpu_runtime_visuals.py"><code>scripts/generate_gpu_runtime_visuals.py</code></a>.</li>
+<li><strong>Archived Data &amp; Reproduction Bundle</strong>: All synthesized per-host JSON datasets, hardware inventories, and Bokeh dashboard builders are archived alongside this post in <a href="data/fleet_benchmark_results.json"><code>data/fleet_benchmark_results.json</code></a>, <a href="data/fleet_inventory.json"><code>data/fleet_inventory.json</code></a>, <a href="data/gpu_runtime_benchmark_results.json"><code>data/gpu_runtime_benchmark_results.json</code></a>, <a href="data/bokeh_dashboard.json"><code>data/bokeh_dashboard.json</code></a>, and <a href="scripts/build_bokeh_data.py"><code>scripts/build_bokeh_data.py</code></a>.</li>
 </ul>
 </section>
 </section>
 <section id="eliminating-the-4x-power-of-two-memory-cliff" class="level1">
 <h1>2. Eliminating the 4x Power-of-Two Memory Cliff</h1>
 <p>Classic CHM (<code>Chm01</code> with <code>And</code> masking) rounds vertex count <span class="math inline">\(V\)</span> up to a power of two satisfying <span class="math inline">\(V \ge 2N\)</span>, and historically required <code>Assigned16</code> (<code>uint16_t</code> vertex weights) to switch to <code>Assigned32</code> (<code>uint32_t</code>) whenever <span class="math inline">\(V &gt; 65,535\)</span>. Crossing <span class="math inline">\(N = 32,768 \to 32,769\)</span> (+1 single key!) triggered a <strong>double penalty</strong>: the vertex array doubled from <span class="math inline">\(65,536 \to 131,072\)</span> elements <em>and</em> widened from 2 bytes to 4 bytes per vertex, jumping from <code>32.0 bits/key</code> (<code>128 KiB</code>) to <strong><code>128.0 bits/key</code> (<code>512 KiB</code>)</strong>, an immediate 4.00x memory cliff.</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-01-memory-cliff-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."><img src="figures/fig-01-memory-cliff-light.svg" class="img-fluid figure-img" alt="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."></a></p>
-<figcaption>Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-01-memory-cliff-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."><img src="figures/fig-01-memory-cliff-dark.svg" class="img-fluid figure-img" alt="Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom)."></a></p>
-<figcaption>Memory footprint in bits/key across power-of-two cliff boundaries (top) and total table byte size vs.&nbsp;fleet L1/L2/L3 cache tiers (bottom).</figcaption>
-</figure>
-</div>
-</div>
 <p>PRs <code>#111</code> and <code>#112</code> attack this footprint from two complementary angles:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 10%">
-<col style="width: 5%">
-<col style="width: 13%">
-<col style="width: 19%">
-<col style="width: 21%">
-<col style="width: 29%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: right;">Key Count (<span class="math inline">\(N\)</span>)</th>
-<th style="text-align: left;">Dataset</th>
-<th style="text-align: right;">Standard CHM (<code>And</code>)</th>
-<th style="text-align: right;">Bipartite <code>FastRange</code> (<code>#111</code>)</th>
-<th style="text-align: right;">Sharded 8-bit <code>PilotMphf</code> (<code>#112</code>)</th>
-<th style="text-align: left;">Footprint Reduction (<code>FastRange</code> / <code>PilotMphf</code>)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;"><strong>1,000</strong></td>
-<td style="text-align: left;"><code>Uniform32</code></td>
-<td style="text-align: right;"><code>32.77 bpk</code> (<code>4.0 KiB</code>)</td>
-<td style="text-align: right;"><code>34.30 bpk</code> (<code>4.2 KiB</code>)</td>
-<td style="text-align: right;"><code>2.58 bpk</code> (<code>322 B</code>)</td>
-<td style="text-align: left;"><code>0.96x</code> / <code>12.7x</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><strong>31,016</strong></td>
-<td style="text-align: left;"><code>HologramWorld</code></td>
-<td style="text-align: right;"><code>33.81 bpk</code> (<code>128 KiB</code>)</td>
-<td style="text-align: right;"><code>42.03 bpk</code> (<code>159 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>9.6 KiB</code>)</td>
-<td style="text-align: left;"><code>0.80x</code> / <code>13.3x</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><strong>32,768</strong></td>
-<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{15}\)</span>)</td>
-<td style="text-align: right;"><code>64.00 bpk</code> (<code>256 KiB</code>)</td>
-<td style="text-align: right;"><code>33.61 bpk</code> (<code>134 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>10.2 KiB</code>)</td>
-<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><strong>32,769</strong></td>
-<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{15}+1\)</span>)</td>
-<td style="text-align: right;"><code>128.00 bpk</code> (<code>512 KiB</code>)</td>
-<td style="text-align: right;"><code>33.61 bpk</code> (<code>134 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>10.2 KiB</code>)</td>
-<td style="text-align: left;"><code>3.81x</code> / <code>50.3x</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><strong>65,535</strong></td>
-<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}-1\)</span>)</td>
-<td style="text-align: right;"><code>64.00 bpk</code> (<code>512 KiB</code>)</td>
-<td style="text-align: right;"><code>33.61 bpk</code> (<code>269 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
-<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><strong>65,536</strong></td>
-<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}\)</span>)</td>
-<td style="text-align: right;"><code>64.00 bpk</code> (<code>512 KiB</code>)</td>
-<td style="text-align: right;"><code>33.61 bpk</code> (<code>269 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
-<td style="text-align: left;"><code>1.90x</code> / <code>25.1x</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><strong>65,537</strong></td>
-<td style="text-align: left;"><code>Uniform32</code> (<span class="math inline">\(2^{16}+1\)</span>)</td>
-<td style="text-align: right;"><code>128.00 bpk</code> (<code>1.00 MiB</code>)</td>
-<td style="text-align: right;"><code>67.22 bpk</code> (<code>538 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>20.4 KiB</code>)</td>
-<td style="text-align: left;"><code>1.90x</code> / <code>50.3x</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><strong>100,000</strong></td>
-<td style="text-align: left;"><code>Uniform32</code></td>
-<td style="text-align: right;"><code>83.89 bpk</code> (<code>1.00 MiB</code>)</td>
-<td style="text-align: right;"><code>67.21 bpk</code> (<code>820 KiB</code>)</td>
-<td style="text-align: right;"><code>2.55 bpk</code> (<code>31.1 KiB</code>)</td>
-<td style="text-align: left;"><code>1.25x</code> / <code>32.9x</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;"><strong>1,000,000</strong></td>
-<td style="text-align: left;"><code>Uniform32</code></td>
-<td style="text-align: right;"><code>67.11 bpk</code> (<code>8.00 MiB</code>)</td>
-<td style="text-align: right;"><code>67.20 bpk</code> (<code>8.01 MiB</code>)</td>
-<td style="text-align: right;"><code>2.62 bpk</code> (<code>319.7 KiB</code>)</td>
-<td style="text-align: left;"><code>1.00x</code> / <code>25.6x</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;"><strong>10,000,000</strong></td>
-<td style="text-align: left;"><code>Uniform32</code></td>
-<td style="text-align: right;"><code>107.4+ bpk</code> (<code>128+ MiB</code>)</td>
-<td style="text-align: right;"><code>67.20 bpk</code> (<code>80.1 MiB</code> steady)</td>
-<td style="text-align: right;"><code>2.62 bpk</code> (<code>3.13 MiB</code>)</td>
-<td style="text-align: left;"><code>1.60x</code> / <code>41.0x</code></td>
-</tr>
-</tbody>
-</table>
+<div id="mount-memory-cliff"></div>
 <section id="why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions" class="level3">
 <h3 class="anchored" data-anchor-id="why-bipartite-fastrange-needs-zero-n-division-and-zero-extra-instructions">Why Bipartite <code>FastRange</code> Needs Zero <code>% N</code> Division and Zero Extra Instructions</h3>
 <p>A subtle question arises when replacing power-of-two <code>And</code> masking with non-power-of-two Lemire <code>FastRange32</code>:</p>
@@ -864,22 +618,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <h2 class="anchored" data-anchor-id="graphimpl3-overhaul-vectorized-hashkeys-1ed2404-vs.-eabf487">3.1 <code>GraphImpl3</code> Overhaul &amp; Vectorized <code>HashKeys</code> (<code>1ed2404</code> vs.&nbsp;<code>eabf487</code>)</h2>
 <p>Prior to PR <code>#108</code>, failed seed attempts paid to zero entire multi-megabyte <code>First</code>/<code>Next</code>/<code>VisitedVerticesBitmap</code> structures even when an early vertex collision aborted <code>HashKeys</code>, and several <code>Mulshrolate*RX</code> hash variants fell back to scalar loops during bulk vertex generation.</p>
 <p><code>GraphImpl3</code> at <code>eabf487</code> packs <code>(Degree &lt;&lt; 24) | EdgeXorSum</code> into a single 32-bit <code>Vertices3[v]</code> word (halving random-access memory traffic during degree-1 peeling), tracks a <code>Vertices3Dirty</code> flag so early collision rejections skip vertex clearing, eliminates <code>VisitedVerticesBitmap</code> during reverse assignment (walking the peeled edge stack directly in reverse), and vectorizes <code>HashKeys</code> / <code>HashKeys16</code> across AVX-512, AVX2, and ARM64 NEON for all six curated hash functions.</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-02-cpu-sota-delta-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."><img src="figures/fig-02-cpu-sota-delta-light.svg" class="img-fluid figure-img" alt="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."></a></p>
-<figcaption>End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-02-cpu-sota-delta-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."><img src="figures/fig-02-cpu-sota-delta-dark.svg" class="img-fluid figure-img" alt="End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right)."></a></p>
-<figcaption>End-to-end GraphImpl3 Chm01 solver speedup over 1ed2404 across the fleet (left) and isolated SIMD HashKeys speedup over scalar for all six curated hashes at 100K keys (right).</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-cpu-sota-simd"></div>
 <p>Across our 9-host fleet, end-to-end <code>Chm01</code> solving accelerated by a median <code>1.30x</code>–<code>1.81x</code> single-threaded (peaking at <code>2.56x</code> on <code>nv1</code> Zen 4 and <code>2.31x</code> on <code>dgx</code> Broadwell) and <code>1.13x</code>–<code>1.93x</code> all-core multi-threaded (peaking at <code>4.66x</code> on 72-core <code>bolt</code> and <code>3.64x</code> on 20-core <code>n1x</code>). Isolating the <code>HashKeys</code> kernel on <code>Uniform32-100000</code> reveals massive SIMD gains on the rotation-heavy <code>MultiplyShiftR</code> and <code>Mulshrolate2RX</code>/<code>3RX</code>/<code>4RX</code> kernels:</p>
 <ul>
 <li><strong>Zen 4 &amp; Emerald Rapids AVX-512 (<code>nv1</code> GCC / <code>nv4</code> MSVC / <code>b200-node</code> Xeon 8570)</strong>: <code>17.9x</code>–<code>18.9x</code> on <code>MultiplyShiftR</code>, <code>15.6x</code>–<code>23.0x</code> on <code>Mulshrolate2RX</code>, <code>18.6x</code>–<code>23.2x</code> on <code>Mulshrolate3RX</code> (using hardware <code>vprord</code>), and <code>5.8x</code>–<code>11.7x</code> on 5-seed <code>Mulshrolate4RX</code> (<code>8.17x</code>–<code>9.26x</code> on <code>b200-node</code> Xeon Platinum 8570).</li>
@@ -891,22 +630,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <h2 class="anchored" data-anchor-id="bipartite-self-loop-elimination-native-key-0-solvability-preservekeyorder">3.2 Bipartite Self-Loop Elimination, Native Key-<code>0</code> Solvability &amp; <code>PreserveKeyOrder</code></h2>
 <p>Every multiplicative-shift-rotate hash in PerfectHash’s curated set computes products of the form <code>Key * Seed</code>. When an input set contains literal key <code>0</code>, <code>0 * Seed == 0</code> regardless of seed or rotation. In a non-bipartite graph where both <span class="math inline">\(v_1, v_2 \in [0, V)\)</span>, literal key <code>0</code> <em>always</em> hashes to <span class="math inline">\(v_1 = 0\)</span> and <span class="math inline">\(v_2 = 0\)</span>, creating an immediate self-loop (<span class="math inline">\(v_1 = v_2\)</span>) on vertex <code>0</code> that renders the key set <strong>100% unsolvable</strong> across every seed (<code>0 / 180</code> trials solved across all six hashes).</p>
 <p>Partitioning the graph into <span class="math inline">\(v_1 \in [0, V/2)\)</span> and <span class="math inline">\(v_2 \in [V/2, V)\)</span> maps key <code>0</code> to the valid cross-partition edge <span class="math inline">\((0, V/2)\)</span>, eliminating self-loops and odd-length cycles simultaneously.</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-03-bipartite-attempts-order-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."><img src="figures/fig-03-bipartite-attempts-order-light.svg" class="img-fluid figure-img" alt="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."></a></p>
-<figcaption>Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-03-bipartite-attempts-order-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."><img src="figures/fig-03-bipartite-attempts-order-dark.svg" class="img-fluid figure-img" alt="Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right)."></a></p>
-<figcaption>Seed-attempt distributions across 30 deterministic RNG seeds at the N = 32,768 cliff boundary with key-0 solvability callout (left), and order-preserving vs.&nbsp;order-free FastRange construction cost (right).</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-bipartite-order"></div>
 <p>Key takeaways from the 30-seed trial distributions and order-preservation sweep:</p>
 <ul>
 <li><strong>100% Key-<code>0</code> Solvability</strong>: Both <code>Bipartite_And</code> and <code>Bipartite_FastRange</code> solved <strong>100% of trials</strong> on <code>Uniform32_WithKey0_32768</code> and <code>HologramWorld_WithKey0_31016</code> for all six curated hashes.</li>
@@ -917,22 +641,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <section id="multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch" class="level2">
 <h2 class="anchored" data-anchor-id="multi-core-pilotmphf-scaling-a-windows-11-64-core-processor-group-catch">3.3 Multi-Core <code>PilotMphf</code> Scaling &amp; A Windows 11 &gt;64-Core Processor Group Catch</h2>
 <p>For workloads beyond <span class="math inline">\(10^6\)</span> keys where even <code>FastRange</code>’s <code>67.2 bits/key</code> spills out of L2/L3 cache, PR <code>#112</code> introduced <code>PilotMphf</code> (<code>src/PerfectHash/PilotMphf.c</code>): keys are partitioned via branch-free multiplicative sharding into independent shards (<span class="math inline">\(\sim 262\text{K}\)</span> keys/shard <span class="math inline">\(\implies 4\)</span> shards at <span class="math inline">\(10^6\)</span> keys, <span class="math inline">\(39\)</span> shards at <span class="math inline">\(10^7\)</span> keys), skewed-bucketed by size, and solved in parallel for compact 8-bit per-bucket pilots (<code>uint8_t Pilots[]</code>) plus a tiny <code>uint32_t Remap[]</code> array for the <code>&lt;1%</code> overflow holes, achieving <code>2.55–2.62 bits/key</code>.</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-04-pilot-scaling-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."><img src="figures/fig-04-pilot-scaling-light.svg" class="img-fluid figure-img" alt="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."></a></p>
-<figcaption>Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 &gt;64-core Processor Group auto-concurrency cliff on 72-core bolt.</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-04-pilot-scaling-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."><img src="figures/fig-04-pilot-scaling-dark.svg" class="img-fluid figure-img" alt="Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 >64-core Processor Group auto-concurrency cliff on 72-core bolt."></a></p>
-<figcaption>Multi-threaded PilotMphf construction throughput at 1M keys (4 shards, left) and 10M keys (39 shards, right), showing the Windows 11 &gt;64-core Processor Group auto-concurrency cliff on 72-core bolt.</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-pilot-scaling"></div>
 <p>Look closely at the two scaling regimes in Figure 4:</p>
 <ol type="1">
 <li><strong>Shard-Count Knee (<code>1M</code> vs.&nbsp;<code>10M</code> Keys)</strong>: At <span class="math inline">\(N = 1,000,000\)</span> (<code>4</code> shards), throughput scales linearly from <code>1 -&gt; 4</code> threads (<code>4.86 -&gt; 14.75 Mkeys/s</code>, <code>67.8 ms</code> on <code>nv1</code>; <code>5.44 -&gt; 16.79 Mkeys/s</code>, <code>59.6 ms</code> on Apple M1 <code>air</code>; <code>6.29 -&gt; 20.45 Mkeys/s</code>, <code>48.9 ms</code> on <code>spark</code> GB10) and plateaus cleanly at 4 threads because shard construction is the unit of thread dispatch. At <span class="math inline">\(N = 10,000,000\)</span> (<code>39</code> shards), scaling continues across high-core hosts, reaching <code>77.89 Mkeys/s</code> (<code>128.4 ms</code>, <code>2.6222 bits/key</code> = <code>3.13 MiB</code>) on <code>nv1</code> (Zen 4 Linux), <code>71.67 Mkeys/s</code> (<code>139.5 ms</code>) on <code>bolt-wsl2</code> (72-core Grace Linux), and <code>70.16–71.06 Mkeys/s</code> (<code>140.7–142.5 ms</code>) on <code>spark</code> and <code>fuse</code> (matching 72-core server Grace using just 20 heterogeneous GB10 cores!).</li>
@@ -948,22 +657,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <li><strong>Linux GCC (<code>nv1</code>, <code>bolt-wsl2</code>, <code>spark</code>, &amp; <code>fuse</code> GCC 13.3; <code>dgx</code> GCC 14.2)</strong>: <code>-fprofile-generate -fprofile-update=atomic</code> <span class="math inline">\(\to\)</span> <code>-fprofile-use -fprofile-correction</code>.</li>
 <li><strong>macOS Apple Clang (<code>air</code> Apple Clang 17.0)</strong>: <code>-fprofile-instr-generate</code> <span class="math inline">\(\to\)</span> <code>llvm-profdata merge</code> <span class="math inline">\(\to\)</span> <code>-fprofile-instr-use</code>.</li>
 </ul>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-05-pgo-vs-release-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet."><img src="figures/fig-05-pgo-vs-release-light.svg" class="img-fluid figure-img" alt="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet."></a></p>
-<figcaption>Paired PGO speedup over standard Release builds (Release / PGO, &gt; 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet.</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-05-pgo-vs-release-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet."><img src="figures/fig-05-pgo-vs-release-dark.svg" class="img-fluid figure-img" alt="Paired PGO speedup over standard Release builds (Release / PGO, > 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet."></a></p>
-<figcaption>Paired PGO speedup over standard Release builds (Release / PGO, &gt; 1.0x means PGO is faster) across solver and lookup workloads across the homelab fleet.</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-pgo"></div>
 <p>The PGO results confirm the historical Windows behavior and separate C-compiled dispatch paths from JIT-emitted machine code:</p>
 <ol type="1">
 <li><strong>Windows MSVC PGO Shines on Multi-TU Graph Solving (<code>+39%</code> to <code>+70%</code> on <code>nv4</code>)</strong>: On <code>nv4</code> (Windows 11 Zen 4, MSVC 19.44), PGO accelerated <code>BM_Solve_Bipartite_ST</code> by <code>1.394x</code> (+39.4%), <code>BM_Solve_FastRange_ST</code> by <code>1.702x</code> (+70.2%), <code>BM_Solve_ST/MS2RX</code> by <code>1.091x</code> (+9.1%), and <code>PilotMphf</code> scalar lookup by <code>1.076x</code> (+7.6%). On <code>n1x</code> (Windows 11 ARM64, MSVC 19.52), PGO sped up CLI <code>FastRange</code> 100K solving by <code>1.095x</code> (+9.5%) and <code>CHM_Prefetch_Batch</code> by <code>1.203x</code> (+20.3%); on <code>bolt</code> (Windows 11 ARM64), PGO boosted <code>PilotMphf</code> scalar lookup by <code>1.124x</code> (+12.4%) and <code>PilotMphf</code> ST build by <code>1.073x</code>. Without <code>/GL /LTCG</code>, MSVC compiles <code>GraphImpl3.c</code>, <code>Chm01.c</code>, and seeded hash helpers as separate translation units without cross-file hot-path inlining or branch-probability layout; <code>/USEPROFILE</code> fuses the hot degree-1 peeling and <code>FastRange</code> vertex-reduction loops and hoists cold resize/error checks out of line.</li>
@@ -976,130 +670,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <p>At baseline <code>1ed2404</code>, the <code>Chm02</code> CUDA bring-up path (<code>docs/chm02-cuda-mainline.md</code>) was explicitly correctness-first: <code>GraphCuIsAcyclic</code> serialized vertex-lock updates and <code>GraphCuAssign</code> launched a single-thread <code>&lt;&lt;&lt;1, 1&gt;&gt;&gt;</code> <code>GraphCuAssignKernel</code> that walked all <span class="math inline">\(N\)</span> edges sequentially on a single GPU thread! Worse, our campaign uncovered a latent bug in <code>1ed2404</code>’s <code>GraphCuReset</code> (<code>src/PerfectHash/GraphCu.c</code>): when <code>--SkipMemoryCoverageInFirstGraphWinsMode</code> was passed, <code>goto End</code> bypassed <code>MemcpyHtoDAsync</code>, leaving stale <code>DeviceGraph</code> metadata on the GPU.</p>
 <p>PR <code>#109</code> (<code>a54b028</code>) fixed the <code>CopyGraphToDevice</code> reset target, replaced device lock arrays with ping-pong 32-bit frontier queues (<code>2 * V</code> words) for iterative parallel degree-1 peeling, recorded level boundaries so <code>GraphCuAssign</code> assigns each peeling wave in parallel in reverse level order, and skipped <code>Vertices3</code> device <code>Memset</code> on attempts that already failed <code>HashKeys</code> collision checks.</p>
 <p>To benchmark <strong>100% pure GPU solving</strong> without CPU threads racing ahead during CUDA context initialization, we ran <code>PerfectHashCreate ... Chm02 ... 1 --CuConcurrency=1</code> (<code>MaximumConcurrency == CuConcurrency == 1</code> <span class="math inline">\(\implies\)</span> <code>0</code> CPU solver threads) across every NVIDIA GPU in the fleet, covering seven GPU configurations spanning Volta (<code>SM 7.0</code>) through Blackwell Workstation (<code>SM 12.0</code>), GB10 / Spark (<code>SM 12.1</code>), and Data-Center Blackwell (<code>GB300</code>, <code>SM 10.3</code>):</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-06-cuda-chm02-crossover-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."><img src="figures/fig-06-cuda-chm02-crossover-light.svg" class="img-fluid figure-img" alt="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."></a></p>
-<figcaption>PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-06-cuda-chm02-crossover-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."><img src="figures/fig-06-cuda-chm02-crossover-dark.svg" class="img-fluid figure-img" alt="PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right)."></a></p>
-<figcaption>PR #109 CUDA Chm02 single-graph phase speedups over 1ed2404 across fleet GPUs (left) and end-to-end multi-attempt CPU Chm01 vs.&nbsp;Pure-GPU Chm02 solve-time crossover curves from 31K to 2.5M keys (right).</figcaption>
-</figure>
-</div>
-</div>
-<section id="known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices" class="level3">
-<h3 class="anchored" data-anchor-id="known-seed-single-graph-phase-breakdown-at-n-1000000-keys-2097152-vertices">Known-Seed Single-Graph Phase Breakdown at <span class="math inline">\(N = 1,000,000\)</span> Keys (<code>2,097,152</code> Vertices)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 9%">
-<col style="width: 12%">
-<col style="width: 9%">
-<col style="width: 10%">
-<col style="width: 17%">
-<col style="width: 13%">
-<col style="width: 9%">
-<col style="width: 17%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Host &amp; NVIDIA GPU</th>
-<th style="text-align: right;"><code>1ed2404</code> <code>CuIsAcyclic</code></th>
-<th style="text-align: right;">SOTA <code>CuIsAcyclic</code></th>
-<th style="text-align: right;"><strong>Peeling Speedup</strong></th>
-<th style="text-align: right;"><code>1ed2404</code> <code>CuAssign</code> (<code>&lt;&lt;&lt;1,1&gt;&gt;&gt;</code>)</th>
-<th style="text-align: right;">SOTA <code>CuAssign</code> (Parallel)</th>
-<th style="text-align: right;"><strong>Assign Speedup</strong></th>
-<th style="text-align: right;">Total Solve (<code>1ed2404</code> <span class="math inline">\(\to\)</span> SOTA)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>bolt</code> — RTX PRO 6000 Blackwell (98 GB, SM 12.0)</td>
-<td style="text-align: right;"><code>17,689.8 ms</code></td>
-<td style="text-align: right;"><code>17.32 ms</code></td>
-<td style="text-align: right;"><code>1,021.6x</code></td>
-<td style="text-align: right;"><code>2,098.3 ms</code></td>
-<td style="text-align: right;"><code>4.43 ms</code></td>
-<td style="text-align: right;"><code>473.9x</code></td>
-<td style="text-align: right;"><code>19,833 ms</code> <span class="math inline">\(\to\)</span> <code>57.2 ms</code> (<code>346.7x</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>nv1</code> — GeForce RTX 5080 (16 GB, SM 12.0)</td>
-<td style="text-align: right;"><code>8,981.7 ms</code></td>
-<td style="text-align: right;"><code>12.01 ms</code></td>
-<td style="text-align: right;"><code>747.7x</code></td>
-<td style="text-align: right;"><code>1,022.1 ms</code></td>
-<td style="text-align: right;"><code>8.72 ms</code></td>
-<td style="text-align: right;"><code>117.2x</code></td>
-<td style="text-align: right;"><code>10,043 ms</code> <span class="math inline">\(\to\)</span> <code>50.7 ms</code> (<code>198.1x</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>bolt</code> — NVIDIA GB300 (257 GB, SM 10.3, pre-<code>#133</code>)</td>
-<td style="text-align: right;"><code>22,546.8 ms</code></td>
-<td style="text-align: right;"><code>34.05 ms</code></td>
-<td style="text-align: right;"><code>662.2x</code></td>
-<td style="text-align: right;"><code>3,690.9 ms</code></td>
-<td style="text-align: right;"><code>107.25 ms</code></td>
-<td style="text-align: right;"><code>34.4x</code></td>
-<td style="text-align: right;"><code>26,333 ms</code> <span class="math inline">\(\to\)</span> <code>185.0 ms</code> (<code>142.4x</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>viper</code> — GeForce RTX 5090 (32 GB, SM 12.0, post-<code>#133</code>)</td>
-<td style="text-align: right;"><code>4,659.6 ms</code></td>
-<td style="text-align: right;"><code>8.24 ms</code></td>
-<td style="text-align: right;"><code>565.8x</code></td>
-<td style="text-align: right;"><code>519.1 ms</code></td>
-<td style="text-align: right;"><code>2.31 ms</code></td>
-<td style="text-align: right;"><code>224.6x</code></td>
-<td style="text-align: right;"><code>5,238 ms</code> <span class="math inline">\(\to\)</span> <code>35.0 ms</code> (<code>149.5x</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>n1x</code> — RTX Spark N1X (64 GB, SM 12.1)</td>
-<td style="text-align: right;"><code>9,587.3 ms</code></td>
-<td style="text-align: right;"><code>20.10 ms</code></td>
-<td style="text-align: right;"><code>477.0x</code></td>
-<td style="text-align: right;"><code>935.4 ms</code></td>
-<td style="text-align: right;"><code>4.20 ms</code></td>
-<td style="text-align: right;"><code>222.7x</code></td>
-<td style="text-align: right;"><code>10,593 ms</code> <span class="math inline">\(\to\)</span> <code>69.0 ms</code> (<code>153.5x</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>spark</code> / <code>fuse</code> — NVIDIA GB10 (128 GB unified, SM 12.1)</td>
-<td style="text-align: right;"><code>7,849.3 ms</code></td>
-<td style="text-align: right;"><code>22.47 ms</code> (<code>19.79 ms</code> <code>fuse</code>)</td>
-<td style="text-align: right;"><code>349.3x</code> (<code>391.4x</code>)</td>
-<td style="text-align: right;"><code>708.3 ms</code></td>
-<td style="text-align: right;"><code>6.93 ms</code> (<code>7.10 ms</code> <code>fuse</code>)</td>
-<td style="text-align: right;"><code>102.2x</code></td>
-<td style="text-align: right;"><code>8,592 ms</code> <span class="math inline">\(\to\)</span> <code>64.1 ms</code> (<code>134.1x</code>; <code>61.7 ms</code> <code>fuse</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>dgx</code> — Tesla V100-DGXS-32GB (HBM2, SM 7.0)</td>
-<td style="text-align: right;"><code>9,019.7 ms</code></td>
-<td style="text-align: right;"><code>26.25 ms</code></td>
-<td style="text-align: right;"><code>343.6x</code></td>
-<td style="text-align: right;"><code>806.8 ms</code></td>
-<td style="text-align: right;"><code>9.14 ms</code></td>
-<td style="text-align: right;"><code>88.3x</code></td>
-<td style="text-align: right;"><code>9,873 ms</code> <span class="math inline">\(\to\)</span> <code>64.8 ms</code> (<code>152.4x</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>nv4</code> — GeForce RTX 5070 (12 GB, SM 12.0)</td>
-<td style="text-align: right;"><code>4,570.8 ms</code></td>
-<td style="text-align: right;"><code>37.50 ms</code></td>
-<td style="text-align: right;"><code>121.9x</code></td>
-<td style="text-align: right;"><code>574.5 ms</code></td>
-<td style="text-align: right;"><code>59.16 ms</code></td>
-<td style="text-align: right;"><code>9.7x</code></td>
-<td style="text-align: right;"><code>5,236 ms</code> <span class="math inline">\(\to\)</span> <code>181.7 ms</code> (<code>28.8x</code>)</td>
-</tr>
-</tbody>
-</table>
+<section id="known-seed-single-graph-phase-breakdown-n-1000000-multi-attempt-crossover" class="level3">
+<h3 class="anchored" data-anchor-id="known-seed-single-graph-phase-breakdown-n-1000000-multi-attempt-crossover">Known-Seed Single-Graph Phase Breakdown (<span class="math inline">\(N = 1,000,000\)</span>) &amp; Multi-Attempt Crossover</h3>
+<div id="mount-chm02-crossover"></div>
 </section>
 <section id="cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs" class="level3">
 <h3 class="anchored" data-anchor-id="cpu-chm01-vs.-pure-gpu-chm02-multi-attempt-crossover-tradeoffs">CPU <code>Chm01</code> vs.&nbsp;Pure-GPU <code>Chm02</code> Multi-Attempt Crossover &amp; Tradeoffs</h3>
@@ -1124,175 +697,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <li><strong>LLVM OrcJIT (<code>PerfectHashLLVM</code>, <code>Index32</code> .. <code>Index32x16</code>)</strong>: Full LLVM IR lowering + target backend optimization (<code>AVX2</code>, <code>AVX-512</code>, <code>NEON</code>, <code>SVE</code>, <code>SVE2</code>).</li>
 <li><strong>Ahead-of-Time (AOT) C++17 Header-Only &amp; Rust Codegen</strong>: Zero-dependency <code>_CppHeaderOnly.hpp</code> (<code>constexpr</code> <code>table_data[]</code> + inline <code>index(key)</code>) and <code>Cargo.toml</code> Rust crate emitted by <code>PerfectHashCreate</code>, compiled with <code>-O3 -march=native</code> / <code>cl /O2 /GL /LTCG</code> / <code>cargo run --release</code>.</li>
 </ol>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-07-lookup-matrix-pareto-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."><img src="figures/fig-07-lookup-matrix-pareto-light.svg" class="img-fluid figure-img" alt="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."></a></p>
-<figcaption>Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-07-lookup-matrix-pareto-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."><img src="figures/fig-07-lookup-matrix-pareto-dark.svg" class="img-fluid figure-img" alt="Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right)."></a></p>
-<figcaption>Steady-state lookup throughput across Native, RawDog, LLVM OrcJIT, and AOT C++17/Rust codegen on HologramWorld-31016 (left), and in-process JIT compile latency vs.&nbsp;lookup throughput Pareto frontier (right).</figcaption>
-</figure>
-</div>
-</div>
 <section id="cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16" class="level3">
 <h3 class="anchored" data-anchor-id="cross-fleet-lookup-compile-latency-matrix-hologramworld-31016-16-bit-assigned16">Cross-Fleet Lookup &amp; Compile-Latency Matrix (<code>HologramWorld-31016</code>, 16-bit <code>Assigned16</code>)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 3%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 16%">
-<col style="width: 14%">
-<col style="width: 16%">
-<col style="width: 28%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Host</th>
-<th style="text-align: right;">Native C <code>Index()</code></th>
-<th style="text-align: right;">RawDog Scalar/Vec</th>
-<th style="text-align: right;">LLVM Best Vector (<code>x8</code>/<code>x16</code>)</th>
-<th style="text-align: right;"><strong>RawDog <code>Index32Batch</code></strong></th>
-<th style="text-align: right;"><strong>AOT C++17 / Rust (<code>-O3</code>)</strong></th>
-<th style="text-align: left;">RawDog Compile vs.&nbsp;LLVM OrcJIT Compile (Warm / Cold)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>spark</code> (GB10 Linux, X925)</td>
-<td style="text-align: right;"><code>297 M/s</code> (<code>3.37 ns</code>)</td>
-<td style="text-align: right;"><code>362 M/s</code> (<code>2.76 ns</code>)</td>
-<td style="text-align: right;"><code>879 M/s</code> (<code>1.14 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>1,666 M/s</code> (<code>0.60 ns</code>*)</td>
-<td style="text-align: right;"><code>1,464 M/s</code> C++ (<code>1,696 M/s</code> batch)</td>
-<td style="text-align: left;"><code>40 µs</code> warm (<code>41 µs</code> cold) vs.&nbsp;<code>3,849 µs</code> — <code>95x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>fuse</code> (GB10 Linux, X925)</td>
-<td style="text-align: right;"><code>288 M/s</code> (<code>3.47 ns</code>)</td>
-<td style="text-align: right;"><code>362 M/s</code> (<code>2.76 ns</code>)</td>
-<td style="text-align: right;"><code>861 M/s</code> (<code>1.16 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>1,673 M/s</code> (<code>0.60 ns</code>*)</td>
-<td style="text-align: right;"><code>1,467 M/s</code> C++ (<code>1,699 M/s</code> batch)</td>
-<td style="text-align: left;"><code>41 µs</code> warm (<code>40 µs</code> cold) vs.&nbsp;<code>3,884 µs</code> — <code>94x</code> faster</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>air</code> (Apple M1 macOS)</td>
-<td style="text-align: right;"><code>245 M/s</code> (<code>4.08 ns</code>)</td>
-<td style="text-align: right;"><code>325 M/s</code> (<code>3.08 ns</code>)</td>
-<td style="text-align: right;"><code>624 M/s</code> (<code>1.60 ns</code>, SVE/NEON x8)</td>
-<td style="text-align: right;"><code>1,505 M/s</code> (<code>0.66 ns</code>*)</td>
-<td style="text-align: right;"><code>1,522 M/s</code> C++ (<code>0.66 ns</code>) / <code>877 M/s</code> Rust</td>
-<td style="text-align: left;"><code>14 µs</code> warm vs.&nbsp;<code>4,306 µs</code> — <code>319x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>nv4</code> (Zen 4 Win11)</td>
-<td style="text-align: right;"><code>221 M/s</code> (<code>4.52 ns</code>)</td>
-<td style="text-align: right;"><code>297 M/s</code> (<code>3.37 ns</code>)</td>
-<td style="text-align: right;"><code>693 M/s</code> (<code>1.44 ns</code>, AVX-512)</td>
-<td style="text-align: right;"><code>1,368 M/s</code> (<code>0.73 ns</code>*)</td>
-<td style="text-align: right;"><code>1,278 M/s</code> C++ / <code>806 M/s</code> Rust</td>
-<td style="text-align: left;"><code>74 µs</code> warm vs.&nbsp;<code>3,539 µs</code> — <code>48x</code>–<code>135x</code> faster</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>nv1</code> (Zen 4 Linux)</td>
-<td style="text-align: right;"><code>219 M/s</code> (<code>4.58 ns</code>)</td>
-<td style="text-align: right;"><code>316 M/s</code> (<code>3.17 ns</code>)</td>
-<td style="text-align: right;"><code>742 M/s</code> (<code>1.35 ns</code>, AVX-512)</td>
-<td style="text-align: right;"><code>1,290 M/s</code> (<code>0.78 ns</code>*)</td>
-<td style="text-align: right;"><code>1,036 M/s</code> C++ / <code>1,099 M/s</code> Rust</td>
-<td style="text-align: left;"><code>52 µs</code> warm (<code>173 µs</code> cold) vs.&nbsp;<code>5,689 µs</code> (<code>17.3 ms</code> cold) — <code>100x</code>–<code>109x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>gb200-node</code> (144C Grace Linux)</td>
-<td style="text-align: right;"><code>217 M/s</code> (<code>4.60 ns</code>)</td>
-<td style="text-align: right;"><code>476 M/s</code> (<code>2.10 ns</code>, x8)</td>
-<td style="text-align: right;">n/a (no node LLVM)</td>
-<td style="text-align: right;"><code>1,270 M/s</code> (<code>0.79 ns</code>*)</td>
-<td style="text-align: right;"><code>1,299 M/s</code> C++ (<code>0.77 ns</code>)</td>
-<td style="text-align: left;"><code>85 µs</code> warm RawDog JIT</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>bolt-wsl2</code> (Grace Linux)</td>
-<td style="text-align: right;"><code>205 M/s</code> (<code>4.87 ns</code>)</td>
-<td style="text-align: right;"><code>265 M/s</code> (<code>3.78 ns</code>)</td>
-<td style="text-align: right;"><code>652 M/s</code> (<code>1.54 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>1,168 M/s</code> (<code>0.86 ns</code>*)</td>
-<td style="text-align: right;"><code>1,387 M/s</code> C++ / <code>763 M/s</code> Rust</td>
-<td style="text-align: left;"><code>32 µs</code> warm vs.&nbsp;<code>6,923 µs</code> — <code>218x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>bolt</code> (Grace Win11)</td>
-<td style="text-align: right;"><code>144 M/s</code> (<code>6.94 ns</code>)</td>
-<td style="text-align: right;"><code>259 M/s</code> (<code>3.85 ns</code>)</td>
-<td style="text-align: right;"><code>567 M/s</code> (<code>1.76 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>1,170 M/s</code> (<code>0.85 ns</code>*)</td>
-<td style="text-align: right;"><code>1,078 M/s</code> C++ / <code>1,124 M/s</code> Rust</td>
-<td style="text-align: left;"><code>61 µs</code> warm vs.&nbsp;<code>7,562 µs</code> — <code>124x</code> faster</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>viper</code> (i9-14900K Win11)</td>
-<td style="text-align: right;"><code>166 M/s</code> (<code>6.04 ns</code>)</td>
-<td style="text-align: right;"><code>262 M/s</code> (<code>3.82 ns</code>, x8)</td>
-<td style="text-align: right;">n/a (MSVC-only host)</td>
-<td style="text-align: right;"><code>887 M/s</code> (<code>1.13 ns</code>*)</td>
-<td style="text-align: right;"><code>1,186 M/s</code> C++ (<code>0.84 ns</code>; <code>1,698 M/s</code> 100K!)</td>
-<td style="text-align: left;"><code>48–67 µs</code> warm RawDog JIT</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>b200-node</code> (Xeon 8570 Linux)</td>
-<td style="text-align: right;"><code>270 M/s</code> (<code>3.70 ns</code>)</td>
-<td style="text-align: right;"><code>526 M/s</code> (<code>1.90 ns</code>, x16)</td>
-<td style="text-align: right;">n/a (no node LLVM)</td>
-<td style="text-align: right;"><code>1,049 M/s</code> (<code>0.95 ns</code>*)</td>
-<td style="text-align: right;"><code>1,111 M/s</code> C++ (<code>0.90 ns</code>) / <code>1,031 M/s</code> Rust</td>
-<td style="text-align: left;"><code>150 µs</code> warm RawDog JIT</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>dgx</code> (Broadwell Linux)</td>
-<td style="text-align: right;"><code>55 M/s</code> (<code>18.22 ns</code>)</td>
-<td style="text-align: right;"><code>60 M/s</code> (<code>16.82 ns</code>)</td>
-<td style="text-align: right;"><code>166 M/s</code> (<code>6.01 ns</code>, AVX2 x8)</td>
-<td style="text-align: right;"><code>481 M/s</code> (<code>2.08 ns</code>*)</td>
-<td style="text-align: right;"><code>528 M/s</code> C++ (<code>1.90 ns</code>)</td>
-<td style="text-align: left;"><code>84 µs</code> warm vs.&nbsp;<code>6,610 µs</code> — <code>79x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>pi</code> (Pi 5 Gateway <code>1T</code> A76)</td>
-<td style="text-align: right;"><code>88 M/s</code> (<code>11.33 ns</code>)</td>
-<td style="text-align: right;"><code>217 M/s</code> (<code>4.61 ns</code>, x16)</td>
-<td style="text-align: right;"><code>288 M/s</code> (<code>3.47 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>413 M/s</code> (<code>2.42 ns</code>*)</td>
-<td style="text-align: right;"><code>430 M/s</code> C++ (<code>2.32 ns</code>, prebuilt <code>-O3</code>)</td>
-<td style="text-align: left;"><code>60–89 µs</code> warm vs.&nbsp;<code>12,249 µs</code> — <code>137x</code>–<code>204x</code> faster</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>n1x</code> (Spark Win11)</td>
-<td style="text-align: right;"><code>62 M/s</code> (<code>16.09 ns</code>)</td>
-<td style="text-align: right;"><code>95 M/s</code> (<code>10.52 ns</code>)</td>
-<td style="text-align: right;"><code>218 M/s</code> (<code>4.59 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>411 M/s</code> (<code>2.43 ns</code>*)</td>
-<td style="text-align: right;"><code>369 M/s</code> C++ (<code>2.71 ns</code>)</td>
-<td style="text-align: left;"><code>86 µs</code> warm vs.&nbsp;<code>12,814 µs</code> — <code>148x</code> faster</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>orin</code> (Jetson Orin 8 GB)</td>
-<td style="text-align: right;"><code>63 M/s</code> (<code>15.86 ns</code>)</td>
-<td style="text-align: right;"><code>190 M/s</code> (<code>5.25 ns</code>, x16)</td>
-<td style="text-align: right;"><code>200 M/s</code> (<code>5.01 ns</code>, NEON x16)</td>
-<td style="text-align: right;"><code>316 M/s</code> (<code>3.17 ns</code>*)</td>
-<td style="text-align: right;"><code>322 M/s</code> C++ (<code>3.11 ns</code>)</td>
-<td style="text-align: left;"><code>96 µs</code> warm vs.&nbsp;<code>18,893 µs</code> — <code>196x</code> faster</td>
-</tr>
-</tbody>
-</table>
-<p><em>*Peak across curated hashes on <code>HologramWorld-31016</code> (<code>MultiplyShiftR</code>, <code>MultiplyShiftRX</code>, <code>Mulshrolate1RX</code>, <code>Mulshrolate4RX</code>).</em></p>
+<div id="mount-lookup-pareto"></div>
 <p>Three architectural insights stand out in Figure 7:</p>
 <ol type="1">
 <li><strong>RawDog <code>Index32Batch</code> Dominates the Online JIT Pareto Frontier (Up to <code>1.67 Gkeys/s</code>, <code>0.60 ns/key</code>)</strong>: Even when LLVM OrcJIT auto-vectorizes <code>Index32x8</code> or <code>Index32x16</code> (hitting <code>861–879 Mkeys/s</code> on <code>spark</code>/<code>fuse</code> <code>Cortex-X925</code> and <code>494–548 Mkeys/s</code> via ARM64 <code>SVE</code>/<code>SVE2</code> on Grace Neoverse-V2), callers must still marshall 8 or 16 arguments across an indirect <code>Vtbl</code> call every 8–16 keys (<code>~1.14–1.76 ns/key</code>), <em>after</em> paying <code>3.5–12.8 ms</code> (<code>17 ms</code> cold) of LLVM pass-pipeline latency. RawDog’s loop-in-JIT <code>Index32Batch</code> compiles in <code>14–86 µs</code> warm (<code>40–180 µs</code> cold fresh-process), <code>79x</code> to <code>319x</code> faster compilation, while keeping the entire pointer loop inside the JIT body to reach <code>1.17–1.67 Billion keys/sec</code> (<code>0.60–0.86 ns/key</code>) across modern x86-64 and ARM64 cores, matching <code>-O3</code> ahead-of-time C++17 and Rust.</li>
@@ -1303,22 +710,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <section id="paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-spark-vs.-n1x-dram-streaming-prefetch" class="level2">
 <h2 class="anchored" data-anchor-id="paired-silicon-os-twins-bolt-vs.-bolt-wsl2-nv4-vs.-nv1-spark-vs.-n1x-dram-streaming-prefetch">6.1 Paired-Silicon OS Twins (<code>bolt</code> vs.&nbsp;<code>bolt-wsl2</code>, <code>nv4</code> vs.&nbsp;<code>nv1</code>, <code>spark</code> vs.&nbsp;<code>n1x</code>) &amp; DRAM Streaming Prefetch</h2>
 <p>Because our fleet includes three Windows-vs-Linux silicon pairs (<code>bolt</code> Windows 11 ARM64 + <code>bolt-wsl2</code> WSL2 Linux ARM64 on the same 72-core Grace A02P motherboard, <code>nv4</code> Windows 11 x64 + <code>nv1</code> Ubuntu 24.04 x64 on identical 32-core Threadripper PRO 7975WX processors, and <code>spark</code>/<code>fuse</code> Ubuntu 24.04 ARM64 + <code>n1x</code> Windows 11 ARM64 on 20-core GB10 / Spark N1X silicon), we can isolate OS, scheduler, compiler, and virtual-memory effects directly alongside large-table (<span class="math inline">\(10^5 \to 10^7\)</span>) DRAM streaming behavior:</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-08-dram-prefetch-twins-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."><img src="figures/fig-08-dram-prefetch-twins-light.svg" class="img-fluid figure-img" alt="Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."></a></p>
-<figcaption>Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-08-dram-prefetch-twins-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."><img src="figures/fig-08-dram-prefetch-twins-dark.svg" class="img-fluid figure-img" alt="Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right)."></a></p>
-<figcaption>Identical-silicon Windows vs.&nbsp;Linux throughput comparison across Zen 4, 72-core Grace, and 20-core GB10/N1X (left), and large-table streaming throughput comparing unprefetched batch, 2-stage ring prefetch, and cache-resident PilotMphf (right).</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-twins-prefetch"></div>
 <section id="two-gems-from-the-paired-silicon-large-table-streaming-experiments" class="level3">
 <h3 class="anchored" data-anchor-id="two-gems-from-the-paired-silicon-large-table-streaming-experiments">Two Gems from the Paired-Silicon &amp; Large-Table Streaming Experiments</h3>
 <ol type="1">
@@ -1357,147 +749,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <p>Unlike homogeneous server processors (<code>nv1</code>/<code>nv4</code> Zen 4 and <code>bolt</code> Neoverse-V2), each <code>NVIDIA GB10</code> SoC in <code>spark</code> and <code>fuse</code> pairs <strong>10 <code>Cortex-X925</code> power cores</strong> (<code>3.900 GHz</code>, 10-wide decode, quad 128-bit ASIMD pipelines, <strong><code>2 MiB</code> private L2</strong>) with <strong>10 <code>Cortex-A725</code> efficiency cores</strong> (<code>2.808 GHz</code>, <strong><code>512 KiB</code> private L2</strong>) across two DSU clusters (<code>8 MiB</code> + <code>16 MiB</code> = <code>24 MiB</code> L3) backed by <code>128 GB</code> of unified LPDDR5X.</p>
 <p>Inspecting <code>/sys/devices/system/cpu/cpu*/regs/identification/midr_el1</code> and <code>cpu_capacity</code> immediately revealed a trap for naive Linux benchmarks: <strong>Linux enumerates the efficiency cores first</strong>! Specifically, <code>cpus 0–4</code> and <code>cpus 10–14</code> are <code>Cortex-A725</code> (<code>midr = 0x410fd871</code>, <code>capacity = 550</code>), whereas <code>cpus 5–9</code> and <code>cpus 15–19</code> are <code>Cortex-X925</code> (<code>midr = 0x410fd851</code>, <code>capacity = 1024</code>). Any benchmark runner that pins single-thread tests to <code>taskset -c 0</code> (or spawns sub-50 ms CLI child processes that inherit <code>cpu0</code> before Linux Energy Aware Scheduling migrates them) silently measures an <code>A725</code> efficiency core instead of an <code>X925</code> power core.</p>
 <p>To measure both core microarchitectures cleanly and verify box-to-box parity between <code>spark</code> and <code>fuse</code>, we pinned identical compiled binaries directly to <code>cpu19</code> (<code>Cortex-X925</code>), <code>cpu0</code> (<code>Cortex-A725</code>), the 10-core <code>X925</code> cluster (<code>cpus 5-9,15-19</code>), the 10-core <code>A725</code> cluster (<code>cpus 0-4,10-14</code>), and all 20 hybrid cores (<code>cpus 0-19</code>):</p>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-09-gb10-hetero-cores-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right)."><img src="figures/fig-09-gb10-hetero-cores-light.svg" class="img-fluid figure-img" alt="Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right)."></a></p>
-<figcaption>Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-09-gb10-hetero-cores-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right)."><img src="figures/fig-09-gb10-hetero-cores-dark.svg" class="img-fluid figure-img" alt="Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right)."></a></p>
-<figcaption>Single-core Cortex-X925 vs.&nbsp;Cortex-A725 throughput and L2-cache split scaling on spark and fuse (left), and 10M-key PilotMphf multi-core cluster scaling across 10x X925, 10x A725, and 20T Hybrid configurations (right).</figcaption>
-</figure>
-</div>
-</div>
 <section id="spark-vs.-fuse-hardware-parity-cortex-x925-vs.-cortex-a725-matrix" class="level3">
 <h3 class="anchored" data-anchor-id="spark-vs.-fuse-hardware-parity-cortex-x925-vs.-cortex-a725-matrix"><code>spark</code> vs.&nbsp;<code>fuse</code> Hardware Parity &amp; <code>Cortex-X925</code> vs.&nbsp;<code>Cortex-A725</code> Matrix</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 19%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 16%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Workload &amp; Cache Residency Regime</th>
-<th style="text-align: right;"><code>spark</code> <code>Cortex-X925</code></th>
-<th style="text-align: right;"><code>fuse</code> <code>Cortex-X925</code></th>
-<th style="text-align: right;"><code>spark</code> <code>Cortex-A725</code></th>
-<th style="text-align: right;"><code>fuse</code> <code>Cortex-A725</code></th>
-<th style="text-align: right;"><strong><code>spark</code> vs.&nbsp;<code>fuse</code> Parity</strong></th>
-<th style="text-align: right;"><strong><code>X925 / A725</code> Speedup</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Native C <code>Index()</code> (<code>31K</code>, <code>62 KiB</code> L2)</td>
-<td style="text-align: right;"><code>296.7 M/s</code> (<code>3.37 ns</code>)</td>
-<td style="text-align: right;"><code>288.0 M/s</code> (<code>3.47 ns</code>)</td>
-<td style="text-align: right;"><code>155.2 M/s</code> (<code>6.45 ns</code>)</td>
-<td style="text-align: right;"><code>154.2 M/s</code> (<code>6.49 ns</code>)</td>
-<td style="text-align: right;"><code>-2.9%</code> / <code>-0.6%</code></td>
-<td style="text-align: right;"><code>1.91x</code> (<code>1.87x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">RawDog Scalar <code>x1</code> (<code>31K</code>, <code>62 KiB</code> L2)</td>
-<td style="text-align: right;"><code>362.4 M/s</code> (<code>2.76 ns</code>)</td>
-<td style="text-align: right;"><code>362.3 M/s</code> (<code>2.76 ns</code>)</td>
-<td style="text-align: right;"><code>187.3 M/s</code> (<code>5.34 ns</code>)</td>
-<td style="text-align: right;"><code>187.1 M/s</code> (<code>5.34 ns</code>)</td>
-<td style="text-align: right;"><code>-0.03%</code> / <code>-0.11%</code></td>
-<td style="text-align: right;"><code>1.94x</code> (<code>1.94x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">LLVM OrcJIT NEON <code>x16</code> (<code>31K</code>, <code>62 KiB</code> L2)</td>
-<td style="text-align: right;"><code>879.2 M/s</code> (<code>1.14 ns</code>)</td>
-<td style="text-align: right;"><code>861.1 M/s</code> (<code>1.16 ns</code>)</td>
-<td style="text-align: right;"><code>515.9 M/s</code> (<code>1.94 ns</code>)</td>
-<td style="text-align: right;"><code>512.6 M/s</code> (<code>1.95 ns</code>)</td>
-<td style="text-align: right;"><code>-2.06%</code> / <code>-0.64%</code></td>
-<td style="text-align: right;"><code>1.70x</code> (<code>1.68x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">RawDog <code>Index32Batch</code> (<code>31K</code>, <code>62 KiB</code> — fits both L2s)</td>
-<td style="text-align: right;"><code>1,666.4 M/s</code> (<code>0.600 ns</code>)</td>
-<td style="text-align: right;"><code>1,673.2 M/s</code> (<code>0.598 ns</code>)</td>
-<td style="text-align: right;"><code>803.6 M/s</code> (<code>1.244 ns</code>)</td>
-<td style="text-align: right;"><code>804.7 M/s</code> (<code>1.243 ns</code>)</td>
-<td style="text-align: right;"><code>+0.41%</code> / <code>+0.14%</code></td>
-<td style="text-align: right;"><code>2.07x</code> (<code>2.08x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AOT C++17 <code>-O3</code> (<code>31K</code>, <code>62 KiB</code> — fits both L2s)</td>
-<td style="text-align: right;"><code>1,463.5 M/s</code> (<code>0.683 ns</code>)</td>
-<td style="text-align: right;"><code>1,466.7 M/s</code> (<code>0.682 ns</code>)</td>
-<td style="text-align: right;"><code>691.4 M/s</code> (<code>1.446 ns</code>)</td>
-<td style="text-align: right;"><code>691.7 M/s</code> (<code>1.446 ns</code>)</td>
-<td style="text-align: right;"><code>+0.22%</code> / <code>+0.04%</code></td>
-<td style="text-align: right;"><code>2.12x</code> (<code>2.12x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">RawDog <code>Index32Batch</code> (<code>100K</code>, <code>800 KiB</code> — <strong>L2 split!</strong>)</td>
-<td style="text-align: right;"><code>1,061.4 M/s</code> (<code>0.942 ns</code>)</td>
-<td style="text-align: right;"><code>1,112.1 M/s</code> (<code>0.899 ns</code>)</td>
-<td style="text-align: right;"><code>343.4 M/s</code> (<code>2.912 ns</code>)</td>
-<td style="text-align: right;"><code>355.1 M/s</code> (<code>2.816 ns</code>)</td>
-<td style="text-align: right;"><code>+4.78%</code> / <code>+3.41%</code></td>
-<td style="text-align: right;"><code>3.09x</code> (<code>3.13x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AOT C++17 <code>-O3</code> (<code>100K</code>, <code>800 KiB</code> — <strong>L2 split!</strong>)</td>
-<td style="text-align: right;"><code>1,132.9 M/s</code> (<code>0.883 ns</code>)</td>
-<td style="text-align: right;"><code>1,130.5 M/s</code> (<code>0.885 ns</code>)</td>
-<td style="text-align: right;"><code>310.6 M/s</code> (<code>3.219 ns</code>)</td>
-<td style="text-align: right;"><code>310.4 M/s</code> (<code>3.222 ns</code>)</td>
-<td style="text-align: right;"><code>-0.21%</code> / <code>-0.06%</code></td>
-<td style="text-align: right;"><code>3.65x</code> (<code>3.64x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">1T <code>Chm01</code> Solve (<code>31K</code> L2 <span class="math inline">\(\to\)</span> <code>1M</code> <code>8 MiB</code> L3)</td>
-<td style="text-align: right;"><code>3.55 ms</code> <span class="math inline">\(\to\)</span> <code>698.3 ms</code></td>
-<td style="text-align: right;"><code>3.54 ms</code> <span class="math inline">\(\to\)</span> <code>698.2 ms</code></td>
-<td style="text-align: right;"><code>6.85 ms</code> <span class="math inline">\(\to\)</span> <code>1,903.9 ms</code></td>
-<td style="text-align: right;"><code>6.87 ms</code> <span class="math inline">\(\to\)</span> <code>1,902.8 ms</code></td>
-<td style="text-align: right;"><code>-0.3%</code> / <code>-0.06%</code></td>
-<td style="text-align: right;"><code>1.94x</code> <span class="math inline">\(\to\)</span> <code>2.72x</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>10M</code> <code>FastRange</code> Stream (<code>80.1 MiB</code> LPDDR5X)</td>
-<td style="text-align: right;"><code>188.6 M/s</code> (<code>5.30 ns</code>)</td>
-<td style="text-align: right;"><code>197.5 M/s</code> (<code>5.06 ns</code>)</td>
-<td style="text-align: right;"><code>43.5 M/s</code> (<code>22.97 ns</code>)</td>
-<td style="text-align: right;"><code>43.3 M/s</code> (<code>23.11 ns</code>)</td>
-<td style="text-align: right;"><code>+4.7%</code> / <code>-0.6%</code></td>
-<td style="text-align: right;"><code>4.33x</code> (<code>4.56x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>10M</code> <code>PilotMphf</code> Stream (<code>3.13 MiB</code> shared L3)</td>
-<td style="text-align: right;"><code>360.4 M/s</code> (<code>2.77 ns</code>)</td>
-<td style="text-align: right;"><code>361.0 M/s</code> (<code>2.77 ns</code>)</td>
-<td style="text-align: right;"><code>179.8 M/s</code> (<code>5.56 ns</code>)</td>
-<td style="text-align: right;"><code>179.2 M/s</code> (<code>5.58 ns</code>)</td>
-<td style="text-align: right;"><code>+0.17%</code> / <code>-0.33%</code></td>
-<td style="text-align: right;"><code>2.00x</code> (<code>2.01x</code> <code>fuse</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>10M</code> <code>PilotMphf</code> Build (<code>10x</code> Cluster / <code>20T</code> Hybrid)</td>
-<td style="text-align: right;"><code>55.73 M/s</code> (<code>70.16</code> <code>20T</code>)</td>
-<td style="text-align: right;"><code>55.80 M/s</code> (<code>71.06</code> <code>20T</code>)</td>
-<td style="text-align: right;"><code>30.10 M/s</code> (<code>332.3 ms</code>)</td>
-<td style="text-align: right;"><code>30.09 M/s</code> (<code>332.4 ms</code>)</td>
-<td style="text-align: right;"><code>+0.13%</code> (<code>+1.28%</code> <code>20T</code>)</td>
-<td style="text-align: right;"><code>1.85x</code> (<code>+27%</code> <code>20T</code> vs.&nbsp;<code>10x X925</code>)</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-gb10-hetero"></div>
 <p>Four clear takeaways emerge from Figure 9 and the <code>spark</code>/<code>fuse</code> parity sweep:</p>
 <ol type="1">
 <li><strong>Sub-1% Box-to-Box Reproducibility</strong>: <code>spark</code> and <code>fuse</code> track within <code>0.03%</code>–<code>0.41%</code> across core-pinned compute and L2/L3 benchmarks (<code>1,666.4</code> vs. <code>1,673.2 Mkeys/s</code> on <code>X925</code> RawDog Batch, <code>1,463.5</code> vs.&nbsp;<code>1,466.7 Mkeys/s</code> on AOT C++17, <code>698.3</code> vs.&nbsp;<code>698.2 ms</code> on 1M-key <code>Chm01</code> solving, and <code>55.73</code> vs. <code>55.80 Mkeys/s</code> on 10-core <code>X925</code> <code>PilotMphf</code> construction), confirming both boxes operate without thermal throttling or clock drift.</li>
@@ -1519,118 +773,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <p>To map the true Pareto frontier across table sizes from <code>4 KiB</code> to <code>208 MiB</code>, we benchmarked both an isolated <code>nvcc</code> microarchitectural probe suite and the production NVRTC runtime driver (<code>examples/cpp-console-online-cuda-nvrtc</code>) across <strong>six GPUs on five physical systems</strong> (<code>spark</code> and <code>fuse</code> dual <code>GB10</code> <code>SM 12.1</code>, <code>nv1</code> <code>GeForce RTX 5080</code> <code>SM 12.0</code>, <code>viper</code> <code>GeForce RTX 5090</code> <code>SM 12.0</code>, and <code>bolt-wsl2</code> <code>RTX PRO 6000 Blackwell</code> <code>SM 12.0</code> + <code>NVIDIA GB300</code> <code>SM 10.3</code>), landing the winning designs in PRs <a href="https://github.com/tpn/perfecthash/pull/135"><code>#135</code></a>, <a href="https://github.com/tpn/perfecthash/pull/136"><code>#136</code></a>, <a href="https://github.com/tpn/perfecthash/pull/137"><code>#137</code></a>, and <a href="https://github.com/tpn/perfecthash/pull/139"><code>#139</code></a>.</p>
 <section id="small-medium-tables-n-14textk-to-56textk-coalescing-constant-time-downsizing-__constant__-dsmem-traps-and-pilotmphf-in-1-cta-smem" class="level2">
 <h2 class="anchored" data-anchor-id="small-medium-tables-n-14textk-to-56textk-coalescing-constant-time-downsizing-__constant__-dsmem-traps-and-pilotmphf-in-1-cta-smem">7.1 Small &amp; Medium Tables (<span class="math inline">\(N = 14\text{K} \to 56\text{K}\)</span>): Coalescing, Constant-Time Downsizing, <code>__constant__</code> &amp; <code>DSMEM</code> Traps, and <code>PilotMphf</code> in 1-CTA <code>smem</code></h2>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-10-gpu-runtime-small-table-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Small-table (N = 14K, <= 64 KiB) progression from serialized constant memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA shared memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA shared memory (right)."><img src="figures/fig-10-gpu-runtime-small-table-light.svg" class="img-fluid figure-img" alt="Small-table (N = 14K, <= 64 KiB) progression from serialized constant memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA shared memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA shared memory (right)."></a></p>
-<figcaption>Small-table (N = 14K, &lt;= 64 KiB) progression from serialized <strong>constant</strong> memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA <strong>shared</strong> memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA <strong>shared</strong> memory (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-10-gpu-runtime-small-table-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Small-table (N = 14K, <= 64 KiB) progression from serialized constant memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA shared memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA shared memory (right)."><img src="figures/fig-10-gpu-runtime-small-table-dark.svg" class="img-fluid figure-img" alt="Small-table (N = 14K, <= 64 KiB) progression from serialized constant memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA shared memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA shared memory (right)."></a></p>
-<figcaption>Small-table (N = 14K, &lt;= 64 KiB) progression from serialized <strong>constant</strong> memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA <strong>shared</strong> memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA <strong>shared</strong> memory (right).</figcaption>
-</figure>
-</div>
-</div>
 <section id="six-gpu-small-medium-table-throughput-matrix-gkeyss" class="level3">
 <h3 class="anchored" data-anchor-id="six-gpu-small-medium-table-throughput-matrix-gkeyss">Six-GPU Small &amp; Medium Table Throughput Matrix (<code>Gkeys/s</code>)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 8%">
-<col style="width: 18%">
-<col style="width: 16%">
-<col style="width: 17%">
-<col style="width: 20%">
-<col style="width: 19%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Kernel / Table Strategy</th>
-<th style="text-align: right;"><code>spark</code> / <code>fuse</code> (<code>GB10</code>, 48 SMs, 99 KB smem, 24 MB L2)</th>
-<th style="text-align: right;"><code>nv1</code> (<code>RTX 5080</code>, 84 SMs, 99 KB smem, 64 MB L2)</th>
-<th style="text-align: right;"><code>viper</code> (<code>RTX 5090</code>, 170 SMs, 99 KB smem, 96 MB L2)</th>
-<th style="text-align: right;"><code>bolt-wsl2</code> (<code>RTX PRO 6000</code>, 188 SMs, 99 KB smem, 128 MB L2)</th>
-<th style="text-align: right;"><code>bolt-wsl2</code> (<code>GB300</code>, 152 SMs, 227 KB smem, 115.5 MB L2)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>N = 14K</code> (<code>64 KiB</code> <code>Assigned16</code>) — <code>__constant__</code> 64 KB</strong></td>
-<td style="text-align: right;"><code>4.71 G/s</code> (<code>6.3x</code> slower)</td>
-<td style="text-align: right;"><code>8.68 G/s</code> (<code>11.9x</code> slower)</td>
-<td style="text-align: right;"><code>16.30 G/s</code> (<code>13.6x</code> slower)</td>
-<td style="text-align: right;"><code>17.27 G/s</code> (<code>27.9x</code> slower)</td>
-<td style="text-align: right;"><code>1.80 G/s</code> (<code>122.8x</code> slower)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>N = 14K</code> — Thread-Strided GMEM + <code>while(bitmap)</code> (64b I/O)</strong></td>
-<td style="text-align: right;"><code>11.72 G/s</code></td>
-<td style="text-align: right;"><code>52.83 G/s</code></td>
-<td style="text-align: right;"><code>104.62 G/s</code></td>
-<td style="text-align: right;"><code>129.78 G/s</code></td>
-<td style="text-align: right;"><code>136.25 G/s</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>N = 14K</code> — Warp-Striped + Hoisted <code>MLP=8</code> + BitRun (<code>#135</code>, 64b I/O)</strong></td>
-<td style="text-align: right;"><code>20.99 G/s</code> (<code>20.54</code> NVRTC)</td>
-<td style="text-align: right;"><code>71.81 G/s</code> (<code>+35.9%</code>)</td>
-<td style="text-align: right;"><code>141.48 G/s</code> (<code>134.64</code> NVRTC)</td>
-<td style="text-align: right;"><code>158.24 G/s</code> (<code>157.02</code> NVRTC)</td>
-<td style="text-align: right;"><code>275.75 G/s</code> (<code>+102.4%</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>N = 14K</code> — <code>PilotMphf</code> (<code>4.35 KiB</code>) in 1-CTA <code>smem</code> (<code>#136</code>, 64b I/O)</strong></td>
-<td style="text-align: right;"><code>27.51 G/s</code></td>
-<td style="text-align: right;"><code>104.03 G/s</code> (NVRTC)</td>
-<td style="text-align: right;"><code>177.29 G/s</code></td>
-<td style="text-align: right;"><code>154.48 G/s</code></td>
-<td style="text-align: right;"><code>274.34 G/s</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>N = 14K</code> — Fused In-Register <code>__ldg</code> L1/L2 (32b)</strong></td>
-<td style="text-align: right;"><code>189.76 G/s</code></td>
-<td style="text-align: right;"><code>362.77 G/s</code></td>
-<td style="text-align: right;"><code>650.64 G/s</code></td>
-<td style="text-align: right;"><code>599.84 G/s</code></td>
-<td style="text-align: right;"><code>323.53 G/s</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>N = 14K</code> — Fused In-Register CTA <code>__shared__</code> (<code>#135</code>, 32b)</strong></td>
-<td style="text-align: right;"><code>255.28 G/s</code> (<code>+34.5%</code>)</td>
-<td style="text-align: right;"><code>478.45 G/s</code> (<code>+31.9%</code>)</td>
-<td style="text-align: right;"><code>854.93 G/s</code> (<code>+31.4%</code>)</td>
-<td style="text-align: right;"><code>888.02 G/s</code> (<code>+48.0%</code>)</td>
-<td style="text-align: right;"><code>403.50 G/s</code> (<code>+24.7%</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>N = 56K</code> (<code>256 KiB</code>) — 4-CTA Cluster <code>DSMEM</code> Sharded</strong></td>
-<td style="text-align: right;"><code>2.74 G/s</code> (<code>6.7x</code> slower)</td>
-<td style="text-align: right;"><code>7.79 G/s</code> (<code>5.1x</code> slower)</td>
-<td style="text-align: right;"><code>12.92 G/s</code> (<code>4.5x</code> slower)</td>
-<td style="text-align: right;"><code>14.17 G/s</code> (<code>6.0x</code> slower)</td>
-<td style="text-align: right;"><code>24.88 G/s</code> (<code>6.6x</code> slower)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>N = 56K</code> (<code>230–256 KiB</code> CHM01) — Direct L2 <code>__ldg</code></strong></td>
-<td style="text-align: right;"><code>18.39 G/s</code> (<code>16.84</code> <code>fuse</code> / <code>16.76</code> <code>spark</code>)</td>
-<td style="text-align: right;"><code>39.89 G/s</code></td>
-<td style="text-align: right;"><code>57.59 G/s</code> (<code>53.70</code> NVRTC)</td>
-<td style="text-align: right;"><code>84.67 G/s</code> (<code>72.16</code> NVRTC)</td>
-<td style="text-align: right;"><code>222.72 G/s</code> (NVRTC)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>N = 56K</code> — 8-Bit <code>PilotMphf</code> (<code>17.4 KiB</code>) in 1-CTA <code>smem</code> (<code>#136</code>)</strong></td>
-<td style="text-align: right;"><code>27.51 G/s</code> (<code>18.90</code> full-64b)</td>
-<td style="text-align: right;"><code>96.45 G/s</code> (<code>66.13</code> full-64b, <code>1.66x</code>)</td>
-<td style="text-align: right;"><code>177.29 G/s</code> (<code>123.81</code> full-64b, <code>2.31x</code>)</td>
-<td style="text-align: right;"><code>154.48 G/s</code> (<code>126.41</code> full-64b, <code>1.75x</code>)</td>
-<td style="text-align: right;"><code>224.71 G/s</code> (full-64b NVRTC)</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-gpu-small-med"></div>
 <p>Five decisive microarchitectural lessons stand out in Figure 10:</p>
 <ol type="1">
 <li><strong>Warp-Striped Coalescing + Hoisted Multi-Item MLP (<code>+35%</code> to <code>+79%</code> in PR <code>#135</code>)</strong>: A naive <code>items_per_thread = 8</code> loop where thread <code>t</code> reads <code>keys[t * 8 + i]</code> strides each warp across <code>256 * 8 = 2,048</code> bytes per iteration (<code>8</code> separate 128-byte segments) and waits on each table load before computing the next hash. Switching to warp-striped indexing <code>query_keys[tile_base + item * block_threads + tid]</code> coalesces every warp load/store into contiguous 256-byte transactions while issuing all <code>16</code> <code>Assigned[]</code> loads (<code>8</code> keys <span class="math inline">\(\times\)</span> <code>2</code> vertices) concurrently in registers before combining, lifting 64-bit I/O throughput by <code>+79%</code> on <code>GB10</code> (<code>11.72 -&gt; 20.99 Gkeys/s</code>), <code>+35%</code> on <code>RTX 5080</code> and <code>RTX 5090</code>, and <code>+61%</code> on <code>GB300</code>.</li>
@@ -1643,94 +788,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 </section>
 <section id="multi-tenant-l2-persistence-32-mib-beyond-l2-24m-keys-208-mib-runtime-strategies" class="level2">
 <h2 class="anchored" data-anchor-id="multi-tenant-l2-persistence-32-mib-beyond-l2-24m-keys-208-mib-runtime-strategies">7.2 Multi-Tenant L2 Persistence (<code>32 MiB</code>) &amp; Beyond-L2 (<code>24M</code> Keys, <code>208 MiB</code>) Runtime Strategies</h2>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-11-gpu-runtime-beyond-l2-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right)."><img src="figures/fig-11-gpu-runtime-beyond-l2-light.svg" class="img-fluid figure-img" alt="Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right)."></a></p>
-<figcaption>Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-11-gpu-runtime-beyond-l2-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right)."><img src="figures/fig-11-gpu-runtime-beyond-l2-dark.svg" class="img-fluid figure-img" alt="Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right)."></a></p>
-<figcaption>Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right).</figcaption>
-</figure>
-</div>
-</div>
 <section id="six-gpu-l2-scale-n-1.9m-beyond-l2-n-24m-throughput-matrix-gkeyss" class="level3">
 <h3 class="anchored" data-anchor-id="six-gpu-l2-scale-n-1.9m-beyond-l2-n-24m-throughput-matrix-gkeyss">Six-GPU L2-Scale (<code>N = 1.9M</code>) &amp; Beyond-L2 (<code>N = 24M</code>) Throughput Matrix (<code>Gkeys/s</code>)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 10%">
-<col style="width: 13%">
-<col style="width: 16%">
-<col style="width: 17%">
-<col style="width: 21%">
-<col style="width: 19%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Workload &amp; Runtime Strategy</th>
-<th style="text-align: right;"><code>spark</code> / <code>fuse</code> (<code>GB10</code>, 24 MB L2)</th>
-<th style="text-align: right;"><code>nv1</code> (<code>RTX 5080</code>, 64 MB L2 / 40 MB persist)</th>
-<th style="text-align: right;"><code>viper</code> (<code>RTX 5090</code>, 96 MB L2 / 60 MB persist)</th>
-<th style="text-align: right;"><code>bolt-wsl2</code> (<code>RTX PRO 6000</code>, 128 MB L2 / 80 MB persist)</th>
-<th style="text-align: right;"><code>bolt-wsl2</code> (<code>GB300</code>, 115.5 MB L2 / 72.2 MB persist)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>1.9M</code> CHM32 (<code>32 MiB</code>) — Unpinned after <code>128 MiB</code> Flush</strong></td>
-<td style="text-align: right;"><code>2.11–2.24 G/s</code></td>
-<td style="text-align: right;"><code>12.03 G/s</code> (<code>13.37</code> NVRTC)</td>
-<td style="text-align: right;"><code>26.31 G/s</code> (<code>25.05</code> NVRTC)</td>
-<td style="text-align: right;"><code>28.55 G/s</code> (<code>26.12</code> NVRTC)</td>
-<td style="text-align: right;"><code>64.97 G/s</code> (<code>57.28</code> NVRTC)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>1.9M</code> CHM32 (<code>32 MiB</code>) — Guarded <code>--l2-persist auto</code> + <code>.cs</code> Stream I/O (<code>#139</code>)</strong></td>
-<td style="text-align: right;"><code>2.41 G/s</code> (<code>auto=off</code>, safe!)</td>
-<td style="text-align: right;"><code>31.89 G/s</code> (<code>30.79</code> NVRTC, <strong><code>2.30x–2.65x</code></strong>)</td>
-<td style="text-align: right;"><code>47.67 G/s</code> (<code>43.40</code> NVRTC, <strong><code>1.73x–1.81x</code></strong>)</td>
-<td style="text-align: right;"><code>54.44 G/s</code> (<code>46.55</code> NVRTC, <strong><code>1.78x–1.91x</code></strong>)</td>
-<td style="text-align: right;"><code>63.05 G/s</code> (unstreamed L2)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>24M</code> Monolithic CHM32 (<code>208 MiB</code> — Spills All L2s)</strong></td>
-<td style="text-align: right;"><code>1.42 G/s</code> (<code>1.56–1.72</code> <code>4M</code> NVRTC)</td>
-<td style="text-align: right;"><code>4.56 G/s</code> (<code>5.86</code> <code>4M</code> NVRTC)</td>
-<td style="text-align: right;"><code>10.87 G/s</code></td>
-<td style="text-align: right;"><code>11.39 G/s</code></td>
-<td style="text-align: right;"><code>30.78 G/s</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>24M</code> 128B Cache-Line Sharded <code>Assigned8</code> (<code>115 MiB</code>)</strong></td>
-<td style="text-align: right;"><code>1.35 G/s</code></td>
-<td style="text-align: right;"><code>5.91 G/s</code> (<code>1.30x</code>)</td>
-<td style="text-align: right;"><code>26.54 G/s</code> (<strong><code>2.44x</code></strong>)</td>
-<td style="text-align: right;"><code>51.97 G/s</code> (<strong><code>4.56x</code></strong>)</td>
-<td style="text-align: right;"><code>33.32 G/s</code> (<code>1.08x</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><code>24M</code> Two-Phase CTA <code>smem</code> Coalesced Gather (<code>#139</code>)</strong></td>
-<td style="text-align: right;"><code>5.90 G/s</code> (<strong><code>4.15x</code></strong>)</td>
-<td style="text-align: right;"><code>18.06 G/s</code> (<strong><code>3.96x</code></strong>)</td>
-<td style="text-align: right;"><code>33.18 G/s</code> (<strong><code>3.05x</code></strong>)</td>
-<td style="text-align: right;"><code>35.13 G/s</code> (<strong><code>3.08x</code></strong>)</td>
-<td style="text-align: right;"><code>17.11 G/s</code> (Phase 2: <code>129.13 G/s</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>24M</code> 8-Bit <code>PilotMphf</code> (<code>7.49 MiB</code> Full-64b — 100% L2-Resident, <code>#136</code>)</strong></td>
-<td style="text-align: right;"><code>21.24 G/s</code> (<code>19.51</code> <code>spark</code> / <code>19.18</code> <code>fuse</code>, <strong><code>12.3x–14.9x</code></strong>)</td>
-<td style="text-align: right;"><code>64.60 G/s</code> NVRTC (<strong><code>11.0x–12.8x</code></strong>)</td>
-<td style="text-align: right;"><code>95.82 G/s</code> (<code>89.49</code> NVRTC, <strong><code>8.82x</code></strong>)</td>
-<td style="text-align: right;"><code>127.55 G/s</code> (<code>109.42</code> NVRTC, <strong><code>11.2x</code></strong>)</td>
-<td style="text-align: right;"><strong><code>203.13 G/s</code></strong> (<code>0.005 ns/key</code>, <strong><code>4.22x–6.60x</code></strong>)</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-gpu-beyond-l2"></div>
 <ol type="1">
 <li><strong>Guarded Multi-Tenant L2 Persistence (<code>--l2-persist auto --stream-io</code>, <code>1.73x</code>–<code>2.65x</code> Speedup)</strong>: In real inference, database, or rendering pipelines, PerfectHash lookups share the GPU with large tensor or buffer streams that flush unpinned table lines out of L2. On a <code>32.0–33.6 MiB</code> <code>Assigned32</code> table (<code>N = 1.9M</code>) preceded by a <code>128 MiB</code> streaming copy before every timed probe batch, pinning the table buffer via <code>CU_STREAM_ATTRIBUTE_ACCESS_POLICY_WINDOW</code> (<code>hitProp = CU_ACCESS_PROPERTY_PERSISTING</code>, <code>hitRatio = 1.0</code>) while streaming probe keys and output indexes with PTX <code>.cs</code> cache-streaming hints (<code>ld.global.cs.u64</code> / <code>st.global.cs.u32</code>) delivers <strong><code>2.30x</code>–<code>2.65x</code> higher throughput on <code>RTX 5080</code> (<code>13.37 -&gt; 30.79 Gkeys/s</code> NVRTC)</strong>, <strong><code>1.73x</code>–<code>1.81x</code> on <code>RTX 5090</code> (<code>25.05 -&gt; 43.40 Gkeys/s</code>)</strong>, and <strong><code>1.78x</code>–<code>1.91x</code> on <code>RTX PRO 6000</code> (<code>26.12 -&gt; 46.55 Gkeys/s</code>)</strong>. Crucially, on <code>GB10</code> (<code>24 MiB</code> L2 &lt; <code>32 MiB</code> table), forcing a partial L2 window starves remaining unpinned ways (<code>2.24 -&gt; 1.85 Gkeys/s</code>); PR <code>#139</code>’s <code>--l2-persist auto</code> guard activates persistence only when <code>table_bytes &lt;= min(persist_max, window_max, 0.75 * l2_bytes)</code> and verifies non-zero effective <code>cudaLimitPersistingL2CacheSize</code> set-aside, keeping <code>GB10</code> safely unthrottled.</li>
 <li><strong>Two-Phase CTA-Partitioned <code>smem</code> Streaming (<code>3.05x</code>–<code>4.15x</code> Speedup When CHM Order Must Be Preserved)</strong>: When callers require a classic order-preserving <code>CHM01</code> table (<code>PreserveKeyOrder</code>) at <code>N = 24,000,000</code> (<code>208 MiB</code>, spilling every GPU’s L2 cache), random global probes pay two uncoalesced 32-byte DRAM sector reads per key (<code>1.42 Gkeys/s</code> on <code>GB10</code>, <code>4.56 Gkeys/s</code> on <code>RTX 5080</code>). PR <code>#139</code> implements the two-phase CTA-partitioned streaming architecture (<code>--lookup-mode twophase-smem</code> and <code>twophase-smem-coalesced</code>):
@@ -1759,96 +819,9 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 </ul>
 <section id="sub-second-10000000-key-pure-device-chm02-pr-133-224-thread-pilotmphf-scaling-pr-129" class="level2">
 <h2 class="anchored" data-anchor-id="sub-second-10000000-key-pure-device-chm02-pr-133-224-thread-pilotmphf-scaling-pr-129">8.1 Sub-Second <code>10,000,000</code>-Key Pure-Device <code>Chm02</code> (<code>PR #133</code>) &amp; 224-Thread <code>PilotMphf</code> Scaling (<code>PR #129</code>)</h2>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-12-datacenter-b200-gb200-and-edge-gpu-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right)."><img src="figures/fig-12-datacenter-b200-gb200-and-edge-gpu-light.svg" class="img-fluid figure-img" alt="Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right)."></a></p>
-<figcaption>Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-12-datacenter-b200-gb200-and-edge-gpu-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right)."><img src="figures/fig-12-datacenter-b200-gb200-and-edge-gpu-dark.svg" class="img-fluid figure-img" alt="Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right)."></a></p>
-<figcaption>Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129’s 64-worker cap (right).</figcaption>
-</figure>
-</div>
-</div>
 <section id="wave-2-gpu-chm02-multi-core-pilotmphf-scaling-matrix" class="level3">
 <h3 class="anchored" data-anchor-id="wave-2-gpu-chm02-multi-core-pilotmphf-scaling-matrix">Wave 2 GPU <code>Chm02</code> &amp; Multi-Core <code>PilotMphf</code> Scaling Matrix</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 5%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 12%">
-<col style="width: 14%">
-<col style="width: 12%">
-<col style="width: 11%">
-<col style="width: 13%">
-<col style="width: 8%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">System Target</th>
-<th style="text-align: right;"><code>31K</code> Holo <code>Chm02</code> (<code>att=4</code>)</th>
-<th style="text-align: right;"><code>1M</code> <code>And</code> <code>Chm02</code> (<code>att=7</code>)</th>
-<th style="text-align: right;"><code>1M</code> Key-<code>0</code> <code>FastRange</code> (<code>att=1</code>)</th>
-<th style="text-align: right;"><strong><code>10M</code> Key-<code>0</code> <code>FastRange</code> (<code>att=29</code>)</strong></th>
-<th style="text-align: left;"><code>1M</code> Known-Seed (<code>Peel</code> / <code>Assign</code>)</th>
-<th style="text-align: left;"><code>1M</code> All-Core CPU vs.&nbsp;<code>1x</code> GPU</th>
-<th style="text-align: right;"><code>10M</code> <code>PilotMphf</code> (<code>c=0</code> Cap / Peak)</th>
-<th style="text-align: right;"><code>50M</code> <code>PilotMphf</code> Build</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>gb200-node</code> (<code>144C</code> Grace + <code>GB200</code> <code>SM 10.0</code> C2C)</td>
-<td style="text-align: right;"><code>1.62 ms</code></td>
-<td style="text-align: right;"><code>25.35 ms</code></td>
-<td style="text-align: right;"><strong><code>18.53 ms</code></strong></td>
-<td style="text-align: right;"><strong><code>898.98 ms</code></strong></td>
-<td style="text-align: left;"><code>14.82 ms</code> / <strong><code>1.48 ms</code></strong></td>
-<td style="text-align: left;"><strong><code>11.51x</code></strong> (<code>291.8 -&gt; 25.4 ms</code>)</td>
-<td style="text-align: right;"><code>126.1</code> / <strong><code>130.2 M/s</code></strong> (<code>76.8 ms</code>)</td>
-<td style="text-align: right;"><strong><code>6.25 s</code></strong> (<code>8.00 M/s</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>viper</code> (<code>32T</code> i9-14900K + <code>RTX 5090</code> <code>SM 12.0</code> PCIe)</td>
-<td style="text-align: right;"><code>1.82 ms</code></td>
-<td style="text-align: right;"><code>41.01 ms</code></td>
-<td style="text-align: right;"><code>28.06 ms</code></td>
-<td style="text-align: right;"><code>2,258.78 ms</code></td>
-<td style="text-align: left;"><strong><code>8.24 ms</code></strong> / <code>2.31 ms</code></td>
-<td style="text-align: left;"><strong><code>12.70x</code></strong> (<code>520.8 -&gt; 41.0 ms</code>)</td>
-<td style="text-align: right;"><strong><code>44.9 M/s</code></strong> (<code>222.6 ms</code>)</td>
-<td style="text-align: right;"><code>12.21 s</code> (<code>4.10 M/s</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>b200-node</code> (<code>224T</code> Xeon 8570 + <code>B200</code> <code>SM 10.0</code> PCIe)</td>
-<td style="text-align: right;"><code>4.13 ms</code></td>
-<td style="text-align: right;"><code>48.90 ms</code></td>
-<td style="text-align: right;"><code>39.04 ms</code></td>
-<td style="text-align: right;"><code>1,922.68 ms</code></td>
-<td style="text-align: left;"><code>18.23 ms</code> / <code>5.51 ms</code></td>
-<td style="text-align: left;"><strong><code>6.20x</code></strong> (<code>303.2 -&gt; 48.9 ms</code>)</td>
-<td style="text-align: right;"><code>106.8</code> / <strong><code>107.9 M/s</code></strong> (<code>92.7 ms</code>)</td>
-<td style="text-align: right;"><code>8.09 s</code> (<code>6.18 M/s</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>orin</code> (<code>6C</code> A78AE + <code>Orin</code> <code>SM 8.7</code> <code>8 GB</code> Unified)</td>
-<td style="text-align: right;"><code>7.83 ms</code></td>
-<td style="text-align: right;"><code>250.37 ms</code></td>
-<td style="text-align: right;"><code>121.80 ms</code></td>
-<td style="text-align: right;">n/a (<code>8 GB</code> cap)</td>
-<td style="text-align: left;"><code>52.61 ms</code> / <code>10.21 ms</code></td>
-<td style="text-align: left;"><strong><code>6.66x–13.69x</code></strong> (<code>1,667 -&gt; 122 ms</code>)</td>
-<td style="text-align: right;"><code>6.64 M/s</code> (<code>6T</code> @ <code>2.5M</code>)</td>
-<td style="text-align: right;">n/a (<code>8 GB</code> cap)</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-wave2-datacenter"></div>
 <p>Three architectural results stand out in Figure 12:</p>
 <ol type="1">
 <li><strong>PR <code>#133</code> Eliminates the Coherent Grace-Blackwell <code>CU_MEM_ATTACH_HOST</code> Trap (<code>72.5x</code> Faster <code>CuAssign</code>)</strong>: In Section 5, we traced why <code>1M</code>-key <code>CuAssign</code> took <code>107.25 ms</code> on coherent NVLink-C2C versus <code>4.43 ms</code> on discrete PCIe: <code>CuAllocateSolverManagedMemory</code> attached scratch arrays to host Grace LPDDR5X (<code>CU_MEM_ATTACH_HOST</code>). PR <code>#133</code> moved <code>Chm02</code>’s solver scratch arrays to pure device HBM (<code>Cu-&gt;MemAlloc</code>), kept the ping-pong degree-1 frontier loop device-resident, and added Bipartite <code>FastRange</code> + automatic GPU table resizing (<code>--AttemptsBeforeTableResize=32</code>). On <code>gb200-node</code>, <code>1M</code>-key <code>CuAssign</code> plummeted from <code>107.25 ms</code> to <strong><code>1.48 ms</code> (<code>72.5x</code> faster)</strong>, solving <code>1,000,000</code> keys with literal key <code>0</code> in <strong><code>18.53 ms</code></strong> and breaking the <strong>1-second barrier at <code>10,000,000</code> keys (<code>898.98 ms</code></strong> across <code>29</code> attempts and <code>244,474,400</code> vertices = <code>978 MiB</code> <code>Assigned[]</code> table)!</li>
@@ -1859,22 +832,7 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 </section>
 <section id="homelab-edge-deep-dive-jetson-orin-8-gb-raspberry-pi-5-gateway-and-armv9-feat_sve_bitperm-bext-pr-138" class="level2">
 <h2 class="anchored" data-anchor-id="homelab-edge-deep-dive-jetson-orin-8-gb-raspberry-pi-5-gateway-and-armv9-feat_sve_bitperm-bext-pr-138">8.2 Homelab Edge Deep Dive (<code>Jetson Orin 8 GB</code> &amp; <code>Raspberry Pi 5</code> Gateway) and ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>, <code>PR #138</code>)</h2>
-<div class="theme-light">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-light.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-25" title="ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right)."><img src="figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-light.svg" class="img-fluid figure-img" alt="ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right)."></a></p>
-<figcaption>ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right).</figcaption>
-</figure>
-</div>
-</div>
-<div class="theme-dark">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-dark.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right)."><img src="figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-dark.svg" class="img-fluid figure-img" alt="ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right)."></a></p>
-<figcaption>ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right).</figcaption>
-</figure>
-</div>
-</div>
+<div id="mount-sve2-edge"></div>
 <section id="homelab-edge-discipline-jetson-orin-8-gb-unified-ram-raspberry-pi-5-live-gateway" class="level3">
 <h3 class="anchored" data-anchor-id="homelab-edge-discipline-jetson-orin-8-gb-unified-ram-raspberry-pi-5-live-gateway">Homelab Edge Discipline: <code>Jetson Orin</code> (<code>8 GB</code> Unified RAM) &amp; <code>Raspberry Pi 5</code> Live Gateway</h3>
 <ul>
@@ -1891,240 +849,61 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
 <li><strong>RawDog ARM64 JIT (<code>ChmOnline01RawDogEmit.c</code>)</strong>: Emits raw 32-bit <code>BEXT z0.d, z0.d, z1.d</code> machine-code encodings directly in both single-key <code>Index64</code> and 2-lane vectorized <code>Index64Batch</code> (<code>svdup_u64(Mask)</code> hoisted once outside the pointer loop).</li>
 <li><strong>C Runtime, 2-Stage Prefetch, &amp; ODR-Safe C++17 Header Codegen (<code>Downsize64.h</code>, <code>_CppHeaderOnly.hpp</code>)</strong>: Adds <code>DownsizeKey64Sve2BitPerm</code> / <code>DownsizeKeys64PairSve2BitPerm</code> (<code>arm_sve.h</code> <code>svbext_u64</code>) to the C and prefetch batch paths, and exposes explicit ISA sub-namespaces (<code>tbl::isa_sve2_bitperm::index</code>, <code>tbl::isa_bmi2::index</code>, <code>tbl::isa_portable::index</code>) in generated C++17 headers so mixed-ISA translation units preserve token-identical ODR definitions on <code>tbl::index(key)</code>.</li>
 </ol>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 11%">
-<col style="width: 12%">
-<col style="width: 16%">
-<col style="width: 11%">
-<col style="width: 10%">
-<col style="width: 22%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Host &amp; Core Microarchitecture</th>
-<th style="text-align: left;">ISA / Downsize Path</th>
-<th style="text-align: right;">RawDog <code>Index64Batch</code></th>
-<th style="text-align: right;">2-Stage <code>Index64BatchPrefetch</code></th>
-<th style="text-align: right;">Single-Key <code>Index64</code></th>
-<th style="text-align: right;">AOT C++17 (<code>-O3</code>)</th>
-<th style="text-align: left;"><strong>Measured Speedup over Portable ARM64</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>spark</code> — GB10 <code>Cortex-X925</code> (<code>3.90 GHz</code>)</td>
-<td style="text-align: left;">ARM64 Portable Scalar (<code>SVE2=OFF</code>)</td>
-<td style="text-align: right;"><code>42.50 M/s</code> (<code>23.53 ns</code>)</td>
-<td style="text-align: right;"><code>42.43 M/s</code> (<code>23.57 ns</code>)</td>
-<td style="text-align: right;"><code>39.14 M/s</code> (<code>25.55 ns</code>)</td>
-<td style="text-align: right;"><code>55.32 M/s</code> (<code>18.08 ns</code>)</td>
-<td style="text-align: left;"><code>1.00x</code> baseline</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>spark</code> — GB10 <code>Cortex-X925</code> (<code>3.90 GHz</code>)</strong></td>
-<td style="text-align: left;"><strong>ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>)</strong></td>
-<td style="text-align: right;"><strong><code>918.39 M/s</code> (<code>1.089 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>705.10 M/s</code> (<code>1.418 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>104.44 M/s</code> (<code>9.58 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>938.18 M/s</code> (<code>1.066 ns</code>)</strong></td>
-<td style="text-align: left;"><strong><code>21.60x</code> RawDog / <code>16.96x</code> AOT C++!</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>bolt-wsl2</code> — 72C Grace <code>Neoverse-V2</code></td>
-<td style="text-align: left;">ARM64 Portable Scalar (<code>SVE2=OFF</code>)</td>
-<td style="text-align: right;"><code>24.08 M/s</code> (<code>41.52 ns</code>)</td>
-<td style="text-align: right;"><code>23.91 M/s</code> (<code>41.82 ns</code>)</td>
-<td style="text-align: right;"><code>18.75 M/s</code> (<code>53.35 ns</code>)</td>
-<td style="text-align: right;"><code>35.00 M/s</code> (<code>28.57 ns</code>)</td>
-<td style="text-align: left;"><code>1.00x</code> baseline</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>bolt-wsl2</code> — 72C Grace <code>Neoverse-V2</code></strong></td>
-<td style="text-align: left;"><strong>ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>)</strong></td>
-<td style="text-align: right;"><strong><code>346.69 M/s</code> (<code>2.884 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>428.27 M/s</code> (<code>2.335 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>52.96 M/s</code> (<code>18.88 ns</code>)</strong></td>
-<td style="text-align: right;"><strong><code>355.55 M/s</code> (<code>2.813 ns</code>)</strong></td>
-<td style="text-align: left;"><strong><code>17.91x</code> Prefetch / <code>14.40x</code> RawDog!</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>spark</code> — GB10 <code>Cortex-A725</code> (<code>2.81 GHz</code>)</td>
-<td style="text-align: left;">ARM64 Portable <span class="math inline">\(\to\)</span> <strong><code>SVE2 BEXT</code></strong></td>
-<td style="text-align: right;"><code>15.17</code> <span class="math inline">\(\to\)</span> <strong><code>280.31 M/s</code></strong></td>
-<td style="text-align: right;"><code>19.06</code> <span class="math inline">\(\to\)</span> <strong><code>341.17 M/s</code></strong> (<code>2.93 ns</code>)</td>
-<td style="text-align: right;"><code>11.17</code> <span class="math inline">\(\to\)</span> <strong><code>50.23 M/s</code></strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: left;"><strong><code>18.48x</code> RawDog / <code>17.90x</code> Prefetch!</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>viper</code> — Core i9-14900K (Raptor Lake)</td>
-<td style="text-align: left;">x86-64 Hardware BMI2 <code>PEXT</code></td>
-<td style="text-align: right;"><strong><code>700.17 M/s</code> (<code>1.428 ns</code>)</strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: left;">x86-64 Raptor Lake reference</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>nv1</code> — Threadripper PRO 7975WX (Zen 4)</td>
-<td style="text-align: left;">x86-64 Hardware BMI2 <code>PEXT</code></td>
-<td style="text-align: right;"><strong><code>592.77 M/s</code> (<code>1.687 ns</code>)</strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: left;">x86-64 Zen 4 reference</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>b200-node</code> — Xeon Platinum 8570 (EMR)</td>
-<td style="text-align: left;">x86-64 Hardware BMI2 <code>PEXT</code></td>
-<td style="text-align: right;"><strong><code>474.16 M/s</code> (<code>2.109 ns</code>)</strong></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: left;">x86-64 Emerald Rapids reference</td>
-</tr>
-</tbody>
-</table>
 <p>On <code>bolt-wsl2</code>’s 72-core NVIDIA Grace Neoverse-V2, <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>) accelerates 64-bit downsized batch lookups by <strong><code>14.40x</code> (<code>24.1 -&gt; 346.7 Mkeys/s</code>)</strong> in RawDog JIT and <strong><code>17.91x</code> (<code>23.9 -&gt; 428.3 Mkeys/s</code>, <code>2.335 ns/key</code>)</strong> in 2-stage software-prefetched streaming — nearly matching Xeon Emerald Rapids BMI2 <code>PEXT</code> (<code>474.2 Mkeys/s</code>). And on <code>spark</code>’s 3.90 GHz <code>Cortex-X925</code>, dual-lane 128-bit SVE2 <code>BEXT</code> surges <strong><code>21.60x</code> to <code>918.39 Mkeys/s</code> (<code>1.089 ns/key</code>)</strong> in RawDog JIT and <strong><code>938.18 Mkeys/s</code> (<code>1.066 ns/key</code>)</strong> in AOT C++17 — <strong>overtaking x86-64 Zen 4 (<code>592.8 Mkeys/s</code>) and Core i9-14900K (<code>700.2 Mkeys/s</code>) hardware BMI2 <code>PEXT</code> by <code>+31%</code> to <code>+55%</code></strong> while producing bit-identical query checksums (<code>0x4ecbfb8c9e8aac68</code>) across every core!</p>
 </section>
 </section>
 </section>
 <section id="practical-decision-guide-choosing-the-right-mode-in-2026" class="level1">
 <h1>9. Practical Decision Guide: Choosing the Right Mode in 2026</h1>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 17%">
-<col style="width: 29%">
-<col style="width: 19%">
-<col style="width: 32%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Workload Profile</th>
-<th style="text-align: left;">Recommended PerfectHash Mode</th>
-<th style="text-align: left;">Expected Footprint</th>
-<th style="text-align: left;">Expected Solve &amp; Lookup Profile</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>CPU: <span class="math inline">\(N \le 65,536\)</span>, static AOT binary</strong></td>
-<td style="text-align: left;"><code>PerfectHashCreate --Bipartite --UseFastRange</code> (<code>_CppHeaderOnly.hpp</code> / Rust crate <code>#130</code>)</td>
-<td style="text-align: left;"><code>33.6 bits/key</code> (<code>Assigned16</code> all the way to <code>65,536</code>, zero 4x cliff)</td>
-<td style="text-align: left;">Sub-15 ms solve; <code>0.59–0.99 ns/key</code> (<code>1.01–1.70 Gkeys/s</code>) inline AOT lookup; native key <code>0</code> support</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>CPU: <span class="math inline">\(N \le 250,000\)</span>, dynamic runtime key set</strong></td>
-<td style="text-align: left;"><code>PhOnlineJitCreateTable32Ex</code> (<code>BIPARTITE + FASTRANGE</code>) + RawDog <code>Index32Batch</code></td>
-<td style="text-align: left;"><code>33.6–67.2 bits/key</code></td>
-<td style="text-align: left;"><code>14–96 µs</code> JIT compile (<code>79x–319x</code> faster than LLVM); <code>0.60–1.20 ns/key</code> (<code>830–1,673 Mkeys/s</code>) batch lookup</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>CPU: 64-bit keys downsized to 32 bits (<span class="math inline">\(\le 32\)</span> active mask bits)</strong></td>
-<td style="text-align: left;"><code>PhOnlineJitCreateTable64Ex</code> + RawDog <code>Index64Batch</code> / <code>Prefetch</code> or <code>tbl::isa_sve2_bitperm::index</code> (<code>#138</code>)</td>
-<td style="text-align: left;"><code>33.6–67.2 bits/key</code></td>
-<td style="text-align: left;"><strong><code>1.07–2.34 ns/key</code> (<code>428–938 Mkeys/s</code>)</strong> on ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>Grace</code>, <code>GB10</code>) and <strong><code>1.43–2.11 ns/key</code> (<code>474–700 Mkeys/s</code>)</strong> on x86-64 BMI2 <code>PEXT</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>CPU/GPU Solve: <span class="math inline">\(2.5\times 10^5 \le N \le 10^7\)</span></strong></td>
-<td style="text-align: left;">Pure-Device <code>Chm02</code> CUDA (<code>--Bipartite --UseFastRange</code>, <code>#133</code>) + 2-Stage Prefetch</td>
-<td style="text-align: left;"><code>67.2 bits/key</code></td>
-<td style="text-align: left;"><strong><code>18.5–121.8 ms</code> @ <code>1M</code></strong> (<code>6.2x–13.7x</code> over all-core CPU) and <strong><code>899 ms</code> @ <code>10M</code></strong> on NVLink-C2C <code>GB200</code> (<code>1.92–2.26 s</code> on PCIe <code>B200</code> / <code>RTX 5090</code>)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>CPU: <span class="math inline">\(N \ge 10^6 \to 5\times 10^7+\)</span> or 64-bit keys on ARMv8 / Edge / VMs</strong></td>
-<td style="text-align: left;">Compact 8-Bit <code>PilotMphf</code> (<code>PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT</code> + <code>Prefetch</code>, <code>#112</code> / <code>#129</code>)</td>
-<td style="text-align: left;"><code>2.55–2.62 bits/key</code> (<code>327 KiB</code> @ <code>1M</code>, <code>3.13 MiB</code> @ <code>10M</code>, 41x–50x smaller)</td>
-<td style="text-align: left;"><strong><code>76.8–142 ms</code> @ <code>10M</code></strong> (<code>70–130 Mkeys/s</code>, <code>6.25–8.09 s</code> @ <code>50M</code>); <code>2.77–4.40 ns/key</code> (<code>10.5 ns</code> on 8 GB <code>Jetson Orin</code>, <code>2.95x</code> over CHM)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>GPU Runtime: Table fits in 1-CTA <code>smem</code> (<span class="math inline">\(N \le 23\text{K}\)</span> CHM16 or <span class="math inline">\(N \le 250\text{K}\)</span> <code>PilotMphf</code>)</strong></td>
-<td style="text-align: left;"><code>index_smem_kernel</code> (<code>load_table_to_smem</code>, persistent CTA wave, <code>#135</code> / <code>#136</code>) — <em>never <code>__constant__</code>!</em></td>
-<td style="text-align: left;"><code>33.6 bpk</code> CHM16 or <code>2.55 bpk</code> <code>PilotMphf</code> (<code>17.4 KiB</code> at <code>56K</code> keys)</td>
-<td style="text-align: left;"><code>66–275 Gkeys/s</code> global 64b I/O; <strong><code>255–888 Gkeys/s</code></strong> fused in-register device pipelines</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>GPU Runtime: L2-resident table (<span class="math inline">\(1\text{–}60\text{ MiB}\)</span>) in multi-tenant streams</strong></td>
-<td style="text-align: left;"><code>index_from_key_global</code> (<code>__ldg</code>) + <code>--l2-persist auto --stream-io</code> (<code>#135</code>, <code>#139</code>) + <code>--BestCoverageType=MaxAssignedPerGpuSectorScore</code> (<code>#137</code>)</td>
-<td style="text-align: left;"><code>33.6–67.2 bits/key</code></td>
-<td style="text-align: left;"><code>1.73x–2.65x</code> L2 eviction protection (<code>31–63 Gkeys/s</code>); <code>+12%</code> to <code>+30.8%</code> hot-subset sector locality</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>GPU Runtime: Beyond-L2 (<span class="math inline">\(N \ge 10^7 \to 2.4\times 10^7+\)</span>)</strong></td>
-<td style="text-align: left;">8-Bit <code>PilotMphf</code> on CUDA (<code>#136</code>, arbitrary MPHF) or <code>twophase-smem-coalesced</code> (<code>#139</code>, order-preserving CHM)</td>
-<td style="text-align: left;"><code>2.62 bpk</code> (<code>7.49 MiB</code> at <code>24M</code> keys!) or <code>67.2 bpk</code> CHM32</td>
-<td style="text-align: left;"><strong><code>19.5–203.1 Gkeys/s</code></strong> (<code>8.8x–14.9x</code> faster) with <code>PilotMphf</code>; <code>3.05x–4.15x</code> speedup with Two-Phase CTA <code>smem</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Shipping Windows / Linux C binaries &amp; <code>PerfectHash.dll</code></strong></td>
-<td style="text-align: left;">Enable CMake PGO (<code>scripts/build-pgo.py</code>, <code>#132</code>: <code>MSVC /GL /LTCG /USEPROFILE</code>, <code>GCC -fprofile-use</code>)</td>
-<td style="text-align: left;">Zero binary overhead</td>
-<td style="text-align: left;">Up to <code>1.39x–1.70x</code> faster MSVC Bipartite/<code>FastRange</code> solving and <code>1.21x–1.82x</code> faster GCC <code>CRuntime</code> scalar lookups</td>
-</tr>
-</tbody>
-</table>
+<div id="mount-decision-guide"></div>
 </section>
 <section id="closing-the-loop-wave-1-findings-landed-verified-in-prs-129139" class="level1">
 <h1>10. Closing the Loop: Wave 1 Findings Landed &amp; Verified in <code>PRs #129–#139</code></h1>
 <p>Every architectural bottleneck surfaced during the initial 9-host homelab campaign was turned into a focused pull request on <a href="https://github.com/tpn/perfecthash"><code>tpn/perfecthash</code></a> and verified on hardware in Wave 2:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Pull Request</th>
-<th style="text-align: left;">Wave 1 Finding Addressed</th>
-<th style="text-align: left;">Hardware Verification Outcome</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/129">PR <code>#129</code></a></strong> (<code>c84e518</code>)</td>
-<td style="text-align: left;"><code>PilotMphf.c</code> queried single-group <code>GetSystemInfo()</code> (<code>8</code> cores in Group 1 on 72C <code>bolt</code>) and capped workers at <code>32</code></td>
-<td style="text-align: left;">Uses <code>GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)</code>, distributes workers round-robin across Windows processor groups, and caps default <code>c=0</code> at <code>64</code> — reaching <strong><code>130.2 Mkeys/s</code></strong> on 144C <code>gb200-node</code> (<code>96.9%</code> at <code>c=0</code>) and <strong><code>107.9 Mkeys/s</code></strong> on 224T <code>b200-node</code> (<code>99.0%</code> at <code>c=0</code>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/130">PR <code>#130</code></a></strong> (<code>2761666</code>)</td>
-<td style="text-align: left;">Generated Rust <code>pub fn index()</code> lacked cross-crate <code>#[inline]</code> and <code>PilotMphf</code> lacked order preservation</td>
-<td style="text-align: left;">Sub-nanosecond AOT Rust lookups (<code>0.97 ns/key</code> / <code>1,031 Mkeys/s</code> on <code>b200-node</code>) plus <code>--PilotOrderPreserving</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/131">PR <code>#131</code></a></strong> (<code>a10f2ef</code>)</td>
-<td style="text-align: left;"><code>--preset=hologramworld-msr</code> hardcoded 32-bit seeds when <code>--allow-assigned16</code> was requested</td>
-<td style="text-align: left;">Deferred 16-bit vs.&nbsp;32-bit preset seed selection and added standardized 2026 SOTA CLI flags</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/132">PR <code>#132</code></a></strong> (<code>5df42b0</code>)</td>
-<td style="text-align: left;">Manual per-platform PGO setup and <code>/NODEFAULTLIB</code> <code>pgort.lib</code> <code>atexit</code> shim</td>
-<td style="text-align: left;">Added <code>PERFECTHASH_ENABLE_PGO_GENERATE</code> / <code>USE</code> and <code>scripts/build-pgo.py</code>, delivering <code>1.075x–1.109x</code> solver gains on <code>b200-node</code>, <code>orin</code>, and <code>gb200-node</code> on top of <code>1.39x–1.82x</code> MSVC/GCC wins</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/133">PR <code>#133</code></a></strong> (<code>f712a91</code>)</td>
-<td style="text-align: left;"><code>CU_MEM_ATTACH_HOST</code> kept <code>Chm02</code> scratch arrays in Grace LPDDR5X (<code>107.25 ms</code> <code>CuAssign</code>) and capped non-bipartite <code>And</code> at <code>2.5M</code> keys</td>
-<td style="text-align: left;">Pure-device <code>Cu-&gt;MemAlloc</code> + device-resident frontier peeling + Bipartite <code>FastRange</code> + GPU auto-resize cut <code>1M</code> <code>CuAssign</code> on <code>gb200-node</code> to <strong><code>1.48 ms</code> (<code>72.5x</code> faster)</strong> and solved <strong><code>10,000,000</code> keys in <code>899.0 ms</code></strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/134">PR <code>#134</code></a></strong> (<code>95b56ac</code>)</td>
-<td style="text-align: left;">Pure-C <code>ChmOnline01RawDogEmit.c</code> was gated behind <code>clang</code> + <code>llvm-objcopy</code> blob regeneration on Linux ARM64</td>
-<td style="text-align: left;">Decoupled pure-C RawDog emitter discovery on GCC-only ARM64 hosts (<code>spark</code>, <code>fuse</code>, <code>orin</code>, <code>pi</code>, <code>gb200-node</code>), compiling in <code>32–96 µs</code> everywhere</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pulls">PRs <code>#135</code>–<code>#137</code>, <code>#139</code></a></strong></td>
-<td style="text-align: left;">CUDA runtime <code>while (bitmap)</code> 64b downsize loop, <code>__constant__</code> / <code>DSMEM</code> traps, L2 eviction, and 64B CPU vs.&nbsp;32B GPU sector predicates</td>
-<td style="text-align: left;">Constant-time bit-run downsizing, <code>888 Gkeys/s</code> persistent-wave CTA <code>smem</code>, <strong><code>203.1 Gkeys/s</code></strong> <code>24M</code>-key CUDA <code>PilotMphf</code> (<code>7.49 MiB</code> in L2), <code>3.05x–4.15x</code> two-phase CTA <code>smem</code> streaming, <code>1.73x–2.65x</code> guarded L2 persistence, and <code>+12%</code>–<code>+30.8%</code> 32B GPU sector locality</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><a href="https://github.com/tpn/perfecthash/pull/138">PR <code>#138</code></a></strong> (<code>5b8a80a</code>)</td>
-<td style="text-align: left;"><code>23x</code>–<code>60x</code> ARM64 software 64-bit downsizing gap vs.&nbsp;x86-64 BMI2 <code>PEXT</code></td>
-<td style="text-align: left;">ARMv9 <code>FEAT_SVE_BitPerm</code> (<code>BEXT</code>) in RawDog JIT, <code>Downsize64.h</code>, and <code>_CppHeaderOnly.hpp</code> delivered <strong><code>17.91x</code> (<code>428.3 Mkeys/s</code>)</strong> on 72C Grace and <strong><code>21.60x</code> (<code>918.4–938.2 Mkeys/s</code>)</strong> on GB10 <code>Cortex-X925</code>, overtaking x86-64 BMI2 <code>PEXT</code></td>
-</tr>
-</tbody>
-</table>
+<div id="mount-pr-ledger"></div>
 
 
 </section>
 
 </main> <!-- /main -->
+<!-- Copyright (c) 2026 Trent Nelson. MIT / Apache-2.0. -->
+
+<dialog id="ph-viz-dialog" aria-labelledby="ph-dialog-title">
+  <div class="ph-dialog-header">
+    <div class="ph-dialog-title-wrap">
+      <h2 id="ph-dialog-title"></h2>
+      <p id="ph-dialog-subtitle" class="ph-dialog-subtitle"></p>
+    </div>
+    <div class="ph-dialog-nav">
+      <div class="ph-mode-group" role="group" aria-label="Modal view layout">
+        <button id="ph-modal-mode-both" type="button" class="ph-btn ph-mode-btn is-active" data-modal-mode="both">Table + Chart</button>
+        <button id="ph-modal-mode-chart" type="button" class="ph-btn ph-mode-btn" data-modal-mode="chart">Chart Only</button>
+        <button id="ph-modal-mode-table" type="button" class="ph-btn ph-mode-btn" data-modal-mode="table">Table Only</button>
+      </div>
+      <button id="ph-dialog-clear-sel" type="button" class="ph-btn ph-btn-warn" hidden="">Clear Selection ×</button>
+      <button id="ph-dialog-csv" type="button" class="ph-btn">CSV ↓</button>
+      <button id="ph-dialog-prev" type="button" class="ph-btn" aria-label="Previous visualization">← Prev</button>
+      <span id="ph-dialog-counter" class="ph-badge">1 / 1</span>
+      <button id="ph-dialog-next" type="button" class="ph-btn" aria-label="Next visualization">Next →</button>
+      <form method="dialog" style="margin:0">
+        <button type="submit" class="ph-btn ph-btn-accent" autofocus="">✕ Close</button>
+      </form>
+    </div>
+  </div>
+  <div id="ph-dialog-controls"></div>
+  <div id="ph-dialog-stage" class="ph-dialog-stage" data-modal-mode="both">
+    <div id="ph-dialog-table-host" class="ph-dialog-table-host"></div>
+    <div id="ph-dialog-plot-host" class="ph-dialog-plot-host"></div>
+  </div>
+  <p id="ph-dialog-note"></p>
+</dialog>
+
+<script src="vendor/bokeh.min.js" defer=""></script>
+<script src="vendor/bokeh-widgets.min.js" defer=""></script>
+<script src="vendor/bokeh-tables.min.js" defer=""></script>
+<script src="vendor/bokeh-api.min.js" defer=""></script>
+<script src="ph-bokeh.js" defer=""></script>
+<script src="charts.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -2682,38 +1461,6 @@ v_2 = H + \left\lfloor \frac{h_2(k) \cdot H}{2^{32}} \right\rfloor \in [H, 2H), 
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
