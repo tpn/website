@@ -1,10 +1,11 @@
 ---
-title: "PerfectHash 2026 SOTA Architecture: Nine-Host Homelab Benchmark Study"
+title: "PerfectHash 2026 SOTA Architecture: Ten-Host Homelab & GPU Runtime Benchmark Study"
 subtitle: |
   Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf,
-  RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, Heterogeneous ARMv9.2 Cores, and PGO Across x86-64, ARM64, and Seven NVIDIA GPUs
+  RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, Heterogeneous ARMv9.2 Cores, PGO,
+  and Device Runtime Lookup Optimization Across x86-64, ARM64, and Eight NVIDIA GPUs
 author: "Trent Nelson"
-date: 2026-12-11
+date: 2026-12-12
 categories:
   - PerfectHash
   - C
@@ -17,11 +18,12 @@ categories:
   - Benchmarks
 image: "figures/hero-preview.png"
 description: |
-  A rigorous nine-machine benchmark study of the 2025–2026 PerfectHash SOTA stack
-  (PRs #108–#112, commits 1ed2404 -> eabf487) across Zen 4 Threadripper PRO (Linux & Windows 11),
-  72-core NVIDIA Grace A02P (Windows 11 & WSL2), dual NVIDIA GB10 Linux boxes (spark & fuse,
-  comparing Cortex-X925 vs. Cortex-A725 cores), NVIDIA RTX Spark N1X, Apple M1, Xeon Broadwell,
-  and seven GPU configurations from Tesla V100 to RTX PRO 6000 Blackwell, GB10, and GB300.
+  A rigorous ten-machine benchmark study of the 2025–2026 PerfectHash SOTA stack
+  (PRs #108–#112 and GPU runtime PRs #135–#139) across Zen 4 Threadripper PRO (Linux & Windows 11),
+  Core i9-14900K (Windows 11), 72-core NVIDIA Grace A02P (Windows 11 & WSL2), dual NVIDIA GB10
+  Linux boxes (spark & fuse, comparing Cortex-X925 vs. Cortex-A725 cores), NVIDIA RTX Spark N1X,
+  Apple M1, Xeon Broadwell, and eight GPU configurations from Tesla V100 to RTX 5080, RTX 5090,
+  RTX PRO 6000 Blackwell, GB10, and GB300.
 resources:
   - "data/*"
   - "figures/*"
@@ -77,15 +79,38 @@ overhauled every layer of [PerfectHash](https://github.com/tpn/perfecthash):
    supporting both 32-bit and full non-downsized 64-bit keys) alongside a
    32-slot (`64` cache lines ahead) 2-stage ring-buffer software prefetch kernel
    for LLC- and DRAM-resident batch streaming.
+6. **GPU Device Runtime Optimization: Bit-Run / Parallel-Prefix Downsizing, Hoisted MLP, `__ldg`, & CTA `__shared__` Kernels (`#135`)**:
+   Replaced the 32-iteration serial device `extract_bits64` loop with compile-time
+   contiguous bit-run shift-mask extraction and a 6-stage `O(log 64)` parallel-prefix
+   fallback, added read-only `__ldg` `index_from_key_global` and guarded CTA
+   `load_table_to_smem` / `index_smem_kernel` helpers, and hoisted warp-striped
+   multi-item memory-level parallelism (`MLP = 8`) in the generated CUDA headers.
+7. **Compact 8-Bit `PilotMphf` on CUDA / NVRTC (`#136`)**:
+   Extended `PhOnlineJitGetCudaSourceEx` and `PhOnlineJitGetCudaTableData` to emit
+   and export self-contained CUDA C++ lookup kernels for sharded 8-bit `PilotMphf`
+   tables (both 32-bit and full-width non-downsized 64-bit keys), compressing
+   `56K`-key tables into `17.4 KiB` (1-CTA `__shared__` memory) and `24M`-key
+   tables into `7.49 MiB` (100% L2-resident on every tested GPU).
+8. **GPU 32-Byte Sector & 128-Byte Cache-Line `FindBestGraph` Predicates (`#137`)**:
+   Added 24 GPU-specific `--BestCoverageType` predicates (`MaxAssignedPerGpuSectorScore`,
+   `MinEmptyGpuSectorCount`, 128-byte `GpuCacheLine` counterparts, and `--KeysSubset`
+   locality targets) tailored to NVIDIA's 32-byte memory sector fetch granularity.
+9. **NVRTC Persistent-Wave `smem`, Two-Phase CTA-Partitioned Streaming, & Guarded L2 Persistence (`#139`)**:
+   Upgraded `examples/cpp-console-online-cuda-nvrtc` with `--compact-pilot`,
+   `--fastrange`, `--bipartite`, persistent-wave CTA `smem`, two-phase CTA-partitioned
+   shared-memory streaming (`twophase-smem`, `twophase-smem-coalesced`), guarded
+   `CU_STREAM_ATTRIBUTE_ACCESS_POLICY_WINDOW` L2 pinning (`--l2-persist auto`), and
+   `.cs` cache-streaming I/O (`--stream-io`).
 
 To evaluate these changes rigorously, including Profile-Guided Optimization (PGO)
-versus standard `Release` builds and heterogeneous ARMv9.2 core scaling, we
-executed an automated seven-suite benchmark campaign across all nine machines in
-our homelab fleet:
+versus standard `Release` builds, heterogeneous ARMv9.2 core scaling, and CUDA
+device runtime lookup optimization, we executed automated benchmark campaigns across
+ten machines and eight GPU configurations in our homelab fleet:
 
 | Host | CPU / Microarchitecture | Cores / Threads | Cache Hierarchy (L1d / L2 / L3) | ISA Tier | GPU(s) Tested | OS & Compiler / LLVM |
 |:-----|:------------------------|:----------------|:--------------------------------|:---------|:--------------|:---------------------|
 | `nv1` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5080 (16 GB, SM 12.0) | Ubuntu 24.04.4, GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
+| `viper` | Intel Core i9-14900K (Raptor Lake Refresh) | 24C / 32T | 896 KiB P+E / 32 MiB / 36 MiB | x86-64 AVX2 + BMI2 | GeForce RTX 5090 (32 GB, SM 12.0) | Windows 11 Pro x64, MSVC 19.52, CUDA |
 | `nv4` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5070 (12 GB, SM 12.0) | Windows 11 (26200), MSVC 19.44, LLVM 21.1.8, CUDA 13.5 |
 | `bolt` | NVIDIA Grace A02P (ARM Neoverse-V2) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
 | `bolt-wsl2` | NVIDIA Grace A02P (same physical host as `bolt`) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA) | WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4 |
@@ -118,7 +143,10 @@ our homelab fleet:
 - **Archived Data & Reproduction Bundle**: All synthesized per-host JSON datasets,
   hardware inventories, and orchestration/plotting scripts are archived alongside
   this post in [`data/fleet_benchmark_results.json`](data/fleet_benchmark_results.json),
-  [`data/fleet_inventory.json`](data/fleet_inventory.json), and [`scripts/`](scripts/generate_post_visuals.py).
+  [`data/fleet_inventory.json`](data/fleet_inventory.json),
+  [`data/gpu_runtime_benchmark_results.json`](data/gpu_runtime_benchmark_results.json),
+  [`scripts/generate_post_visuals.py`](scripts/generate_post_visuals.py), and
+  [`scripts/generate_gpu_runtime_visuals.py`](scripts/generate_gpu_runtime_visuals.py).
 
 
 # 2. Eliminating the 4x Power-of-Two Memory Cliff
@@ -739,18 +767,223 @@ Four clear takeaways emerge from Figure 9 and the `spark`/`fuse` parity sweep:
    cores for tail shards) would smooth out the intermediate `12T` straggler dip completely.
 
 
-# 7. Practical Decision Guide: Choosing the Right Mode in 2026
+# 7. GPU Runtime Lookup Architecture & Optimization (`PRs #135–#139`)
+
+Designing a fast *GPU solver* (`Chm02`, Section 5) answers how quickly we can
+construct a perfect hash table on device, but **evaluating a constructed table inside
+a CUDA kernel** poses a completely different architectural problem. On a CPU,
+`Assigned[v1] + Assigned[v2]` relies on deep out-of-order execution, 64-byte L1/L2
+cache lines, and hardware BMI2 `pext` (on x86-64) to hide two dependent scalar table
+loads. On a CUDA GPU:
+
+- **32-Lane SIMT Coalescing & 32-Byte Memory Sectors**: Even when consecutive threads
+  read coalesced input keys, the two hashed vertex indices $(v_1, v_2)$ scatter
+  uniformly across the `Assigned[]` table. Each scattered load fetches a **32-byte
+  sector** (inside a 128-byte L1 cache line), turning uncoalesced global probes into
+  up to 64 independent 32-byte sector requests per warp.
+- **No Scalar `PEXT` Instruction & High Per-Lane Loop Cost**: Downsizing 64-bit keys
+  to 32 bits with a 32-iteration `while (bitmap)` loop executes 32 serial dependent
+  bit-iterations per key across every lane in the warp.
+- **Distinct On-Chip Memory Hierarchies**: CUDA exposes 64 KiB `__constant__` memory
+  (optimized for *uniform* warp broadcast), banked per-CTA `__shared__` memory
+  (`99 KiB` opt-in per CTA on `SM 12.0` / `SM 12.1`, up to `227 KiB` on `SM 10.3`),
+  multi-CTA Thread Block Cluster Distributed Shared Memory (`DSMEM`), and hardware L2
+  set-aside windows (`cudaAccessPolicyWindow`).
+
+To map the true Pareto frontier across table sizes from `4 KiB` to `208 MiB`, we
+benchmarked both an isolated `nvcc` microarchitectural probe suite and the production
+NVRTC runtime driver (`examples/cpp-console-online-cuda-nvrtc`) across **six GPUs on
+five physical systems** (`spark` and `fuse` dual `GB10` `SM 12.1`, `nv1` `GeForce RTX 5080`
+`SM 12.0`, `viper` `GeForce RTX 5090` `SM 12.0`, and `bolt-wsl2` `RTX PRO 6000 Blackwell`
+`SM 12.0` + `NVIDIA GB300` `SM 10.3`), landing the winning designs in PRs
+[`#135`](https://github.com/tpn/perfecthash/pull/135),
+[`#136`](https://github.com/tpn/perfecthash/pull/136),
+[`#137`](https://github.com/tpn/perfecthash/pull/137), and
+[`#139`](https://github.com/tpn/perfecthash/pull/139).
+
+## 7.1 Small & Medium Tables ($N = 14\text{K} \to 56\text{K}$): Coalescing, Constant-Time Downsizing, `__constant__` & `DSMEM` Traps, and `PilotMphf` in 1-CTA `smem`
+
+::: {.theme-light}
+![Small-table (N = 14K, <= 64 KiB) progression from serialized __constant__ memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA __shared__ memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA __shared__ memory (right).](figures/fig-10-gpu-runtime-small-table-light.svg)
+:::
+
+::: {.theme-dark}
+![Small-table (N = 14K, <= 64 KiB) progression from serialized __constant__ memory through warp-striped hoisted MLP + bit-run downsizing to fused CTA __shared__ memory (left), and medium-table (N = 56K, 256 KiB CHM01) comparison of 4-CTA Cluster DSMEM, direct L2 __ldg, and 8-bit PilotMphf compressed into 1-CTA __shared__ memory (right).](figures/fig-10-gpu-runtime-small-table-dark.svg)
+:::
+
+### Six-GPU Small & Medium Table Throughput Matrix (`Gkeys/s`)
+
+| Kernel / Table Strategy | `spark` / `fuse` (`GB10`, 48 SMs, 99 KB smem, 24 MB L2) | `nv1` (`RTX 5080`, 84 SMs, 99 KB smem, 64 MB L2) | `viper` (`RTX 5090`, 170 SMs, 99 KB smem, 96 MB L2) | `bolt-wsl2` (`RTX PRO 6000`, 188 SMs, 99 KB smem, 128 MB L2) | `bolt-wsl2` (`GB300`, 152 SMs, 227 KB smem, 115.5 MB L2) |
+|:------------------------|--------------------------------------------------------:|-------------------------------------------------:|----------------------------------------------------:|-------------------------------------------------------------:|---------------------------------------------------------:|
+| **`N = 14K` (`64 KiB` `Assigned16`) — `__constant__` 64 KB** | `4.71 G/s` (`6.3x` slower) | `8.68 G/s` (`11.9x` slower) | `16.30 G/s` (`13.6x` slower) | `17.27 G/s` (`27.9x` slower) | `1.80 G/s` (`122.8x` slower) |
+| **`N = 14K` — Thread-Strided GMEM + `while(bitmap)` (64b I/O)** | `11.72 G/s` | `52.83 G/s` | `104.62 G/s` | `129.78 G/s` | `136.25 G/s` |
+| **`N = 14K` — Warp-Striped + Hoisted `MLP=8` + BitRun (`#135`, 64b I/O)** | `20.99 G/s` (`20.54` NVRTC) | `71.81 G/s` (`+35.9%`) | `141.48 G/s` (`134.64` NVRTC) | `158.24 G/s` (`157.02` NVRTC) | `275.75 G/s` (`+102.4%`) |
+| **`N = 14K` — `PilotMphf` (`4.35 KiB`) in 1-CTA `smem` (`#136`, 64b I/O)** | `27.51 G/s` | `104.03 G/s` (NVRTC) | `177.29 G/s` | `154.48 G/s` | `274.34 G/s` |
+| **`N = 14K` — Fused In-Register `__ldg` L1/L2 (32b)** | `189.76 G/s` | `362.77 G/s` | `650.64 G/s` | `599.84 G/s` | `323.53 G/s` |
+| **`N = 14K` — Fused In-Register CTA `__shared__` (`#135`, 32b)** | `255.28 G/s` (`+34.5%`) | `478.45 G/s` (`+31.9%`) | `854.93 G/s` (`+31.4%`) | `888.02 G/s` (`+48.0%`) | `403.50 G/s` (`+24.7%`) |
+| **`N = 56K` (`256 KiB`) — 4-CTA Cluster `DSMEM` Sharded** | `2.74 G/s` (`6.7x` slower) | `7.79 G/s` (`5.1x` slower) | `12.92 G/s` (`4.5x` slower) | `14.17 G/s` (`6.0x` slower) | `24.88 G/s` (`6.6x` slower) |
+| **`N = 56K` (`230–256 KiB` CHM01) — Direct L2 `__ldg`** | `18.39 G/s` (`16.84` `fuse` / `16.76` `spark`) | `39.89 G/s` | `57.59 G/s` (`53.70` NVRTC) | `84.67 G/s` (`72.16` NVRTC) | `222.72 G/s` (NVRTC) |
+| **`N = 56K` — 8-Bit `PilotMphf` (`17.4 KiB`) in 1-CTA `smem` (`#136`)** | `27.51 G/s` (`18.90` full-64b) | `96.45 G/s` (`66.13` full-64b, `1.66x`) | `177.29 G/s` (`123.81` full-64b, `2.31x`) | `154.48 G/s` (`126.41` full-64b, `1.75x`) | `224.71 G/s` (full-64b NVRTC) |
+
+Five decisive microarchitectural lessons stand out in Figure 10:
+
+1. **Warp-Striped Coalescing + Hoisted Multi-Item MLP (`+35%` to `+79%` in PR `#135`)**:
+   A naive `items_per_thread = 8` loop where thread `t` reads `keys[t * 8 + i]` strides
+   each warp across `256 * 8 = 2,048` bytes per iteration (`8` separate 128-byte
+   segments) and waits on each table load before computing the next hash. Switching
+   to warp-striped indexing `query_keys[tile_base + item * block_threads + tid]`
+   coalesces every warp load/store into contiguous 256-byte transactions while
+   issuing all `16` `Assigned[]` loads (`8` keys $\times$ `2` vertices) concurrently
+   in registers before combining, lifting 64-bit I/O throughput by `+79%` on `GB10`
+   (`11.72 -> 20.99 Gkeys/s`), `+35%` on `RTX 5080` and `RTX 5090`, and `+61%` on `GB300`.
+2. **Constant-Time Bit-Run & 6-Stage Parallel-Prefix 64-to-32 Downsizing (`+22%` to `+36%` in PR `#135`)**:
+   Replacing the 32-iteration `while (bitmap)` downsizing loop in generated CUDA
+   headers with compile-time contiguous bit-run decomposition (`1–4` shift-and-mask
+   extractions baked directly from `DownsizeBitmap` at codegen time) plus a branchless
+   6-stage `O(log 64)` parallel-prefix bit-compaction fallback for arbitrary dense masks
+   boosted 64-bit downsized throughput on `GB300` from `239.29 Gkeys/s` (`while` loop)
+   $\to$ `282.37 Gkeys/s` (6-stage parallel-prefix, `+18.0%`) $\to$ **`326.08 Gkeys/s`**
+   (bit-run extraction, **`+36.3%`**, matching raw 32-bit `323.53 Gkeys/s` within noise!),
+   and lifted global-I/O throughput on `RTX PRO 6000` by `+21.9%` (`129.78 -> 158.24 Gkeys/s`).
+3. **Never Put Random-Access Lookup Tables in `__constant__` Memory (`6.3x`–`122.8x` Collapse)**:
+   Because `64 KiB` matches CUDA's `__constant__` segment size, placing a small
+   `Assigned16` table in `__constant__` looks tempting. Under random probes, however,
+   32 warp lanes address 32 distinct indices per load; `__constant__` cache hardware
+   is built for *single-address broadcast* and serializes divergent within-warp
+   requests one by one, collapsing throughput to `4.71 Gkeys/s` on `GB10`, `16.30` on
+   `RTX 5090`, and **`1.80 Gkeys/s` on `GB300` (`122.8x` slower)**. Read-only `__ldg`
+   through L1/texture + L2 (`index_from_key_global`) or banked CTA `__shared__` memory
+   (`index_from_key_smem`) avoids broadcast serialization completely.
+4. **Persistent-Wave CTA `__shared__` Memory Reaches `888 Gkeys/s` In-Register**:
+   When a kernel fuses multiple table probes in registers (such as tokenizer/FSM walks,
+   join filters, or multi-feature Sparse-ID embeddings) or amortizes `load_table_to_smem`
+   across a persistent grid-stride CTA wave (`cuOccupancyMaxActiveBlocksPerMultiprocessor`),
+   32-bank CTA `__shared__` memory eliminates L1 tag checks and L2 traffic altogether,
+   reaching **`255.3 Gkeys/s` on `GB10`, `478.5 Gkeys/s` on `RTX 5080`, `854.9 Gkeys/s`
+   on `RTX 5090`, `888.0 Gkeys/s` on `RTX PRO 6000`, and `403.5 Gkeys/s` on `GB300`**
+   (`+25%` to `+48%` faster than `__ldg`). PR `#135` also guards `index_smem_kernel`
+   with PTX `mov.u32 %0, %dynamic_smem_size` so under-allocated dynamic shared-memory
+   launches fail safely rather than reading out of bounds.
+5. **Medium Tables (`N = 56K`): Why 4-CTA Cluster `DSMEM` Loses While `PilotMphf` Wins in 1-CTA `smem` (`PR #136`)**:
+   At $N = 56,000$, a `230–256 KiB` CHM01 `Assigned16` table exceeds the `99 KiB`
+   per-CTA opt-in shared-memory ceiling on `SM 12.0` / `SM 12.1`. Sharding that
+   `256 KiB` table across a 4-CTA Thread Block Cluster via Distributed Shared Memory
+   (`cluster.map_shared_rank`) proved **`4.5x` to `6.7x` slower** than direct L2
+   `__ldg`: under uniform hashing, 75% of vertex loads cross remote CTA cluster links
+   and stall on `cluster.sync()` teardown barriers. Instead, PR `#136` brings compact
+   8-bit sharded `PilotMphf` (`~2.55 bits/key`, supporting full-width 64-bit keys) to
+   CUDA/NVRTC, shrinking all `56,000` keys from `230 KiB` down to **`17.40 KiB`**.
+   That `13.2x` compression fits inside **a single CTA's `__shared__` memory** on every
+   GPU, outperforming CHM01 direct L2 `__ldg` by **`1.66x` (`66.13 Gkeys/s` full-64b,
+   `96.45` 32b on `RTX 5080`), `1.75x` (`126.41 Gkeys/s` on `RTX PRO 6000`), and
+   `2.31x` (`123.81 Gkeys/s` full-64b, `177.29` 32b [`3.08x`] on `RTX 5090`)**!
+
+## 7.2 Multi-Tenant L2 Persistence (`32 MiB`) & Beyond-L2 (`24M` Keys, `208 MiB`) Runtime Strategies
+
+::: {.theme-light}
+![Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right).](figures/fig-11-gpu-runtime-beyond-l2-light.svg)
+:::
+
+::: {.theme-dark}
+![Multi-tenant L2 persistence with cudaAccessPolicyWindow and .cs streaming I/O on a 32–33.6 MiB table after a 128 MiB eviction flush (left), and beyond-L2 (N = 24M, 208 MiB CHM32) lookup throughput across monolithic DRAM CHM, 128-byte cache-line-sharded Assigned8, two-phase CTA smem coalesced gather, and L2-resident 8-bit PilotMphf (right).](figures/fig-11-gpu-runtime-beyond-l2-dark.svg)
+:::
+
+### Six-GPU L2-Scale (`N = 1.9M`) & Beyond-L2 (`N = 24M`) Throughput Matrix (`Gkeys/s`)
+
+| Workload & Runtime Strategy | `spark` / `fuse` (`GB10`, 24 MB L2) | `nv1` (`RTX 5080`, 64 MB L2 / 40 MB persist) | `viper` (`RTX 5090`, 96 MB L2 / 60 MB persist) | `bolt-wsl2` (`RTX PRO 6000`, 128 MB L2 / 80 MB persist) | `bolt-wsl2` (`GB300`, 115.5 MB L2 / 72.2 MB persist) |
+|:----------------------------|------------------------------------:|---------------------------------------------:|-----------------------------------------------:|--------------------------------------------------------:|-----------------------------------------------------:|
+| **`1.9M` CHM32 (`32 MiB`) — Unpinned after `128 MiB` Flush** | `2.11–2.24 G/s` | `12.03 G/s` (`13.37` NVRTC) | `26.31 G/s` (`25.05` NVRTC) | `28.55 G/s` (`26.12` NVRTC) | `64.97 G/s` (`57.28` NVRTC) |
+| **`1.9M` CHM32 (`32 MiB`) — Guarded `--l2-persist auto` + `.cs` Stream I/O (`#139`)** | `2.41 G/s` (`auto=off`, safe!) | `31.89 G/s` (`30.79` NVRTC, **`2.30x–2.65x`**) | `47.67 G/s` (`43.40` NVRTC, **`1.73x–1.81x`**) | `54.44 G/s` (`46.55` NVRTC, **`1.78x–1.91x`**) | `63.05 G/s` (unstreamed L2) |
+| **`24M` Monolithic CHM32 (`208 MiB` — Spills All L2s)** | `1.42 G/s` (`1.56–1.72` `4M` NVRTC) | `4.56 G/s` (`5.86` `4M` NVRTC) | `10.87 G/s` | `11.39 G/s` | `30.78 G/s` |
+| **`24M` 128B Cache-Line Sharded `Assigned8` (`115 MiB`)** | `1.35 G/s` | `5.91 G/s` (`1.30x`) | `26.54 G/s` (**`2.44x`**) | `51.97 G/s` (**`4.56x`**) | `33.32 G/s` (`1.08x`) |
+| **`24M` Two-Phase CTA `smem` Coalesced Gather (`#139`)** | `5.90 G/s` (**`4.15x`**) | `18.06 G/s` (**`3.96x`**) | `33.18 G/s` (**`3.05x`**) | `35.13 G/s` (**`3.08x`**) | `17.11 G/s` (Phase 2: `129.13 G/s`) |
+| **`24M` 8-Bit `PilotMphf` (`7.49 MiB` Full-64b — 100% L2-Resident, `#136`)** | `21.24 G/s` (`19.51` `spark` / `19.18` `fuse`, **`12.3x–14.9x`**) | `64.60 G/s` NVRTC (**`11.0x–12.8x`**) | `95.82 G/s` (`89.49` NVRTC, **`8.82x`**) | `127.55 G/s` (`109.42` NVRTC, **`11.2x`**) | **`203.13 G/s`** (`0.005 ns/key`, **`4.22x–6.60x`**) |
+
+1. **Guarded Multi-Tenant L2 Persistence (`--l2-persist auto --stream-io`, `1.73x`–`2.65x` Speedup)**:
+   In real inference, database, or rendering pipelines, PerfectHash lookups share the GPU
+   with large tensor or buffer streams that flush unpinned table lines out of L2. On a
+   `32.0–33.6 MiB` `Assigned32` table (`N = 1.9M`) preceded by a `128 MiB` streaming
+   copy before every timed probe batch, pinning the table buffer via
+   `CU_STREAM_ATTRIBUTE_ACCESS_POLICY_WINDOW` (`hitProp = CU_ACCESS_PROPERTY_PERSISTING`,
+   `hitRatio = 1.0`) while streaming probe keys and output indexes with PTX `.cs`
+   cache-streaming hints (`ld.global.cs.u64` / `st.global.cs.u32`) delivers **`2.30x`–`2.65x`
+   higher throughput on `RTX 5080` (`13.37 -> 30.79 Gkeys/s` NVRTC)**, **`1.73x`–`1.81x`
+   on `RTX 5090` (`25.05 -> 43.40 Gkeys/s`)**, and **`1.78x`–`1.91x` on `RTX PRO 6000`
+   (`26.12 -> 46.55 Gkeys/s`)**. Crucially, on `GB10` (`24 MiB` L2 < `32 MiB` table),
+   forcing a partial L2 window starves remaining unpinned ways (`2.24 -> 1.85 Gkeys/s`);
+   PR `#139`'s `--l2-persist auto` guard activates persistence only when
+   `table_bytes <= min(persist_max, window_max, 0.75 * l2_bytes)` and verifies non-zero
+   effective `cudaLimitPersistingL2CacheSize` set-aside, keeping `GB10` safely unthrottled.
+2. **Two-Phase CTA-Partitioned `smem` Streaming (`3.05x`–`4.15x` Speedup When CHM Order Must Be Preserved)**:
+   When callers require a classic order-preserving `CHM01` table (`PreserveKeyOrder`)
+   at `N = 24,000,000` (`208 MiB`, spilling every GPU's L2 cache), random global probes
+   pay two uncoalesced 32-byte DRAM sector reads per key (`1.42 Gkeys/s` on `GB10`,
+   `4.56 Gkeys/s` on `RTX 5080`). PR `#139` implements the two-phase CTA-partitioned
+   streaming architecture (`--lookup-mode twophase-smem` and `twophase-smem-coalesced`):
+   - **Phase 1 (Count, Prefix-Scan, & Partition Scatter)**: Slices `Assigned[]` into $P$
+     CTA-`smem`-sized partitions (`64–96 KiB` each), hashes each probe key once into its
+     two `(partition_id, local_slot)` requests, and bins requests contiguously by owning
+     partition.
+   - **Phase 2 (CTA `smem` Partition Sweep)**: CTA $p$ stages partition $p$ from DRAM
+     into `__shared__` memory **exactly once** using coalesced vector loads, answers
+     every binned lookup in its partition at shared-memory speed (`129.13 Gkeys/s` isolated
+     Phase 2 throughput on `GB300`), and writes out results. On bandwidth-constrained
+     LPDDR5X and GDDR7 GPUs, Two-Phase CTA `smem` Coalesced accelerates `24M`-key DRAM
+     lookups by **`4.15x` on `GB10` (`1.42 -> 5.90 Gkeys/s`)**, **`3.96x` on `RTX 5080`
+     (`4.56 -> 18.06 Gkeys/s`)**, **`3.05x` on `RTX 5090` (`10.87 -> 33.18 Gkeys/s`)**,
+     and **`3.08x` on `RTX PRO 6000` (`11.39 -> 35.13 Gkeys/s`)**.
+3. **128-Byte Cache-Line-Aligned Sharded `Assigned8` (`2.44x`–`4.56x` on High-SM GDDR7)**:
+   Partitioning keys via a outer hash into 128-byte-aligned mini-CHM sub-tables of `128`
+   1-byte `Assigned8` vertices (`~60` keys/shard, `115 MiB` total at `N = 24M`) guarantees
+   that **both** vertices $(v_1, v_2)$ reside inside the exact same 128-byte GPU L1 cache
+   line, halving random DRAM activations per key and reaching **`26.54 Gkeys/s` (`2.44x`)
+   on `RTX 5090`** and **`51.97 Gkeys/s` (`4.56x`) on `RTX PRO 6000`**.
+4. **The Beyond-L2 Crown — 8-Bit `PilotMphf` on CUDA (`8.8x`–`14.9x` Faster, Up to `203.13 Gkeys/s`)**:
+   Whenever an arbitrary minimal bijection $[0, N)$ suffices, PR `#136`'s CUDA `PilotMphf`
+   backend changes the memory hierarchy tier entirely: `24,000,000` full-width 64-bit keys
+   compress into **`7.49 MiB` (`2.62 bits/key`)**, fitting **100% inside L2 cache on every
+   single GPU in the fleet** (even `GB10`'s `24 MiB` L2!). Lookups require just **one**
+   1-byte `Pilots[global_bucket]` L2 hit on `>99%` of keys (touching `Remap[]` on `<1%`
+   overflow slots) with zero 64-to-32 downsizing, sustaining **`19.18–21.24 Gkeys/s` on
+   `fuse`/`spark` `GB10` (`12.3x–14.9x` faster), `64.60 Gkeys/s` on `RTX 5080` (`12.8x`),
+   `89.49–95.82 Gkeys/s` on `RTX 5090` (`8.82x`), `109.42–127.55 Gkeys/s` on
+   `RTX PRO 6000` (`11.2x`), and `203.13 Gkeys/s` (`0.0049 ns/key`!) on `GB300`**.
+
+## 7.3 GPU 32-Byte Sector & 128-Byte Cache-Line `FindBestGraph` Predicates (`PR #137`)
+
+Classic PerfectHash `--FindBestGraph` search predicates ([Cache Line Occupancy Study](/perfecthash-research/cache-line-occupancy/))
+rank candidate acyclic graphs by 64-byte CPU cache-line occupancy (`16` `Assigned32`
+elements per line). NVIDIA GPUs, however, service scattered global memory misses at
+**32-byte sector granularity** (`8` `Assigned32` or `16` `Assigned16` elements per sector,
+4 sectors per 128-byte L1 tag line).
+
+PR `#137` introduces **24 GPU-aware `--BestCoverageType` predicates** in `PerfectHash`,
+including `MaxAssignedPerGpuSectorCount` (maximizing populated count in the densest top-8
+sectors), `MaxAssignedPerGpuSectorScore` (maximizing quadratic concentration $\sum_s c_s^2$
+so probability mass clusters into fewer 32-byte sectors, minimizing expected warp sector
+transactions), `MinEmptyGpuSectorCount`, full 128-byte `GpuCacheLine` counterparts, and
+`--KeysSubset` predicates targeting known hot-key working sets. Across candidate graphs
+at $N = 200,000$ with a skewed `2,048`-key hot subset, selecting the best 32-byte GPU
+sector-concentrated graph increased device lookup throughput by **`+12.0%` on
+`RTX PRO 6000` (`67.48 -> 75.56 Gkeys/s`)** and **`+30.8%` on `GB300` (`87.98 -> 115.12 Gkeys/s`)**
+with zero runtime memory or instruction overhead.
+
+
+# 8. Practical Decision Guide: Choosing the Right Mode in 2026
 
 | Workload Profile | Recommended PerfectHash Mode | Expected Footprint | Expected Solve & Lookup Profile |
 |:-----------------|:-----------------------------|:-------------------|:--------------------------------|
-| **$N \le 65,536$, static AOT binary** | `PerfectHashCreate --Bipartite --UseFastRange` (`_CppHeaderOnly.hpp` / Rust crate) | `33.6 bits/key` (`Assigned16` all the way to `65,536`, zero 4x cliff) | Sub-15 ms solve; `0.59–0.99 ns/key` (`1.01–1.70 Gkeys/s`) inline AOT lookup; native key `0` support |
-| **$N \le 250,000$, dynamic runtime key set** | `PhOnlineJitCreateTable32Ex` (`BIPARTITE + FASTRANGE`) + RawDog `Index32Batch` | `33.6–67.2 bits/key` | `14–86 µs` JIT compile (`79x–319x` faster than LLVM); `0.60–1.20 ns/key` (`830–1,673 Mkeys/s`) batch lookup |
-| **$2.5\times 10^5 \le N \le 2.5\times 10^6$, CHM table with GPU available** | `Chm02` CUDA (`Mulshrolate3RX` / `4RX`) + 2-Stage Prefetch (`PhOnlineJitIndex32BatchPrefetch`) | `53.7–67.1 bits/key` | `51–261 ms` GPU solve (`1.4x–3.5x` faster than all-core CPU); `1.3–3.8 ns/key` (`262–765 Mkeys/s`) streaming |
-| **$N \ge 10^6 \to 10^7+$ or 64-bit keys on ARM64 / VMs** | Compact 8-Bit `PilotMphf` (`PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT` + `Prefetch`) | `2.55–2.62 bits/key` (`3.13 MiB` at `10M` keys, 41x–50x smaller) | `128–144 ms` 10M-key build on 20–72 cores; `2.77–5.58 ns/key` (`179–361 Mkeys/s`) L3 & TLB-resident lookup even at `10M` keys |
+| **CPU: $N \le 65,536$, static AOT binary** | `PerfectHashCreate --Bipartite --UseFastRange` (`_CppHeaderOnly.hpp` / Rust crate) | `33.6 bits/key` (`Assigned16` all the way to `65,536`, zero 4x cliff) | Sub-15 ms solve; `0.59–0.99 ns/key` (`1.01–1.70 Gkeys/s`) inline AOT lookup; native key `0` support |
+| **CPU: $N \le 250,000$, dynamic runtime key set** | `PhOnlineJitCreateTable32Ex` (`BIPARTITE + FASTRANGE`) + RawDog `Index32Batch` | `33.6–67.2 bits/key` | `14–86 µs` JIT compile (`79x–319x` faster than LLVM); `0.60–1.20 ns/key` (`830–1,673 Mkeys/s`) batch lookup |
+| **CPU/GPU Solve: $2.5\times 10^5 \le N \le 2.5\times 10^6$** | `Chm02` CUDA (`Mulshrolate3RX` / `4RX`) + 2-Stage Prefetch (`PhOnlineJitIndex32BatchPrefetch`) | `53.7–67.1 bits/key` | `51–261 ms` GPU solve (`1.4x–3.5x` faster than all-core CPU); `1.3–3.8 ns/key` (`262–765 Mkeys/s`) CPU streaming |
+| **CPU: $N \ge 10^6 \to 10^7+$ or 64-bit keys on ARM64 / VMs** | Compact 8-Bit `PilotMphf` (`PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT` + `Prefetch`) | `2.55–2.62 bits/key` (`3.13 MiB` at `10M` keys, 41x–50x smaller) | `128–144 ms` 10M-key build on 20–72 cores; `2.77–5.58 ns/key` (`179–361 Mkeys/s`) L3 & TLB-resident lookup |
+| **GPU Runtime: Table fits in 1-CTA `smem` ($N \le 23\text{K}$ CHM16 or $N \le 250\text{K}$ `PilotMphf`)** | `index_smem_kernel` (`load_table_to_smem`, persistent CTA wave, `#135` / `#136`) — *never `__constant__`!* | `33.6 bpk` CHM16 or `2.55 bpk` `PilotMphf` (`17.4 KiB` at `56K` keys) | `66–275 Gkeys/s` global 64b I/O; **`255–888 Gkeys/s`** fused in-register device pipelines |
+| **GPU Runtime: L2-resident table ($1\text{–}60\text{ MiB}$) in multi-tenant streams** | `index_from_key_global` (`__ldg`) + `--l2-persist auto --stream-io` (`#135`, `#139`) + `--BestCoverageType=MaxAssignedPerGpuSectorScore` (`#137`) | `33.6–67.2 bits/key` | `1.73x–2.65x` L2 eviction protection (`31–63 Gkeys/s`); `+12%` to `+30.8%` hot-subset sector locality |
+| **GPU Runtime: Beyond-L2 ($N \ge 10^7 \to 2.4\times 10^7+$)** | 8-Bit `PilotMphf` on CUDA (`#136`, arbitrary MPHF) or `twophase-smem-coalesced` (`#139`, order-preserving CHM) | `2.62 bpk` (`7.49 MiB` at `24M` keys!) or `67.2 bpk` CHM32 | **`19.5–203.1 Gkeys/s`** (`8.8x–14.9x` faster) with `PilotMphf`; `3.05x–4.15x` speedup with Two-Phase CTA `smem` |
 | **Shipping Windows / Linux C binaries & `PerfectHash.dll`** | Enable PGO (`MSVC /GL /LTCG /USEPROFILE`, `GCC -fprofile-use`) | Zero binary overhead | Up to `1.39x–1.70x` faster MSVC Bipartite/`FastRange` solving and `1.21x–1.82x` faster GCC `CRuntime` scalar lookups |
 
 
-# 8. Concrete `PerfectHash` Source Findings & Follow-Up PR Candidates
+# 9. Concrete `PerfectHash` Source Findings & Follow-Up PR Candidates
 
 Exercising every solver, JIT backend, AOT generator, heterogeneous CPU cluster,
 and PGO toolchain across nine hosts and seven GPU configurations surfaced six
