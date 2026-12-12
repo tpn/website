@@ -1,9 +1,10 @@
 ---
-title: "PerfectHash 2026 SOTA Architecture: Ten-Host Homelab & GPU Runtime Benchmark Study"
+title: "PerfectHash 2026 SOTA Architecture: 14-System Edge-to-Datacenter & GPU Runtime Benchmark Study"
 subtitle: |
   Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf,
-  RawDog Loop-in-JIT Batching, Parallel CUDA Chm02, Heterogeneous ARMv9.2 Cores, PGO,
-  and Device Runtime Lookup Optimization Across x86-64, ARM64, and Eight NVIDIA GPUs
+  RawDog Loop-in-JIT Batching, ARMv9 FEAT_SVE_BitPerm (BEXT), Parallel CUDA Chm02,
+  Heterogeneous ARMv9.2 Cores, PGO, and Device Runtime Lookup Optimization Across
+  Fourteen Systems and Eleven NVIDIA GPU Configurations
 author: "Trent Nelson"
 date: 2026-12-12
 categories:
@@ -13,17 +14,17 @@ categories:
   - JIT
   - CUDA
   - ARM64
+  - SVE2
   - x86-64
   - PGO
   - Benchmarks
 image: "figures/hero-preview.png"
 description: |
-  A rigorous ten-machine benchmark study of the 2025–2026 PerfectHash SOTA stack
-  (PRs #108–#112 and GPU runtime PRs #135–#139) across Zen 4 Threadripper PRO (Linux & Windows 11),
-  Core i9-14900K (Windows 11), 72-core NVIDIA Grace A02P (Windows 11 & WSL2), dual NVIDIA GB10
-  Linux boxes (spark & fuse, comparing Cortex-X925 vs. Cortex-A725 cores), NVIDIA RTX Spark N1X,
-  Apple M1, Xeon Broadwell, and eight GPU configurations from Tesla V100 to RTX 5080, RTX 5090,
-  RTX PRO 6000 Blackwell, GB10, and GB300.
+  A fourteen-system edge-to-datacenter benchmark study of the 2025–2026 PerfectHash SOTA stack
+  (PRs #108–#112 and follow-up PRs #129–#139) spanning a live Raspberry Pi 5 gateway, an 8 GB
+  Jetson Orin Nano Super devkit, Apple M1, Core i9-14900K + RTX 5090, Zen 4 Threadripper PRO
+  (Linux & Windows 11), dual NVIDIA GB10 boxes (spark & fuse, Cortex-X925 vs. Cortex-A725),
+  RTX Spark N1X, 72-core to 144-core NVIDIA Grace, 224-thread Xeon + B200, and GB200 NVLink-C2C.
 resources:
   - "data/*"
   - "figures/*"
@@ -101,24 +102,44 @@ overhauled every layer of [PerfectHash](https://github.com/tpn/perfecthash):
    shared-memory streaming (`twophase-smem`, `twophase-smem-coalesced`), guarded
    `CU_STREAM_ATTRIBUTE_ACCESS_POLICY_WINDOW` L2 pinning (`--l2-persist auto`), and
    `.cs` cache-streaming I/O (`--stream-io`).
+10. **Wave 2 Solver, Pure-Device `Chm02`, & PGO Hardening (`#129`–`#134`)**:
+    Scaled `PilotMphf` to 64 workers distributed across Windows `>64`-core processor
+    groups (`#129`), added `#[inline]` Rust codegen and order-preserving `PilotMphf`
+    (`#130`), standardized SOTA CLI presets (`#131`), added first-class CMake PGO
+    options and `scripts/build-pgo.py` (`#132`), eliminated the coherent NVLink-C2C
+    `CU_MEM_ATTACH_HOST` bottleneck via pure-device `Chm02` peeling, Bipartite
+    `FastRange`, and automatic GPU table resize (`#133`), and decoupled pure-C RawDog
+    JIT emission on Linux ARM64 (`#134`).
+11. **ARMv9 `FEAT_SVE_BitPerm` (`BEXT`) 64-Bit Key Downsizing (`#138`)**:
+    Added runtime-detected (`AT_HWCAP2` `HWCAP2_SVE2BITPERM`) and compile-time SVE2
+    `BEXT z0.d, z0.d, z1.d` hardware bit-extract downsizing across RawDog ARM64 JIT
+    (`Index64` & 2-lane `Index64Batch`), `Downsize64.h` C/prefetch batch paths, and
+    ODR-safe `_CppHeaderOnly.hpp` sub-namespaces (`tbl::isa_sve2_bitperm::index`),
+    accelerating 64-bit downsized ARMv9 lookups by **`14.4x`–`21.6x`**.
 
 To evaluate these changes rigorously, including Profile-Guided Optimization (PGO)
-versus standard `Release` builds, heterogeneous ARMv9.2 core scaling, and CUDA
-device runtime lookup optimization, we executed automated benchmark campaigns across
-ten machines and eight GPU configurations in our homelab fleet:
+versus standard `Release` builds, heterogeneous ARMv9.2 core scaling, ARMv9 SVE2
+`BEXT` vs. x86-64 BMI2 `PEXT`, CUDA device runtime lookup optimization, and strict
+RAM/CPU budgeting on edge devices up through multi-socket Blackwell datacenter nodes,
+we executed automated benchmark campaigns across **fourteen systems** and **eleven
+GPU configurations**:
 
 | Host | CPU / Microarchitecture | Cores / Threads | Cache Hierarchy (L1d / L2 / L3) | ISA Tier | GPU(s) Tested | OS & Compiler / LLVM |
 |:-----|:------------------------|:----------------|:--------------------------------|:---------|:--------------|:---------------------|
 | `nv1` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5080 (16 GB, SM 12.0) | Ubuntu 24.04.4, GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
-| `viper` | Intel Core i9-14900K (Raptor Lake Refresh) | 24C / 32T | 896 KiB P+E / 32 MiB / 36 MiB | x86-64 AVX2 + BMI2 | GeForce RTX 5090 (32 GB, SM 12.0) | Windows 11 Pro x64, MSVC 19.52, CUDA |
+| `viper` | Intel Core i9-14900K (Raptor Lake Refresh, 8P+16E) | 24C / 32T | 896 KiB P+E / 32 MiB / 36 MiB | x86-64 AVX2 + BMI2 | GeForce RTX 5090 (32 GB, SM 12.0) | Windows 11 Pro (26300), MSVC 19.52, Clang 22.1, CUDA 13.5 |
 | `nv4` | AMD Ryzen Threadripper PRO 7975WX (Zen 4) | 32C / 64T | 1 MiB / 32 MiB / 128 MiB | x86-64 AVX-512 + BMI2 | GeForce RTX 5070 (12 GB, SM 12.0) | Windows 11 (26200), MSVC 19.44, LLVM 21.1.8, CUDA 13.5 |
-| `bolt` | NVIDIA Grace A02P (ARM Neoverse-V2) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
-| `bolt-wsl2` | NVIDIA Grace A02P (same physical host as `bolt`) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2 | RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA) | WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4 |
-| `spark` | NVIDIA GB10 (`10x` Cortex-X925 @ 3.90 GHz + `10x` Cortex-A725 @ 2.81 GHz) | 20C / 20T | 64K/core L1d / `2 MiB` (X925) & `512 KiB` (A725) L2 / 24 MiB L3 | ARM64 NEON / SVE2 | NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1) | Ubuntu 24.04.5 (`7.0.0-1025-nvidia`), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
-| `fuse` | NVIDIA GB10 (identical hardware twin of `spark`) | 20C / 20T | 64K/core L1d / `2 MiB` (X925) & `512 KiB` (A725) L2 / 24 MiB L3 | ARM64 NEON / SVE2 | NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1) | Ubuntu 24.04.5 (`7.0.0-1025-nvidia`), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
+| `bolt` | NVIDIA Grace A02P (ARM Neoverse-V2) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2-BitPerm | RTX PRO 6000 Blackwell (98 GB, SM 12.0) + NVIDIA GB300 (257 GB, SM 10.3) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
+| `bolt-wsl2` | NVIDIA Grace A02P (same physical host as `bolt`) | 72C / 72T | 4.5 MiB / 72 MiB / 114 MiB | ARM64 NEON / SVE2-BitPerm | RTX PRO 6000 Blackwell + NVIDIA GB300 (WSL2 CUDA) | WSL2 Ubuntu 24.04.5, GCC 13.3.0, LLVM 18.1.3, CUDA 13.4 |
+| `spark` | NVIDIA GB10 (`10x` Cortex-X925 @ 3.90 GHz + `10x` Cortex-A725 @ 2.81 GHz) | 20C / 20T | 64K/core L1d / `2 MiB` (X925) & `512 KiB` (A725) L2 / 24 MiB L3 | ARM64 NEON / SVE2-BitPerm | NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1) | Ubuntu 24.04.5 (`7.0.0-1025-nvidia`), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
+| `fuse` | NVIDIA GB10 (identical hardware twin of `spark`) | 20C / 20T | 64K/core L1d / `2 MiB` (X925) & `512 KiB` (A725) L2 / 24 MiB L3 | ARM64 NEON / SVE2-BitPerm | NVIDIA GB10 Integrated Blackwell (128 GB unified, SM 12.1) | Ubuntu 24.04.5 (`7.0.0-1025-nvidia`), GCC 13.3.0, LLVM 18.1.3, CUDA 13.5 |
 | `n1x` | NVIDIA RTX Spark N1X | 20C / 20T | 1.28 MiB / 25 MiB / 24 MiB | ARM64 NEON / SVE2 | RTX Spark N1X Integrated Blackwell (64 GB unified, SM 12.1) | Windows 11 ARM64 (28000), MSVC 19.52, LLVM 23.1.6, CUDA 13.5 |
+| `orin` | ARM Cortex-A78AE (Jetson Orin Nano Super 8 GB) | 6C / 6T | 384 KiB / 1.5 MiB / 4 MiB | ARM64 NEON | Integrated Orin Ampere (`8 GB` unified, SM 8.7) | Ubuntu 22.04 JetPack, GCC 13.3.0, LLVM 15.0.7, CUDA 12.6 |
+| `pi` | Broadcom BCM2712 ARM Cortex-A76 (Raspberry Pi 5 Gateway) | `1T` pinned of 4C | 64K/core L1d / 512 KiB/core L2 / 2 MiB L3 | ARM64 NEON | CPU-only (live gateway: off-host build, 1-core lookup only) | Debian 12 Bookworm (`16K` page), GCC 12.2.0, LLVM 15.0.6 |
 | `air` | Apple M1 (4 Firestorm P + 4 Icestorm E) | 8C / 8T | 128K P L1d / 12 MiB P L2 + SLC | ARM64 NEON | CPU-only | macOS 15.7.4 (Darwin 24.6), Apple Clang 17.0, LLVM 21.1.8 |
 | `dgx` | Intel Xeon E5-2698 v4 (Broadwell) | 20C / 40T | 640 KiB / 5 MiB / 50 MiB | x86-64 AVX2 + BMI2 | Tesla V100-DGXS-32GB (HBM2, SM 7.0) | Ubuntu 24.10, GCC 14.2.0, LLVM 19.1.1, CUDA 12.9 |
+| `b200-node` | `2x` Intel Xeon Platinum 8570 (Emerald Rapids) | 112C / 224T | 5.25 MiB / 224 MiB / 600 MiB | x86-64 AVX-512 + BMI2 | `8x` NVIDIA B200 (180 GB HBM3e, SM 10.0, PCIe) | Ubuntu 22.04 Server (`2.0 TiB` RAM), GCC 11.4, Rust 1.93, CUDA 13.0 |
+| `gb200-node` | `2x` NVIDIA Grace (ARM Neoverse-V2 Superchip) | 144C / 144T | 9 MiB / 144 MiB / 228 MiB | ARM64 NEON / SVE2-BitPerm | `4x` NVIDIA GB200 (188 GB HBM3e, SM 10.0, NVLink-C2C) | Ubuntu 24.04 Server (`957 GiB` RAM, `64K` page), GCC 13.3, CUDA 13.0 |
 
 ### Measurement Protocol & Statistical Hygiene
 
@@ -266,11 +287,11 @@ Across our 9-host fleet, end-to-end `Chm01` solving accelerated by a median
 Isolating the `HashKeys` kernel on `Uniform32-100000` reveals massive SIMD gains
 on the rotation-heavy `MultiplyShiftR` and `Mulshrolate2RX`/`3RX`/`4RX` kernels:
 
-- **Zen 4 AVX-512 (`nv1` GCC / `nv4` MSVC)**: `17.9x`–`18.9x` on `MultiplyShiftR`,
+- **Zen 4 & Emerald Rapids AVX-512 (`nv1` GCC / `nv4` MSVC / `b200-node` Xeon 8570)**: `17.9x`–`18.9x` on `MultiplyShiftR`,
   `15.6x`–`23.0x` on `Mulshrolate2RX`, `18.6x`–`23.2x` on `Mulshrolate3RX`
-  (using hardware `vprord`), and `5.8x`–`11.7x` on 5-seed `Mulshrolate4RX`.
-- **Broadwell AVX2 (`dgx` GCC 14.2)**: `8.29x` on `MultiplyShiftR`, `6.96x`
-  on `Mulshrolate2RX`, `6.64x` on `Mulshrolate3RX`, and `4.53x` on `Mulshrolate4RX`.
+  (using hardware `vprord`), and `5.8x`–`11.7x` on 5-seed `Mulshrolate4RX` (`8.17x`–`9.26x` on `b200-node` Xeon Platinum 8570).
+- **Raptor Lake & Broadwell AVX2 (`viper` Core i9-14900K MSVC 19.52 / `dgx` Xeon E5-2698 v4 GCC 14.2)**:
+  On `viper`, 256-bit AVX2 reaches **`15.33x` on `MultiplyShiftR`, `14.07x` on `Mulshrolate2RX`, `11.81x` on `Mulshrolate3RX`, and `7.99x` on `Mulshrolate4RX`** (with `1.40x` ST / `1.44x` MT median end-to-end `GraphImpl3` solver speedup, peaking at `3.19x`); on older Broadwell `dgx`, AVX2 hits `8.29x` on `MultiplyShiftR` and `4.53x`–`6.96x` on `Mulshrolate2RX`–`4RX`.
 - **ARM64 NEON (`spark`/`fuse` GB10 Cortex-X925, `air` Apple M1, `n1x` Spark, `bolt`/`bolt-wsl2` Neoverse-V2)**:
   `4.18x`–`6.74x` on `MultiplyShiftR` (peaking at `6.74x` [`128 µs -> 19 µs`] on
   `spark`'s quad-ASIMD `Cortex-X925`) and `2.85x`–`5.15x` across
@@ -462,11 +483,12 @@ and Data-Center Blackwell (`GB300`, `SM 10.3`):
 
 ### Known-Seed Single-Graph Phase Breakdown at $N = 1,000,000$ Keys (`2,097,152` Vertices)
 
-| Host & NVIDIA GPU | `1ed2404` `CuIsAcyclic` | `eabf487` `CuIsAcyclic` | **Peeling Speedup** | `1ed2404` `CuAssign` (`<<<1,1>>>`) | `eabf487` `CuAssign` (Parallel) | **Assign Speedup** | Total Solve (`1ed2404` $\to$ `eabf487`) |
-|:------------------|------------------------:|------------------------:|--------------------:|-----------------------------------:|--------------------------------:|-------------------:|----------------------------------------:|
+| Host & NVIDIA GPU | `1ed2404` `CuIsAcyclic` | SOTA `CuIsAcyclic` | **Peeling Speedup** | `1ed2404` `CuAssign` (`<<<1,1>>>`) | SOTA `CuAssign` (Parallel) | **Assign Speedup** | Total Solve (`1ed2404` $\to$ SOTA) |
+|:------------------|------------------------:|-------------------:|--------------------:|-----------------------------------:|---------------------------:|-------------------:|-----------------------------------:|
 | `bolt` — RTX PRO 6000 Blackwell (98 GB, SM 12.0) | `17,689.8 ms` | `17.32 ms` | `1,021.6x` | `2,098.3 ms` | `4.43 ms` | `473.9x` | `19,833 ms` $\to$ `57.2 ms` (`346.7x`) |
 | `nv1` — GeForce RTX 5080 (16 GB, SM 12.0) | `8,981.7 ms` | `12.01 ms` | `747.7x` | `1,022.1 ms` | `8.72 ms` | `117.2x` | `10,043 ms` $\to$ `50.7 ms` (`198.1x`) |
-| `bolt` — NVIDIA GB300 (257 GB, SM 10.3) | `22,546.8 ms` | `34.05 ms` | `662.2x` | `3,690.9 ms` | `107.25 ms` | `34.4x` | `26,333 ms` $\to$ `185.0 ms` (`142.4x`) |
+| `bolt` — NVIDIA GB300 (257 GB, SM 10.3, pre-`#133`) | `22,546.8 ms` | `34.05 ms` | `662.2x` | `3,690.9 ms` | `107.25 ms` | `34.4x` | `26,333 ms` $\to$ `185.0 ms` (`142.4x`) |
+| `viper` — GeForce RTX 5090 (32 GB, SM 12.0, post-`#133`) | `4,659.6 ms` | `8.24 ms` | `565.8x` | `519.1 ms` | `2.31 ms` | `224.6x` | `5,238 ms` $\to$ `35.0 ms` (`149.5x`) |
 | `n1x` — RTX Spark N1X (64 GB, SM 12.1) | `9,587.3 ms` | `20.10 ms` | `477.0x` | `935.4 ms` | `4.20 ms` | `222.7x` | `10,593 ms` $\to$ `69.0 ms` (`153.5x`) |
 | `spark` / `fuse` — NVIDIA GB10 (128 GB unified, SM 12.1) | `7,849.3 ms` | `22.47 ms` (`19.79 ms` `fuse`) | `349.3x` (`391.4x`) | `708.3 ms` | `6.93 ms` (`7.10 ms` `fuse`) | `102.2x` | `8,592 ms` $\to$ `64.1 ms` (`134.1x`; `61.7 ms` `fuse`) |
 | `dgx` — Tesla V100-DGXS-32GB (HBM2, SM 7.0) | `9,019.7 ms` | `26.25 ms` | `343.6x` | `806.8 ms` | `9.14 ms` | `88.3x` | `9,873 ms` $\to$ `64.8 ms` (`152.4x`) |
@@ -513,7 +535,9 @@ and Data-Center Blackwell (`GB300`, `SM 10.3`):
   `Cu->MemAlloc` (and keeping the ping-pong frontier loop resident on device)
   restores `GB300`'s full multi-TB/s HBM3e bandwidth, while adding Bipartite
   `FastRange` + table resizing to `Chm02` removes the single-size $2.5\times 10^6$-key
-  non-bipartite `And` ceiling.
+  non-bipartite `And` ceiling. *(Update: landed in [PR `#133`](https://github.com/tpn/perfecthash/pull/133)
+  and validated on `gb200-node` in Section 8.1, cutting `1M` `CuAssign` from `107.25 ms`
+  down to **`1.48 ms` [`72.5x` faster!]** and solving `10,000,000` keys in **`899.0 ms`**.)*
 
 
 # 6. End-Result Lookup Throughput, Compile-Time Pareto, & DRAM Streaming
@@ -547,17 +571,22 @@ execution tiers:
 
 ### Cross-Fleet Lookup & Compile-Latency Matrix (`HologramWorld-31016`, 16-bit `Assigned16`)
 
-| Host | Native C `Index()` | RawDog Scalar (`x1`) | LLVM Best Vector (`x8`/`x16`) | **RawDog `Index32Batch`** | **AOT C++17 / Rust (`-O3`)** | RawDog Compile vs. LLVM OrcJIT Compile (Warm / Cold) |
-|:-----|-------------------:|---------------------:|------------------------------:|--------------------------:|-----------------------------:|:-----------------------------------------------------|
+| Host | Native C `Index()` | RawDog Scalar/Vec | LLVM Best Vector (`x8`/`x16`) | **RawDog `Index32Batch`** | **AOT C++17 / Rust (`-O3`)** | RawDog Compile vs. LLVM OrcJIT Compile (Warm / Cold) |
+|:-----|-------------------:|------------------:|------------------------------:|--------------------------:|-----------------------------:|:-----------------------------------------------------|
 | `spark` (GB10 Linux, X925) | `297 M/s` (`3.37 ns`) | `362 M/s` (`2.76 ns`) | `879 M/s` (`1.14 ns`, NEON x16) | `1,666 M/s` (`0.60 ns`\*) | `1,464 M/s` C++ (`1,696 M/s` batch) | `40 µs` warm (`41 µs` cold) vs. `3,849 µs` — `95x` faster |
 | `fuse` (GB10 Linux, X925) | `288 M/s` (`3.47 ns`) | `362 M/s` (`2.76 ns`) | `861 M/s` (`1.16 ns`, NEON x16) | `1,673 M/s` (`0.60 ns`\*) | `1,467 M/s` C++ (`1,699 M/s` batch) | `41 µs` warm (`40 µs` cold) vs. `3,884 µs` — `94x` faster |
 | `air` (Apple M1 macOS) | `245 M/s` (`4.08 ns`) | `325 M/s` (`3.08 ns`) | `624 M/s` (`1.60 ns`, SVE/NEON x8) | `1,505 M/s` (`0.66 ns`\*) | `1,522 M/s` C++ (`0.66 ns`) / `877 M/s` Rust | `14 µs` warm vs. `4,306 µs` — `319x` faster |
 | `nv4` (Zen 4 Win11) | `221 M/s` (`4.52 ns`) | `297 M/s` (`3.37 ns`) | `693 M/s` (`1.44 ns`, AVX-512) | `1,368 M/s` (`0.73 ns`\*) | `1,278 M/s` C++ / `806 M/s` Rust | `74 µs` warm vs. `3,539 µs` — `48x`–`135x` faster |
 | `nv1` (Zen 4 Linux) | `219 M/s` (`4.58 ns`) | `316 M/s` (`3.17 ns`) | `742 M/s` (`1.35 ns`, AVX-512) | `1,290 M/s` (`0.78 ns`\*) | `1,036 M/s` C++ / `1,099 M/s` Rust | `52 µs` warm (`173 µs` cold) vs. `5,689 µs` (`17.3 ms` cold) — `100x`–`109x` faster |
-| `bolt` (Grace Win11) | `144 M/s` (`6.94 ns`) | `259 M/s` (`3.85 ns`) | `567 M/s` (`1.76 ns`, NEON x16) | `1,170 M/s` (`0.85 ns`\*) | `1,078 M/s` C++ / `1,124 M/s` Rust | `61 µs` warm vs. `7,562 µs` — `124x` faster |
+| `gb200-node` (144C Grace Linux) | `217 M/s` (`4.60 ns`) | `476 M/s` (`2.10 ns`, x8) | n/a (no node LLVM) | `1,270 M/s` (`0.79 ns`\*) | `1,299 M/s` C++ (`0.77 ns`) | `85 µs` warm RawDog JIT |
 | `bolt-wsl2` (Grace Linux) | `205 M/s` (`4.87 ns`) | `265 M/s` (`3.78 ns`) | `652 M/s` (`1.54 ns`, NEON x16) | `1,168 M/s` (`0.86 ns`\*) | `1,387 M/s` C++ / `763 M/s` Rust | `32 µs` warm vs. `6,923 µs` — `218x` faster |
+| `bolt` (Grace Win11) | `144 M/s` (`6.94 ns`) | `259 M/s` (`3.85 ns`) | `567 M/s` (`1.76 ns`, NEON x16) | `1,170 M/s` (`0.85 ns`\*) | `1,078 M/s` C++ / `1,124 M/s` Rust | `61 µs` warm vs. `7,562 µs` — `124x` faster |
+| `viper` (i9-14900K Win11) | `166 M/s` (`6.04 ns`) | `262 M/s` (`3.82 ns`, x8) | n/a (MSVC-only host) | `887 M/s` (`1.13 ns`\*) | `1,186 M/s` C++ (`0.84 ns`; `1,698 M/s` 100K!) | `48–67 µs` warm RawDog JIT |
+| `b200-node` (Xeon 8570 Linux) | `270 M/s` (`3.70 ns`) | `526 M/s` (`1.90 ns`, x16) | n/a (no node LLVM) | `1,049 M/s` (`0.95 ns`\*) | `1,111 M/s` C++ (`0.90 ns`) / `1,031 M/s` Rust | `150 µs` warm RawDog JIT |
 | `dgx` (Broadwell Linux) | `55 M/s` (`18.22 ns`) | `60 M/s` (`16.82 ns`) | `166 M/s` (`6.01 ns`, AVX2 x8) | `481 M/s` (`2.08 ns`\*) | `528 M/s` C++ (`1.90 ns`) | `84 µs` warm vs. `6,610 µs` — `79x` faster |
+| `pi` (Pi 5 Gateway `1T` A76) | `88 M/s` (`11.33 ns`) | `217 M/s` (`4.61 ns`, x16) | `288 M/s` (`3.47 ns`, NEON x16) | `413 M/s` (`2.42 ns`\*) | `430 M/s` C++ (`2.32 ns`, prebuilt `-O3`) | `60–89 µs` warm vs. `12,249 µs` — `137x`–`204x` faster |
 | `n1x` (Spark Win11) | `62 M/s` (`16.09 ns`) | `95 M/s` (`10.52 ns`) | `218 M/s` (`4.59 ns`, NEON x16) | `411 M/s` (`2.43 ns`\*) | `369 M/s` C++ (`2.71 ns`) | `86 µs` warm vs. `12,814 µs` — `148x` faster |
+| `orin` (Jetson Orin 8 GB) | `63 M/s` (`15.86 ns`) | `190 M/s` (`5.25 ns`, x16) | `200 M/s` (`5.01 ns`, NEON x16) | `316 M/s` (`3.17 ns`\*) | `322 M/s` C++ (`3.11 ns`) | `96 µs` warm vs. `18,893 µs` — `196x` faster |
 
 *\*Peak across curated hashes on `HologramWorld-31016` (`MultiplyShiftR`, `MultiplyShiftRX`, `Mulshrolate1RX`, `Mulshrolate4RX`).*
 
@@ -589,7 +618,11 @@ Three architectural insights stand out in Figure 7:
    bit-extraction drops `Downsized64_100K` to `9.9–25.5 Mkeys/s` (`39.1–101.0 ns/key`
    across `bolt-wsl2`, `bolt`, `air`, and `n1x`) (`23x`–`60x` slower). That hardware
    asymmetry is why PR `#112` built `PhPilotMphfCreate64` / `PhPilotMphfIndex64BatchPrefetch`
-   to hash **full 64-bit keys natively** without 64-to-32 `pext` downsizing.
+   to hash **full 64-bit keys natively** without 64-to-32 `pext` downsizing — and why
+   we subsequently implemented **ARMv9 `FEAT_SVE_BitPerm` (`BEXT`) hardware downsizing
+   in [PR `#138`](https://github.com/tpn/perfecthash/pull/138)**, accelerating ARMv9
+   64-bit downsizing by `14.4x`–`21.6x` and pushing `spark`'s `Cortex-X925` to
+   **`918.4–938.2 Mkeys/s`** (Section 8.3).
 
 ## 6.1 Paired-Silicon OS Twins (`bolt` vs. `bolt-wsl2`, `nv4` vs. `nv1`, `spark` vs. `n1x`) & DRAM Streaming Prefetch
 
@@ -969,76 +1002,188 @@ sector-concentrated graph increased device lookup throughput by **`+12.0%` on
 with zero runtime memory or instruction overhead.
 
 
-# 8. Practical Decision Guide: Choosing the Right Mode in 2026
+# 8. Wave 2 Fleet Expansion: Edge (`Pi 5`, `Jetson Orin 8 GB`), `viper` (`RTX 5090`), Datacenter (`B200` & `GB200`), & ARMv9 `FEAT_SVE_BitPerm` (`PRs #129–#134, #138`)
+
+After landing the Wave 1 architectural follow-up pull requests ([`#129`](https://github.com/tpn/perfecthash/pull/129)–[`#134`](https://github.com/tpn/perfecthash/pull/134))
+and ARMv9 `FEAT_SVE_BitPerm` (`BEXT`) 64-bit key downsizing ([`#138`](https://github.com/tpn/perfecthash/pull/138)),
+we expanded the benchmark study in both directions of the compute spectrum:
+
+- **Resource-Constrained Homelab Edge**: `pi` (a live Raspberry Pi 5 network gateway
+  running 251+ days of continuous uptime, restricted to zero compilation and pinned
+  1-core lookup tests in `/dev/shm`) and `orin` (an 8 GB unified-RAM Jetson Orin Nano
+  Super devkit with 6 `Cortex-A78AE` cores and an integrated `SM 8.7` Ampere GPU).
+- **High-Clock Windows 11 Workstation**: `viper` (Intel Core i9-14900K `24C/32T` +
+  NVIDIA GeForce RTX 5090 `32 GB` GDDR7 `SM 12.0`).
+- **Multi-Socket Blackwell Datacenter Systems**: `b200-node` (`2x` Intel Xeon Platinum
+  8570 `112C/224T` + `8x` NVIDIA B200 `180 GB` HBM3e `SM 10.0` over x86 PCIe) and
+  `gb200-node` (`2x` 72-core NVIDIA Grace `144C/144T` + `4x` NVIDIA GB200 `188 GB`
+  HBM3e `SM 10.0` over coherent 900 GB/s NVLink-C2C).
+
+## 8.1 Sub-Second `10,000,000`-Key Pure-Device `Chm02` (`PR #133`) & 224-Thread `PilotMphf` Scaling (`PR #129`)
+
+::: {.theme-light}
+![Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129's 64-worker cap (right).](figures/fig-12-datacenter-b200-gb200-and-edge-gpu-light.svg)
+:::
+
+::: {.theme-dark}
+![Post-PR #133 pure-device CUDA Chm02 solve latency from 31K to 10,000,000 keys including literal key-0 Bipartite FastRange across Jetson Orin 8 GB, RTX 5090, B200, and GB200 (left), and 10M-key PilotMphf thread scaling up to 224 threads validating PR #129's 64-worker cap (right).](figures/fig-12-datacenter-b200-gb200-and-edge-gpu-dark.svg)
+:::
+
+### Wave 2 GPU `Chm02` & Multi-Core `PilotMphf` Scaling Matrix
+
+| System Target | `31K` Holo `Chm02` (`att=4`) | `1M` `And` `Chm02` (`att=7`) | `1M` Key-`0` `FastRange` (`att=1`) | **`10M` Key-`0` `FastRange` (`att=29`)** | `1M` Known-Seed (`Peel` / `Assign`) | `1M` All-Core CPU vs. `1x` GPU | `10M` `PilotMphf` (`c=0` Cap / Peak) | `50M` `PilotMphf` Build |
+|:--------------|-----------------------------:|-----------------------------:|-----------------------------------:|-----------------------------------------:|:------------------------------------|:-------------------------------|-------------------------------------:|------------------------:|
+| `gb200-node` (`144C` Grace + `GB200` `SM 10.0` C2C) | `1.62 ms` | `25.35 ms` | **`18.53 ms`** | **`898.98 ms`** | `14.82 ms` / **`1.48 ms`** | **`11.51x`** (`291.8 -> 25.4 ms`) | `126.1` / **`130.2 M/s`** (`76.8 ms`) | **`6.25 s`** (`8.00 M/s`) |
+| `viper` (`32T` i9-14900K + `RTX 5090` `SM 12.0` PCIe) | `1.82 ms` | `41.01 ms` | `28.06 ms` | `2,258.78 ms` | **`8.24 ms`** / `2.31 ms` | **`12.70x`** (`520.8 -> 41.0 ms`) | **`44.9 M/s`** (`222.6 ms`) | `12.21 s` (`4.10 M/s`) |
+| `b200-node` (`224T` Xeon 8570 + `B200` `SM 10.0` PCIe) | `4.13 ms` | `48.90 ms` | `39.04 ms` | `1,922.68 ms` | `18.23 ms` / `5.51 ms` | **`6.20x`** (`303.2 -> 48.9 ms`) | `106.8` / **`107.9 M/s`** (`92.7 ms`) | `8.09 s` (`6.18 M/s`) |
+| `orin` (`6C` A78AE + `Orin` `SM 8.7` `8 GB` Unified) | `7.83 ms` | `250.37 ms` | `121.80 ms` | n/a (`8 GB` cap) | `52.61 ms` / `10.21 ms` | **`6.66x–13.69x`** (`1,667 -> 122 ms`) | `6.64 M/s` (`6T` @ `2.5M`) | n/a (`8 GB` cap) |
+
+Three architectural results stand out in Figure 12:
+
+1. **PR `#133` Eliminates the Coherent Grace-Blackwell `CU_MEM_ATTACH_HOST` Trap (`72.5x` Faster `CuAssign`)**:
+   In Section 5, we traced why `1M`-key `CuAssign` took `107.25 ms` on coherent NVLink-C2C
+   versus `4.43 ms` on discrete PCIe: `CuAllocateSolverManagedMemory` attached scratch
+   arrays to host Grace LPDDR5X (`CU_MEM_ATTACH_HOST`). PR `#133` moved `Chm02`'s
+   solver scratch arrays to pure device HBM (`Cu->MemAlloc`), kept the ping-pong degree-1
+   frontier loop device-resident, and added Bipartite `FastRange` + automatic GPU table
+   resizing (`--AttemptsBeforeTableResize=32`). On `gb200-node`, `1M`-key `CuAssign`
+   plummeted from `107.25 ms` to **`1.48 ms` (`72.5x` faster)**, solving `1,000,000`
+   keys with literal key `0` in **`18.53 ms`** and breaking the **1-second barrier at
+   `10,000,000` keys (`898.98 ms`** across `29` attempts and `244,474,400` vertices =
+   `978 MiB` `Assigned[]` table)!
+2. **Why Coherent NVLink-C2C (`GB200`) Beats Discrete PCIe (`B200` & `RTX 5090`) by `2.14x`–`2.51x` at `10M` Keys**:
+   Look closely at the `1M` kernel phases versus the `10M` end-to-end solve time: on a
+   single `1M`-key graph in local VRAM, `viper`'s `RTX 5090` peels in `8.24 ms` (`14.82 ms`
+   on `GB200`, `18.23 ms` on `B200`). At `10,000,000` keys (`978 MiB` solved vertex table),
+   however, x86 PCIe platforms (`b200-node` at `1,922.7 ms` and `viper` at `2,258.8 ms`)
+   spend over half their wall time staging keys and copying the ~1 GiB solved table back
+   across PCIe, whereas `gb200-node`'s coherent 900 GB/s Grace-Blackwell NVLink-C2C link
+   transfers the solved table at `2.14x`–`2.51x` higher end-to-end speed (`899.0 ms`).
+3. **PR `#129`'s 64-Worker Cap Hits `96.9%`–`99.0%` of Peak on 144C–224T Datacenter Nodes**:
+   In the right panel of Figure 12, `10M`-key `PilotMphf` construction scales steeply up
+   to `56–72` threads — reaching **`130.2 Mkeys/s` (`76.8 ms` at `10M`, `6.25 s` at `50M`)**
+   on `gb200-node` and **`107.9 Mkeys/s` (`92.7 ms` at `10M`, `8.09 s` at `50M`)** on
+   `b200-node` — and plateaus right at the vertical `64`-worker line. By capping automatic
+   `c=0` worker dispatch at `64` (while distributing workers across Windows `>64`-core
+   processor groups), PR `#129` achieves `126.1 Mkeys/s` (`96.9%` of peak) on 144-core
+   `gb200-node` and `106.8 Mkeys/s` (`99.0%` of peak) on 224-thread `b200-node` out of
+   the box without over-spawning merge threads.
+
+## 8.2 Homelab Edge Deep Dive (`Jetson Orin 8 GB` & `Raspberry Pi 5` Gateway) and ARMv9 `FEAT_SVE_BitPerm` (`BEXT`, `PR #138`)
+
+::: {.theme-light}
+![ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right).](figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-light.svg)
+:::
+
+::: {.theme-dark}
+![ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) 64-bit downsized lookup throughput on Downsized64_100K compared against portable ARM64 scalar extraction and x86-64 hardware BMI2 PEXT (left), and single-core lookup tiers across our live Raspberry Pi 5 gateway and 8 GB Jetson Orin devkit (right).](figures/fig-13-armv9-sve2-bitperm-and-homelab-edge-dark.svg)
+:::
+
+### Homelab Edge Discipline: `Jetson Orin` (`8 GB` Unified RAM) & `Raspberry Pi 5` Live Gateway
+
+- **`orin` (`8 GB` Unified RAM Budget + `SM 8.7` Integrated GPU Crossover)**:
+  Out of `7,485 MiB` total kernel-visible unified RAM (`Swap: 0`), capping dense
+  `Chm01`/`Chm02` tables at $N = 1,000,000$ and compact `PilotMphf` at $N = 2,500,000$
+  preserved **`6,229–6,851 MiB` `MemAvailable` (`>83%` spare RAM headroom)** across
+  the entire CPU + GPU campaign. Even on an 8 GB edge module, `orin`'s integrated
+  `SM 8.7` Ampere GPU crosses over all 6 `Cortex-A78AE` CPU cores at **`N ≈ 200,000`
+  keys** (`222.5 ms` GPU vs. `274.6 ms` 6-core CPU at `250K`), accelerating high-attempt
+  `HologramWorld-31016` solving by **`36.4x`** (`7.83 ms` vs. `284.8 ms`) and `1,000,000`-key
+  solving by **`6.66x` (`250.4 ms` `And`) to `13.69x` (`121.8 ms` Key-`0` `FastRange` vs.
+  `1,667.0 ms` 6-core CPU)**! At query time on `1,000,000` keys, `Standard_And` (`8.39 MiB`)
+  spills `orin`'s `4 MiB` L3 cache into DRAM (`30.98 ns/key`, `32.3 Mkeys/s`), whereas
+  `PilotMphf` (`2.62 bits/key` = **`327 KiB`**) stays 100% L2/L3-resident and slashes
+  lookup latency nearly **3x** to **`10.51 ns/key` (`95.1 Mkeys/s`, `2.95x` faster)**.
+- **`pi` (Zero-Disruption Live Network Gateway Single-Core Profile)**:
+  Because `pi` serves live network traffic (`251+` days continuous uptime), we performed
+  **zero compilation and zero multi-core solving on `pi`**: all binaries (including
+  16-KiB-page-aligned `-Wl,-z,max-page-size=65536` shared libraries and `-O3 -mcpu=cortex-a76`
+  AOT executables) were built off-host inside a `debian:bookworm` ARM64 container on
+  `spark`, staged strictly in `pi:/dev/shm` (`0` SD card writes), and pinned to a single
+  core via `taskset -c 3 nice -n 10` (`>6,572 MiB` `MemAvailable`, post-run load `0.05`).
+  On a single 2.4 GHz `Cortex-A76` core, prebuilt AOT C++17 hits **`430 Mkeys/s` (`2.32 ns/key`)**,
+  RawDog NEON `Index32Batch` reaches **`413 Mkeys/s` (`2.42 ns/key`)** after compiling in
+  just **`89 µs`** (`137x`–`204x` faster than LLVM-15's `12.2 ms`), and `500K`-key
+  `PilotMphf` (`163 KiB`, fitting inside `pi`'s `512 KiB` private L2!) runs **`1.57x`
+  faster** (`13.63 ns` vs. `21.40 ns`) than L3-spilling CHM.
+
+### 8.3 Closing the 64-Bit Downsizing Gap on ARMv9: `FEAT_SVE_BitPerm` (`BEXT`, `PR #138`)
+
+In Section 6, `Downsized64_100K` exposed a `23x`–`60x` chasm between x86-64's single-cycle
+hardware BMI2 `PEXT` (`474–700 Mkeys/s`) and baseline AArch64's 32-iteration scalar bit-extract
+loop (`15–55 Mkeys/s`). Yet modern ARMv9 server and workstation cores — including **NVIDIA
+Grace (`Neoverse-V2`)** and **NVIDIA GB10 (`Cortex-X925` & `Cortex-A725`)** — implement the
+optional **`FEAT_SVE_BitPerm`** extension (`svebitperm` in `/proc/cpuinfo`), which provides the
+128-bit SVE2 bit-extract instruction **`BEXT z0.d, z0.d, z1.d`** (`0x45C1B000`), extracting up
+to **two 64-bit keys in parallel per instruction**!
+
+[PR `#138`](https://github.com/tpn/perfecthash/pull/138) wires `FEAT_SVE_BitPerm` end-to-end
+across all three CPU execution tiers while preserving full binary portability on ARMv8/Apple
+Silicon hosts:
+
+1. **Runtime Capability Probing (`PerfectHashJitArm64Sve2BitPermSupported`)**: Queries Linux
+   `getauxval(AT_HWCAP2)` for `HWCAP2_SVE2BITPERM` (`1UL << 4`, with an `PERFECTHASH_DISABLE_SVE2_BITPERM=1`
+   A/B benchmark override).
+2. **RawDog ARM64 JIT (`ChmOnline01RawDogEmit.c`)**: Emits raw 32-bit `BEXT z0.d, z0.d, z1.d`
+   machine-code encodings directly in both single-key `Index64` and 2-lane vectorized
+   `Index64Batch` (`svdup_u64(Mask)` hoisted once outside the pointer loop).
+3. **C Runtime, 2-Stage Prefetch, & ODR-Safe C++17 Header Codegen (`Downsize64.h`, `_CppHeaderOnly.hpp`)**:
+   Adds `DownsizeKey64Sve2BitPerm` / `DownsizeKeys64PairSve2BitPerm` (`arm_sve.h` `svbext_u64`)
+   to the C and prefetch batch paths, and exposes explicit ISA sub-namespaces
+   (`tbl::isa_sve2_bitperm::index`, `tbl::isa_bmi2::index`, `tbl::isa_portable::index`)
+   in generated C++17 headers so mixed-ISA translation units preserve token-identical
+   ODR definitions on `tbl::index(key)`.
+
+| Host & Core Microarchitecture | ISA / Downsize Path | RawDog `Index64Batch` | 2-Stage `Index64BatchPrefetch` | Single-Key `Index64` | AOT C++17 (`-O3`) | **Measured Speedup over Portable ARM64** |
+|:------------------------------|:--------------------|----------------------:|-------------------------------:|---------------------:|------------------:|:-----------------------------------------|
+| `spark` — GB10 `Cortex-X925` (`3.90 GHz`) | ARM64 Portable Scalar (`SVE2=OFF`) | `42.50 M/s` (`23.53 ns`) | `42.43 M/s` (`23.57 ns`) | `39.14 M/s` (`25.55 ns`) | `55.32 M/s` (`18.08 ns`) | `1.00x` baseline |
+| **`spark` — GB10 `Cortex-X925` (`3.90 GHz`)** | **ARMv9 `FEAT_SVE_BitPerm` (`BEXT`)** | **`918.39 M/s` (`1.089 ns`)** | **`705.10 M/s` (`1.418 ns`)** | **`104.44 M/s` (`9.58 ns`)** | **`938.18 M/s` (`1.066 ns`)** | **`21.60x` RawDog / `16.96x` AOT C++!** |
+| `bolt-wsl2` — 72C Grace `Neoverse-V2` | ARM64 Portable Scalar (`SVE2=OFF`) | `24.08 M/s` (`41.52 ns`) | `23.91 M/s` (`41.82 ns`) | `18.75 M/s` (`53.35 ns`) | `35.00 M/s` (`28.57 ns`) | `1.00x` baseline |
+| **`bolt-wsl2` — 72C Grace `Neoverse-V2`** | **ARMv9 `FEAT_SVE_BitPerm` (`BEXT`)** | **`346.69 M/s` (`2.884 ns`)** | **`428.27 M/s` (`2.335 ns`)** | **`52.96 M/s` (`18.88 ns`)** | **`355.55 M/s` (`2.813 ns`)** | **`17.91x` Prefetch / `14.40x` RawDog!** |
+| `spark` — GB10 `Cortex-A725` (`2.81 GHz`) | ARM64 Portable $\to$ **`SVE2 BEXT`** | `15.17` $\to$ **`280.31 M/s`** | `19.06` $\to$ **`341.17 M/s`** (`2.93 ns`) | `11.17` $\to$ **`50.23 M/s`** | — | **`18.48x` RawDog / `17.90x` Prefetch!** |
+| `viper` — Core i9-14900K (Raptor Lake) | x86-64 Hardware BMI2 `PEXT` | **`700.17 M/s` (`1.428 ns`)** | — | — | — | x86-64 Raptor Lake reference |
+| `nv1` — Threadripper PRO 7975WX (Zen 4) | x86-64 Hardware BMI2 `PEXT` | **`592.77 M/s` (`1.687 ns`)** | — | — | — | x86-64 Zen 4 reference |
+| `b200-node` — Xeon Platinum 8570 (EMR) | x86-64 Hardware BMI2 `PEXT` | **`474.16 M/s` (`2.109 ns`)** | — | — | — | x86-64 Emerald Rapids reference |
+
+On `bolt-wsl2`'s 72-core NVIDIA Grace Neoverse-V2, `FEAT_SVE_BitPerm` (`BEXT`) accelerates
+64-bit downsized batch lookups by **`14.40x` (`24.1 -> 346.7 Mkeys/s`)** in RawDog JIT and
+**`17.91x` (`23.9 -> 428.3 Mkeys/s`, `2.335 ns/key`)** in 2-stage software-prefetched
+streaming — nearly matching Xeon Emerald Rapids BMI2 `PEXT` (`474.2 Mkeys/s`). And on
+`spark`'s 3.90 GHz `Cortex-X925`, dual-lane 128-bit SVE2 `BEXT` surges **`21.60x` to
+`918.39 Mkeys/s` (`1.089 ns/key`)** in RawDog JIT and **`938.18 Mkeys/s` (`1.066 ns/key`)**
+in AOT C++17 — **overtaking x86-64 Zen 4 (`592.8 Mkeys/s`) and Core i9-14900K (`700.2 Mkeys/s`)
+hardware BMI2 `PEXT` by `+31%` to `+55%`** while producing bit-identical query checksums
+(`0x4ecbfb8c9e8aac68`) across every core!
+
+
+# 9. Practical Decision Guide: Choosing the Right Mode in 2026
 
 | Workload Profile | Recommended PerfectHash Mode | Expected Footprint | Expected Solve & Lookup Profile |
 |:-----------------|:-----------------------------|:-------------------|:--------------------------------|
-| **CPU: $N \le 65,536$, static AOT binary** | `PerfectHashCreate --Bipartite --UseFastRange` (`_CppHeaderOnly.hpp` / Rust crate) | `33.6 bits/key` (`Assigned16` all the way to `65,536`, zero 4x cliff) | Sub-15 ms solve; `0.59–0.99 ns/key` (`1.01–1.70 Gkeys/s`) inline AOT lookup; native key `0` support |
-| **CPU: $N \le 250,000$, dynamic runtime key set** | `PhOnlineJitCreateTable32Ex` (`BIPARTITE + FASTRANGE`) + RawDog `Index32Batch` | `33.6–67.2 bits/key` | `14–86 µs` JIT compile (`79x–319x` faster than LLVM); `0.60–1.20 ns/key` (`830–1,673 Mkeys/s`) batch lookup |
-| **CPU/GPU Solve: $2.5\times 10^5 \le N \le 2.5\times 10^6$** | `Chm02` CUDA (`Mulshrolate3RX` / `4RX`) + 2-Stage Prefetch (`PhOnlineJitIndex32BatchPrefetch`) | `53.7–67.1 bits/key` | `51–261 ms` GPU solve (`1.4x–3.5x` faster than all-core CPU); `1.3–3.8 ns/key` (`262–765 Mkeys/s`) CPU streaming |
-| **CPU: $N \ge 10^6 \to 10^7+$ or 64-bit keys on ARM64 / VMs** | Compact 8-Bit `PilotMphf` (`PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT` + `Prefetch`) | `2.55–2.62 bits/key` (`3.13 MiB` at `10M` keys, 41x–50x smaller) | `128–144 ms` 10M-key build on 20–72 cores; `2.77–5.58 ns/key` (`179–361 Mkeys/s`) L3 & TLB-resident lookup |
+| **CPU: $N \le 65,536$, static AOT binary** | `PerfectHashCreate --Bipartite --UseFastRange` (`_CppHeaderOnly.hpp` / Rust crate `#130`) | `33.6 bits/key` (`Assigned16` all the way to `65,536`, zero 4x cliff) | Sub-15 ms solve; `0.59–0.99 ns/key` (`1.01–1.70 Gkeys/s`) inline AOT lookup; native key `0` support |
+| **CPU: $N \le 250,000$, dynamic runtime key set** | `PhOnlineJitCreateTable32Ex` (`BIPARTITE + FASTRANGE`) + RawDog `Index32Batch` | `33.6–67.2 bits/key` | `14–96 µs` JIT compile (`79x–319x` faster than LLVM); `0.60–1.20 ns/key` (`830–1,673 Mkeys/s`) batch lookup |
+| **CPU: 64-bit keys downsized to 32 bits ($\le 32$ active mask bits)** | `PhOnlineJitCreateTable64Ex` + RawDog `Index64Batch` / `Prefetch` or `tbl::isa_sve2_bitperm::index` (`#138`) | `33.6–67.2 bits/key` | **`1.07–2.34 ns/key` (`428–938 Mkeys/s`)** on ARMv9 `FEAT_SVE_BitPerm` (`Grace`, `GB10`) and **`1.43–2.11 ns/key` (`474–700 Mkeys/s`)** on x86-64 BMI2 `PEXT` |
+| **CPU/GPU Solve: $2.5\times 10^5 \le N \le 10^7$** | Pure-Device `Chm02` CUDA (`--Bipartite --UseFastRange`, `#133`) + 2-Stage Prefetch | `67.2 bits/key` | **`18.5–121.8 ms` @ `1M`** (`6.2x–13.7x` over all-core CPU) and **`899 ms` @ `10M`** on NVLink-C2C `GB200` (`1.92–2.26 s` on PCIe `B200` / `RTX 5090`) |
+| **CPU: $N \ge 10^6 \to 5\times 10^7+$ or 64-bit keys on ARMv8 / Edge / VMs** | Compact 8-Bit `PilotMphf` (`PH_ONLINE_JIT_CREATE_FLAG_COMPACT_PILOT` + `Prefetch`, `#112` / `#129`) | `2.55–2.62 bits/key` (`327 KiB` @ `1M`, `3.13 MiB` @ `10M`, 41x–50x smaller) | **`76.8–142 ms` @ `10M`** (`70–130 Mkeys/s`, `6.25–8.09 s` @ `50M`); `2.77–4.40 ns/key` (`10.5 ns` on 8 GB `Jetson Orin`, `2.95x` over CHM) |
 | **GPU Runtime: Table fits in 1-CTA `smem` ($N \le 23\text{K}$ CHM16 or $N \le 250\text{K}$ `PilotMphf`)** | `index_smem_kernel` (`load_table_to_smem`, persistent CTA wave, `#135` / `#136`) — *never `__constant__`!* | `33.6 bpk` CHM16 or `2.55 bpk` `PilotMphf` (`17.4 KiB` at `56K` keys) | `66–275 Gkeys/s` global 64b I/O; **`255–888 Gkeys/s`** fused in-register device pipelines |
 | **GPU Runtime: L2-resident table ($1\text{–}60\text{ MiB}$) in multi-tenant streams** | `index_from_key_global` (`__ldg`) + `--l2-persist auto --stream-io` (`#135`, `#139`) + `--BestCoverageType=MaxAssignedPerGpuSectorScore` (`#137`) | `33.6–67.2 bits/key` | `1.73x–2.65x` L2 eviction protection (`31–63 Gkeys/s`); `+12%` to `+30.8%` hot-subset sector locality |
 | **GPU Runtime: Beyond-L2 ($N \ge 10^7 \to 2.4\times 10^7+$)** | 8-Bit `PilotMphf` on CUDA (`#136`, arbitrary MPHF) or `twophase-smem-coalesced` (`#139`, order-preserving CHM) | `2.62 bpk` (`7.49 MiB` at `24M` keys!) or `67.2 bpk` CHM32 | **`19.5–203.1 Gkeys/s`** (`8.8x–14.9x` faster) with `PilotMphf`; `3.05x–4.15x` speedup with Two-Phase CTA `smem` |
-| **Shipping Windows / Linux C binaries & `PerfectHash.dll`** | Enable PGO (`MSVC /GL /LTCG /USEPROFILE`, `GCC -fprofile-use`) | Zero binary overhead | Up to `1.39x–1.70x` faster MSVC Bipartite/`FastRange` solving and `1.21x–1.82x` faster GCC `CRuntime` scalar lookups |
+| **Shipping Windows / Linux C binaries & `PerfectHash.dll`** | Enable CMake PGO (`scripts/build-pgo.py`, `#132`: `MSVC /GL /LTCG /USEPROFILE`, `GCC -fprofile-use`) | Zero binary overhead | Up to `1.39x–1.70x` faster MSVC Bipartite/`FastRange` solving and `1.21x–1.82x` faster GCC `CRuntime` scalar lookups |
 
 
-# 9. Concrete `PerfectHash` Source Findings & Follow-Up PR Candidates
+# 10. Closing the Loop: Wave 1 Findings Landed & Verified in `PRs #129–#139`
 
-Exercising every solver, JIT backend, AOT generator, heterogeneous CPU cluster,
-and PGO toolchain across nine hosts and seven GPU configurations surfaced six
-targeted follow-up items for `PerfectHash`:
+Every architectural bottleneck surfaced during the initial 9-host homelab campaign was
+turned into a focused pull request on [`tpn/perfecthash`](https://github.com/tpn/perfecthash)
+and verified on hardware in Wave 2:
 
-1. **Windows >64-Core Processor Group Concurrency in `PilotMphf.c` (`src/PerfectHash/PilotMphf.c:276–298`, `1136–1165`)**:
-   - When `MaximumConcurrency == 0`, `PhPilotClampConcurrency()` calls legacy
-     `GetSystemInfo(&SysInfo)`, returning only the current processor group's
-     logical core count (`8` when scheduled into Processor Group 1 on 72-core
-     `bolt`, costing `2.14x` at $N = 10^7$). Querying
-     `GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)` fixes default thread
-     detection immediately.
-   - Raising the `32u` worker cap (`HANDLE Handles[32]` / `pthread_t Threads[32]`)
-     to `64u` and assigning spawned Windows workers round-robin across active
-     processor groups via `SetThreadGroupAffinity` enables full 72-core+
-     scaling on 39-shard (`10M`) and 390-shard (`100M`) builds.
-2. **`GB300` HBM3e Device Placement vs. `CU_MEM_ATTACH_HOST` in `GraphCu.c` (`src/PerfectHash/GraphCu.c:423–453`, `729–736`)**:
-   - `CuAllocateSolverManagedMemory` currently allocates `Order`, `Assigned`,
-     `Vertices3`, and `VertexPairs` via `Cu->MemAllocManaged(..., CU_MEM_ATTACH_HOST)`.
-     On coherent NVLink-C2C `GB300`, `CU_MEM_ATTACH_HOST` keeps those buffers in
-     host Grace LPDDR5X rather than `GB300`'s 257 GB HBM3e, making `1M`-key
-     `CuAssign` `24.2x` slower than discrete `RTX PRO 6000` (`107.25 ms` vs.
-     `4.43 ms`, and `15.5x` slower than `GB10`'s `6.93 ms`). Allocating GPU-only
-     solver arrays with device-resident `Cu->MemAlloc` and copying only the final
-     `Assigned` table back to host memory on solve success restores full HBM3e
-     bandwidth on Grace-Blackwell systems.
-3. **16-Bit Preset Seed Selection in `PerfectHashBenchmarks.cpp` (`tests/PerfectHashBenchmarks.cpp:326–344`)**:
-   - `--preset=hologramworld-msr` hardcodes the 32-bit `HashKeys` seed triple
-     `{0xD5557D96u, 0x37BC1058u, 0x1010u}`, which fails with
-     `PH_E_ONLINE_CREATE_TABLE_ROUTINE_FAILED_TO_FIND_SOLUTION` when combined
-     with `--allow-assigned16 --fixed-attempts=1`. Selecting the shipped 16-bit
-     `HashKeys16` seed `{0x41AD0EDFu, 0x5F8D672Du, 0x0D09u}` whenever
-     `allow_assigned16` is set makes `--compare-backends-process` single-attempt
-     16-bit benchmarks work out of the box.
-4. **Rust Codegen `#[inline]` Hint & Pure-C RawDog Emitter CMake Gating (`Chm01FileWorkRustLibFile.c`, `src/PerfectHash/CMakeLists.txt:5126`)**:
-   - Adding `#[inline]` to the generated `pub fn index(key: u32) -> u32` in
-     `Chm01FileWorkRustLibFile.c` prevents cross-crate scalar call overhead in
-     `cargo --release` consumers without requiring fat LTO.
-   - Decoupling pure-C `ChmOnline01RawDogEmit.c` (used by `PhOnlineJitIndex32Batch`
-     and `Index32`) from the `clang` + `llvm-objcopy` JIT-blob regeneration check
-     in `src/PerfectHash/CMakeLists.txt:5126` ensures GCC-only Linux builds
-     (`spark`, `fuse`, minimal containers) always retain RawDog JIT support even
-     when `clang` is not in `PATH`.
-5. **First-Class CMake PGO Build Options (`CMakeLists.txt` + `/NODEFAULTLIB` `pgort.lib` Shim)**:
-   - Adding optional `PERFECTHASH_ENABLE_PGO_GENERATE` and
-     `PERFECTHASH_ENABLE_PGO_USE` CMake options (including the 4-line
-     `atexit -> __imp__crt_atexit` shim needed only while `/GENPROFILE` links
-     MSVC's `pgort.lib` into `/NODEFAULTLIB` `PerfectHash.dll`) makes the
-     `1.39x`–`1.70x` MSVC Bipartite/`FastRange` solver win and `1.21x`–`1.82x`
-     GCC `CRuntime` lookup win reproducible in release CI.
-6. **Device-Resident `Chm02` Frontier Loop & Bipartite `FastRange` on CUDA (`src/PerfectHashCuda/`, `Chm02.c`)**:
-   - Defaulting `CMAKE_CUDA_ARCHITECTURES` to `"native"` when unset avoids SM
-     mismatches on newer GPUs (`SM 10.3`, `SM 12.0`, `SM 12.1`).
-   - Keeping the `CuIsAcyclic` ping-pong frontier loop resident on device
-     eliminates per-wave host counter synchronization overhead on high-latency
-     driver paths, while adding Bipartite `FastRange` + table-resize support to
-     `Chm02` removes the single-size $2.5\times 10^6$-key non-bipartite `And`
-     ceiling.
+| Pull Request | Wave 1 Finding Addressed | Hardware Verification Outcome |
+|:-------------|:-------------------------|:------------------------------|
+| **[PR `#129`](https://github.com/tpn/perfecthash/pull/129)** (`c84e518`) | `PilotMphf.c` queried single-group `GetSystemInfo()` (`8` cores in Group 1 on 72C `bolt`) and capped workers at `32` | Uses `GetActiveProcessorCount(ALL_PROCESSOR_GROUPS)`, distributes workers round-robin across Windows processor groups, and caps default `c=0` at `64` — reaching **`130.2 Mkeys/s`** on 144C `gb200-node` (`96.9%` at `c=0`) and **`107.9 Mkeys/s`** on 224T `b200-node` (`99.0%` at `c=0`) |
+| **[PR `#130`](https://github.com/tpn/perfecthash/pull/130)** (`2761666`) | Generated Rust `pub fn index()` lacked cross-crate `#[inline]` and `PilotMphf` lacked order preservation | Sub-nanosecond AOT Rust lookups (`0.97 ns/key` / `1,031 Mkeys/s` on `b200-node`) plus `--PilotOrderPreserving` |
+| **[PR `#131`](https://github.com/tpn/perfecthash/pull/131)** (`a10f2ef`) | `--preset=hologramworld-msr` hardcoded 32-bit seeds when `--allow-assigned16` was requested | Deferred 16-bit vs. 32-bit preset seed selection and added standardized 2026 SOTA CLI flags |
+| **[PR `#132`](https://github.com/tpn/perfecthash/pull/132)** (`5df42b0`) | Manual per-platform PGO setup and `/NODEFAULTLIB` `pgort.lib` `atexit` shim | Added `PERFECTHASH_ENABLE_PGO_GENERATE` / `USE` and `scripts/build-pgo.py`, delivering `1.075x–1.109x` solver gains on `b200-node`, `orin`, and `gb200-node` on top of `1.39x–1.82x` MSVC/GCC wins |
+| **[PR `#133`](https://github.com/tpn/perfecthash/pull/133)** (`f712a91`) | `CU_MEM_ATTACH_HOST` kept `Chm02` scratch arrays in Grace LPDDR5X (`107.25 ms` `CuAssign`) and capped non-bipartite `And` at `2.5M` keys | Pure-device `Cu->MemAlloc` + device-resident frontier peeling + Bipartite `FastRange` + GPU auto-resize cut `1M` `CuAssign` on `gb200-node` to **`1.48 ms` (`72.5x` faster)** and solved **`10,000,000` keys in `899.0 ms`** |
+| **[PR `#134`](https://github.com/tpn/perfecthash/pull/134)** (`95b56ac`) | Pure-C `ChmOnline01RawDogEmit.c` was gated behind `clang` + `llvm-objcopy` blob regeneration on Linux ARM64 | Decoupled pure-C RawDog emitter discovery on GCC-only ARM64 hosts (`spark`, `fuse`, `orin`, `pi`, `gb200-node`), compiling in `32–96 µs` everywhere |
+| **[PRs `#135`–`#137`, `#139`](https://github.com/tpn/perfecthash/pulls)** | CUDA runtime `while (bitmap)` 64b downsize loop, `__constant__` / `DSMEM` traps, L2 eviction, and 64B CPU vs. 32B GPU sector predicates | Constant-time bit-run downsizing, `888 Gkeys/s` persistent-wave CTA `smem`, **`203.1 Gkeys/s`** `24M`-key CUDA `PilotMphf` (`7.49 MiB` in L2), `3.05x–4.15x` two-phase CTA `smem` streaming, `1.73x–2.65x` guarded L2 persistence, and `+12%`–`+30.8%` 32B GPU sector locality |
+| **[PR `#138`](https://github.com/tpn/perfecthash/pull/138)** (`5b8a80a`) | `23x`–`60x` ARM64 software 64-bit downsizing gap vs. x86-64 BMI2 `PEXT` | ARMv9 `FEAT_SVE_BitPerm` (`BEXT`) in RawDog JIT, `Downsize64.h`, and `_CppHeaderOnly.hpp` delivered **`17.91x` (`428.3 Mkeys/s`)** on 72C Grace and **`21.60x` (`918.4–938.2 Mkeys/s`)** on GB10 `Cortex-X925`, overtaking x86-64 BMI2 `PEXT` |

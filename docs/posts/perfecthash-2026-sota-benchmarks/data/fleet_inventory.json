@@ -43,5 +43,55 @@
     "returncode": 0,
     "stdout": "=== HOSTNAME ===\nfuse\n=== UNAME ===\nLinux fuse 7.0.0-1025-nvidia #26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2 aarch64 aarch64 aarch64 GNU/Linux\n=== OS_RELEASE ===\nPRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n=== UPTIME_LOAD ===\n 15:17:22 up 1 day, 16:10,  5 users,  load average: 0.07, 0.11, 0.07\n=== LSCPU ===\nArchitecture:                            aarch64\nCPU op-mode(s):                          64-bit\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               ARM\nModel name:                              Cortex-X925\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                r0p1\nFrequency boost:                         disabled\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             3900.0000\nCPU min MHz:                             1378.0000\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt\nModel name:                              Cortex-A725\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                r0p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2808.0000\nCPU min MHz:                             338.0000\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt\nL1d cache:                               1.3 MiB (20 instances)\nL1i cache:                               1.3 MiB (20 instances)\nL2 cache:                                25 MiB (20 instances)\nL3 cache:                                24 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n=== CACHE_SYSFS ===\nindex0: level=1 type=Data size=64K shared=0\nindex1: level=1 type=Instruction size=64K shared=0\nindex2: level=2 type=Unified size=512K shared=0\nindex3: level=3 type=Unified size=8192K shared=0-9\n=== MEMINFO ===\nMemTotal:       127598700 kB\nMemFree:        117977084 kB\nMemAvailable:   121956408 kB\n=== NVIDIA_SMI ===\nindex, name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], compute_cap, pstate, power.draw [W]\n0, NVIDIA GB10, 620.70.06, [N/A], [N/A], 0 %, 12.1, P0, 9.66 W\n=== NVCC ===\n/usr/local/cuda/bin/nvcc\nnvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Oct_12_19:25:55_PDT_2026\nCuda compilation tools, release 13.5, V13.5.37\nBuild cuda_13.5.r13.5/compiler.39125733_0\n/usr/local/cuda\n/usr/local/cuda-13\n/usr/local/cuda-13.0\n/usr/local/cuda-13.5\n=== COMPILERS_AND_TOOLS ===\ncmake: cmake version 3.28.3\nninja: 1.11.1\ngcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\ng++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nclang: Ubuntu clang version 18.1.3 (1ubuntu1)\nclang++: Ubuntu clang version 18.1.3 (1ubuntu1)\nrustc: MISSING\ncargo: MISSING\npython3: Python 3.12.3\n=== LLVM ===\n/usr/lib/llvm-18\n=== REPOS_AND_DISK ===\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  3.7T  3.4T  173G  96% /\n/dev/nvme0n1p2  3.7T  3.4T  173G  96% /\n=== TOP_PROCS ===\n    PID %CPU %MEM COMMAND\n1974010  3.5  0.0 bash\n   4132  0.2  0.0 synergy-core\n   2743  0.1  0.3 llama-server\n   2235  0.1  0.0 containerd\n   5237  0.0  0.1 agentsview\n   1643  0.0  0.0 avahi-daemon\n   3465  0.0  0.2 gnome-shell\n",
     "stderr": ""
+  },
+  "viper": {
+    "returncode": 0,
+    "summary": {
+      "host": "viper",
+      "cpu": "Core i9-14900K (24C/32T, 8P+16E)",
+      "arch": "x86-64 AVX2 + BMI2",
+      "os": "Windows 11 (MSVC 19.52 / Clang 22)",
+      "gpu": "RTX 5090 (32 GB, SM 12.0)"
+    }
+  },
+  "orin": {
+    "returncode": 0,
+    "summary": {
+      "host": "orin",
+      "cpu": "ARM Cortex-A78AE (6C/6T @ 1.7 GHz)",
+      "arch": "ARM64 NEON",
+      "os": "Ubuntu 22.04 JetPack (GCC 13.3)",
+      "gpu": "Jetson Orin Integrated (8 GB, SM 8.7)"
+    }
+  },
+  "pi": {
+    "returncode": 0,
+    "summary": {
+      "host": "pi",
+      "cpu": "Broadcom Cortex-A76 (1T pinned of 4C)",
+      "arch": "ARM64 NEON",
+      "os": "Debian 12 Bookworm (GCC 12.2 / LLVM 15)",
+      "gpu": "None (Live-Gateway Lookup Mode)"
+    }
+  },
+  "b200-node": {
+    "returncode": 0,
+    "summary": {
+      "host": "b200-node",
+      "cpu": "2x Intel Xeon Platinum 8570 (112C/224T)",
+      "arch": "x86-64 AVX-512 + BMI2",
+      "os": "Ubuntu 22.04 Server (GCC 11.4)",
+      "gpu": "8x NVIDIA B200 (180 GB HBM3e, SM 10.0)"
+    }
+  },
+  "gb200-node": {
+    "returncode": 0,
+    "summary": {
+      "host": "gb200-node",
+      "cpu": "2x NVIDIA Grace Neoverse-V2 (144C/144T)",
+      "arch": "ARM64 NEON / SVE2-BitPerm",
+      "os": "Ubuntu 24.04 Server (GCC 13.3)",
+      "gpu": "4x NVIDIA GB200 (188 GB HBM3e, SM 10.0 C2C)"
+    }
   }
 }

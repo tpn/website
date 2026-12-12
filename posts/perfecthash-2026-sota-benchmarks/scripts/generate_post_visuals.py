@@ -15,41 +15,60 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 from matplotlib import font_manager
-from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 SCRATCH = Path("/home/trentn/.gemini/antigravity/brain/dc2ba713-345a-41bc-870a-3116187a92ce/scratch")
 RESULTS_DIR = SCRATCH / "results"
+WAVE2_DIR = Path("/mnt/gds/trentn/.agents/perfecthash/benchmarks-2026-12-11/results")
 FONTS_DIR = Path("/home/trentn/src/tpn-website/static/fonts")
 POST_DIR = Path("/home/trentn/src/tpn-website/posts/perfecthash-2026-sota-benchmarks")
 FIG_DIR = POST_DIR / "figures"
 DATA_DIR = POST_DIR / "data"
 
-ALL_HOSTS = ["nv1", "nv4", "bolt", "bolt-wsl2", "spark", "fuse", "n1x", "air", "dgx"]
-# Use spark as the GB10 Linux representative in general fleet charts (fuse is vetted directly in Fig 9 & tables)
-HOST_ORDER = ["nv1", "nv4", "bolt", "bolt-wsl2", "spark", "n1x", "air", "dgx"]
+BASE_HOSTS = ["nv1", "nv4", "bolt", "bolt-wsl2", "spark", "fuse", "n1x", "air", "dgx"]
+WAVE2_PUBLIC_MAP = {
+    "viper": "viper",
+    "orin": "orin",
+    "pi": "pi",
+    "b200": "b200-node",
+    "gb200": "gb200-node",
+}
+ALL_HOSTS = [
+    "nv1", "viper", "nv4", "bolt", "bolt-wsl2", "spark", "fuse", "n1x",
+    "orin", "pi", "air", "dgx", "b200-node", "gb200-node",
+]
+# Workstation representative order for general workstation plots (fuse vetted in Fig 9; edge & datacenter vetted in Figs 12-13)
+HOST_ORDER = ["nv1", "viper", "nv4", "bolt", "bolt-wsl2", "spark", "n1x", "air", "dgx"]
 
 HOST_META = {
     "nv1": {
         "short": "nv1 (Zen 4 Linux)",
         "cpu": "TR PRO 7975WX (32C/64T Zen 4)",
-        "arch": "x86-64 AVX-512",
+        "arch": "x86-64 AVX-512 + BMI2",
         "os": "Ubuntu 24.04 (GCC 13.3)",
-        "gpu": "RTX 5080 (16 GB)",
+        "gpu": "RTX 5080 (16 GB, SM 12.0)",
         "color_key": "sky",
+    },
+    "viper": {
+        "short": "viper (i9-14900K Win11)",
+        "cpu": "Core i9-14900K (24C/32T, 8P+16E)",
+        "arch": "x86-64 AVX2 + BMI2",
+        "os": "Windows 11 (MSVC 19.52 / Clang 22)",
+        "gpu": "RTX 5090 (32 GB, SM 12.0)",
+        "color_key": "emerald",
     },
     "nv4": {
         "short": "nv4 (Zen 4 Win11)",
         "cpu": "TR PRO 7975WX (32C/64T Zen 4)",
-        "arch": "x86-64 AVX-512",
+        "arch": "x86-64 AVX-512 + BMI2",
         "os": "Windows 11 (MSVC 19.44)",
-        "gpu": "RTX 5070 (12 GB)",
+        "gpu": "RTX 5070 (12 GB, SM 12.0)",
         "color_key": "amber",
     },
     "bolt": {
         "short": "bolt (Grace Win11)",
         "cpu": "NVIDIA Grace A02P (72C V2)",
-        "arch": "ARM64 NEON/SVE2",
+        "arch": "ARM64 NEON / SVE2-BitPerm",
         "os": "Windows 11 (MSVC 19.52)",
         "gpu": "RTX PRO 6000 + GB300",
         "color_key": "lime",
@@ -57,7 +76,7 @@ HOST_META = {
     "bolt-wsl2": {
         "short": "bolt-wsl2 (Grace Linux)",
         "cpu": "NVIDIA Grace A02P (72C V2)",
-        "arch": "ARM64 NEON/SVE2",
+        "arch": "ARM64 NEON / SVE2-BitPerm",
         "os": "WSL2 Ubuntu 24.04 (GCC 13.3)",
         "gpu": "RTX PRO 6000 + GB300",
         "color_key": "teal",
@@ -65,7 +84,7 @@ HOST_META = {
     "spark": {
         "short": "spark (GB10 Linux)",
         "cpu": "NVIDIA GB10 (10x X925 + 10x A725)",
-        "arch": "ARM64 NEON/SVE2",
+        "arch": "ARM64 NEON / SVE2-BitPerm",
         "os": "Ubuntu 24.04 (GCC 13.3)",
         "gpu": "NVIDIA GB10 (128 GB, SM 12.1)",
         "color_key": "cyan",
@@ -73,7 +92,7 @@ HOST_META = {
     "fuse": {
         "short": "fuse (GB10 Linux Twin)",
         "cpu": "NVIDIA GB10 (10x X925 + 10x A725)",
-        "arch": "ARM64 NEON/SVE2",
+        "arch": "ARM64 NEON / SVE2-BitPerm",
         "os": "Ubuntu 24.04 (GCC 13.3)",
         "gpu": "NVIDIA GB10 (128 GB, SM 12.1)",
         "color_key": "coral",
@@ -81,10 +100,26 @@ HOST_META = {
     "n1x": {
         "short": "n1x (Spark Win11)",
         "cpu": "NVIDIA Spark N1X (10x X925 + 10x A725)",
-        "arch": "ARM64 NEON/SVE2",
+        "arch": "ARM64 NEON / SVE2",
         "os": "Windows 11 (MSVC 19.52)",
         "gpu": "RTX Spark N1X (64 GB, SM 12.1)",
         "color_key": "lavender",
+    },
+    "orin": {
+        "short": "orin (Jetson 8GB Edge)",
+        "cpu": "ARM Cortex-A78AE (6C/6T @ 1.7 GHz)",
+        "arch": "ARM64 NEON",
+        "os": "Ubuntu 22.04 JetPack (GCC 13.3)",
+        "gpu": "Jetson Orin Integrated (8 GB, SM 8.7)",
+        "color_key": "amber",
+    },
+    "pi": {
+        "short": "pi (Pi 5 Gateway 1T)",
+        "cpu": "Broadcom Cortex-A76 (1T pinned of 4C)",
+        "arch": "ARM64 NEON",
+        "os": "Debian 12 Bookworm (GCC 12.2 / LLVM 15)",
+        "gpu": "None (Live-Gateway Lookup Mode)",
+        "color_key": "coral",
     },
     "air": {
         "short": "air (M1 macOS)",
@@ -97,10 +132,26 @@ HOST_META = {
     "dgx": {
         "short": "dgx (Broadwell Linux)",
         "cpu": "Xeon E5-2698 v4 (20C/40T)",
-        "arch": "x86-64 AVX2",
+        "arch": "x86-64 AVX2 + BMI2",
         "os": "Ubuntu 24.10 (GCC 14.2)",
-        "gpu": "4x Tesla V100-32GB",
+        "gpu": "4x Tesla V100-32GB (SM 7.0)",
         "color_key": "gold",
+    },
+    "b200-node": {
+        "short": "b200-node (2x Xeon + B200)",
+        "cpu": "2x Intel Xeon Platinum 8570 (112C/224T)",
+        "arch": "x86-64 AVX-512 + BMI2",
+        "os": "Ubuntu 22.04 Server (GCC 11.4)",
+        "gpu": "8x NVIDIA B200 (180 GB HBM3e, SM 10.0)",
+        "color_key": "sky",
+    },
+    "gb200-node": {
+        "short": "gb200-node (2x Grace + GB200)",
+        "cpu": "2x NVIDIA Grace Neoverse-V2 (144C/144T)",
+        "arch": "ARM64 NEON / SVE2-BitPerm",
+        "os": "Ubuntu 24.04 Server (GCC 13.3)",
+        "gpu": "4x NVIDIA GB200 (188 GB HBM3e, SM 10.0 C2C)",
+        "color_key": "lime",
     },
 }
 
@@ -118,6 +169,7 @@ PALETTES = {
         "cyan": "#38bdf8",
         "coral": "#fb7185",
         "lime": "#a6e22e",
+        "emerald": "#34d399",
         "amber": "#fd971f",
         "rose": "#f92672",
         "lavender": "#ae81ff",
@@ -138,6 +190,7 @@ PALETTES = {
         "cyan": "#0284c7",
         "coral": "#e11d48",
         "lime": "#2b8a3e",
+        "emerald": "#0ca678",
         "amber": "#d9480f",
         "rose": "#c92a2a",
         "lavender": "#6741d9",
@@ -202,29 +255,111 @@ def load_json_safe(path: Path):
     if not path.exists():
         return None
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8-sig"))
     except Exception:
         return None
 
 
+def extract_gbench_aggregates(gb_obj):
+    gb_meds = []
+    if not gb_obj:
+        return gb_meds
+    for b in gb_obj.get("benchmarks", []):
+        if b.get("aggregate_name") in ("median", "cv"):
+            gb_meds.append({
+                "name": b["run_name"],
+                "agg": b["aggregate_name"],
+                "real_time": round(b["real_time"], 5),
+                "unit": b["time_unit"],
+                "items_per_sec": round(b.get("items_per_second", 0.0), 2),
+                "bits_per_key": round(b.get("bits_per_key", 0.0), 4),
+                "attempts": b.get("attempts", 0.0),
+            })
+    return gb_meds
+
+
 def load_all_results():
     data = {}
-    for h in ALL_HOSTS:
+    existing_bundle = load_json_safe(DATA_DIR / "fleet_benchmark_results.json") or {}
+
+    # 1. Load existing 9 base hosts (preferring raw RESULTS_DIR, falling back to archived bundle)
+    for h in BASE_HOSTS:
         hdir = RESULTS_DIR / h
-        if not hdir.exists():
-            continue
-        entry = {
-            "pgo": load_json_safe(hdir / "pgo_vs_release.json"),
-            "sota": load_json_safe(hdir / "sota_delta_and_simd.json"),
-            "cuda": load_json_safe(hdir / "cuda_chm02_and_crossover.json"),
-            "gbench": load_json_safe(hdir / "gbench.json"),
-            "sweeps": load_json_safe(hdir / "campaign_sweeps.json"),
-            "aot": load_json_safe(hdir / "aot_and_isolated.json"),
-            "hetero": load_json_safe(hdir / "hetero_cores_x925_vs_a725.json"),
-        }
-        if any(v is not None for v in entry.values()):
-            data[h] = entry
-    return data
+        if hdir.exists():
+            entry = {
+                "pgo": load_json_safe(hdir / "pgo_vs_release.json"),
+                "sota": load_json_safe(hdir / "sota_delta_and_simd.json"),
+                "cuda": load_json_safe(hdir / "cuda_chm02_and_crossover.json"),
+                "gbench_aggregates": extract_gbench_aggregates(load_json_safe(hdir / "gbench.json")),
+                "sweeps": load_json_safe(hdir / "campaign_sweeps.json"),
+                "aot": load_json_safe(hdir / "aot_and_isolated.json"),
+                "hetero": load_json_safe(hdir / "hetero_cores_x925_vs_a725.json"),
+            }
+            if any(v for v in entry.values()):
+                data[h] = entry
+                continue
+        if h in existing_bundle and isinstance(existing_bundle[h], dict):
+            eb = existing_bundle[h]
+            data[h] = {
+                "pgo": eb.get("pgo_vs_release"),
+                "sota": eb.get("sota_delta_and_simd"),
+                "cuda": eb.get("cuda_chm02_and_crossover"),
+                "gbench_aggregates": eb.get("gbench_aggregates", []),
+                "sweeps": eb.get("campaign_sweeps"),
+                "aot": eb.get("aot_and_isolated"),
+                "hetero": eb.get("hetero_cores_x925_vs_a725"),
+            }
+
+    # 2. Merge public Wave 2 targets (viper, orin, pi, b200-node, gb200-node)
+    ext_ledger = load_json_safe(WAVE2_DIR / "extended_fleet_benchmark_results_20261211.json") or {}
+    ext_hosts = ext_ledger.get("hosts", {})
+
+    for src_key, pub_key in WAVE2_PUBLIC_MAP.items():
+        hdir = WAVE2_DIR / src_key
+        ext_entry = ext_hosts.get(src_key, {})
+        if hdir.exists() or ext_entry:
+            pgo = ext_entry.get("pgo_vs_release") or (load_json_safe(hdir / "pgo_vs_release.json") if hdir.exists() else None)
+            sota = ext_entry.get("sota_delta_and_simd") or (load_json_safe(hdir / "sota_delta_and_simd.json") if hdir.exists() else None)
+            cuda = ext_entry.get("cuda_chm02_and_crossover") or (load_json_safe(hdir / "cuda_chm02_and_crossover.json") if hdir.exists() else None)
+            sweeps = ext_entry.get("campaign_sweeps") or (load_json_safe(hdir / "campaign_sweeps.json") if hdir.exists() else None)
+            aot = ext_entry.get("aot_and_isolated") or (load_json_safe(hdir / "aot_and_isolated.json") if hdir.exists() else None)
+            gb_raw = load_json_safe(hdir / "gbench.json") if hdir.exists() else None
+            rs = ext_entry.get("run_summary") or (load_json_safe(hdir / "run_summary.json") if hdir.exists() else None)
+            mem_tel = rs.get("memory_telemetry") if isinstance(rs, dict) else None
+            data[pub_key] = {
+                "pgo": pgo,
+                "sota": sota,
+                "cuda": cuda,
+                "gbench_aggregates": extract_gbench_aggregates(gb_raw),
+                "sweeps": sweeps,
+                "aot": aot,
+                "hetero": None,
+                "memory_telemetry": mem_tel,
+            }
+        elif pub_key in existing_bundle and isinstance(existing_bundle[pub_key], dict):
+            eb = existing_bundle[pub_key]
+            data[pub_key] = {
+                "pgo": eb.get("pgo_vs_release"),
+                "sota": eb.get("sota_delta_and_simd"),
+                "cuda": eb.get("cuda_chm02_and_crossover"),
+                "gbench_aggregates": eb.get("gbench_aggregates", []),
+                "sweeps": eb.get("campaign_sweeps"),
+                "aot": eb.get("aot_and_isolated"),
+                "hetero": eb.get("hetero_cores_x925_vs_a725"),
+                "memory_telemetry": eb.get("memory_telemetry"),
+            }
+
+    # 3. Load SVE2-BitPerm (PR #138) validation benchmarks
+    sve2_grace = load_json_safe(WAVE2_DIR / "sve2_bitperm_grace_validation.json")
+    sve2_spark = load_json_safe(WAVE2_DIR / "sve2_bitperm_spark_validation.json")
+    if not sve2_grace and isinstance(existing_bundle.get("_sve2_bitperm_validation"), dict):
+        sve2_grace = existing_bundle["_sve2_bitperm_validation"].get("grace_neoverse_v2")
+        sve2_spark = existing_bundle["_sve2_bitperm_validation"].get("gb10_x925_a725")
+    sve2 = {
+        "grace_neoverse_v2": sve2_grace,
+        "gb10_x925_a725": sve2_spark,
+    }
+    return data, sve2
 
 
 def style_axes(ax, p):
@@ -238,19 +373,25 @@ def style_axes(ax, p):
 
 def save_svg_pair(builder_fn, stem: str):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    prev_dir = SCRATCH / "preview_pngs"
-    want_prev = "--preview-png" in sys.argv
-    if want_prev:
-        prev_dir.mkdir(parents=True, exist_ok=True)
+    prev_dir = None
+    if "--preview-dir" in sys.argv:
+        pidx = sys.argv.index("--preview-dir")
+        if pidx + 1 < len(sys.argv):
+            prev_dir = Path(sys.argv[pidx + 1])
+            prev_dir.mkdir(parents=True, exist_ok=True)
     for theme in ("light", "dark"):
         p = apply_theme(theme)
         fig = builder_fn(theme, p)
         out = FIG_DIR / f"{stem}-{theme}.svg"
         fig.savefig(out, format="svg", bbox_inches="tight", pad_inches=0.18)
-        if want_prev:
-            fig.savefig(prev_dir / f"{stem}-{theme}.png", format="png", dpi=125, bbox_inches="tight", pad_inches=0.18)
+        if prev_dir is not None:
+            fig.savefig(prev_dir / f"{stem}-{theme}.png", format="png", dpi=135, bbox_inches="tight", pad_inches=0.18)
         plt.close(fig)
         print(f"  [svg] Wrote {out.name} ({out.stat().st_size // 1024} KiB)")
+
+
+def row_solver_speedup(r: dict) -> float:
+    return float(r.get("speedup_eabf487_vs_1ed2404") or r.get("speedup_main_vs_1ed2404") or 0.0)
 
 
 # ---------------------------------------------------------------------------
@@ -264,9 +405,6 @@ def build_fig01_memory_cliff(data: dict):
         return
     cliff = data[ref_host]["sweeps"]["cliff_sweep"]
 
-    # Filter to N <= 2,500,000 for bits/key (plus 10M PilotMphf; note 10M CHM uses 3/11 pre-resizes)
-    # Better yet: show exact bits/key across N = 1,000 .. 1,000,000 + theoretical/actual un-resized 10M PilotMphf
-    # and in bottom panel show actual table bytes across 1,000 .. 10,000,000!
     modes_cfg = [
         ("Standard_And", "Standard CHM (Power-of-Two And)", "rose", "o-", 2.3),
         ("FastRange_Bipartite", "Bipartite Lemire FastRange (~2.10n)", "sky", "s-", 2.5),
@@ -294,7 +432,6 @@ def build_fig01_memory_cliff(data: dict):
         ax1.set_title("Eliminating the 4x Power-of-Two Memory Cliff: bits/key Across Scale & Cliff Boundaries")
         style_axes(ax1, p)
 
-        # Callout N = 32,769 (128.0 vs 33.61 vs 2.55 bits/key) and N = 65,537 without touching legend
         for b_n, xy_pt, txt_off, label_txt in [
             (32769, (32769, 128.0), (1450, 74), "N = 32,769 (+1 key past 2^15):\nCHM jumps to 128.0 bits/key\nFastRange stays 33.6 bits/key (3.81x smaller)\nPilotMphf: 2.55 bits/key (50.3x smaller)"),
             (65537, (65537, 128.0), (165000, 108), "N = 65,537 (+1 key past 2^16):\nAssigned16 -> Assigned32 boundary\nFastRange: 67.2 vs CHM: 128.0 bits/key"),
@@ -312,12 +449,11 @@ def build_fig01_memory_cliff(data: dict):
             )
         ax1.legend(loc="upper left", framealpha=0.95)
 
-        # Bottom panel: Total Table Size (Bytes) vs Hardware Cache Tiers
         cache_bands = [
             (64 * 1024, "L1d Cache (64-128 KiB/core)", "gold"),
-            (1024 * 1024, "L2 Cache (1 MiB/core Zen 4 & Grace)", "amber"),
-            (32 * 1024 * 1024, "L3 / SLC (24-32 MiB Spark/M1)", "lavender"),
-            (128 * 1024 * 1024, "Workstation L3 (114-128 MiB Grace/Zen 4)", "teal"),
+            (1024 * 1024, "L2 Cache (1-2 MiB/core Zen 4, Grace, X925, Raptor Lake)", "amber"),
+            (32 * 1024 * 1024, "L3 / SLC (24-36 MiB GB10 / i9-14900K / M1)", "lavender"),
+            (128 * 1024 * 1024, "Server/Workstation L3 (114-128 MiB Grace / Zen 4)", "teal"),
         ]
         for cbytes, clabel, ccol in cache_bands:
             ax2.axhline(cbytes / (1024 * 1024), color=p[ccol], linestyle="--", linewidth=1.0, alpha=0.75, zorder=2)
@@ -331,13 +467,12 @@ def build_fig01_memory_cliff(data: dict):
                 continue
             xs = [r["n"] for r in rows]
             ys_mib = [r["table_bytes"] / (1024.0 * 1024.0) for r in rows]
-            # Add steady-state ~2.10n * 4B projection at 10M for un-resized FastRange / 64M for And
             if mkey == "Standard_And":
                 xs.append(10000000)
-                ys_mib.append((33554432 * 4) / (1024.0 * 1024.0))  # 2^25 * 4B = 128 MiB minimum
+                ys_mib.append((33554432 * 4) / (1024.0 * 1024.0))
             elif mkey == "FastRange_Bipartite":
                 xs.append(10000000)
-                ys_mib.append((21000000 * 4) / (1024.0 * 1024.0))  # 2.10n * 4B = 80.1 MiB
+                ys_mib.append((21000000 * 4) / (1024.0 * 1024.0))
             ax2.plot(xs, ys_mib, marker_ls, color=p[ckey], linewidth=lw, markersize=6.0, label=mlabel, zorder=4)
 
         ax2.set_xscale("log")
@@ -353,7 +488,7 @@ def build_fig01_memory_cliff(data: dict):
 
 
 # ---------------------------------------------------------------------------
-# Figure 2: CPU Solver Overhaul (1ed2404 vs eabf487) & Full SIMD HashKeys
+# Figure 2: CPU Solver Overhaul (1ed2404 vs 2026 SOTA) & Full SIMD HashKeys
 # ---------------------------------------------------------------------------
 def build_fig02_cpu_sota_delta(data: dict):
     sota_hosts = [h for h in HOST_ORDER if data.get(h, {}).get("sota")]
@@ -361,16 +496,14 @@ def build_fig02_cpu_sota_delta(data: dict):
         return
 
     def _draw(theme, p):
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.5))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.7))
         fig.subplots_adjust(wspace=0.28)
 
-        # Left Panel: Median GraphImpl3 Solve Speedup (eabf487 vs 1ed2404) by Host
-        # Group into Single-Thread (c=1) vs All-Core Multi-Thread (c=0)
         st_meds, mt_meds, labels = [], [], []
         for h in sota_hosts:
             rows = data[h]["sota"]["solver_delta"]
-            st_vals = [r["speedup_eabf487_vs_1ed2404"] for r in rows if r["concurrency"] == 1 and r["speedup_eabf487_vs_1ed2404"] > 0]
-            mt_vals = [r["speedup_eabf487_vs_1ed2404"] for r in rows if r["concurrency"] == 0 and r["speedup_eabf487_vs_1ed2404"] > 0]
+            st_vals = [row_solver_speedup(r) for r in rows if r["concurrency"] == 1 and row_solver_speedup(r) > 0]
+            mt_vals = [row_solver_speedup(r) for r in rows if r["concurrency"] == 0 and row_solver_speedup(r) > 0]
             labels.append(HOST_META[h]["short"])
             st_meds.append(float(np.median(st_vals)) if st_vals else 1.0)
             mt_meds.append(float(np.median(mt_vals)) if mt_vals else 1.0)
@@ -381,10 +514,10 @@ def build_fig02_cpu_sota_delta(data: dict):
         b2 = ax1.barh(y_pos + bar_h / 2, mt_meds, height=bar_h, color=p["lime"], label="All-Core MT Chm01 Solve")
         ax1.axvline(1.0, color=p["rose"], linestyle="--", linewidth=1.2, label="1ed2404 Baseline (1.0x)")
         ax1.set_yticks(y_pos)
-        ax1.set_yticklabels(labels)
+        ax1.set_yticklabels(labels, fontsize=8.8)
         ax1.set_ylim(-0.55, len(sota_hosts) + 0.65)
         ax1.invert_yaxis()
-        ax1.set_xlabel("Solve Speedup (eabf487 / 1ed2404, higher is faster)")
+        ax1.set_xlabel("Solve Speedup vs. 1ed2404 Baseline (higher is faster)")
         ax1.set_title("GraphImpl3 Solver Overhaul Speedup", fontsize=11.2)
         max_x1 = max(max(st_meds, default=1.5), max(mt_meds, default=1.5))
         ax1.set_xlim(0, max_x1 * 1.74)
@@ -392,14 +525,13 @@ def build_fig02_cpu_sota_delta(data: dict):
             for bar in bars:
                 w = bar.get_width()
                 ax1.text(w + 0.03, bar.get_y() + bar.get_height() / 2, f"{w:.2f}x",
-                         va="center", ha="left", fontsize=8.4, fontweight="bold", color=p["text"])
+                         va="center", ha="left", fontsize=8.1, fontweight="bold", color=p["text"])
         style_axes(ax1, p)
-        ax1.legend(loc="lower right", fontsize=8.1)
+        ax1.legend(loc="lower right", fontsize=8.0)
 
-        # Right Panel: SIMD HashKeys Speedup across All 6 Curated Good Hashes (Uniform100K_32bit)
         good_hashes = ["MultiplyShiftR", "MultiplyShiftRX", "Mulshrolate1RX", "Mulshrolate2RX", "Mulshrolate3RX", "Mulshrolate4RX"]
         short_h = ["MSR", "MSRX", "MS1RX", "MS2RX", "MS3RX", "MS4RX"]
-        rep_hosts = [h for h in ["nv1", "nv4", "bolt", "spark", "dgx", "air"] if h in sota_hosts][:6]
+        rep_hosts = [h for h in ["nv1", "viper", "nv4", "bolt", "spark", "dgx"] if h in sota_hosts][:6]
         x = np.arange(len(good_hashes))
         width = 0.82 / max(1, len(rep_hosts))
         max_v2 = 2.0
@@ -445,7 +577,6 @@ def build_fig03_bipartite_and_order(data: dict):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.4))
         fig.subplots_adjust(wspace=0.30)
 
-        # Left Panel: Uniform32_32768 vs Uniform32_WithKey0_32768 Median Attempts across 6 Hashes
         good_hashes = ["MultiplyShiftR", "MultiplyShiftRX", "Mulshrolate1RX", "Mulshrolate2RX", "Mulshrolate3RX", "Mulshrolate4RX"]
         short_h = ["MSR", "MSRX", "MS1RX", "MS2RX", "MS3RX", "MS4RX"]
         x = np.arange(len(good_hashes))
@@ -484,7 +615,6 @@ def build_fig03_bipartite_and_order(data: dict):
         style_axes(ax1, p)
         ax1.legend(loc="upper right", fontsize=8.0)
 
-        # Right Panel: PreserveKeyOrder ON vs OFF Solve Time & Batch Lookup Latency (1K -> 1M)
         cmp_sizes = [1000, 31016, 32769, 65536, 100000, 1000000]
         fr_sorted = [next((r for r in cliff_rows if r["n"] == n and r["mode"] == "FastRange_Bipartite"), None) for n in cmp_sizes]
         fr_pres = [next((r for r in cliff_rows if r["n"] == n and r["mode"] == "FastRange_PreserveOrder"), None) for n in cmp_sizes]
@@ -527,8 +657,8 @@ def build_fig04_pilot_scaling(data: dict):
         return
 
     def _draw(theme, p):
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.7))
-        fig.subplots_adjust(wspace=0.28, top=0.82)
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.8))
+        fig.subplots_adjust(wspace=0.28, top=0.80)
 
         legend_handles = {}
         for ax, target_n, title_str in [
@@ -546,19 +676,18 @@ def build_fig04_pilot_scaling(data: dict):
                 xs = [r["threads"] for r in rows]
                 ys = [r["mkeys_per_sec"] for r in rows]
                 col = p[HOST_META[h]["color_key"]]
-                (ln,) = ax.plot(xs, ys, "o-", color=col, linewidth=2.2, markersize=5.8, label=HOST_META[h]["short"])
+                (ln,) = ax.plot(xs, ys, "o-", color=col, linewidth=2.2, markersize=5.6, label=HOST_META[h]["short"])
                 if h not in legend_handles:
                     legend_handles[h] = ln
 
-                # Plot auto-concurrency (threads == 0) star if bolt shows Windows Processor Group cap!
                 auto_r = next((r for r in data[h]["sweeps"]["pilot_scaling"] if r["n"] == target_n and r["threads"] == 0), None)
                 if h == "bolt" and auto_r and target_n == 10000000:
                     ax.scatter([72], [auto_r["mkeys_per_sec"]], marker="X", s=95, color=p["rose"], zorder=6)
                     ax.annotate(
-                        f"bolt threads=0 (Group 1 = 8 cores):\n{auto_r['mkeys_per_sec']:.1f} Mkeys/s ({auto_r['solve_ms']['median']:.0f} ms) vs 69.2 Mkeys/s explicit!",
+                        f"pre-PR #129 bolt threads=0:\n{auto_r['mkeys_per_sec']:.1f} Mkeys/s ({auto_r['solve_ms']['median']:.0f} ms) vs 69.2 Mkeys/s!",
                         xy=(72, auto_r["mkeys_per_sec"]),
                         xytext=(10.5, -5.0),
-                        fontsize=7.9,
+                        fontsize=7.8,
                         color=p["text"],
                         bbox=dict(boxstyle="round,pad=0.32", facecolor=p["annot_bg"], edgecolor=p["rose"], alpha=0.95),
                         arrowprops=dict(arrowstyle="->", color=p["rose"], lw=1.1),
@@ -580,8 +709,8 @@ def build_fig04_pilot_scaling(data: dict):
                 [HOST_META[h]["short"] for h in HOST_ORDER if h in legend_handles],
                 loc="upper center",
                 bbox_to_anchor=(0.5, 0.99),
-                ncol=4,
-                fontsize=8.3,
+                ncol=5,
+                fontsize=7.9,
                 framealpha=0.95,
             )
 
@@ -647,27 +776,25 @@ def build_fig05_pgo_vs_release(data: dict):
 
 
 # ---------------------------------------------------------------------------
-# Figure 6: GPU Chm02 Parallel Peeling (1ed2404 vs eabf487) & CPU vs GPU Crossover
+# Figure 6: GPU Chm02 Parallel Peeling (1ed2404 vs SOTA) & CPU vs GPU Crossover
 # ---------------------------------------------------------------------------
 def build_fig06_cuda_chm02(data: dict):
     cuda_hosts = [h for h in HOST_ORDER if data.get(h, {}).get("cuda")]
     if not cuda_hosts:
         return
 
-    # Deduplicate physical GPU models across fleet (RTX 5080, RTX 5070, RTX PRO 6000, GB300, GB10, RTX Spark N1X, Tesla V100)
     gpu_records = []
     seen_gpu_names = set()
-    for h in ["nv1", "nv4", "bolt", "bolt-wsl2", "spark", "n1x", "dgx"]:
+    for h in ["viper", "nv1", "nv4", "bolt", "bolt-wsl2", "spark", "n1x", "dgx"]:
         if h not in cuda_hosts:
             continue
         cdata = data[h]["cuda"]
         known = cdata.get("gpu_chm02_known_seed_delta", [])
         devs = sorted(set((r["device_index"], r["device_name"]) for r in known))
         for didx, dname in devs:
-            key = dname
-            if key in seen_gpu_names:
+            if dname in seen_gpu_names:
                 continue
-            seen_gpu_names.add(key)
+            seen_gpu_names.add(dname)
             gpu_records.append((h, didx, dname, cdata))
 
     def short_gpu(dname: str) -> str:
@@ -679,21 +806,20 @@ def build_fig06_cuda_chm02(data: dict):
         )
 
     def _draw(theme, p):
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.7))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.9))
         fig.subplots_adjust(wspace=0.28)
 
-        # Left Panel: 500K-Key (or 1M-Key) Known-Seed Single-Graph Solve Speedup (1ed2404 serial vs eabf487 parallel)
         g_labels, tot_sp, acyc_sp, ass_sp = [], [], [], []
+        new_vers = ("eabf487_parallel_skipcov", "main_parallel_skipcov", "main_parallel")
         for h, didx, dname, cdata in gpu_records:
             known = cdata.get("gpu_chm02_known_seed_delta", [])
-            # Prefer Uniform500K (present on all GPUs without timeout) or Uniform1M
             target_ds = "Uniform500K"
             r_old = next((r for r in known if r["device_index"] == didx and r["version"] == "1ed2404_serial" and r["dataset"] == target_ds and not r.get("timed_out")), None)
-            r_new = next((r for r in known if r["device_index"] == didx and r["version"] == "eabf487_parallel_skipcov" and r["dataset"] == target_ds), None)
+            r_new = next((r for r in known if r["device_index"] == didx and r["version"] in new_vers and r["dataset"] == target_ds), None)
             if not r_old or not r_new:
                 target_ds = "Uniform100K"
                 r_old = next((r for r in known if r["device_index"] == didx and r["version"] == "1ed2404_serial" and r["dataset"] == target_ds and not r.get("timed_out")), None)
-                r_new = next((r for r in known if r["device_index"] == didx and r["version"] == "eabf487_parallel_skipcov" and r["dataset"] == target_ds), None)
+                r_new = next((r for r in known if r["device_index"] == didx and r["version"] in new_vers and r["dataset"] == target_ds), None)
             if r_old and r_new:
                 g_labels.append(f"{short_gpu(dname)}\n({h}, {target_ds.replace('Uniform','')})")
                 s_o, s_n = r_old["solve_ms"]["median"], max(0.01, r_new["solve_ms"]["median"])
@@ -711,26 +837,26 @@ def build_fig06_cuda_chm02(data: dict):
             b_tot = ax1.barh(yg + bh, tot_sp, height=bh, color=p["lime"], label="Total Solve Latency Speedup")
             ax1.set_xscale("log")
             ax1.set_yticks(yg)
-            ax1.set_yticklabels(g_labels, fontsize=8.6)
-            ax1.set_ylim(-0.6, len(g_labels) + 0.45)
+            ax1.set_yticklabels(g_labels, fontsize=8.3)
+            ax1.set_ylim(-0.6, len(g_labels) + 1.15)
             ax1.invert_yaxis()
-            ax1.set_xlabel("Speedup Ratio (1ed2404 / eabf487, log scale)")
-            ax1.set_title("PR #109 CUDA Chm02 Phase Speedups", fontsize=11.1)
+            ax1.set_xlabel("Speedup Ratio vs. 1ed2404 Serial CUDA (log scale)")
+            ax1.set_title("CUDA Chm02 Single-Graph Phase Speedups", fontsize=11.1)
             for idx_b, bar in enumerate(b_tot):
                 ax1.text(bar.get_width() * 1.08, bar.get_y() + bar.get_height() / 2,
                          f"{tot_sp[idx_b]:.0f}x total ({acyc_sp[idx_b]:.0f}x peel)",
-                         va="center", fontsize=7.9, fontweight="bold", color=p["text"])
+                         va="center", fontsize=7.7, fontweight="bold", color=p["text"])
             ax1.set_xlim(1.0, max(acyc_sp + tot_sp + [100.0]) * 18.0)
         style_axes(ax1, p)
-        ax1.legend(loc="lower right", fontsize=7.9)
+        ax1.legend(loc="lower right", fontsize=7.8)
 
-        # Right Panel: CPU Chm01 (1T & MT) vs Pure-GPU Chm02 Multi-Attempt Crossover (nv1 RTX 5080 & dgx V100)
-        plot_hosts = [h for h in ["nv1", "dgx", "bolt", "n1x"] if h in cuda_hosts][:2]
+        plot_hosts = [h for h in ["viper", "nv1", "dgx"] if h in cuda_hosts]
         styles_map = {
+            ("viper", "cpu_mt"): ("emerald", ":", "^", "viper i9-14900K CPU (32-Thread)"),
+            ("viper", "gpu"): ("emerald", "-", "P", "viper RTX 5090 Pure-GPU Chm02"),
             ("nv1", "cpu_1t"): ("sky", "--", "o", "nv1 Zen 4 CPU (1-Thread)"),
             ("nv1", "cpu_mt"): ("sky", ":", "^", "nv1 Zen 4 CPU (64-Thread)"),
             ("nv1", "gpu"): ("lime", "-", "s", "nv1 RTX 5080 Pure-GPU Chm02"),
-            ("dgx", "cpu_1t"): ("amber", "--", "o", "dgx Broadwell CPU (1-Thread)"),
             ("dgx", "cpu_mt"): ("amber", ":", "^", "dgx Broadwell CPU (40-Thread)"),
             ("dgx", "gpu"): ("rose", "-", "D", "dgx Tesla V100 Pure-GPU Chm02"),
         }
@@ -754,7 +880,7 @@ def build_fig06_cuda_chm02(data: dict):
         ax2.set_ylabel("Multi-Attempt Solve Time (ms, log scale)")
         ax2.set_title("CPU Chm01 vs. Pure-GPU Chm02 Crossover", fontsize=11.1)
         style_axes(ax2, p)
-        ax2.legend(loc="upper left", fontsize=8.0)
+        ax2.legend(loc="upper left", fontsize=7.7)
         return fig
 
     save_svg_pair(_draw, "fig-06-cuda-chm02-crossover")
@@ -792,19 +918,19 @@ def build_fig07_lookup_pareto(data: dict):
         return best
 
     def _draw(theme, p):
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.7))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.9))
         fig.subplots_adjust(wspace=0.28)
 
-        # Left Panel: Host-by-Host Peak Lookup Throughput (Mkeys/s) on Hologram31016_16bit (MultiplyShiftR)
         tiers = [
             ("Native C Vtbl", "muted", lambda h: best_jit_mkeys(h, "Hologram31016_16bit", "native")),
-            ("RawDog Scalar (x1)", "amber", lambda h: best_jit_mkeys(h, "Hologram31016_16bit", "rawdog", lambda r: r["width"] == 1)),
+            ("RawDog Scalar/Vec", "amber", lambda h: best_jit_mkeys(h, "Hologram31016_16bit", "rawdog")),
             ("LLVM Best Vector", "lavender", lambda h: best_jit_mkeys(h, "Hologram31016_16bit", "llvm", lambda r: r["width"] > 1)),
             ("RawDog Loop-in-JIT Batch", "sky", lambda h: best_jit_mkeys(h, "Hologram31016_16bit", "rawdog_batch")),
             ("AOT C++17 / Rust (-O3)", "lime", lambda h: max(
                 aot_mkeys(h, "Hologram31016_MSR_16bit", "aot_c_native_scalar_ns"),
                 aot_mkeys(h, "Hologram31016_MSR_16bit", "aot_c_scalar_ns"),
                 aot_mkeys(h, "Hologram31016_MSR_16bit", "aot_rust_ns"),
+                aot_mkeys(h, "Hologram31016_MS4RX_FastRange", "aot_c_native_scalar_ns"),
             )),
         ]
         y = np.arange(len(jit_hosts))
@@ -817,7 +943,7 @@ def build_fig07_lookup_pareto(data: dict):
             ax1.barh(y + off, vals, height=bh * 0.92, color=p[ckey], label=tlbl, zorder=3)
 
         ax1.set_yticks(y)
-        ax1.set_yticklabels([HOST_META[h]["short"] for h in jit_hosts], fontsize=8.6)
+        ax1.set_yticklabels([HOST_META[h]["short"] for h in jit_hosts], fontsize=8.4)
         ax1.set_ylim(-0.55, len(jit_hosts) + 0.78)
         ax1.invert_yaxis()
         ax1.set_xlim(0, max_bar_val * 1.12)
@@ -826,7 +952,6 @@ def build_fig07_lookup_pareto(data: dict):
         style_axes(ax1, p)
         ax1.legend(loc="lower right", fontsize=7.8, framealpha=0.95)
 
-        # Right Panel: Compile Time (us, log) vs. Lookup Throughput (Mkeys/s) Pareto Scatter
         for h in jit_hosts:
             col = p[HOST_META[h]["color_key"]]
             jrows = [
@@ -836,14 +961,13 @@ def build_fig07_lookup_pareto(data: dict):
             for r in jrows:
                 cus = max(1.0, r["compile_us"]["median"])
                 tput = r["mkeys_per_sec"]
-                if r["backend"] == "rawdog_batch" and r["width"] >= 4:
+                if r["backend"] == "rawdog_batch":
                     ax2.scatter([cus], [tput], color=col, marker="*", s=135, zorder=6)
                 elif r["backend"].startswith("rawdog"):
                     ax2.scatter([cus], [tput], color=col, marker="o", s=46, alpha=0.88, zorder=5)
                 elif r["backend"] == "llvm":
                     ax2.scatter([cus], [tput], color=col, marker="^", s=52, alpha=0.88, zorder=4)
 
-        # Legend proxies for backend markers + hosts
         ax2.scatter([], [], color=p["text"], marker="*", s=120, label="RawDog Index32Batch (SIMD loop-in-JIT)")
         ax2.scatter([], [], color=p["text"], marker="o", s=46, label="RawDog Index32 / x4 / x8 / x16")
         ax2.scatter([], [], color=p["text"], marker="^", s=52, label="LLVM OrcJIT Index32 / x4 / x8 / x16")
@@ -851,7 +975,7 @@ def build_fig07_lookup_pareto(data: dict):
             ax2.plot([], [], "-", color=p[HOST_META[h]["color_key"]], linewidth=3, label=h)
 
         ax2.set_xscale("log")
-        ax2.set_ylim(-430, 1760)
+        ax2.set_ylim(-460, 1760)
         ax2.set_yticks([0, 200, 400, 600, 800, 1000, 1200, 1400, 1600])
         ax2.axhline(0, color=p["spine"], linewidth=0.8, alpha=0.55, zorder=1)
         ax2.set_xlabel("In-Process JIT Compile Latency (us, log scale — left is faster)")
@@ -867,7 +991,7 @@ def build_fig07_lookup_pareto(data: dict):
             arrowprops=dict(arrowstyle="->", color=p["lime"], lw=1.1),
         )
         style_axes(ax2, p)
-        ax2.legend(loc="lower left", fontsize=7.5, ncol=2, framealpha=0.95)
+        ax2.legend(loc="lower left", fontsize=7.3, ncol=2, framealpha=0.95)
         return fig
 
     save_svg_pair(_draw, "fig-07-lookup-matrix-pareto")
@@ -885,7 +1009,6 @@ def build_fig08_twins_and_prefetch(data: dict):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.5))
         fig.subplots_adjust(wspace=0.28)
 
-        # Left Panel: Paired Silicon Twins (nv1/nv4 Zen 4; bolt/bolt-wsl2 Grace; spark/n1x GB10 & N1X)
         twin_hosts = [h for h in ["nv1", "nv4", "bolt", "bolt-wsl2", "spark", "n1x"] if h in sweeps_hosts]
         twin_metrics = []
         for h in twin_hosts:
@@ -914,7 +1037,6 @@ def build_fig08_twins_and_prefetch(data: dict):
         style_axes(ax1, p)
         ax1.legend(loc="upper right", fontsize=8.0)
 
-        # Right Panel: LLC & DRAM Streaming Throughput (100K, 1M, 2.5M, 10M) — Unprefetched vs 2-Stage Prefetch vs PilotMphf
         ref_h = "nv1" if "nv1" in sweeps_hosts else sweeps_hosts[0]
         cl = data[ref_h]["sweeps"]["cliff_sweep"]
         stream_sizes = [100000, 1000000, 2500000, 10000000]
@@ -975,7 +1097,6 @@ def build_fig09_gb10_hetero_cores(data: dict):
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.8))
         fig.subplots_adjust(wspace=0.28)
 
-        # Left Panel: Single-Core Cortex-X925 (3.90 GHz, 2 MiB L2) vs Cortex-A725 (2.81 GHz, 512 KiB L2)
         workloads = [
             ("Native C Vtbl\n(31K, 62 KiB)",
              best_core_jit(hd, "cortex_x925", "Hologram31016_16bit", "native"),
@@ -1006,10 +1127,9 @@ def build_fig09_gb10_hetero_cores(data: dict):
         x_vals = [w[1] for w in workloads]
         a_vals = [w[2] for w in workloads]
         bh = 0.36
-        b_x = ax1.barh(y - bh / 2, x_vals, height=bh, color=p["cyan"], label=f"{primary} Cortex-X925 (3.90 GHz, 2 MiB L2)", zorder=3)
-        b_a = ax1.barh(y + bh / 2, a_vals, height=bh, color=p["amber"], label=f"{primary} Cortex-A725 (2.81 GHz, 512 KiB L2)", zorder=3)
+        ax1.barh(y - bh / 2, x_vals, height=bh, color=p["cyan"], label=f"{primary} Cortex-X925 (3.90 GHz, 2 MiB L2)", zorder=3)
+        ax1.barh(y + bh / 2, a_vals, height=bh, color=p["amber"], label=f"{primary} Cortex-A725 (2.81 GHz, 512 KiB L2)", zorder=3)
 
-        # Overlay fuse markers if both spark & fuse ran, proving box-to-box parity!
         fx = list(x_vals)
         if "fuse" in hetero_hosts and primary != "fuse":
             fd = data["fuse"]["hetero"]
@@ -1054,7 +1174,6 @@ def build_fig09_gb10_hetero_cores(data: dict):
         style_axes(ax1, p)
         ax1.legend(loc="lower right", fontsize=7.8, framealpha=0.95)
 
-        # Right Panel: Multi-Core Cluster Scaling on 10M-Key PilotMphf (spark & fuse: 10x X925 vs 10x A725 vs 20x Hybrid)
         cluster_styles = {
             ("spark", "cortex_x925_cluster"): ("cyan", "o-", 2.4, "spark 10x Cortex-X925 (cpus 5-9,15-19)"),
             ("spark", "cortex_a725_cluster"): ("amber", "s-", 2.2, "spark 10x Cortex-A725 (cpus 0-4,10-14)"),
@@ -1072,7 +1191,6 @@ def build_fig09_gb10_hetero_cores(data: dict):
                 ck, mls, lw, lbl = cluster_styles[(h, cname)]
                 xs = [r["threads"] for r in sub]
                 ys = [r["mkeys_per_sec"] for r in sub]
-                # Connect 10T X925 -> 12T/16T/20T Hybrid seamlessly for visual clarity
                 if cname == "hybrid_all_20":
                     x10 = next((r for r in prows if r["cluster"] == "cortex_x925_cluster" and r["threads"] == 10), None)
                     if x10:
@@ -1092,24 +1210,280 @@ def build_fig09_gb10_hetero_cores(data: dict):
 
 
 # ---------------------------------------------------------------------------
+# Figure 12: Wave 2 Datacenter (B200 & GB200) + RTX 5090 + Jetson Orin GPU & PilotMphf Scaling
+# (Note: fig-10 and fig-11 are owned by generate_gpu_runtime_visuals.py!)
+# ---------------------------------------------------------------------------
+def build_fig12_datacenter_and_edge_gpu(data: dict):
+    gpu_targets = [h for h in ["gb200-node", "viper", "b200-node", "orin"] if data.get(h, {}).get("cuda")]
+    if not gpu_targets:
+        return
+
+    def _draw(theme, p):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.8))
+        fig.subplots_adjust(wspace=0.28)
+
+        # Left Panel: Post-PR #133 Pure-Device CUDA Chm02 Scaling (31K -> 10M Bipartite FastRange w/ Key 0)
+        cfg_gpu = {
+            "gb200-node": ("lime", "o-", "s--", "gb200-node: NVIDIA GB200 (SM 10.0, Grace NVLink-C2C)"),
+            "viper": ("emerald", "^-", "^--", "viper: GeForce RTX 5090 (SM 12.0, Win11 PCIe)"),
+            "b200-node": ("sky", "D-", "D--", "b200-node: NVIDIA B200 (SM 10.0, Xeon x86 PCIe)"),
+            "orin": ("amber", "v-", "v--", "orin: Jetson Orin Integrated (SM 8.7, 8 GB Unified)"),
+        }
+        for h in gpu_targets:
+            cd = data[h]["cuda"]
+            ck, m_and, m_fr, lbl = cfg_gpu[h]
+            ma = sorted([r for r in cd.get("gpu_chm02_multi_attempt", []) if r.get("device_index", 0) == 0], key=lambda x: x["n"])
+            fr = sorted([r for r in cd.get("gpu_chm02_fastrange_curve", []) if r.get("device_index", 0) == 0], key=lambda x: x["n"])
+            if ma:
+                ax1.plot([r["n"] for r in ma], [r["solve_ms"]["median"] for r in ma],
+                         m_and, color=p[ck], linewidth=2.0, markersize=5.4, alpha=0.85, label=f"{lbl} [And]")
+            if fr:
+                ax1.plot([r["n"] for r in fr], [r["solve_ms"]["median"] for r in fr],
+                         m_fr, color=p[ck], linewidth=2.6, markersize=6.8, label=f"{lbl} [Key-0 FastRange]")
+
+        # Also overlay Orin 6-core CPU Chm01 curve to show exact 200K crossover -> 13.7x @ 1M!
+        if "orin" in gpu_targets:
+            ocpu = sorted([r for r in data["orin"]["cuda"].get("cpu_chm01", []) if r["mode"] == "cpu_mt"], key=lambda x: x["n"])
+            if ocpu:
+                ax1.plot([r["n"] for r in ocpu], [r["solve_ms"]["median"] for r in ocpu],
+                         ":", marker="x", color=p["rose"], linewidth=1.9, markersize=5.8,
+                         label="orin: All 6x Cortex-A78AE CPU Cores (Chm01)")
+
+        ax1.axhline(1000.0, color=p["muted"], linestyle=":", linewidth=1.1, zorder=2)
+        ax1.text(35000, 1120.0, "1.0-Second Barrier", fontsize=8.0, color=p["subtext"], fontweight="bold")
+        ax1.annotate(
+            "PR #133 Pure-Device Chm02 + NVLink-C2C:\ngb200-node solves 1M Key-0 FastRange in 18.5 ms\n(1.48 ms CuAssign — 72x faster than pre-#133!)\nand 10,000,000 keys in 899.0 ms (<1 sec)!",
+            xy=(10000000, 899.0),
+            xytext=(120000, 3200.0),
+            fontsize=8.0,
+            color=p["text"],
+            bbox=dict(boxstyle="round,pad=0.34", facecolor=p["annot_bg"], edgecolor=p["lime"], alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=p["lime"], lw=1.15),
+            zorder=7,
+        )
+        ax1.set_xscale("log")
+        ax1.set_yscale("log")
+        ax1.set_ylim(1.0, 14000.0)
+        ax1.set_xlabel("Number of Keys (N, 31K -> 10,000,000)")
+        ax1.set_ylabel("Pure-GPU Chm02 Solve Latency (ms, log scale)")
+        ax1.set_title("Post-PR #133 CUDA Chm02 Scaling: Orin 8GB to B200 & GB200", fontsize=10.9)
+        style_axes(ax1, p)
+        ax1.legend(loc="lower right", fontsize=6.9, framealpha=0.94)
+
+        # Right Panel: Edge-to-Datacenter 10M-Key PilotMphf Scaling (PR #129 64-Worker Cap)
+        pilot_cfg = [
+            ("gb200-node", "lime", "o-", "gb200-node (144C Grace: 130.2 M/s @ 10M, 6.25s @ 50M)"),
+            ("b200-node", "sky", "D-", "b200-node (224T Xeon 8570: 107.9 M/s @ 10M, 8.09s @ 50M)"),
+            ("nv1", "cyan", "s-", "nv1 (64T Zen 4: 77.9 M/s @ 10M)"),
+            ("bolt-wsl2", "teal", "^-", "bolt-wsl2 (72C Grace: 71.7 M/s @ 10M)"),
+            ("spark", "lavender", "v-", "spark (20C GB10 Hybrid: 71.1 M/s @ 10M)"),
+            ("viper", "emerald", "P-", "viper (32T i9-14900K Win11: 44.9 M/s @ 10M)"),
+        ]
+        for h, ck, mls, lbl in pilot_cfg:
+            ps = (data.get(h, {}).get("sweeps") or {}).get("pilot_scaling", [])
+            rows = sorted([r for r in ps if r["n"] == 10000000 and r["threads"] > 0], key=lambda x: x["threads"])
+            if rows:
+                ax2.plot([r["threads"] for r in rows], [r["mkeys_per_sec"] for r in rows],
+                         mls, color=p[ck], linewidth=2.3, markersize=5.6, label=lbl)
+
+        ax2.axvline(64, color=p["rose"], linestyle="--", linewidth=1.3, zorder=3)
+        ax2.annotate(
+            "PR #129 Default Auto-Cap (64 Workers):\ngb200-node c=0 hits 126.1 M/s (96.9% of peak)\nb200-node c=0 hits 106.8 M/s (99.0% of peak)\n+ Windows Processor Group distribution!",
+            xy=(64, 126.1),
+            xytext=(3.2, 96.0),
+            fontsize=8.0,
+            color=p["text"],
+            bbox=dict(boxstyle="round,pad=0.34", facecolor=p["annot_bg"], edgecolor=p["rose"], alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=p["rose"], lw=1.15),
+            zorder=7,
+        )
+        ax2.set_xscale("log", base=2)
+        ax2.xaxis.set_major_formatter(ticker.ScalarFormatter())
+        ax2.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 224])
+        ax2.set_ylim(0, 148)
+        ax2.set_xlabel("Worker Threads (log2 scale)")
+        ax2.set_ylabel("10M-Key PilotMphf Build Throughput (Mkeys / sec)")
+        ax2.set_title("10M-Key PilotMphf Scaling Across 20T-224T Nodes (PR #129)", fontsize=10.9)
+        style_axes(ax2, p)
+        ax2.legend(loc="lower right", fontsize=7.4, framealpha=0.94)
+        return fig
+
+    save_svg_pair(_draw, "fig-12-datacenter-b200-gb200-and-edge-gpu")
+
+
+# ---------------------------------------------------------------------------
+# Figure 13: ARMv9 FEAT_SVE_BitPerm (BEXT, PR #138) vs x86-64 BMI2 PEXT & Homelab Edge (Orin / Pi 5)
+# ---------------------------------------------------------------------------
+def build_fig13_sve2_bitperm_and_edge(data: dict, sve2: dict):
+    g_val = sve2.get("grace_neoverse_v2") or {}
+    s_val = sve2.get("gb10_x925_a725") or {}
+
+    def d64_pext_mkeys(h):
+        jm = (data.get(h, {}).get("sweeps") or {}).get("jit_matrix", [])
+        rows = [r["mkeys_per_sec"] for r in jm if "Downsized64" in r.get("dataset", "")]
+        return max(rows, default=0.0)
+
+    def _draw(theme, p):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.9))
+        fig.subplots_adjust(wspace=0.31)
+
+        # Left Panel: Downsized64_100K — ARMv9 FEAT_SVE_BitPerm (BEXT) vs Scalar Fallback & x86-64 BMI2 PEXT
+        entries = []
+        if s_val:
+            entries.append((
+                "spark GB10 Cortex-X925\n(ARMv9.2 SVE2 BEXT, AOT C++)",
+                s_val["aot_cpp_portable"]["mkeys_s"],
+                s_val["aot_cpp_sve2_bitperm"]["mkeys_s"],
+                "cyan",
+                f"{s_val['speedups']['x925_aot_cpp_x']:.1f}x",
+            ))
+            entries.append((
+                "spark GB10 Cortex-X925\n(ARMv9.2 SVE2 BEXT, RawDog JIT)",
+                s_val["scalar_fallback"]["rawdog_batch_mkeys_s"],
+                s_val["sve2_bitperm"]["rawdog_batch_mkeys_s"],
+                "sky",
+                f"{s_val['speedups']['x925_rawdog_batch_x']:.1f}x",
+            ))
+        for xh, xlbl, xck in [
+            ("viper", "viper Core i9-14900K\n(x86-64 Hardware BMI2 PEXT)", "emerald"),
+            ("nv1", "nv1 Threadripper 7975WX\n(x86-64 Zen 4 BMI2 PEXT)", "lavender"),
+            ("b200-node", "b200-node Xeon 8570\n(x86-64 EMR BMI2 PEXT)", "amber"),
+        ]:
+            mv = d64_pext_mkeys(xh)
+            if mv > 0:
+                entries.append((xlbl, 0.0, mv, xck, "BMI2"))
+        if g_val:
+            entries.append((
+                "bolt-wsl2 72C NVIDIA Grace\n(Neoverse-V2 SVE2 BEXT, Prefetch)",
+                g_val["scalar_fallback"]["prefetch_batch_mkeys_s"],
+                g_val["sve2_bitperm"]["prefetch_batch_mkeys_s"],
+                "lime",
+                f"{g_val['speedups']['prefetch_batch_x']:.1f}x",
+            ))
+            entries.append((
+                "bolt-wsl2 72C NVIDIA Grace\n(Neoverse-V2 SVE2 BEXT, RawDog)",
+                g_val["scalar_fallback"]["rawdog_batch_mkeys_s"],
+                g_val["sve2_bitperm"]["rawdog_batch_mkeys_s"],
+                "teal",
+                f"{g_val['speedups']['rawdog_batch_x']:.1f}x",
+            ))
+        if s_val and "a725_sve2_bitperm" in s_val:
+            entries.append((
+                "spark GB10 Cortex-A725\n(Efficiency Core SVE2 BEXT)",
+                s_val["a725_scalar_fallback"]["prefetch_batch_mkeys_s"],
+                s_val["a725_sve2_bitperm"]["prefetch_batch_mkeys_s"],
+                "gold",
+                f"{s_val['speedups']['a725_prefetch_batch_x']:.1f}x",
+            ))
+
+        if entries:
+            y = np.arange(len(entries))
+            bh = 0.37
+            for idx_e, (elbl, base_v, acc_v, ck, tag) in enumerate(entries):
+                if base_v > 0:
+                    ax1.barh(idx_e - bh / 2, base_v, height=bh, color=p["muted"], alpha=0.85,
+                             label="ARM64 Portable Scalar Fallback" if idx_e == 0 else None, zorder=3)
+                    ax1.barh(idx_e + bh / 2, acc_v, height=bh, color=p[ck],
+                             label="ARMv9 FEAT_SVE_BitPerm (BEXT) / x86 BMI2" if idx_e == 0 else None, zorder=4)
+                    ax1.text(acc_v + 16, idx_e + bh / 2, f"{acc_v:,.1f} M/s ({tag})",
+                             va="center", fontsize=7.9, fontweight="bold", color=p["text"])
+                else:
+                    ax1.barh(idx_e, acc_v, height=bh * 1.35, color=p[ck], zorder=4)
+                    ax1.text(acc_v + 16, idx_e, f"{acc_v:,.1f} M/s ({tag})",
+                             va="center", fontsize=7.9, fontweight="bold", color=p["text"])
+
+            ax1.set_yticks(y)
+            ax1.set_yticklabels([e[0] for e in entries], fontsize=8.0)
+            ax1.set_ylim(len(entries) + 0.95, -0.65)
+            max_e = max(e[2] for e in entries)
+            ax1.set_xlim(0, max_e * 1.34)
+            ax1.set_xlabel("64-Bit Downsized Lookup Throughput (Mkeys/s, Downsized64_100K)")
+            ax1.set_title("PR #138 ARMv9 SVE2 BEXT vs. Scalar & x86-64 BMI2 PEXT", fontsize=10.9)
+            style_axes(ax1, p)
+            ax1.legend(loc="lower right", fontsize=7.8, framealpha=0.95)
+
+        # Right Panel: Homelab Edge Lookup Tiers (Raspberry Pi 5 1T Gateway & Jetson Orin 8GB)
+        def edge_metrics(h, large_n):
+            sw = data.get(h, {}).get("sweeps") or {}
+            jm = sw.get("jit_matrix", [])
+            cl = sw.get("cliff_sweep", [])
+            ad = (data.get(h, {}).get("aot") or {}).get("aot_codegen", [])
+            nat = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "native"), default=0.0)
+            rd_v = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "rawdog"), default=0.0)
+            ll = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "llvm"), default=0.0)
+            rd_b = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "rawdog_batch"), default=0.0)
+            aot_r = next((r for r in ad if r["case"] == "Hologram31016_MSR_16bit"), {})
+            aot_ns = aot_r.get("aot_c_native_scalar_ns") or aot_r.get("aot_c_scalar_ns") or 0.0
+            aot_m = (1000.0 / aot_ns) if aot_ns > 0 else 0.0
+            chm_r = next((r for r in cl if r["n"] == large_n and r["mode"] in ("Standard_And", "FastRange_Bipartite")), None)
+            pil_r = next((r for r in cl if r["n"] == large_n and r["mode"] == "PilotMphf_8bit"), None)
+            chm_m = (1000.0 / chm_r["lookup_prefetch_ns"]["median"]) if chm_r and chm_r["lookup_prefetch_ns"]["median"] > 0 else 0.0
+            pil_m = (1000.0 / pil_r["lookup_prefetch_ns"]["median"]) if pil_r and pil_r["lookup_prefetch_ns"]["median"] > 0 else 0.0
+            return [nat, rd_v, ll, rd_b, aot_m, chm_m, pil_m]
+
+        tiers_lbl = [
+            "Native C\n(31K 16b)",
+            "RawDog x16\n(60-102 us)",
+            "LLVM x16\n(12-19 ms)",
+            "RawDog\nBatch",
+            "AOT C++\n(-O3)",
+            "Large CHM\n(DRAM)",
+            "PilotMphf\n(2.6 bpk!)",
+        ]
+        pi_vals = edge_metrics("pi", 500000)
+        or_vals = edge_metrics("orin", 1000000)
+        xe = np.arange(len(tiers_lbl))
+        bw = 0.37
+        b_pi = ax2.bar(xe - bw / 2, pi_vals, width=bw, color=p["coral"], label="pi: Raspberry Pi 5 (1T Cortex-A76, 500K Large)", zorder=3)
+        b_or = ax2.bar(xe + bw / 2, or_vals, width=bw, color=p["amber"], label="orin: Jetson Orin 8GB (Cortex-A78AE, 1M Large)", zorder=3)
+        for bars in (b_pi, b_or):
+            for b in bars:
+                hv = b.get_height()
+                if hv > 0:
+                    ax2.text(b.get_x() + b.get_width() / 2, hv + 6, f"{hv:.0f}",
+                             ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=p["text"])
+
+        ax2.annotate(
+            "Edge RAM & Cache Discipline:\n• Orin 8GB: >6.23 GiB MemAvailable (0 swap);\n  1M PilotMphf (327 KiB) is 2.95x faster than CHM!\n• Pi 5 gateway: 0 builds, 1T pinned in /dev/shm;\n  413-430 M/s Batch/AOT & 60-89 us RawDog JIT!",
+            xy=(6.18, or_vals[6] if or_vals[6] > 0 else 95.0),
+            xytext=(4.32, 215.0),
+            fontsize=7.3,
+            color=p["text"],
+            bbox=dict(boxstyle="round,pad=0.32", facecolor=p["annot_bg"], edgecolor=p["amber"], alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=p["amber"], lw=1.1),
+            zorder=6,
+        )
+        ax2.set_xticks(xe)
+        ax2.set_xticklabels(tiers_lbl, fontsize=7.8)
+        ax2.set_ylim(0, 585)
+        ax2.set_ylabel("Single-Core Lookup Throughput (Mkeys / sec)")
+        ax2.set_title("Homelab Edge Lookups: Raspberry Pi 5 & Jetson Orin 8GB", fontsize=10.9)
+        style_axes(ax2, p)
+        ax2.legend(loc="upper left", fontsize=7.5, framealpha=0.95)
+        return fig
+
+    save_svg_pair(_draw, "fig-13-armv9-sve2-bitperm-and-homelab-edge")
+
+
+# ---------------------------------------------------------------------------
 # Social / Listing Card Hero Preview PNG (1600x900)
 # ---------------------------------------------------------------------------
 def build_hero_png(data: dict):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     p = apply_theme("dark")
-    fig = plt.figure(figsize=(13.2, 7.3), dpi=150)
-    gs = fig.add_gridspec(2, 2, height_ratios=[0.30, 0.70], hspace=0.28, wspace=0.34)
+    fig = plt.figure(figsize=(13.5, 7.3), dpi=150)
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.30, 0.70], hspace=0.28, wspace=0.47)
 
     ax_hdr = fig.add_subplot(gs[0, :])
     ax_hdr.set_axis_off()
-    ax_hdr.text(0.0, 0.76, "PerfectHash 2026 SOTA Architecture & 9-Host Homelab Benchmark Study",
-                fontsize=18.5, fontweight="bold", color=p["text"], transform=ax_hdr.transAxes)
+    ax_hdr.text(0.0, 0.76, "PerfectHash 2026 SOTA Architecture: 14-System Edge-to-Datacenter Study",
+                fontsize=18.2, fontweight="bold", color=p["text"], transform=ax_hdr.transAxes)
     ax_hdr.text(0.0, 0.36,
-                "GraphImpl3  •  Bipartite Lemire FastRange  •  2.6 bits/key Sharded PilotMphf  •  RawDog Batch JIT  •  Parallel CUDA Chm02  •  PGO",
-                fontsize=11.0, color=p["sky"], fontweight="bold", transform=ax_hdr.transAxes)
+                "GraphImpl3  •  Bipartite FastRange  •  2.6 bpk PilotMphf  •  RawDog Batch JIT  •  ARMv9 SVE2 BEXT  •  CUDA Chm02 & NVRTC Runtime",
+                fontsize=10.6, color=p["sky"], fontweight="bold", transform=ax_hdr.transAxes)
     ax_hdr.text(0.0, 0.04,
-                f"Measured across {len(data)} fleet systems: Zen 4 (Linux & Win11) • 72C Grace (Win11 & WSL2) • GB10 spark/fuse & N1X • Apple M1 • Xeon • 7 GPUs",
-                fontsize=9.5, color=p["subtext"], transform=ax_hdr.transAxes)
+                "Pi 5 & Jetson Orin 8GB • Core i9-14900K + RTX 5090 • Zen 4 + RTX 5080 • GB10 spark/fuse • 72C-144C Grace • B200 & GB200",
+                fontsize=9.4, color=p["subtext"], transform=ax_hdr.transAxes)
 
     ref_h = "nv1" if "nv1" in data else next(iter(data.keys()))
     ax_l = fig.add_subplot(gs[1, 0])
@@ -1132,34 +1506,52 @@ def build_hero_png(data: dict):
     ax_l.legend(loc="upper left", fontsize=8.3)
 
     ax_r = fig.add_subplot(gs[1, 1])
-    jit_hosts = [h for h in HOST_ORDER if (data.get(h, {}).get("sweeps") or {}).get("jit_matrix")]
-    if jit_hosts:
-        yh = np.arange(len(jit_hosts))
-        rd_vals = [
-            max((r["mkeys_per_sec"] for r in data[h]["sweeps"]["jit_matrix"]
-                 if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "rawdog_batch"), default=0.0)
-            for h in jit_hosts
-        ]
-        nat_vals = [
-            max((r["mkeys_per_sec"] for r in data[h]["sweeps"]["jit_matrix"]
-                 if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "native"), default=0.0)
-            for h in jit_hosts
-        ]
+    hero_short = {
+        "spark": "spark (GB10 Linux)",
+        "air": "air (M1 macOS)",
+        "bolt-wsl2": "bolt-wsl2 (Grace Linux)",
+        "nv4": "nv4 (Zen 4 Win11)",
+        "nv1": "nv1 (Zen 4 Linux)",
+        "gb200-node": "gb200-node (2x Grace)",
+        "viper": "viper (i9-14900K Win11)",
+        "b200-node": "b200-node (2x Xeon)",
+        "pi": "pi (Pi 5 Gateway 1T)",
+        "orin": "orin (Jetson 8GB)",
+    }
+    hero_candidates = [h for h in hero_short if (data.get(h, {}).get("sweeps") or {}).get("jit_matrix")]
+    if hero_candidates:
+        rows_h = []
+        for h in hero_candidates:
+            jm = data[h]["sweeps"]["jit_matrix"]
+            ad = (data[h].get("aot") or {}).get("aot_codegen", [])
+            nat_v = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] == "native"), default=0.0)
+            rd_b = max((r["mkeys_per_sec"] for r in jm if r["dataset"] == "Hologram31016_16bit" and r["backend"] != "native"), default=0.0)
+            aot_b = 0.0
+            for ar in ad:
+                if ar["case"] in ("Hologram31016_MSR_16bit", "Hologram31016_MS4RX_FastRange"):
+                    ns = ar.get("aot_c_native_scalar_ns") or ar.get("aot_c_scalar_ns") or 0.0
+                    if ns > 0:
+                        aot_b = max(aot_b, 1000.0 / ns)
+            rows_h.append((h, nat_v, max(rd_b, aot_b)))
+        rows_h.sort(key=lambda t: t[2], reverse=True)
+        yh = np.arange(len(rows_h))
+        nat_vals = [t[1] for t in rows_h]
+        best_vals = [t[2] for t in rows_h]
         ax_r.barh(yh - 0.18, nat_vals, height=0.34, color=p["muted"], label="Native C Index()")
-        bars = ax_r.barh(yh + 0.18, rd_vals, height=0.34, color=p["lime"], label="RawDog Loop-in-JIT Batch")
+        bars = ax_r.barh(yh + 0.18, best_vals, height=0.34, color=p["lime"], label="Peak RawDog Batch / AOT -O3")
         ax_r.set_yticks(yh)
-        ax_r.set_yticklabels([HOST_META[h]["short"] for h in jit_hosts], fontsize=8.6)
-        ax_r.invert_yaxis()
-        max_v = max(rd_vals + [500.0])
-        ax_r.set_xlim(0, max_v * 1.24)
+        ax_r.set_yticklabels([hero_short[t[0]] for t in rows_h], fontsize=8.1)
+        ax_r.set_ylim(len(rows_h) + 0.65, -0.55)
+        max_v = max(best_vals + [500.0])
+        ax_r.set_xlim(0, max_v * 1.25)
         for b in bars:
             w = b.get_width()
             ax_r.text(w + max_v * 0.02, b.get_y() + b.get_height() / 2, f"{w:,.0f} M/s",
-                      va="center", fontsize=8.2, fontweight="bold", color=p["text"])
-    ax_r.set_title("Peak Lookup Throughput Across Fleet (Mkeys/s)")
+                      va="center", fontsize=7.8, fontweight="bold", color=p["text"])
+    ax_r.set_title("Peak 31K Lookup Throughput Across Fleet (Mkeys/s)")
     ax_r.set_xlabel("Million Lookups / sec")
     style_axes(ax_r, p)
-    ax_r.legend(loc="lower right", fontsize=8.4)
+    ax_r.legend(loc="lower right", fontsize=8.0)
 
     out_png = FIG_DIR / "hero-preview.png"
     fig.savefig(out_png, format="png", dpi=160, bbox_inches="tight", pad_inches=0.24)
@@ -1167,28 +1559,31 @@ def build_hero_png(data: dict):
     print(f"  [png] Wrote {out_png.name} ({out_png.stat().st_size // 1024} KiB)")
 
 
-def export_summary_bundle(data: dict):
+def export_summary_bundle(data: dict, sve2: dict):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    inv_src = SCRATCH / "fleet_inventory.json"
-    if inv_src.exists():
-        (DATA_DIR / "fleet_inventory.json").write_text(inv_src.read_text(encoding="utf-8"), encoding="utf-8")
+    inv_path = DATA_DIR / "fleet_inventory.json"
+    inv_obj = load_json_safe(SCRATCH / "fleet_inventory.json") or load_json_safe(inv_path) or {}
+    # Add clean anonymized hardware inventory entries for Wave 2 public hosts
+    for pub_h in ("viper", "orin", "pi", "b200-node", "gb200-node"):
+        if pub_h in HOST_META:
+            m = HOST_META[pub_h]
+            inv_obj[pub_h] = {
+                "returncode": 0,
+                "summary": {
+                    "host": pub_h,
+                    "cpu": m["cpu"],
+                    "arch": m["arch"],
+                    "os": m["os"],
+                    "gpu": m["gpu"],
+                },
+            }
+    inv_path.write_text(json.dumps(inv_obj, indent=2), encoding="utf-8")
 
-    # Export compact per-host benchmark archive (excluding raw 1.1 MB gbench repetition dumps while keeping gbench medians!)
     compact = {}
-    for h, d in data.items():
-        gb_meds = []
-        if d.get("gbench"):
-            for b in d["gbench"].get("benchmarks", []):
-                if b.get("aggregate_name") in ("median", "cv"):
-                    gb_meds.append({
-                        "name": b["run_name"],
-                        "agg": b["aggregate_name"],
-                        "real_time": round(b["real_time"], 5),
-                        "unit": b["time_unit"],
-                        "items_per_sec": round(b.get("items_per_second", 0.0), 2),
-                        "bits_per_key": round(b.get("bits_per_key", 0.0), 4),
-                        "attempts": b.get("attempts", 0.0),
-                    })
+    for h in ALL_HOSTS:
+        if h not in data:
+            continue
+        d = data[h]
         compact[h] = {
             "meta": HOST_META[h],
             "pgo_vs_release": d.get("pgo"),
@@ -1197,17 +1592,20 @@ def export_summary_bundle(data: dict):
             "campaign_sweeps": d.get("sweeps"),
             "aot_and_isolated": d.get("aot"),
             "hetero_cores_x925_vs_a725": d.get("hetero"),
-            "gbench_aggregates": gb_meds,
+            "memory_telemetry": d.get("memory_telemetry"),
+            "gbench_aggregates": d.get("gbench_aggregates", []),
         }
+    compact["_sve2_bitperm_validation"] = sve2
+
     out_f = DATA_DIR / "fleet_benchmark_results.json"
     out_f.write_text(json.dumps(compact, indent=2), encoding="utf-8")
-    print(f"  [json] Wrote {out_f} ({out_f.stat().st_size // 1024} KiB, {len(compact)} hosts)")
+    print(f"  [json] Wrote {out_f} ({out_f.stat().st_size // 1024} KiB, {len(compact) - 1} hosts + SVE2 validation)")
 
 
 def main():
     print(f"Loaded primary font: {PRIMARY_FONT}")
-    data = load_all_results()
-    print(f"Loaded benchmark data for hosts: {list(data.keys())}")
+    data, sve2 = load_all_results()
+    print(f"Loaded benchmark data for hosts ({len(data)}): {list(data.keys())}")
     if not data:
         sys.exit(1)
     build_fig01_memory_cliff(data)
@@ -1219,8 +1617,10 @@ def main():
     build_fig07_lookup_pareto(data)
     build_fig08_twins_and_prefetch(data)
     build_fig09_gb10_hetero_cores(data)
+    build_fig12_datacenter_and_edge_gpu(data, )
+    build_fig13_sve2_bitperm_and_edge(data, sve2)
     build_hero_png(data)
-    export_summary_bundle(data)
+    export_summary_bundle(data, sve2)
 
 
 if __name__ == "__main__":

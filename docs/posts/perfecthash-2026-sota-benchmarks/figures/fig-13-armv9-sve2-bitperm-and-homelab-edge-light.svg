@@ -1,0 +1,5255 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="970.67134pt" height="397.605656pt" viewBox="0 0 970.67134 397.605656" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12T07:54:21.863324</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 397.605656 
+L 970.67134 397.605656 
+L 970.67134 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 151.6875 354.013 
+L 470.544643 354.013 
+L 470.544643 26.917 
+L 151.6875 26.917 
+z
+" style="fill: #f7f9fc"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 151.6875 354.013 
+L 151.6875 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="me17c26aa49" d="M 0 0 
+L 0 3.5 
+" style="stroke: #495057; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me17c26aa49" x="151.6875" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 0 -->
+      <g style="fill: #495057" transform="translate(148.6875 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-30" d="M 1882 -77 
+Q 1101 -77 672 448 
+Q 243 973 243 1920 
+L 243 2483 
+Q 243 3437 672 3958 
+Q 1101 4480 1882 4480 
+L 1958 4480 
+Q 2739 4480 3164 3958 
+Q 3590 3437 3590 2483 
+L 3590 1920 
+Q 3590 973 3164 448 
+Q 2739 -77 1958 -77 
+L 1882 -77 
+z
+M 1882 390 
+L 1958 390 
+Q 2496 390 2781 787 
+Q 3066 1184 3066 1933 
+L 3066 2477 
+Q 3066 3219 2781 3619 
+Q 2496 4019 1958 4019 
+L 1882 4019 
+Q 1344 4019 1059 3619 
+Q 774 3219 774 2477 
+L 774 1933 
+Q 774 1184 1059 787 
+Q 1344 390 1882 390 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 202.414033 354.013 
+L 202.414033 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#me17c26aa49" x="202.414033" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 200 -->
+      <g style="fill: #495057" transform="translate(193.414033 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-32" d="M 454 0 
+L 454 538 
+Q 454 1491 1306 1933 
+L 2163 2381 
+Q 2810 2714 2810 3245 
+L 2810 3334 
+Q 2810 3648 2573 3840 
+Q 2336 4032 1952 4032 
+L 1901 4032 
+Q 1510 4032 1273 3885 
+Q 1037 3738 909 3418 
+L 467 3610 
+Q 800 4480 1901 4480 
+L 1971 4480 
+Q 2381 4480 2685 4339 
+Q 2989 4198 3158 3945 
+Q 3328 3693 3328 3347 
+L 3328 3238 
+Q 3328 2816 3113 2521 
+Q 2899 2227 2387 1965 
+L 1555 1536 
+Q 1261 1389 1126 1133 
+Q 992 877 992 493 
+L 992 461 
+L 3354 461 
+L 3354 0 
+L 454 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-32"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 253.140565 354.013 
+L 253.140565 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#me17c26aa49" x="253.140565" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 400 -->
+      <g style="fill: #495057" transform="translate(244.140565 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-34" d="M 2528 0 
+L 2528 1005 
+L 256 1005 
+L 256 1382 
+L 2522 4403 
+L 3021 4403 
+L 3021 1440 
+L 3622 1440 
+L 3565 1005 
+L 3021 1005 
+L 3021 0 
+L 2528 0 
+z
+M 2528 1440 
+L 2528 3725 
+L 813 1440 
+L 2528 1440 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-34"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 303.867098 354.013 
+L 303.867098 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#me17c26aa49" x="303.867098" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 600 -->
+      <g style="fill: #495057" transform="translate(294.867098 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-36" d="M 1939 -77 
+Q 1203 -77 784 384 
+Q 365 845 365 1658 
+L 365 2432 
+Q 365 3430 781 3955 
+Q 1197 4480 1984 4480 
+L 2054 4480 
+Q 3046 4480 3354 3718 
+L 2893 3546 
+Q 2784 3802 2579 3917 
+Q 2374 4032 2035 4032 
+L 1978 4032 
+Q 864 4032 864 2438 
+L 864 2285 
+Q 1030 2566 1334 2720 
+Q 1638 2874 2029 2874 
+L 2093 2874 
+Q 2515 2874 2838 2694 
+Q 3162 2515 3344 2198 
+Q 3526 1882 3526 1472 
+L 3526 1350 
+Q 3526 941 3331 617 
+Q 3136 294 2793 108 
+Q 2451 -77 2003 -77 
+L 1939 -77 
+z
+M 1914 365 
+L 1978 365 
+Q 2432 365 2720 637 
+Q 3008 909 3008 1344 
+L 3008 1453 
+Q 3008 1888 2720 2160 
+Q 2432 2432 1978 2432 
+L 1914 2432 
+Q 1453 2432 1168 2160 
+Q 883 1888 883 1453 
+L 883 1344 
+Q 883 915 1168 640 
+Q 1453 365 1914 365 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-36"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 354.59363 354.013 
+L 354.59363 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#me17c26aa49" x="354.59363" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 800 -->
+      <g style="fill: #495057" transform="translate(345.59363 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-38" d="M 1869 -77 
+Q 1126 -77 729 259 
+Q 333 595 333 1158 
+L 333 1280 
+Q 333 1619 518 1900 
+Q 704 2182 1018 2310 
+Q 749 2432 598 2685 
+Q 448 2938 448 3232 
+L 448 3334 
+Q 448 3853 832 4166 
+Q 1216 4480 1875 4480 
+L 1965 4480 
+Q 2624 4480 3008 4166 
+Q 3392 3853 3392 3334 
+L 3392 3232 
+Q 3392 2938 3241 2685 
+Q 3091 2432 2822 2310 
+Q 3136 2182 3321 1900 
+Q 3507 1619 3507 1280 
+L 3507 1158 
+Q 3507 595 3110 259 
+Q 2714 -77 1971 -77 
+L 1869 -77 
+z
+M 1882 371 
+L 1958 371 
+Q 2470 371 2726 601 
+Q 2982 832 2982 1171 
+L 2982 1280 
+Q 2982 1619 2729 1849 
+Q 2477 2080 1965 2080 
+L 1875 2080 
+Q 1370 2080 1114 1849 
+Q 858 1619 858 1280 
+L 858 1171 
+Q 858 832 1114 601 
+Q 1370 371 1882 371 
+z
+M 1894 2509 
+L 1946 2509 
+Q 2400 2509 2637 2707 
+Q 2874 2906 2874 3226 
+L 2874 3315 
+Q 2874 3635 2634 3833 
+Q 2394 4032 1946 4032 
+L 1894 4032 
+Q 1446 4032 1206 3833 
+Q 966 3635 966 3315 
+L 966 3226 
+Q 966 2906 1206 2707 
+Q 1446 2509 1894 2509 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-38"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 405.320163 354.013 
+L 405.320163 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#me17c26aa49" x="405.320163" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- 1000 -->
+      <g style="fill: #495057" transform="translate(393.320163 368.313) scale(0.1 -0.1)">
+       <defs>
+        <path id="NVIDIASans-Regular-31" d="M 1850 0 
+L 1850 3955 
+L 1139 3955 
+L 1203 4403 
+L 2374 4403 
+L 2374 0 
+L 1850 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-31"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="179.999954"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 456.046695 354.013 
+L 456.046695 26.917 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#me17c26aa49" x="456.046695" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- 1200 -->
+      <g style="fill: #495057" transform="translate(444.046695 368.313) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-31"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="179.999954"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_8">
+     <!-- 64-Bit Downsized Lookup Throughput (Mkeys/s, Downsized64_100K) -->
+     <g style="fill: #181c20" transform="translate(142.90197 382.398) scale(0.105 -0.105)">
+      <defs>
+       <path id="NVIDIASans-Regular-2d" d="M 230 1638 
+L 230 2118 
+L 2067 2118 
+L 2067 1638 
+L 230 1638 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-42" d="M 608 0 
+L 608 4480 
+L 2253 4480 
+Q 2989 4480 3376 4182 
+Q 3763 3885 3763 3347 
+L 3763 3200 
+Q 3763 2592 3194 2330 
+Q 3571 2208 3763 1949 
+Q 3955 1690 3955 1318 
+L 3955 1165 
+Q 3955 621 3568 310 
+Q 3181 0 2445 0 
+L 608 0 
+z
+M 1139 454 
+L 2438 454 
+Q 2938 454 3181 636 
+Q 3424 819 3424 1158 
+L 3424 1325 
+Q 3424 1677 3181 1865 
+Q 2938 2054 2426 2054 
+L 1139 2054 
+L 1139 454 
+z
+M 1139 2496 
+L 2234 2496 
+Q 2726 2496 2979 2675 
+Q 3232 2854 3232 3187 
+L 3232 3354 
+Q 3232 4026 2246 4026 
+L 1139 4026 
+L 1139 2496 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-69" d="M 512 0 
+L 512 3258 
+L 1024 3258 
+L 1024 0 
+L 512 0 
+z
+M 499 3942 
+L 499 4525 
+L 1037 4525 
+L 1037 3942 
+L 499 3942 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-74" d="M 1862 -26 
+Q 1299 -26 1062 236 
+Q 826 499 826 954 
+L 826 2835 
+L 128 2835 
+L 128 3258 
+L 826 3258 
+L 826 4243 
+L 1338 4243 
+L 1338 3258 
+L 2464 3258 
+L 2394 2835 
+L 1338 2835 
+L 1338 986 
+Q 1338 678 1478 540 
+Q 1619 403 1914 403 
+L 2464 403 
+L 2464 -26 
+L 1862 -26 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-20" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-44" d="M 608 0 
+L 608 4480 
+L 2240 4480 
+Q 3213 4480 3741 3923 
+Q 4269 3366 4269 2387 
+L 4269 2099 
+Q 4269 1114 3741 557 
+Q 3213 0 2240 0 
+L 608 0 
+z
+M 1139 461 
+L 2234 461 
+Q 2957 461 3347 877 
+Q 3738 1293 3738 2086 
+L 3738 2400 
+Q 3738 3194 3347 3606 
+Q 2957 4019 2234 4019 
+L 1139 4019 
+L 1139 461 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-6f" d="M 1818 -77 
+Q 1395 -77 1059 112 
+Q 723 301 528 659 
+Q 333 1018 333 1517 
+L 333 1741 
+Q 333 2240 528 2598 
+Q 723 2957 1059 3145 
+Q 1395 3334 1818 3334 
+L 1882 3334 
+Q 2310 3334 2646 3145 
+Q 2982 2957 3177 2601 
+Q 3373 2246 3373 1747 
+L 3373 1510 
+Q 3373 1011 3177 656 
+Q 2982 301 2646 112 
+Q 2310 -77 1882 -77 
+L 1818 -77 
+z
+M 1824 365 
+L 1875 365 
+Q 2291 365 2576 653 
+Q 2861 941 2861 1510 
+L 2861 1747 
+Q 2861 2317 2576 2605 
+Q 2291 2893 1875 2893 
+L 1824 2893 
+Q 1414 2893 1129 2605 
+Q 845 2317 845 1747 
+L 845 1510 
+Q 845 941 1129 653 
+Q 1414 365 1824 365 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-77" d="M 179 3258 
+L 717 3258 
+L 1510 691 
+L 2278 3258 
+L 2733 3258 
+L 3494 698 
+L 4288 3258 
+L 4794 3258 
+L 3718 0 
+L 3264 0 
+L 2490 2554 
+L 1715 0 
+L 1261 0 
+L 179 3258 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-6e" d="M 512 0 
+L 512 3258 
+L 979 3258 
+L 979 2675 
+Q 1114 2970 1389 3152 
+Q 1664 3334 2074 3334 
+L 2131 3334 
+Q 2688 3334 3024 2995 
+Q 3360 2656 3360 2003 
+L 3360 0 
+L 2848 0 
+L 2848 1920 
+Q 2848 2400 2637 2646 
+Q 2426 2893 2029 2893 
+L 1984 2893 
+Q 1728 2893 1510 2768 
+Q 1293 2643 1158 2396 
+Q 1024 2150 1024 1779 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-73" d="M 1658 -77 
+Q 589 -77 262 672 
+L 672 877 
+Q 800 608 1040 480 
+Q 1280 352 1664 352 
+L 1734 352 
+Q 2502 352 2502 845 
+L 2502 877 
+Q 2502 1306 1997 1370 
+L 1267 1472 
+Q 838 1530 604 1747 
+Q 371 1965 371 2336 
+L 371 2406 
+Q 371 2822 704 3078 
+Q 1037 3334 1581 3334 
+L 1664 3334 
+Q 2112 3334 2445 3152 
+Q 2778 2970 2906 2643 
+L 2496 2458 
+Q 2291 2906 1664 2906 
+L 1587 2906 
+Q 1254 2906 1059 2771 
+Q 864 2637 864 2413 
+L 864 2374 
+Q 864 2176 982 2070 
+Q 1101 1965 1370 1926 
+L 2106 1824 
+Q 2528 1766 2761 1529 
+Q 2995 1293 2995 915 
+L 2995 845 
+Q 2995 390 2675 156 
+Q 2355 -77 1741 -77 
+L 1658 -77 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-7a" d="M 250 0 
+L 250 390 
+L 2067 2829 
+L 282 2829 
+L 282 3258 
+L 2688 3258 
+L 2688 2867 
+L 870 422 
+L 2720 422 
+L 2720 0 
+L 250 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-65" d="M 1786 -77 
+Q 1114 -77 723 339 
+Q 333 755 333 1510 
+L 333 1747 
+Q 333 2240 512 2595 
+Q 691 2950 1020 3142 
+Q 1350 3334 1786 3334 
+L 1837 3334 
+Q 2266 3334 2576 3155 
+Q 2886 2976 3059 2646 
+Q 3232 2317 3232 1875 
+L 3232 1485 
+L 838 1485 
+Q 845 915 1097 633 
+Q 1350 352 1786 352 
+L 1882 352 
+Q 2202 352 2403 467 
+Q 2605 582 2726 800 
+L 3117 563 
+Q 2950 269 2633 96 
+Q 2317 -77 1882 -77 
+L 1786 -77 
+z
+M 845 1875 
+L 2726 1875 
+L 2726 1946 
+Q 2726 2419 2486 2662 
+Q 2246 2906 1837 2906 
+L 1786 2906 
+Q 1389 2906 1129 2643 
+Q 870 2381 845 1875 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-64" d="M 1734 -77 
+Q 1331 -77 1014 105 
+Q 698 288 515 646 
+Q 333 1005 333 1517 
+L 333 1747 
+Q 333 2259 515 2614 
+Q 698 2970 1014 3152 
+Q 1331 3334 1734 3334 
+L 1773 3334 
+Q 2144 3334 2413 3177 
+Q 2682 3021 2835 2758 
+L 2835 4672 
+L 3347 4672 
+L 3347 0 
+L 2880 0 
+L 2880 563 
+Q 2733 275 2454 99 
+Q 2176 -77 1773 -77 
+L 1734 -77 
+z
+M 1818 365 
+L 1875 365 
+Q 2144 365 2361 486 
+Q 2579 608 2707 864 
+Q 2835 1120 2835 1530 
+L 2835 1728 
+Q 2835 2138 2704 2394 
+Q 2573 2650 2355 2771 
+Q 2138 2893 1875 2893 
+L 1818 2893 
+Q 1402 2893 1123 2614 
+Q 845 2336 845 1747 
+L 845 1517 
+Q 845 928 1123 646 
+Q 1402 365 1818 365 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-4c" d="M 608 0 
+L 608 4480 
+L 1139 4480 
+L 1139 454 
+L 3283 454 
+L 3283 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-6b" d="M 512 0 
+L 512 4672 
+L 1024 4672 
+L 1024 1786 
+L 2637 3258 
+L 3309 3258 
+L 1946 2022 
+L 3411 0 
+L 2790 0 
+L 1568 1709 
+L 1024 1216 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-75" d="M 1658 -77 
+Q 1120 -77 793 262 
+Q 467 602 467 1254 
+L 467 3258 
+L 979 3258 
+L 979 1331 
+Q 979 858 1180 611 
+Q 1382 365 1760 365 
+L 1811 365 
+Q 2061 365 2269 489 
+Q 2477 614 2601 860 
+Q 2726 1107 2726 1478 
+L 2726 3258 
+L 3238 3258 
+L 3238 0 
+L 2771 0 
+L 2771 576 
+Q 2637 282 2374 102 
+Q 2112 -77 1715 -77 
+L 1658 -77 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-70" d="M 512 -1280 
+L 512 3258 
+L 979 3258 
+L 979 2701 
+Q 1126 2989 1404 3161 
+Q 1683 3334 2080 3334 
+L 2125 3334 
+Q 2534 3334 2848 3152 
+Q 3162 2970 3344 2614 
+Q 3526 2259 3526 1747 
+L 3526 1510 
+Q 3526 998 3344 643 
+Q 3162 288 2848 105 
+Q 2534 -77 2125 -77 
+L 2080 -77 
+Q 1715 -77 1443 76 
+Q 1171 230 1024 493 
+L 1024 -1280 
+L 512 -1280 
+z
+M 1984 365 
+L 2042 365 
+Q 2458 365 2736 646 
+Q 3014 928 3014 1517 
+L 3014 1747 
+Q 3014 2336 2736 2614 
+Q 2458 2893 2042 2893 
+L 1984 2893 
+Q 1722 2893 1501 2771 
+Q 1280 2650 1152 2394 
+Q 1024 2138 1024 1728 
+L 1024 1530 
+Q 1024 922 1305 643 
+Q 1587 365 1984 365 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-54" d="M 1594 0 
+L 1594 4026 
+L 154 4026 
+L 154 4480 
+L 3565 4480 
+L 3565 4026 
+L 2125 4026 
+L 2125 0 
+L 1594 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-68" d="M 512 0 
+L 512 4672 
+L 1024 4672 
+L 1024 2752 
+Q 1165 3014 1430 3174 
+Q 1696 3334 2074 3334 
+L 2131 3334 
+Q 2688 3334 3024 2995 
+Q 3360 2656 3360 2003 
+L 3360 0 
+L 2848 0 
+L 2848 1920 
+Q 2848 2400 2637 2646 
+Q 2426 2893 2029 2893 
+L 1984 2893 
+Q 1728 2893 1510 2768 
+Q 1293 2643 1158 2396 
+Q 1024 2150 1024 1779 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-72" d="M 512 0 
+L 512 3258 
+L 979 3258 
+L 979 2573 
+Q 1094 2893 1328 3088 
+Q 1562 3283 2010 3283 
+L 2310 3283 
+L 2310 2816 
+L 1984 2816 
+Q 1568 2816 1296 2531 
+Q 1024 2246 1024 1658 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-67" d="M 1805 -1370 
+Q 858 -1370 525 -762 
+L 896 -493 
+Q 1037 -723 1248 -828 
+Q 1459 -934 1811 -934 
+L 1907 -934 
+Q 2822 -934 2822 77 
+L 2822 570 
+Q 2509 13 1773 13 
+L 1734 13 
+Q 1312 13 998 208 
+Q 685 403 509 755 
+Q 333 1107 333 1574 
+L 333 1779 
+Q 333 2246 509 2595 
+Q 685 2944 998 3139 
+Q 1312 3334 1734 3334 
+L 1773 3334 
+Q 2579 3334 2880 2694 
+L 2880 3251 
+L 3347 3251 
+L 3347 83 
+Q 3347 -614 2976 -992 
+Q 2605 -1370 1920 -1370 
+L 1805 -1370 
+z
+M 1818 454 
+L 1875 454 
+Q 2323 454 2579 761 
+Q 2835 1069 2835 1600 
+L 2835 1754 
+Q 2835 2285 2579 2589 
+Q 2323 2893 1875 2893 
+L 1818 2893 
+Q 1370 2893 1107 2589 
+Q 845 2285 845 1773 
+L 845 1574 
+Q 845 1062 1107 758 
+Q 1370 454 1818 454 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-28" d="M 1344 -832 
+Q 1082 -474 886 -22 
+Q 691 429 588 925 
+Q 486 1421 486 1920 
+L 486 2182 
+Q 486 2682 588 3178 
+Q 691 3674 886 4125 
+Q 1082 4576 1344 4928 
+L 1824 4928 
+Q 1581 4589 1401 4134 
+Q 1222 3680 1123 3177 
+Q 1024 2675 1024 2182 
+L 1024 1920 
+Q 1024 1434 1123 925 
+Q 1222 416 1404 -38 
+Q 1587 -493 1824 -832 
+L 1344 -832 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-4d" d="M 608 0 
+L 608 4480 
+L 1210 4480 
+L 2938 723 
+L 4659 4480 
+L 5248 4480 
+L 5248 0 
+L 4736 0 
+L 4736 3514 
+L 3117 0 
+L 2739 0 
+L 1120 3514 
+L 1120 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-79" d="M 397 -1280 
+L 397 -851 
+L 576 -851 
+Q 877 -851 1033 -716 
+Q 1190 -582 1331 -198 
+L 1402 -6 
+L 115 3258 
+L 659 3258 
+L 1670 538 
+L 2637 3258 
+L 3155 3258 
+L 1837 -218 
+Q 1683 -634 1523 -867 
+Q 1363 -1101 1152 -1190 
+Q 941 -1280 627 -1280 
+L 397 -1280 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-2f" d="M 557 -832 
+L 45 -832 
+L 1658 4928 
+L 2170 4928 
+L 557 -832 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-2c" d="M 506 -902 
+L 314 -653 
+L 493 -512 
+Q 614 -422 659 -352 
+Q 704 -282 704 -115 
+L 704 0 
+L 422 0 
+L 422 646 
+L 1024 646 
+L 1024 -115 
+Q 1024 -294 989 -406 
+Q 954 -518 874 -601 
+Q 794 -685 653 -794 
+L 506 -902 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-5f" d="M 0 -832 
+L 0 -390 
+L 3200 -390 
+L 3200 -832 
+L 0 -832 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-4b" d="M 608 0 
+L 608 4480 
+L 1139 4480 
+L 1139 2176 
+L 3334 4480 
+L 4000 4480 
+L 2246 2669 
+L 4083 0 
+L 3469 0 
+L 1894 2323 
+L 1139 1530 
+L 1139 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="NVIDIASans-Regular-29" d="M 115 -832 
+Q 358 -493 537 -38 
+Q 717 416 816 925 
+Q 915 1434 915 1920 
+L 915 2182 
+Q 915 2675 816 3177 
+Q 717 3680 537 4134 
+Q 358 4589 115 4928 
+L 595 4928 
+Q 864 4576 1056 4125 
+Q 1248 3674 1350 3178 
+Q 1453 2682 1453 2182 
+L 1453 1920 
+Q 1453 1421 1350 925 
+Q 1248 429 1056 -22 
+Q 864 -474 595 -832 
+L 115 -832 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NVIDIASans-Regular-36"/>
+      <use xlink:href="#NVIDIASans-Regular-34" x="59.999985"/>
+      <use xlink:href="#NVIDIASans-Regular-2d" x="119.999969"/>
+      <use xlink:href="#NVIDIASans-Regular-42" x="155.899963"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="222.199951"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="246.199936"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="288.699921"/>
+      <use xlink:href="#NVIDIASans-Regular-44" x="314.499908"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="387.499893"/>
+      <use xlink:href="#NVIDIASans-Regular-77" x="443.549881"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="521.349869"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="581.149857"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="632.04985"/>
+      <use xlink:href="#NVIDIASans-Regular-7a" x="656.049835"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="702.449829"/>
+      <use xlink:href="#NVIDIASans-Regular-64" x="757.649826"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="817.949814"/>
+      <use xlink:href="#NVIDIASans-Regular-4c" x="843.749802"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="898.849792"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="956.64978"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" x="1014.449768"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="1067.249756"/>
+      <use xlink:href="#NVIDIASans-Regular-70" x="1125.849747"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1186.149734"/>
+      <use xlink:href="#NVIDIASans-Regular-54" x="1211.949722"/>
+      <use xlink:href="#NVIDIASans-Regular-68" x="1270.049713"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1329.849701"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="1366.799698"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="1424.599686"/>
+      <use xlink:href="#NVIDIASans-Regular-67" x="1483.199677"/>
+      <use xlink:href="#NVIDIASans-Regular-68" x="1543.499664"/>
+      <use xlink:href="#NVIDIASans-Regular-70" x="1603.299652"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="1663.59964"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="1722.199631"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1764.699615"/>
+      <use xlink:href="#NVIDIASans-Regular-28" x="1790.499603"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="1820.799591"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" x="1912.299576"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1967.099564"/>
+      <use xlink:href="#NVIDIASans-Regular-79" x="2022.299561"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="2073.399551"/>
+      <use xlink:href="#NVIDIASans-Regular-2f" x="2124.299545"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="2155.899536"/>
+      <use xlink:href="#NVIDIASans-Regular-2c" x="2206.79953"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="2229.399521"/>
+      <use xlink:href="#NVIDIASans-Regular-44" x="2255.199509"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="2328.199493"/>
+      <use xlink:href="#NVIDIASans-Regular-77" x="2384.249481"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="2462.049469"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="2521.849457"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="2572.749451"/>
+      <use xlink:href="#NVIDIASans-Regular-7a" x="2596.749435"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="2643.149429"/>
+      <use xlink:href="#NVIDIASans-Regular-64" x="2698.349426"/>
+      <use xlink:href="#NVIDIASans-Regular-36" x="2758.649414"/>
+      <use xlink:href="#NVIDIASans-Regular-34" x="2818.649399"/>
+      <use xlink:href="#NVIDIASans-Regular-5f" x="2878.649384"/>
+      <use xlink:href="#NVIDIASans-Regular-31" x="2928.649368"/>
+      <use xlink:href="#NVIDIASans-Regular-30" x="2988.649353"/>
+      <use xlink:href="#NVIDIASans-Regular-30" x="3048.649338"/>
+      <use xlink:href="#NVIDIASans-Regular-4b" x="3108.649323"/>
+      <use xlink:href="#NVIDIASans-Regular-29" x="3173.849319"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15">
+      <path d="M 151.6875 49.064125 
+L 470.544643 49.064125 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_16">
+      <defs>
+       <path id="m090d76c6ff" d="M 0 0 
+L -3.5 0 
+" style="stroke: #495057; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="49.064125" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- spark GB10 Cortex-X925 -->
+      <g style="fill: #495057" transform="translate(51.43125 48.264125) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-61" d="M 1357 -77 
+Q 832 -77 550 172 
+Q 269 422 269 890 
+Q 269 1274 509 1520 
+Q 749 1766 1216 1830 
+L 2496 2003 
+L 2496 2029 
+Q 2496 2906 1715 2906 
+L 1645 2906 
+Q 1030 2906 806 2432 
+L 397 2630 
+Q 544 2963 867 3148 
+Q 1190 3334 1645 3334 
+L 1741 3334 
+Q 2362 3334 2685 3008 
+Q 3008 2682 3008 2061 
+L 3008 0 
+L 2541 0 
+L 2541 582 
+Q 2394 275 2093 99 
+Q 1792 -77 1414 -77 
+L 1357 -77 
+z
+M 2496 1613 
+L 1434 1459 
+Q 1062 1408 915 1286 
+Q 768 1165 768 915 
+Q 768 640 944 493 
+Q 1120 346 1453 346 
+L 1517 346 
+Q 1958 346 2227 627 
+Q 2496 909 2496 1376 
+L 2496 1613 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-47" d="M 2426 -77 
+Q 1434 -77 918 480 
+Q 403 1037 403 2086 
+L 403 2374 
+Q 403 3053 636 3542 
+Q 870 4032 1302 4297 
+Q 1734 4563 2323 4563 
+L 2400 4563 
+Q 3008 4563 3430 4297 
+Q 3853 4032 4038 3526 
+L 3552 3360 
+Q 3296 4090 2400 4090 
+L 2323 4090 
+Q 1664 4090 1299 3642 
+Q 934 3194 934 2381 
+L 934 2067 
+Q 934 390 2426 390 
+L 2502 390 
+Q 3168 390 3597 646 
+L 3597 1882 
+L 2458 1882 
+L 2522 2330 
+L 4109 2330 
+L 4109 403 
+Q 3827 186 3420 54 
+Q 3014 -77 2509 -77 
+L 2426 -77 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-43" d="M 2323 -77 
+Q 1395 -77 899 496 
+Q 403 1069 403 2099 
+L 403 2387 
+Q 403 3053 633 3542 
+Q 864 4032 1296 4297 
+Q 1728 4563 2323 4563 
+L 2406 4563 
+Q 3014 4563 3430 4281 
+Q 3846 4000 4019 3482 
+L 3533 3315 
+Q 3411 3693 3116 3891 
+Q 2822 4090 2406 4090 
+L 2330 4090 
+Q 1670 4090 1302 3648 
+Q 934 3206 934 2400 
+L 934 2086 
+Q 934 1254 1292 822 
+Q 1651 390 2330 390 
+L 2406 390 
+Q 2835 390 3139 579 
+Q 3443 768 3565 1133 
+L 4038 947 
+Q 3859 461 3433 192 
+Q 3008 -77 2406 -77 
+L 2323 -77 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-78" d="M 2560 0 
+L 1658 1312 
+L 749 0 
+L 173 0 
+L 1357 1651 
+L 218 3258 
+L 813 3258 
+L 1677 1997 
+L 2534 3258 
+L 3110 3258 
+L 1971 1651 
+L 3155 0 
+L 2560 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-58" d="M 3450 0 
+L 2099 1907 
+L 749 0 
+L 147 0 
+L 1779 2298 
+L 230 4480 
+L 845 4480 
+L 2118 2682 
+L 3386 4480 
+L 3987 4480 
+L 2438 2298 
+L 4070 0 
+L 3450 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-39" d="M 1792 -77 
+Q 794 -77 493 685 
+L 947 858 
+Q 1056 602 1264 486 
+Q 1472 371 1805 371 
+L 1869 371 
+Q 2976 371 2976 1965 
+L 2976 2125 
+Q 2810 1843 2506 1689 
+Q 2202 1536 1811 1536 
+L 1747 1536 
+Q 1331 1536 1004 1715 
+Q 678 1894 496 2211 
+Q 314 2528 314 2938 
+L 314 3053 
+Q 314 3469 509 3792 
+Q 704 4115 1049 4297 
+Q 1395 4480 1837 4480 
+L 1907 4480 
+Q 2643 4480 3059 4022 
+Q 3475 3565 3475 2752 
+L 3475 1971 
+Q 3475 979 3059 451 
+Q 2643 -77 1862 -77 
+L 1792 -77 
+z
+M 1869 1971 
+L 1926 1971 
+Q 2387 1971 2672 2246 
+Q 2957 2522 2957 2957 
+L 2957 3059 
+Q 2957 3494 2672 3766 
+Q 2387 4038 1926 4038 
+L 1869 4038 
+Q 1408 4038 1120 3766 
+Q 832 3494 832 3059 
+L 832 2957 
+Q 832 2515 1120 2243 
+Q 1408 1971 1869 1971 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-35" d="M 1837 -77 
+Q 1293 -77 909 124 
+Q 525 326 378 698 
+L 806 902 
+Q 1030 371 1824 371 
+L 1882 371 
+Q 2355 371 2633 611 
+Q 2912 851 2912 1248 
+L 2912 1363 
+Q 2912 1779 2617 2025 
+Q 2323 2272 1811 2272 
+L 1760 2272 
+Q 1242 2272 832 2010 
+L 531 2157 
+L 634 4403 
+L 3187 4403 
+L 3187 3942 
+L 1069 3942 
+L 1018 2522 
+Q 1395 2714 1882 2714 
+L 1946 2714 
+Q 2394 2714 2726 2547 
+Q 3059 2381 3244 2080 
+Q 3430 1779 3430 1376 
+L 3430 1248 
+Q 3430 640 3020 281 
+Q 2611 -77 1914 -77 
+L 1837 -77 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-73"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="50.899994"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="111.199982"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="165.499969"/>
+       <use xlink:href="#NVIDIASans-Regular-6b" x="205.199966"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="259.999954"/>
+       <use xlink:href="#NVIDIASans-Regular-47" x="285.799942"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="356.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="423.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="483.299896"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="543.299881"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="569.099869"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="636.69986"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="694.499847"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="734.199844"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="776.699829"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="831.899826"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="883.899811"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="919.799805"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="985.699799"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="1045.699783"/>
+       <use xlink:href="#NVIDIASans-Regular-35" x="1105.699768"/>
+      </g>
+      <!-- (ARMv9.2 SVE2 BEXT, AOT C++) -->
+      <g style="fill: #495057" transform="translate(26.95875 56.872125) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-41" d="M 96 0 
+L 1894 4480 
+L 2355 4480 
+L 4160 0 
+L 3590 0 
+L 3162 1107 
+L 1069 1107 
+L 640 0 
+L 96 0 
+z
+M 1242 1555 
+L 2982 1555 
+L 2112 3802 
+L 1242 1555 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-52" d="M 608 0 
+L 608 4480 
+L 2125 4480 
+Q 2906 4480 3328 4150 
+Q 3750 3821 3750 3219 
+L 3750 3072 
+Q 3750 2618 3507 2314 
+Q 3264 2010 2803 1888 
+L 3872 0 
+L 3283 0 
+L 2272 1805 
+Q 2202 1805 2125 1805 
+L 1139 1805 
+L 1139 0 
+L 608 0 
+z
+M 1139 2259 
+L 2118 2259 
+Q 2650 2259 2934 2454 
+Q 3219 2650 3219 3053 
+L 3219 3232 
+Q 3219 3629 2934 3827 
+Q 2650 4026 2118 4026 
+L 1139 4026 
+L 1139 2259 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-76" d="M 1402 0 
+L 115 3258 
+L 646 3258 
+L 1632 640 
+L 2611 3258 
+L 3123 3258 
+L 1837 0 
+L 1402 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-2e" d="M 422 0 
+L 422 646 
+L 1024 646 
+L 1024 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-53" d="M 1997 -77 
+Q 691 -77 288 890 
+L 742 1126 
+Q 896 755 1200 569 
+Q 1504 384 1990 384 
+L 2061 384 
+Q 2592 384 2877 585 
+Q 3162 787 3162 1152 
+L 3162 1222 
+Q 3162 1536 2982 1728 
+Q 2803 1920 2400 1990 
+L 1581 2125 
+Q 422 2317 422 3290 
+L 422 3373 
+Q 422 3725 617 3993 
+Q 813 4262 1158 4412 
+Q 1504 4563 1958 4563 
+L 2048 4563 
+Q 2624 4563 3030 4326 
+Q 3437 4090 3616 3648 
+L 3149 3450 
+Q 2906 4096 2042 4096 
+L 1965 4096 
+Q 1491 4096 1219 3901 
+Q 947 3706 947 3373 
+L 947 3296 
+Q 947 3002 1126 2838 
+Q 1306 2675 1696 2605 
+L 2515 2470 
+Q 3104 2374 3398 2057 
+Q 3693 1741 3693 1229 
+L 3693 1152 
+Q 3693 582 3261 252 
+Q 2829 -77 2080 -77 
+L 1997 -77 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-56" d="M 1818 0 
+L 96 4480 
+L 672 4480 
+L 2061 691 
+L 3456 4480 
+L 4000 4480 
+L 2278 0 
+L 1818 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-45" d="M 608 0 
+L 608 4480 
+L 3386 4480 
+L 3386 4026 
+L 1139 4026 
+L 1139 2496 
+L 2963 2496 
+L 2906 2048 
+L 1139 2048 
+L 1139 454 
+L 3411 454 
+L 3411 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-4f" d="M 2362 -77 
+Q 1741 -77 1302 195 
+Q 864 467 633 956 
+Q 403 1446 403 2099 
+L 403 2381 
+Q 403 3034 633 3523 
+Q 864 4013 1302 4288 
+Q 1741 4563 2362 4563 
+L 2438 4563 
+Q 3059 4563 3497 4288 
+Q 3936 4013 4166 3523 
+Q 4397 3034 4397 2381 
+L 4397 2099 
+Q 4397 1446 4166 956 
+Q 3936 467 3497 195 
+Q 3059 -77 2438 -77 
+L 2362 -77 
+z
+M 2362 390 
+L 2438 390 
+Q 3123 390 3494 844 
+Q 3866 1299 3866 2086 
+L 3866 2400 
+Q 3866 3187 3494 3638 
+Q 3123 4090 2438 4090 
+L 2362 4090 
+Q 1683 4090 1308 3638 
+Q 934 3187 934 2400 
+L 934 2086 
+Q 934 1299 1308 844 
+Q 1683 390 2362 390 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-2b" d="M 518 1952 
+L 518 2387 
+L 1683 2387 
+L 1683 3558 
+L 2157 3558 
+L 2157 2387 
+L 3322 2387 
+L 3322 1952 
+L 2157 1952 
+L 2157 781 
+L 1683 781 
+L 1683 1952 
+L 518 1952 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="96.799973"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="160.59996"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="252.099945"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="302.699936"/>
+       <use xlink:href="#NVIDIASans-Regular-2e" x="362.699921"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="385.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="445.299896"/>
+       <use xlink:href="#NVIDIASans-Regular-53" x="471.099884"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="533.299881"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="597.299866"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="656.499863"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="716.499847"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="742.299835"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="808.599823"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="867.79982"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="933.699814"/>
+       <use xlink:href="#NVIDIASans-Regular-2c" x="986.049805"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1008.649796"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="1034.449783"/>
+       <use xlink:href="#NVIDIASans-Regular-4f" x="1097.699768"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1169.849762"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1227.949753"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="1253.749741"/>
+       <use xlink:href="#NVIDIASans-Regular-2b" x="1321.349731"/>
+       <use xlink:href="#NVIDIASans-Regular-2b" x="1381.349716"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1441.349701"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_17">
+      <path d="M 151.6875 83.136625 
+L 470.544643 83.136625 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="83.136625" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- spark GB10 Cortex-X925 -->
+      <g style="fill: #495057" transform="translate(51.43125 82.176625) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-73"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="50.899994"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="111.199982"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="165.499969"/>
+       <use xlink:href="#NVIDIASans-Regular-6b" x="205.199966"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="259.999954"/>
+       <use xlink:href="#NVIDIASans-Regular-47" x="285.799942"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="356.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="423.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="483.299896"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="543.299881"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="569.099869"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="636.69986"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="694.499847"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="734.199844"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="776.699829"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="831.899826"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="883.899811"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="919.799805"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="985.699799"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="1045.699783"/>
+       <use xlink:href="#NVIDIASans-Regular-35" x="1105.699768"/>
+      </g>
+      <!-- (ARMv9.2 SVE2 BEXT, RawDog JIT) -->
+      <g style="fill: #495057" transform="translate(15.18375 91.168625) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-4a" d="M 1542 -77 
+Q 1043 -77 665 169 
+Q 288 416 141 954 
+L 627 1133 
+Q 736 704 989 547 
+Q 1242 390 1542 390 
+L 1619 390 
+Q 2112 390 2345 697 
+Q 2579 1005 2579 1600 
+L 2579 4480 
+L 3110 4480 
+L 3110 1619 
+Q 3110 826 2739 374 
+Q 2368 -77 1619 -77 
+L 1542 -77 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-49" d="M 608 0 
+L 608 4480 
+L 1139 4480 
+L 1139 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="96.799973"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="160.59996"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="252.099945"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="302.699936"/>
+       <use xlink:href="#NVIDIASans-Regular-2e" x="362.699921"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="385.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="445.299896"/>
+       <use xlink:href="#NVIDIASans-Regular-53" x="471.099884"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="533.299881"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="597.299866"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="656.499863"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="716.499847"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="742.299835"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="808.599823"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="867.79982"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="933.699814"/>
+       <use xlink:href="#NVIDIASans-Regular-2c" x="986.049805"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1008.649796"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="1034.449783"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="1098.249771"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="1152.549759"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="1230.349747"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="1303.349731"/>
+       <use xlink:href="#NVIDIASans-Regular-67" x="1361.149719"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1421.449707"/>
+       <use xlink:href="#NVIDIASans-Regular-4a" x="1447.249695"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="1503.149689"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1530.449677"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1588.549667"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19">
+      <path d="M 151.6875 117.209125 
+L 470.544643 117.209125 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="117.209125" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- viper Core i9-14900K -->
+      <g style="fill: #495057" transform="translate(65.96375 116.409125) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-76"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="50.599991"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="74.599976"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="134.899963"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="190.09996"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="229.799957"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="255.599945"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="323.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="380.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="417.949921"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="473.149918"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="498.949905"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="522.94989"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="582.949875"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="618.849869"/>
+       <use xlink:href="#NVIDIASans-Regular-34" x="678.849854"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="738.849838"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="798.849823"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="858.849808"/>
+       <use xlink:href="#NVIDIASans-Regular-4b" x="918.849792"/>
+      </g>
+      <!-- (x86-64 Hardware BMI2 PEXT) -->
+      <g style="fill: #495057" transform="translate(32.34375 125.017125) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-48" d="M 608 0 
+L 608 4480 
+L 1139 4480 
+L 1139 2502 
+L 3603 2502 
+L 3603 4480 
+L 4134 4480 
+L 4134 0 
+L 3603 0 
+L 3603 2042 
+L 1139 2042 
+L 1139 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-50" d="M 608 0 
+L 608 4480 
+L 2182 4480 
+Q 2944 4480 3363 4137 
+Q 3782 3795 3782 3168 
+L 3782 3014 
+Q 3782 2387 3356 2041 
+Q 2931 1696 2182 1696 
+L 1139 1696 
+L 1139 0 
+L 608 0 
+z
+M 1139 2150 
+L 2176 2150 
+Q 2688 2150 2969 2361 
+Q 3251 2573 3251 3002 
+L 3251 3174 
+Q 3251 3603 2969 3814 
+Q 2688 4026 2176 4026 
+L 1139 4026 
+L 1139 2150 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-38" x="82.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="142.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="202.299942"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="238.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-34" x="298.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="358.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-48" x="383.999893"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="458.099884"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="512.399872"/>
+       <use xlink:href="#NVIDIASans-Regular-64" x="549.349869"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="609.649857"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="685.074844"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="739.374832"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="776.324829"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="831.524826"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="857.324814"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="923.624802"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="1015.124786"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="1042.424774"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1102.424759"/>
+       <use xlink:href="#NVIDIASans-Regular-50" x="1128.224747"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="1190.824738"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1250.024734"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1315.924728"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1374.024719"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_21">
+      <path d="M 151.6875 151.281625 
+L 470.544643 151.281625 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="151.281625" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- nv1 Threadripper 7975WX -->
+      <g style="fill: #495057" transform="translate(46.345 150.481625) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-37" d="M 1306 0 
+L 1306 506 
+Q 1306 902 1421 1273 
+Q 1536 1645 1805 2131 
+L 2784 3942 
+L 467 3942 
+L 467 4403 
+L 3392 4403 
+L 3392 4000 
+L 2259 1920 
+Q 2029 1498 1929 1165 
+Q 1830 832 1830 474 
+L 1830 0 
+L 1306 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-57" d="M 218 4480 
+L 794 4480 
+L 1882 787 
+L 2931 4480 
+L 3443 4480 
+L 4493 781 
+L 5587 4480 
+L 6131 4480 
+L 4730 0 
+L 4243 0 
+L 3181 3718 
+L 2112 0 
+L 1626 0 
+L 218 4480 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-6e"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="58.049988"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="108.649979"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="168.649963"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="194.449951"/>
+       <use xlink:href="#NVIDIASans-Regular-68" x="252.549942"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="312.34993"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="349.299927"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="404.499924"/>
+       <use xlink:href="#NVIDIASans-Regular-64" x="458.799911"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="519.099899"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="558.799896"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="582.799881"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="643.099869"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="703.399857"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="758.599854"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="798.29985"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="824.099838"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="884.099823"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="944.099808"/>
+       <use xlink:href="#NVIDIASans-Regular-35" x="1004.099792"/>
+       <use xlink:href="#NVIDIASans-Regular-57" x="1064.099777"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1163.399765"/>
+      </g>
+      <!-- (x86-64 Zen 4 BMI2 PEXT) -->
+      <g style="fill: #495057" transform="translate(47.32125 159.089625) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-5a" d="M 275 0 
+L 275 410 
+L 2861 4026 
+L 301 4026 
+L 301 4480 
+L 3507 4480 
+L 3507 4070 
+L 915 454 
+L 3539 454 
+L 3539 0 
+L 275 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-38" x="82.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="142.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="202.299942"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="238.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-34" x="298.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="358.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-5a" x="383.999893"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="443.499878"/>
+       <use xlink:href="#NVIDIASans-Regular-6e" x="498.699875"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="558.499863"/>
+       <use xlink:href="#NVIDIASans-Regular-34" x="584.29985"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="644.299835"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="670.099823"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="736.399811"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="827.899796"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="855.199783"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="915.199768"/>
+       <use xlink:href="#NVIDIASans-Regular-50" x="940.999756"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="1003.599747"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1062.799744"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1128.699738"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1186.799728"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_23">
+      <path d="M 151.6875 185.354125 
+L 470.544643 185.354125 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="185.354125" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- b200-node Xeon 8570 -->
+      <g style="fill: #495057" transform="translate(61.32 184.554125) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-62" d="M 2080 -77 
+Q 1683 -77 1404 96 
+Q 1126 269 979 563 
+L 979 0 
+L 512 0 
+L 512 4672 
+L 1024 4672 
+L 1024 2758 
+Q 1171 3021 1443 3177 
+Q 1715 3334 2080 3334 
+L 2125 3334 
+Q 2534 3334 2848 3152 
+Q 3162 2970 3344 2614 
+Q 3526 2259 3526 1747 
+L 3526 1510 
+Q 3526 998 3344 643 
+Q 3162 288 2848 105 
+Q 2534 -77 2125 -77 
+L 2080 -77 
+z
+M 1984 365 
+L 2042 365 
+Q 2458 365 2736 646 
+Q 3014 928 3014 1517 
+L 3014 1747 
+Q 3014 2336 2736 2614 
+Q 2458 2893 2042 2893 
+L 1984 2893 
+Q 1722 2893 1501 2771 
+Q 1280 2650 1152 2394 
+Q 1024 2138 1024 1728 
+L 1024 1530 
+Q 1024 922 1305 643 
+Q 1587 365 1984 365 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-62"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="60.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="120.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="180.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="240.299942"/>
+       <use xlink:href="#NVIDIASans-Regular-6e" x="280.449936"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="340.249924"/>
+       <use xlink:href="#NVIDIASans-Regular-64" x="398.049911"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="458.349899"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="513.549896"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="539.349884"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="603.499878"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="658.699875"/>
+       <use xlink:href="#NVIDIASans-Regular-6e" x="716.499863"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="776.29985"/>
+       <use xlink:href="#NVIDIASans-Regular-38" x="802.099838"/>
+       <use xlink:href="#NVIDIASans-Regular-35" x="862.099823"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="922.099808"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="982.099792"/>
+      </g>
+      <!-- (x86-64 EMR BMI2 PEXT) -->
+      <g style="fill: #495057" transform="translate(50.985 193.162125) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-38" x="82.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="142.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="202.299942"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="238.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-34" x="298.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="358.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="383.999893"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="443.19989"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="534.699875"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="598.499863"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="624.29985"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="690.599838"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="782.099823"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="809.399811"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="869.399796"/>
+       <use xlink:href="#NVIDIASans-Regular-50" x="895.199783"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="957.799774"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1016.999771"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1082.899765"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1140.999756"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_25">
+      <path d="M 151.6875 219.426625 
+L 470.544643 219.426625 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="219.426625" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- bolt-wsl2 72C NVIDIA Grace -->
+      <g style="fill: #495057" transform="translate(40.6525 218.626625) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-6c" d="M 512 0 
+L 512 4672 
+L 1024 4672 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-4e" d="M 608 0 
+L 608 4480 
+L 1069 4480 
+L 3597 902 
+L 3597 4480 
+L 4102 4480 
+L 4102 0 
+L 3642 0 
+L 1120 3571 
+L 1120 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="NVIDIASans-Regular-63" d="M 1830 -77 
+Q 1146 -77 739 339 
+Q 333 755 333 1510 
+L 333 1747 
+Q 333 2246 521 2601 
+Q 710 2957 1049 3145 
+Q 1389 3334 1830 3334 
+L 1901 3334 
+Q 2330 3334 2637 3132 
+Q 2944 2931 3085 2598 
+L 2675 2406 
+Q 2566 2630 2374 2761 
+Q 2182 2893 1901 2893 
+L 1837 2893 
+Q 1402 2893 1123 2605 
+Q 845 2317 845 1747 
+L 845 1510 
+Q 845 934 1117 649 
+Q 1389 365 1837 365 
+L 1901 365 
+Q 2195 365 2390 489 
+Q 2586 614 2688 826 
+L 3098 627 
+Q 2957 314 2646 118 
+Q 2336 -77 1901 -77 
+L 1830 -77 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-62"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="60.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-6c" x="118.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="142.09996"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="184.599945"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="222.499939"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="298.299927"/>
+       <use xlink:href="#NVIDIASans-Regular-6c" x="349.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="373.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="433.19989"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="458.999878"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="518.999863"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="578.999847"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="646.599838"/>
+       <use xlink:href="#NVIDIASans-Regular-4e" x="672.399826"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="745.999817"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="809.999802"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="837.299789"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="910.299774"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="937.599762"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1004.099747"/>
+       <use xlink:href="#NVIDIASans-Regular-47" x="1029.899734"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="1101.099716"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="1138.049713"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="1192.349701"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="1245.249695"/>
+      </g>
+      <!-- (Neoverse-V2 SVE2 BEXT, Prefetch) -->
+      <g style="fill: #495057" transform="translate(12.96 227.234625) scale(0.08 -0.08)">
+       <defs>
+        <path id="NVIDIASans-Regular-66" d="M 896 0 
+L 896 2835 
+L 218 2835 
+L 218 3258 
+L 896 3258 
+L 896 3584 
+Q 896 4102 1165 4403 
+Q 1434 4704 2016 4704 
+L 2560 4704 
+L 2560 4269 
+L 2029 4269 
+Q 1709 4269 1558 4099 
+Q 1408 3930 1408 3603 
+L 1408 3258 
+L 2560 3258 
+L 2496 2835 
+L 1408 2835 
+L 1408 0 
+L 896 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-4e" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="103.899979"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="159.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="215.024963"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="264.124954"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="319.324951"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="359.024948"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="409.924942"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="470.374939"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="500.774933"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="564.774918"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="624.774902"/>
+       <use xlink:href="#NVIDIASans-Regular-53" x="650.57489"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="712.774887"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="776.774872"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="835.974869"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="895.974854"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="921.774841"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="988.074829"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1047.274826"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1113.17482"/>
+       <use xlink:href="#NVIDIASans-Regular-2c" x="1165.524811"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1188.124802"/>
+       <use xlink:href="#NVIDIASans-Regular-50" x="1213.924789"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="1275.27478"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="1312.224777"/>
+       <use xlink:href="#NVIDIASans-Regular-66" x="1365.924774"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="1405.899765"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="1461.099762"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="1503.599747"/>
+       <use xlink:href="#NVIDIASans-Regular-68" x="1556.499741"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1616.299728"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_27">
+      <path d="M 151.6875 253.499125 
+L 470.544643 253.499125 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="253.499125" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <!-- bolt-wsl2 72C NVIDIA Grace -->
+      <g style="fill: #495057" transform="translate(40.6525 252.539125) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-62"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="60.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-6c" x="118.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="142.09996"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="184.599945"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="222.499939"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="298.299927"/>
+       <use xlink:href="#NVIDIASans-Regular-6c" x="349.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="373.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="433.19989"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="458.999878"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="518.999863"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="578.999847"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="646.599838"/>
+       <use xlink:href="#NVIDIASans-Regular-4e" x="672.399826"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="745.999817"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="809.999802"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="837.299789"/>
+       <use xlink:href="#NVIDIASans-Regular-49" x="910.299774"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="937.599762"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1004.099747"/>
+       <use xlink:href="#NVIDIASans-Regular-47" x="1029.899734"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="1101.099716"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="1138.049713"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="1192.349701"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="1245.249695"/>
+      </g>
+      <!-- (Neoverse-V2 SVE2 BEXT, RawDog) -->
+      <g style="fill: #495057" transform="translate(14.19125 261.531125) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-4e" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="103.899979"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="159.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="215.024963"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="264.124954"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="319.324951"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="359.024948"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="409.924942"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="470.374939"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="500.774933"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="564.774918"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="624.774902"/>
+       <use xlink:href="#NVIDIASans-Regular-53" x="650.57489"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="712.774887"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="776.774872"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="835.974869"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="895.974854"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="921.774841"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="988.074829"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1047.274826"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1113.17482"/>
+       <use xlink:href="#NVIDIASans-Regular-2c" x="1165.524811"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1188.124802"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="1213.924789"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="1277.724777"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="1332.024765"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="1409.824753"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="1482.824738"/>
+       <use xlink:href="#NVIDIASans-Regular-67" x="1540.624725"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1600.924713"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_29">
+      <path d="M 151.6875 287.571625 
+L 470.544643 287.571625 
+" clip-path="url(#p865aec5f3b)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="151.6875" y="287.571625" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <!-- spark GB10 Cortex-A725 -->
+      <g style="fill: #495057" transform="translate(51.38375 286.611625) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-73"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="50.899994"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="111.199982"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="165.499969"/>
+       <use xlink:href="#NVIDIASans-Regular-6b" x="205.199966"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="259.999954"/>
+       <use xlink:href="#NVIDIASans-Regular-47" x="285.799942"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="356.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="423.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="483.299896"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="543.299881"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="569.099869"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="636.69986"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="694.499847"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="734.199844"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="776.699829"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="831.899826"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="883.899811"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="919.799805"/>
+       <use xlink:href="#NVIDIASans-Regular-37" x="986.299789"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="1046.299774"/>
+       <use xlink:href="#NVIDIASans-Regular-35" x="1106.299759"/>
+      </g>
+      <!-- (Efficiency Core SVE2 BEXT) -->
+      <g style="fill: #495057" transform="translate(39.88875 295.603625) scale(0.08 -0.08)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-66" x="85.749985"/>
+       <use xlink:href="#NVIDIASans-Regular-66" x="127.849976"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="169.949966"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="193.949951"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="246.849945"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="270.84993"/>
+       <use xlink:href="#NVIDIASans-Regular-6e" x="326.049927"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="385.849915"/>
+       <use xlink:href="#NVIDIASans-Regular-79" x="438.749908"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="489.849899"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="515.649887"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="583.249878"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="641.049866"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="677.999863"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="733.19986"/>
+       <use xlink:href="#NVIDIASans-Regular-53" x="758.999847"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="821.199844"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="885.199829"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="944.399826"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="1004.399811"/>
+       <use xlink:href="#NVIDIASans-Regular-42" x="1030.199799"/>
+       <use xlink:href="#NVIDIASans-Regular-45" x="1096.499786"/>
+       <use xlink:href="#NVIDIASans-Regular-58" x="1155.699783"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="1221.599777"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="1279.699768"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 151.6875 354.013 
+L 151.6875 26.917 
+" style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 151.6875 354.013 
+L 470.544643 354.013 
+" style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 151.6875 36.4573 
+L 165.718459 36.4573 
+L 165.718459 49.064125 
+L 151.6875 49.064125 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6c757d; opacity: 0.85"/>
+   </g>
+   <g id="text_17">
+    <!-- 938.2 M/s (17.0x) -->
+    <g style="fill: #181c20" transform="translate(393.698714 57.461037) scale(0.079 -0.079)">
+     <defs>
+      <path id="NVIDIASans-Bold-39" d="M 1798 -77 
+Q 730 -77 422 717 
+L 1197 1024 
+Q 1331 704 1818 704 
+L 1856 704 
+Q 2662 704 2662 1888 
+L 2662 1952 
+Q 2496 1741 2233 1622 
+Q 1971 1504 1651 1504 
+L 1606 1504 
+Q 1216 1504 902 1686 
+Q 589 1869 409 2185 
+Q 230 2502 230 2906 
+L 230 3008 
+Q 230 3443 428 3772 
+Q 627 4102 979 4291 
+Q 1331 4480 1786 4480 
+L 1837 4480 
+Q 3558 4480 3558 2470 
+L 3558 1971 
+Q 3558 966 3123 444 
+Q 2688 -77 1850 -77 
+L 1798 -77 
+z
+M 1875 2266 
+L 1914 2266 
+Q 2240 2266 2448 2458 
+Q 2656 2650 2656 2944 
+L 2656 3034 
+Q 2656 3334 2448 3523 
+Q 2240 3712 1914 3712 
+L 1875 3712 
+Q 1549 3712 1341 3523 
+Q 1133 3334 1133 3034 
+L 1133 2944 
+Q 1133 2650 1341 2458 
+Q 1549 2266 1875 2266 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-33" d="M 1811 -77 
+Q 582 -77 250 730 
+L 998 1062 
+Q 1152 704 1773 704 
+L 1818 704 
+Q 2170 704 2368 857 
+Q 2566 1011 2566 1274 
+L 2566 1344 
+Q 2566 1606 2361 1753 
+Q 2157 1901 1792 1901 
+L 1197 1901 
+L 1197 2656 
+L 1837 2656 
+Q 2458 2656 2458 3155 
+L 2458 3219 
+Q 2458 3443 2285 3571 
+Q 2112 3699 1805 3699 
+L 1773 3699 
+Q 1197 3699 1050 3315 
+L 301 3661 
+Q 634 4480 1850 4480 
+L 1920 4480 
+Q 2349 4480 2672 4326 
+Q 2995 4173 3177 3897 
+Q 3360 3622 3360 3251 
+L 3360 3168 
+Q 3360 2912 3248 2691 
+Q 3136 2470 2918 2310 
+Q 3475 1971 3475 1357 
+L 3475 1267 
+Q 3475 634 3059 278 
+Q 2643 -77 1894 -77 
+L 1811 -77 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-38" d="M 1875 -77 
+Q 1088 -77 656 262 
+Q 224 602 224 1216 
+L 224 1306 
+Q 224 1632 368 1891 
+Q 512 2150 794 2310 
+Q 339 2630 339 3187 
+L 339 3270 
+Q 339 3821 758 4150 
+Q 1178 4480 1882 4480 
+L 1952 4480 
+Q 2656 4480 3075 4150 
+Q 3494 3821 3494 3270 
+L 3494 3187 
+Q 3494 2630 3040 2310 
+Q 3322 2150 3466 1891 
+Q 3610 1632 3610 1306 
+L 3610 1216 
+Q 3610 595 3178 259 
+Q 2746 -77 1958 -77 
+L 1875 -77 
+z
+M 1894 704 
+L 1939 704 
+Q 2298 704 2499 851 
+Q 2701 998 2701 1267 
+L 2701 1338 
+Q 2701 1600 2499 1750 
+Q 2298 1901 1939 1901 
+L 1894 1901 
+Q 1542 1901 1337 1750 
+Q 1133 1600 1133 1338 
+L 1133 1267 
+Q 1133 998 1334 851 
+Q 1536 704 1894 704 
+z
+M 1901 2630 
+L 1933 2630 
+Q 2240 2630 2416 2764 
+Q 2592 2899 2592 3136 
+L 2592 3206 
+Q 2592 3443 2416 3577 
+Q 2240 3712 1933 3712 
+L 1901 3712 
+Q 1594 3712 1418 3577 
+Q 1242 3443 1242 3206 
+L 1242 3136 
+Q 1242 2899 1418 2764 
+Q 1594 2630 1901 2630 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-2e" d="M 346 0 
+L 346 973 
+L 1286 973 
+L 1286 0 
+L 346 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-32" d="M 384 0 
+L 384 678 
+Q 384 1139 608 1510 
+Q 832 1882 1242 2099 
+L 1990 2502 
+Q 2502 2771 2502 3162 
+L 2502 3226 
+Q 2502 3430 2336 3564 
+Q 2170 3699 1914 3699 
+L 1882 3699 
+Q 1581 3699 1405 3584 
+Q 1229 3469 1146 3219 
+L 378 3558 
+Q 691 4480 1888 4480 
+L 1958 4480 
+Q 2624 4480 3014 4147 
+Q 3405 3814 3405 3251 
+L 3405 3149 
+Q 3405 2714 3184 2410 
+Q 2963 2106 2432 1818 
+L 1773 1459 
+Q 1389 1248 1363 806 
+L 3418 806 
+L 3418 0 
+L 384 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-20" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-4d" d="M 531 0 
+L 531 4480 
+L 1696 4480 
+L 2976 1235 
+L 4256 4480 
+L 5389 4480 
+L 5389 0 
+L 4499 0 
+L 4499 3021 
+L 3296 0 
+L 2624 0 
+L 1421 3021 
+L 1421 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-2f" d="M 960 -832 
+L 32 -832 
+L 1645 4928 
+L 2573 4928 
+L 960 -832 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-73" d="M 1645 -90 
+Q 493 -90 192 666 
+L 890 1018 
+Q 979 826 1158 733 
+Q 1338 640 1651 640 
+L 1734 640 
+Q 2285 640 2285 928 
+L 2285 954 
+Q 2285 1197 1965 1242 
+L 1299 1331 
+Q 813 1402 553 1648 
+Q 294 1894 294 2310 
+L 294 2374 
+Q 294 2848 656 3120 
+Q 1018 3392 1619 3392 
+L 1715 3392 
+Q 2214 3392 2560 3197 
+Q 2906 3002 3059 2643 
+L 2349 2330 
+Q 2195 2662 1709 2662 
+L 1626 2662 
+Q 1158 2662 1158 2387 
+L 1158 2362 
+Q 1158 2259 1228 2198 
+Q 1299 2138 1459 2112 
+L 2150 2016 
+Q 2630 1952 2889 1680 
+Q 3149 1408 3149 992 
+L 3149 928 
+Q 3149 422 2790 166 
+Q 2432 -90 1741 -90 
+L 1645 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-28" d="M 1274 -832 
+Q 416 454 416 1869 
+L 416 2240 
+Q 416 2938 633 3613 
+Q 851 4288 1274 4928 
+L 2157 4928 
+Q 1766 4288 1561 3603 
+Q 1357 2918 1357 2240 
+L 1357 1869 
+Q 1357 1190 1561 496 
+Q 1766 -198 2157 -832 
+L 1274 -832 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-31" d="M 1645 0 
+L 1645 3616 
+L 877 3616 
+L 986 4403 
+L 2560 4403 
+L 2560 0 
+L 1645 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-37" d="M 1114 0 
+L 1114 493 
+Q 1114 826 1162 1104 
+Q 1210 1382 1322 1660 
+Q 1434 1939 1619 2266 
+L 2381 3597 
+L 378 3597 
+L 378 4403 
+L 3494 4403 
+L 3494 3706 
+L 2464 1971 
+Q 2234 1587 2131 1232 
+Q 2029 877 2029 467 
+L 2029 0 
+L 1114 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-30" d="M 1894 -77 
+Q 1030 -77 582 451 
+Q 134 979 134 1965 
+L 134 2438 
+Q 134 3430 582 3955 
+Q 1030 4480 1894 4480 
+L 1952 4480 
+Q 2816 4480 3264 3955 
+Q 3712 3430 3712 2438 
+L 3712 1965 
+Q 3712 979 3264 451 
+Q 2816 -77 1952 -77 
+L 1894 -77 
+z
+M 1894 723 
+L 1952 723 
+Q 2797 723 2797 1978 
+L 2797 2426 
+Q 2797 3680 1952 3680 
+L 1894 3680 
+Q 1050 3680 1050 2426 
+L 1050 1978 
+Q 1050 723 1894 723 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-78" d="M 2342 0 
+L 1715 1024 
+L 1082 0 
+L 70 0 
+L 1197 1677 
+L 109 3302 
+L 1171 3302 
+L 1766 2330 
+L 2362 3302 
+L 3366 3302 
+L 2278 1677 
+L 3405 0 
+L 2342 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-29" d="M 64 -832 
+Q 454 -198 659 496 
+Q 864 1190 864 1869 
+L 864 2240 
+Q 864 2918 662 3603 
+Q 461 4288 64 4928 
+L 947 4928 
+Q 1370 4288 1587 3613 
+Q 1805 2938 1805 2240 
+L 1805 1869 
+Q 1805 454 947 -832 
+L 64 -832 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-39"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="591.29985"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="651.299835"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="676.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="736.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="791.099792"/>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 151.6875 70.5298 
+L 162.466888 70.5298 
+L 162.466888 83.136625 
+L 151.6875 83.136625 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6c757d; opacity: 0.85"/>
+   </g>
+   <g id="text_18">
+    <!-- 918.4 M/s (21.6x) -->
+    <g style="fill: #181c20" transform="translate(388.679324 91.533537) scale(0.079 -0.079)">
+     <defs>
+      <path id="NVIDIASans-Bold-34" d="M 2304 0 
+L 2304 813 
+L 179 813 
+L 179 1504 
+L 2298 4403 
+L 3142 4403 
+L 3142 1562 
+L 3718 1562 
+L 3610 813 
+L 3142 813 
+L 3142 0 
+L 2304 0 
+z
+M 2304 1562 
+L 2304 3251 
+L 1069 1562 
+L 2304 1562 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-36" d="M 2003 -77 
+Q 282 -77 282 1933 
+L 282 2432 
+Q 282 3437 717 3958 
+Q 1152 4480 1990 4480 
+L 2042 4480 
+Q 3110 4480 3418 3686 
+L 2643 3379 
+Q 2509 3699 2022 3699 
+L 1984 3699 
+Q 1178 3699 1178 2515 
+L 1178 2451 
+Q 1344 2662 1606 2780 
+Q 1869 2899 2189 2899 
+L 2234 2899 
+Q 2630 2899 2940 2716 
+Q 3251 2534 3430 2217 
+Q 3610 1901 3610 1498 
+L 3610 1395 
+Q 3610 966 3411 633 
+Q 3213 301 2861 112 
+Q 2509 -77 2054 -77 
+L 2003 -77 
+z
+M 1926 691 
+L 1965 691 
+Q 2291 691 2499 880 
+Q 2707 1069 2707 1370 
+L 2707 1459 
+Q 2707 1760 2499 1949 
+Q 2291 2138 1965 2138 
+L 1926 2138 
+Q 1600 2138 1392 1949 
+Q 1184 1760 1184 1459 
+L 1184 1370 
+Q 1184 1069 1392 880 
+Q 1600 691 1926 691 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-39"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="591.29985"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="651.299835"/>
+     <use xlink:href="#NVIDIASans-Bold-36" x="676.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="736.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="791.099792"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 700.2 M/s (BMI2) -->
+    <g style="fill: #181c20" transform="translate(333.331832 119.302625) scale(0.079 -0.079)">
+     <defs>
+      <path id="NVIDIASans-Bold-42" d="M 531 0 
+L 531 4480 
+L 2355 4480 
+Q 3091 4480 3516 4144 
+Q 3942 3808 3942 3238 
+L 3942 3130 
+Q 3942 2874 3811 2672 
+Q 3680 2470 3443 2336 
+Q 3776 2202 3955 1958 
+Q 4134 1715 4134 1376 
+L 4134 1267 
+Q 4134 672 3715 336 
+Q 3296 0 2547 0 
+L 531 0 
+z
+M 1466 794 
+L 2522 794 
+Q 3200 794 3200 1267 
+L 3200 1389 
+Q 3200 1619 3024 1747 
+Q 2848 1875 2522 1875 
+L 1466 1875 
+L 1466 794 
+z
+M 1466 2656 
+L 2330 2656 
+Q 3008 2656 3008 3117 
+L 3008 3226 
+Q 3008 3443 2832 3564 
+Q 2656 3686 2330 3686 
+L 1466 3686 
+L 1466 2656 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-49" d="M 531 0 
+L 531 4480 
+L 1466 4480 
+L 1466 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-37"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="598.999847"/>
+     <use xlink:href="#NVIDIASans-Bold-49" x="691.499832"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="722.699829"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="782.699814"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 592.8 M/s (BMI2) -->
+    <g style="fill: #181c20" transform="translate(306.08996 153.375125) scale(0.079 -0.079)">
+     <defs>
+      <path id="NVIDIASans-Bold-35" d="M 1875 -77 
+Q 653 -77 314 774 
+L 1062 1107 
+Q 1229 704 1824 704 
+L 1869 704 
+Q 2189 704 2397 877 
+Q 2605 1050 2605 1312 
+L 2605 1389 
+Q 2605 1690 2387 1878 
+Q 2170 2067 1824 2067 
+L 1766 2067 
+Q 1370 2067 973 1786 
+L 422 2029 
+L 531 4403 
+L 3264 4403 
+L 3264 3597 
+L 1286 3597 
+L 1242 2618 
+Q 1389 2714 1597 2771 
+Q 1805 2829 2035 2829 
+L 2106 2829 
+Q 2515 2829 2832 2646 
+Q 3149 2464 3328 2147 
+Q 3507 1830 3507 1421 
+L 3507 1312 
+Q 3507 896 3312 582 
+Q 3117 269 2768 96 
+Q 2419 -77 1958 -77 
+L 1875 -77 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-35"/>
+     <use xlink:href="#NVIDIASans-Bold-39" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="598.999847"/>
+     <use xlink:href="#NVIDIASans-Bold-49" x="691.499832"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="722.699829"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="782.699814"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 474.2 M/s (BMI2) -->
+    <g style="fill: #181c20" transform="translate(276.01501 187.447625) scale(0.079 -0.079)">
+     <use xlink:href="#NVIDIASans-Bold-34"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="598.999847"/>
+     <use xlink:href="#NVIDIASans-Bold-49" x="691.499832"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="722.699829"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="782.699814"/>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 151.6875 206.8198 
+L 157.751857 206.8198 
+L 157.751857 219.426625 
+L 151.6875 219.426625 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6c757d; opacity: 0.85"/>
+   </g>
+   <g id="text_22">
+    <!-- 428.3 M/s (17.9x) -->
+    <g style="fill: #181c20" transform="translate(264.368883 227.823537) scale(0.079 -0.079)">
+     <use xlink:href="#NVIDIASans-Bold-34"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="591.29985"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="651.299835"/>
+     <use xlink:href="#NVIDIASans-Bold-39" x="676.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="736.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="791.099792"/>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 151.6875 240.8923 
+L 157.794975 240.8923 
+L 157.794975 253.499125 
+L 151.6875 253.499125 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6c757d; opacity: 0.85"/>
+   </g>
+   <g id="text_23">
+    <!-- 346.7 M/s (14.4x) -->
+    <g style="fill: #181c20" transform="translate(243.677531 261.896037) scale(0.079 -0.079)">
+     <use xlink:href="#NVIDIASans-Bold-33"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-36" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="591.29985"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="651.299835"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="676.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="736.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="791.099792"/>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 151.6875 274.9648 
+L 156.521739 274.9648 
+L 156.521739 287.571625 
+L 151.6875 287.571625 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6c757d; opacity: 0.85"/>
+   </g>
+   <g id="text_24">
+    <!-- 341.2 M/s (17.9x) -->
+    <g style="fill: #181c20" transform="translate(242.277478 295.968537) scale(0.079 -0.079)">
+     <use xlink:href="#NVIDIASans-Bold-33"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="119.999969"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="179.999954"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="205.499939"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="265.499924"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="290.499908"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" x="382.999893"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="419.69989"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="471.599884"/>
+     <use xlink:href="#NVIDIASans-Bold-28" x="496.599869"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="531.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="591.29985"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="651.299835"/>
+     <use xlink:href="#NVIDIASans-Bold-39" x="676.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="736.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-29" x="791.099792"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- PR #138 ARMv9 SVE2 BEXT vs. Scalar &amp; x86-64 BMI2 PEXT -->
+    <g style="fill: #181c20" transform="translate(158.00854 20.917) scale(0.109 -0.109)">
+     <defs>
+      <path id="NVIDIASans-Bold-50" d="M 531 0 
+L 531 4480 
+L 2227 4480 
+Q 2746 4480 3126 4304 
+Q 3507 4128 3715 3805 
+Q 3923 3482 3923 3027 
+L 3923 2906 
+Q 3923 2208 3462 1827 
+Q 3002 1446 2227 1446 
+L 1466 1446 
+L 1466 0 
+L 531 0 
+z
+M 1466 2253 
+L 2202 2253 
+Q 2534 2253 2761 2400 
+Q 2989 2547 2989 2886 
+L 2989 3046 
+Q 2989 3373 2761 3523 
+Q 2534 3674 2202 3674 
+L 1466 3674 
+L 1466 2253 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-52" d="M 531 0 
+L 531 4480 
+L 2227 4480 
+Q 3008 4480 3465 4115 
+Q 3923 3750 3923 3104 
+L 3923 2982 
+Q 3923 2528 3702 2214 
+Q 3482 1901 3085 1741 
+L 4064 0 
+L 3046 0 
+L 2163 1600 
+L 1466 1600 
+L 1466 0 
+L 531 0 
+z
+M 1466 2406 
+L 2202 2406 
+Q 2541 2406 2765 2534 
+Q 2989 2662 2989 2963 
+L 2989 3123 
+Q 2989 3411 2765 3542 
+Q 2541 3674 2202 3674 
+L 1466 3674 
+L 1466 2406 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-23" d="M 403 0 
+L 550 1011 
+L 0 1011 
+L 0 1747 
+L 653 1747 
+L 800 2733 
+L 198 2733 
+L 198 3469 
+L 902 3469 
+L 1050 4480 
+L 1882 4480 
+L 1734 3469 
+L 2458 3469 
+L 2605 4480 
+L 3437 4480 
+L 3290 3469 
+L 3840 3469 
+L 3840 2733 
+L 3187 2733 
+L 3040 1747 
+L 3642 1747 
+L 3642 1011 
+L 2938 1011 
+L 2790 0 
+L 1958 0 
+L 2106 1011 
+L 1382 1011 
+L 1235 0 
+L 403 0 
+z
+M 1485 1747 
+L 2208 1747 
+L 2355 2733 
+L 1632 2733 
+L 1485 1747 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-41" d="M 77 0 
+L 1805 4480 
+L 2643 4480 
+L 4378 0 
+L 3366 0 
+L 3046 902 
+L 1350 902 
+L 1030 0 
+L 77 0 
+z
+M 1626 1670 
+L 2771 1670 
+L 2202 3277 
+L 1626 1670 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-76" d="M 1312 0 
+L 70 3302 
+L 1018 3302 
+L 1728 1094 
+L 2458 3302 
+L 3347 3302 
+L 2106 0 
+L 1312 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-53" d="M 1965 -90 
+Q 563 -90 179 902 
+L 966 1306 
+Q 1190 710 1965 710 
+L 2048 710 
+Q 2861 710 2861 1235 
+L 2861 1299 
+Q 2861 1504 2720 1651 
+Q 2579 1798 2317 1830 
+L 1619 1914 
+Q 979 1990 646 2313 
+Q 314 2637 314 3194 
+L 314 3270 
+Q 314 3667 518 3958 
+Q 723 4250 1097 4410 
+Q 1472 4570 1978 4570 
+L 2074 4570 
+Q 2688 4570 3110 4323 
+Q 3533 4077 3718 3610 
+L 2899 3264 
+Q 2726 3770 2067 3770 
+L 1984 3770 
+Q 1638 3770 1443 3635 
+Q 1248 3501 1248 3277 
+L 1248 3213 
+Q 1248 2822 1786 2752 
+L 2483 2669 
+Q 3136 2592 3465 2240 
+Q 3795 1888 3795 1325 
+L 3795 1248 
+Q 3795 608 3347 259 
+Q 2899 -90 2061 -90 
+L 1965 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-56" d="M 1741 0 
+L 77 4480 
+L 1088 4480 
+L 2189 1178 
+L 3290 4480 
+L 4250 4480 
+L 2579 0 
+L 1741 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-45" d="M 531 0 
+L 531 4480 
+L 3507 4480 
+L 3507 3686 
+L 1466 3686 
+L 1466 2656 
+L 3123 2656 
+L 3014 1862 
+L 1466 1862 
+L 1466 794 
+L 3546 794 
+L 3546 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-58" d="M 3187 0 
+L 2170 1555 
+L 1152 0 
+L 70 0 
+L 1613 2272 
+L 122 4480 
+L 1229 4480 
+L 2195 3002 
+L 3162 4480 
+L 4243 4480 
+L 2752 2272 
+L 4294 0 
+L 3187 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-54" d="M 1440 0 
+L 1440 3674 
+L 96 3674 
+L 96 4480 
+L 3718 4480 
+L 3718 3674 
+L 2374 3674 
+L 2374 0 
+L 1440 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-63" d="M 1862 -90 
+Q 1120 -90 681 332 
+Q 243 755 243 1555 
+L 243 1747 
+Q 243 2272 444 2640 
+Q 646 3008 1011 3200 
+Q 1376 3392 1862 3392 
+L 1914 3392 
+Q 2394 3392 2723 3161 
+Q 3053 2931 3194 2554 
+L 2470 2246 
+Q 2394 2413 2256 2518 
+Q 2118 2624 1914 2624 
+L 1869 2624 
+Q 1542 2624 1340 2416 
+Q 1139 2208 1139 1766 
+L 1139 1536 
+Q 1139 1082 1334 880 
+Q 1530 678 1869 678 
+L 1914 678 
+Q 2138 678 2285 774 
+Q 2432 870 2515 1037 
+L 3213 672 
+Q 3072 346 2733 128 
+Q 2394 -90 1914 -90 
+L 1862 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-61" d="M 1370 -90 
+Q 838 -90 547 172 
+Q 256 435 256 909 
+Q 256 1344 521 1606 
+Q 787 1869 1293 1933 
+L 2330 2067 
+L 2330 2093 
+Q 2330 2675 1798 2675 
+L 1734 2675 
+Q 1498 2675 1338 2588 
+Q 1178 2502 1069 2285 
+L 384 2643 
+Q 531 2982 880 3187 
+Q 1229 3392 1728 3392 
+L 1824 3392 
+Q 3226 3392 3226 2080 
+L 3226 0 
+L 2445 0 
+L 2445 416 
+Q 2291 179 2019 44 
+Q 1747 -90 1402 -90 
+L 1370 -90 
+z
+M 2330 1466 
+L 1645 1370 
+Q 1350 1325 1235 1245 
+Q 1120 1165 1120 986 
+Q 1120 813 1251 713 
+Q 1382 614 1600 614 
+L 1651 614 
+Q 1971 614 2150 800 
+Q 2330 986 2330 1306 
+L 2330 1466 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-6c" d="M 416 0 
+L 416 4672 
+L 1312 4672 
+L 1312 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-72" d="M 416 0 
+L 416 3302 
+L 1197 3302 
+L 1197 2739 
+Q 1331 3027 1536 3184 
+Q 1741 3341 2093 3341 
+L 2445 3341 
+L 2445 2515 
+L 2125 2515 
+Q 1933 2515 1747 2438 
+Q 1562 2362 1437 2173 
+Q 1312 1984 1312 1651 
+L 1312 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-26" d="M 1818 -90 
+Q 1024 -90 598 227 
+Q 173 544 173 1139 
+L 173 1222 
+Q 173 1632 413 1936 
+Q 653 2240 1171 2483 
+Q 915 2758 812 2966 
+Q 710 3174 710 3418 
+L 710 3494 
+Q 710 3994 1062 4282 
+Q 1414 4570 2022 4570 
+L 2112 4570 
+Q 2688 4570 3030 4278 
+Q 3373 3987 3373 3494 
+L 3373 3418 
+Q 3373 3046 3158 2774 
+Q 2944 2502 2470 2278 
+L 2458 2272 
+L 3181 1517 
+Q 3341 1862 3366 2330 
+L 4179 2240 
+Q 4154 1850 4048 1514 
+Q 3942 1178 3770 902 
+L 4634 0 
+L 3533 0 
+L 3232 320 
+Q 2963 122 2636 16 
+Q 2310 -90 1933 -90 
+L 1818 -90 
+z
+M 2669 909 
+L 1696 1933 
+L 1498 1830 
+Q 1101 1626 1101 1286 
+L 1101 1216 
+Q 1101 979 1293 844 
+Q 1485 710 1830 710 
+L 1920 710 
+Q 2349 710 2669 909 
+z
+M 1933 2816 
+L 2195 2950 
+Q 2528 3123 2528 3398 
+L 2528 3450 
+Q 2528 3629 2406 3737 
+Q 2285 3846 2093 3846 
+L 2035 3846 
+Q 1850 3846 1725 3734 
+Q 1600 3622 1600 3450 
+L 1600 3392 
+Q 1600 3270 1673 3139 
+Q 1747 3008 1926 2822 
+L 1933 2816 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-2d" d="M 442 1446 
+L 442 2285 
+L 2374 2285 
+L 2374 1446 
+L 442 1446 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-50"/>
+     <use xlink:href="#NVIDIASans-Bold-52" x="65.499985"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="130.799973"/>
+     <use xlink:href="#NVIDIASans-Bold-23" x="155.799957"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="215.799942"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="275.799927"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="335.799911"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="395.799896"/>
+     <use xlink:href="#NVIDIASans-Bold-41" x="420.799881"/>
+     <use xlink:href="#NVIDIASans-Bold-52" x="490.399872"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="555.69986"/>
+     <use xlink:href="#NVIDIASans-Bold-76" x="648.199844"/>
+     <use xlink:href="#NVIDIASans-Bold-39" x="701.599838"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="761.599823"/>
+     <use xlink:href="#NVIDIASans-Bold-53" x="786.599808"/>
+     <use xlink:href="#NVIDIASans-Bold-56" x="848.799805"/>
+     <use xlink:href="#NVIDIASans-Bold-45" x="916.399796"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="976.799789"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1036.799774"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="1061.799759"/>
+     <use xlink:href="#NVIDIASans-Bold-45" x="1129.499741"/>
+     <use xlink:href="#NVIDIASans-Bold-58" x="1189.899734"/>
+     <use xlink:href="#NVIDIASans-Bold-54" x="1258.099716"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1317.699707"/>
+     <use xlink:href="#NVIDIASans-Bold-76" x="1342.699692"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="1396.099686"/>
+     <use xlink:href="#NVIDIASans-Bold-2e" x="1447.99968"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1473.499664"/>
+     <use xlink:href="#NVIDIASans-Bold-53" x="1498.499649"/>
+     <use xlink:href="#NVIDIASans-Bold-63" x="1560.699646"/>
+     <use xlink:href="#NVIDIASans-Bold-61" x="1613.699631"/>
+     <use xlink:href="#NVIDIASans-Bold-6c" x="1669.999619"/>
+     <use xlink:href="#NVIDIASans-Bold-61" x="1696.999603"/>
+     <use xlink:href="#NVIDIASans-Bold-72" x="1753.299591"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1794.299576"/>
+     <use xlink:href="#NVIDIASans-Bold-26" x="1819.299561"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1890.899551"/>
+     <use xlink:href="#NVIDIASans-Bold-78" x="1915.899536"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="1970.199524"/>
+     <use xlink:href="#NVIDIASans-Bold-36" x="2030.199509"/>
+     <use xlink:href="#NVIDIASans-Bold-2d" x="2090.199493"/>
+     <use xlink:href="#NVIDIASans-Bold-36" x="2134.199478"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="2194.199463"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="2254.199448"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="2279.199432"/>
+     <use xlink:href="#NVIDIASans-Bold-4d" x="2346.899414"/>
+     <use xlink:href="#NVIDIASans-Bold-49" x="2439.399399"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="2470.599396"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="2530.59938"/>
+     <use xlink:href="#NVIDIASans-Bold-50" x="2555.599365"/>
+     <use xlink:href="#NVIDIASans-Bold-45" x="2621.09935"/>
+     <use xlink:href="#NVIDIASans-Bold-58" x="2681.499344"/>
+     <use xlink:href="#NVIDIASans-Bold-54" x="2749.699326"/>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 151.6875 49.064125 
+L 389.640592 49.064125 
+L 389.640592 61.67095 
+L 151.6875 61.67095 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #0284c7"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 151.6875 83.136625 
+L 384.621201 83.136625 
+L 384.621201 95.74345 
+L 151.6875 95.74345 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #0077b6"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 151.6875 108.699518 
+L 329.27371 108.699518 
+L 329.27371 125.718732 
+L 151.6875 125.718732 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #0ca678"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 151.6875 142.772018 
+L 302.031837 142.772018 
+L 302.031837 159.791232 
+L 151.6875 159.791232 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #6741d9"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 151.6875 176.844518 
+L 271.956888 176.844518 
+L 271.956888 193.863732 
+L 151.6875 193.863732 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 151.6875 219.426625 
+L 260.310761 219.426625 
+L 260.310761 232.03345 
+L 151.6875 232.03345 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #2b8a3e"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 151.6875 253.499125 
+L 239.619408 253.499125 
+L 239.619408 266.10595 
+L 151.6875 266.10595 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #087f5b"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 151.6875 287.571625 
+L 238.219356 287.571625 
+L 238.219356 300.17845 
+L 151.6875 300.17845 
+z
+" clip-path="url(#p865aec5f3b)" style="fill: #b07d00"/>
+   </g>
+   <g id="legend_1">
+    <g id="patch_18">
+     <path d="M 275.504424 350.113 
+L 465.084643 350.113 
+Q 466.644643 350.113 466.644643 348.553 
+L 466.644643 327.025 
+Q 466.644643 325.465 465.084643 325.465 
+L 275.504424 325.465 
+Q 273.944424 325.465 273.944424 327.025 
+L 273.944424 348.553 
+Q 273.944424 350.113 275.504424 350.113 
+z
+" style="fill: #f1f4f9; opacity: 0.95; stroke: #adb5bd; stroke-linejoin: miter"/>
+    </g>
+    <g id="patch_19">
+     <path d="M 277.064424 334.279 
+L 292.664424 334.279 
+L 292.664424 328.819 
+L 277.064424 328.819 
+z
+" style="fill: #6c757d; opacity: 0.85"/>
+    </g>
+    <g id="text_26">
+     <!-- ARM64 Portable Scalar Fallback -->
+     <g style="fill: #181c20" transform="translate(298.904424 334.279) scale(0.078 -0.078)">
+      <defs>
+       <path id="NVIDIASans-Regular-46" d="M 608 0 
+L 608 4480 
+L 3373 4480 
+L 3373 4026 
+L 1139 4026 
+L 1139 2406 
+L 2950 2406 
+L 2886 1952 
+L 1139 1952 
+L 1139 0 
+L 608 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NVIDIASans-Regular-41"/>
+      <use xlink:href="#NVIDIASans-Regular-52" x="66.499985"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="130.299973"/>
+      <use xlink:href="#NVIDIASans-Regular-36" x="221.799957"/>
+      <use xlink:href="#NVIDIASans-Regular-34" x="281.799942"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="341.799927"/>
+      <use xlink:href="#NVIDIASans-Regular-50" x="367.599915"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="427.199905"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="484.999893"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="524.69989"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="567.199875"/>
+      <use xlink:href="#NVIDIASans-Regular-62" x="621.499863"/>
+      <use xlink:href="#NVIDIASans-Regular-6c" x="681.79985"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="705.799835"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="760.999832"/>
+      <use xlink:href="#NVIDIASans-Regular-53" x="786.79982"/>
+      <use xlink:href="#NVIDIASans-Regular-63" x="848.999817"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="901.899811"/>
+      <use xlink:href="#NVIDIASans-Regular-6c" x="956.199799"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="980.199783"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1034.499771"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1074.199768"/>
+      <use xlink:href="#NVIDIASans-Regular-46" x="1099.999756"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="1153.89975"/>
+      <use xlink:href="#NVIDIASans-Regular-6c" x="1208.199738"/>
+      <use xlink:href="#NVIDIASans-Regular-6c" x="1232.199722"/>
+      <use xlink:href="#NVIDIASans-Regular-62" x="1256.199707"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="1316.499695"/>
+      <use xlink:href="#NVIDIASans-Regular-63" x="1370.799683"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" x="1423.699677"/>
+     </g>
+    </g>
+    <g id="patch_20">
+     <path d="M 277.064424 345.433 
+L 292.664424 345.433 
+L 292.664424 339.973 
+L 277.064424 339.973 
+z
+" style="fill: #0284c7"/>
+    </g>
+    <g id="text_27">
+     <!-- ARMv9 FEAT_SVE_BitPerm (BEXT) / x86 BMI2 -->
+     <g style="fill: #181c20" transform="translate(298.904424 345.433) scale(0.078 -0.078)">
+      <defs>
+       <path id="NVIDIASans-Regular-6d" d="M 512 0 
+L 512 3258 
+L 979 3258 
+L 979 2675 
+Q 1114 2976 1366 3155 
+Q 1619 3334 1971 3334 
+L 2029 3334 
+Q 2829 3334 3078 2643 
+Q 3219 2957 3491 3145 
+Q 3763 3334 4128 3334 
+L 4186 3334 
+Q 4723 3334 5030 2995 
+Q 5338 2656 5338 2003 
+L 5338 0 
+L 4826 0 
+L 4826 1920 
+Q 4826 2400 4646 2646 
+Q 4467 2893 4083 2893 
+L 4038 2893 
+Q 3821 2893 3622 2768 
+Q 3424 2643 3302 2396 
+Q 3181 2150 3181 1779 
+L 3181 0 
+L 2669 0 
+L 2669 1920 
+Q 2669 2400 2489 2646 
+Q 2310 2893 1926 2893 
+L 1882 2893 
+Q 1664 2893 1469 2768 
+Q 1274 2643 1149 2396 
+Q 1024 2150 1024 1779 
+L 1024 0 
+L 512 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NVIDIASans-Regular-41"/>
+      <use xlink:href="#NVIDIASans-Regular-52" x="66.499985"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="130.299973"/>
+      <use xlink:href="#NVIDIASans-Regular-76" x="221.799957"/>
+      <use xlink:href="#NVIDIASans-Regular-39" x="272.399948"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="332.399933"/>
+      <use xlink:href="#NVIDIASans-Regular-46" x="358.199921"/>
+      <use xlink:href="#NVIDIASans-Regular-45" x="413.099915"/>
+      <use xlink:href="#NVIDIASans-Regular-41" x="470.799911"/>
+      <use xlink:href="#NVIDIASans-Regular-54" x="528.049896"/>
+      <use xlink:href="#NVIDIASans-Regular-5f" x="582.149887"/>
+      <use xlink:href="#NVIDIASans-Regular-53" x="632.149872"/>
+      <use xlink:href="#NVIDIASans-Regular-56" x="694.349869"/>
+      <use xlink:href="#NVIDIASans-Regular-45" x="758.349854"/>
+      <use xlink:href="#NVIDIASans-Regular-5f" x="817.54985"/>
+      <use xlink:href="#NVIDIASans-Regular-42" x="867.549835"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="933.849823"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="957.849808"/>
+      <use xlink:href="#NVIDIASans-Regular-50" x="1000.349792"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1059.949783"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1115.14978"/>
+      <use xlink:href="#NVIDIASans-Regular-6d" x="1154.849777"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1245.549759"/>
+      <use xlink:href="#NVIDIASans-Regular-28" x="1271.349747"/>
+      <use xlink:href="#NVIDIASans-Regular-42" x="1301.649734"/>
+      <use xlink:href="#NVIDIASans-Regular-45" x="1367.949722"/>
+      <use xlink:href="#NVIDIASans-Regular-58" x="1427.149719"/>
+      <use xlink:href="#NVIDIASans-Regular-54" x="1493.049713"/>
+      <use xlink:href="#NVIDIASans-Regular-29" x="1551.149704"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1581.449692"/>
+      <use xlink:href="#NVIDIASans-Regular-2f" x="1607.24968"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1641.84967"/>
+      <use xlink:href="#NVIDIASans-Regular-78" x="1667.649658"/>
+      <use xlink:href="#NVIDIASans-Regular-38" x="1719.649643"/>
+      <use xlink:href="#NVIDIASans-Regular-36" x="1779.649628"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1839.649612"/>
+      <use xlink:href="#NVIDIASans-Regular-42" x="1865.4496"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="1931.749588"/>
+      <use xlink:href="#NVIDIASans-Regular-49" x="2023.249573"/>
+      <use xlink:href="#NVIDIASans-Regular-32" x="2050.549561"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_21">
+    <path d="M 569.390357 354.013 
+L 888.2475 354.013 
+L 888.2475 26.917 
+L 569.390357 26.917 
+z
+" style="fill: #f7f9fc"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_8">
+     <g id="line2d_31">
+      <path d="M 599.796616 354.013 
+L 599.796616 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#me17c26aa49" x="599.796616" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <!-- Native C -->
+      <g style="fill: #495057" transform="translate(584.564069 366.707) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-4e"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="73.599991"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="126.399979"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="168.899963"/>
+       <use xlink:href="#NVIDIASans-Regular-76" x="192.899948"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="241.999939"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="297.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="322.999924"/>
+      </g>
+      <!-- (31K 16b) -->
+      <g style="fill: #495057" transform="translate(582.172881 375.0998) scale(0.078 -0.078)">
+       <defs>
+        <path id="NVIDIASans-Regular-33" d="M 1805 -77 
+Q 627 -77 320 646 
+L 749 851 
+Q 864 608 1113 489 
+Q 1363 371 1792 371 
+L 1850 371 
+Q 2317 371 2592 588 
+Q 2867 806 2867 1171 
+L 2867 1280 
+Q 2867 1645 2611 1862 
+Q 2355 2080 1920 2080 
+L 1242 2080 
+L 1242 2522 
+L 1914 2522 
+Q 2310 2522 2534 2710 
+Q 2758 2899 2758 3226 
+L 2758 3315 
+Q 2758 3648 2508 3840 
+Q 2259 4032 1837 4032 
+L 1786 4032 
+Q 1005 4032 800 3514 
+L 371 3712 
+Q 525 4083 896 4281 
+Q 1267 4480 1805 4480 
+L 1875 4480 
+Q 2298 4480 2611 4336 
+Q 2925 4192 3097 3933 
+Q 3270 3674 3270 3322 
+L 3270 3219 
+Q 3270 2931 3116 2691 
+Q 2963 2451 2694 2323 
+Q 3008 2189 3197 1917 
+Q 3386 1645 3386 1293 
+L 3386 1171 
+Q 3386 595 2979 259 
+Q 2573 -77 1875 -77 
+L 1805 -77 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-33" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="90.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-4b" x="150.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="215.499954"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="241.299942"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="301.299927"/>
+       <use xlink:href="#NVIDIASans-Regular-62" x="361.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="421.599899"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_33">
+      <path d="M 642.804053 354.013 
+L 642.804053 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#me17c26aa49" x="642.804053" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <!-- RawDog x16 -->
+      <g style="fill: #495057" transform="translate(619.997584 366.597312) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-52"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="63.799988"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="118.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="195.899963"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="268.899948"/>
+       <use xlink:href="#NVIDIASans-Regular-67" x="326.699936"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="386.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="412.799911"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="464.799896"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="524.799881"/>
+      </g>
+      <!-- (60-102 us) -->
+      <g style="fill: #495057" transform="translate(622.063975 375.0998) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="90.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="150.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="186.199951"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="246.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="306.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="366.199905"/>
+       <use xlink:href="#NVIDIASans-Regular-75" x="391.999893"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="450.599884"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="501.499878"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_35">
+      <path d="M 685.811491 354.013 
+L 685.811491 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#me17c26aa49" x="685.811491" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <!-- LLVM x16 -->
+      <g style="fill: #495057" transform="translate(668.05735 366.707) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-4c"/>
+       <use xlink:href="#NVIDIASans-Regular-4c" x="55.099991"/>
+       <use xlink:href="#NVIDIASans-Regular-56" x="101.949982"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="165.949966"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="257.449951"/>
+       <use xlink:href="#NVIDIASans-Regular-78" x="283.249939"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="335.249924"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="395.249908"/>
+      </g>
+      <!-- (12-19 ms) -->
+      <g style="fill: #495057" transform="translate(666.159147 375.0998) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="90.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="150.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-31" x="186.199951"/>
+       <use xlink:href="#NVIDIASans-Regular-39" x="246.199936"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="306.199921"/>
+       <use xlink:href="#NVIDIASans-Regular-6d" x="331.999908"/>
+       <use xlink:href="#NVIDIASans-Regular-73" x="422.69989"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="473.599884"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_37">
+      <path d="M 728.818929 354.013 
+L 728.818929 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#me17c26aa49" x="728.818929" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <!-- RawDog -->
+      <g style="fill: #495057" transform="translate(713.726538 366.597312) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-52"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="63.799988"/>
+       <use xlink:href="#NVIDIASans-Regular-77" x="118.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="195.899963"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="268.899948"/>
+       <use xlink:href="#NVIDIASans-Regular-67" x="326.699936"/>
+      </g>
+      <!-- Batch -->
+      <g style="fill: #495057" transform="translate(718.12135 375.0998) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-42"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="66.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="119.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-63" x="161.59996"/>
+       <use xlink:href="#NVIDIASans-Regular-68" x="214.499954"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_39">
+      <path d="M 771.826366 354.013 
+L 771.826366 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#me17c26aa49" x="771.826366" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <!-- AOT C++ -->
+      <g style="fill: #495057" transform="translate(755.957632 366.707) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-41"/>
+       <use xlink:href="#NVIDIASans-Regular-4f" x="63.249985"/>
+       <use xlink:href="#NVIDIASans-Regular-54" x="135.399979"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="193.499969"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="219.299957"/>
+       <use xlink:href="#NVIDIASans-Regular-2b" x="286.899948"/>
+       <use xlink:href="#NVIDIASans-Regular-2b" x="346.899933"/>
+      </g>
+      <!-- (-O3) -->
+      <g style="fill: #495057" transform="translate(762.801522 375.0998) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-2d" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-4f" x="66.199982"/>
+       <use xlink:href="#NVIDIASans-Regular-33" x="141.099976"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="201.09996"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_41">
+      <path d="M 814.833804 354.013 
+L 814.833804 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#me17c26aa49" x="814.833804" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <!-- Large CHM -->
+      <g style="fill: #495057" transform="translate(794.521507 366.597312) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-4c"/>
+       <use xlink:href="#NVIDIASans-Regular-61" x="55.099991"/>
+       <use xlink:href="#NVIDIASans-Regular-72" x="109.399979"/>
+       <use xlink:href="#NVIDIASans-Regular-67" x="146.349976"/>
+       <use xlink:href="#NVIDIASans-Regular-65" x="206.649963"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="261.84996"/>
+       <use xlink:href="#NVIDIASans-Regular-43" x="287.649948"/>
+       <use xlink:href="#NVIDIASans-Regular-48" x="355.249939"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="429.34993"/>
+      </g>
+      <!-- (DRAM) -->
+      <g style="fill: #495057" transform="translate(800.97357 375.0998) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-44" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-52" x="103.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-41" x="167.09996"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="233.599945"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="325.09993"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_43">
+      <path d="M 857.841242 354.013 
+L 857.841242 26.917 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#me17c26aa49" x="857.841242" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <!-- PilotMphf -->
+      <g style="fill: #495057" transform="translate(839.849445 366.746) scale(0.078 -0.078)">
+       <use xlink:href="#NVIDIASans-Regular-50"/>
+       <use xlink:href="#NVIDIASans-Regular-69" x="64.599991"/>
+       <use xlink:href="#NVIDIASans-Regular-6c" x="88.599976"/>
+       <use xlink:href="#NVIDIASans-Regular-6f" x="112.59996"/>
+       <use xlink:href="#NVIDIASans-Regular-74" x="167.399948"/>
+       <use xlink:href="#NVIDIASans-Regular-4d" x="209.899933"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="301.399918"/>
+       <use xlink:href="#NVIDIASans-Regular-68" x="361.699905"/>
+       <use xlink:href="#NVIDIASans-Regular-66" x="419.249893"/>
+      </g>
+      <!-- (2.6 bpk!) -->
+      <g style="fill: #495057" transform="translate(841.006038 375.5132) scale(0.078 -0.078)">
+       <defs>
+        <path id="NVIDIASans-Regular-21" d="M 653 1184 
+L 576 4672 
+L 1171 4672 
+L 1101 1184 
+L 653 1184 
+z
+M 576 0 
+L 576 646 
+L 1171 646 
+L 1171 0 
+L 576 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NVIDIASans-Regular-28"/>
+       <use xlink:href="#NVIDIASans-Regular-32" x="30.299988"/>
+       <use xlink:href="#NVIDIASans-Regular-2e" x="90.299973"/>
+       <use xlink:href="#NVIDIASans-Regular-36" x="112.899963"/>
+       <use xlink:href="#NVIDIASans-Regular-20" x="172.899948"/>
+       <use xlink:href="#NVIDIASans-Regular-62" x="198.699936"/>
+       <use xlink:href="#NVIDIASans-Regular-70" x="258.999924"/>
+       <use xlink:href="#NVIDIASans-Regular-6b" x="319.299911"/>
+       <use xlink:href="#NVIDIASans-Regular-21" x="374.099899"/>
+       <use xlink:href="#NVIDIASans-Regular-29" x="401.399887"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_9">
+     <g id="line2d_45">
+      <path d="M 569.390357 354.013 
+L 888.2475 354.013 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="354.013" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <!-- 0 -->
+      <g style="fill: #495057" transform="translate(556.390357 357.663) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_47">
+      <path d="M 569.390357 298.099154 
+L 888.2475 298.099154 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="298.099154" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <!-- 100 -->
+      <g style="fill: #495057" transform="translate(544.390357 301.749154) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-31"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_49">
+      <path d="M 569.390357 242.185308 
+L 888.2475 242.185308 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="242.185308" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <!-- 200 -->
+      <g style="fill: #495057" transform="translate(544.390357 245.835308) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-32"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_51">
+      <path d="M 569.390357 186.271462 
+L 888.2475 186.271462 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="186.271462" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <!-- 300 -->
+      <g style="fill: #495057" transform="translate(544.390357 189.921462) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-33"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_53">
+      <path d="M 569.390357 130.357615 
+L 888.2475 130.357615 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="130.357615" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <!-- 400 -->
+      <g style="fill: #495057" transform="translate(544.390357 134.007615) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-34"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_55">
+      <path d="M 569.390357 74.443769 
+L 888.2475 74.443769 
+" clip-path="url(#pa12a506973)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#m090d76c6ff" x="569.390357" y="74.443769" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <!-- 500 -->
+      <g style="fill: #495057" transform="translate(544.390357 78.093769) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-35"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="59.999985"/>
+       <use xlink:href="#NVIDIASans-Regular-30" x="119.999969"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_41">
+     <!-- Single-Core Lookup Throughput (Mkeys / sec) -->
+     <g style="fill: #181c20" transform="translate(538.142701 302.07918) rotate(-90) scale(0.105 -0.105)">
+      <use xlink:href="#NVIDIASans-Regular-53"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="62.199997"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="86.199982"/>
+      <use xlink:href="#NVIDIASans-Regular-67" x="145.999969"/>
+      <use xlink:href="#NVIDIASans-Regular-6c" x="206.299957"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="230.299942"/>
+      <use xlink:href="#NVIDIASans-Regular-2d" x="290.749939"/>
+      <use xlink:href="#NVIDIASans-Regular-43" x="326.649933"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="394.249924"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="452.049911"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="488.999908"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="544.199905"/>
+      <use xlink:href="#NVIDIASans-Regular-4c" x="569.999893"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="625.099884"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="682.899872"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" x="740.69986"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="793.499847"/>
+      <use xlink:href="#NVIDIASans-Regular-70" x="852.099838"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="912.399826"/>
+      <use xlink:href="#NVIDIASans-Regular-54" x="938.199814"/>
+      <use xlink:href="#NVIDIASans-Regular-68" x="996.299805"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1056.099792"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="1093.049789"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="1150.849777"/>
+      <use xlink:href="#NVIDIASans-Regular-67" x="1209.449768"/>
+      <use xlink:href="#NVIDIASans-Regular-68" x="1269.749756"/>
+      <use xlink:href="#NVIDIASans-Regular-70" x="1329.549744"/>
+      <use xlink:href="#NVIDIASans-Regular-75" x="1389.849731"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="1448.449722"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1490.949707"/>
+      <use xlink:href="#NVIDIASans-Regular-28" x="1516.749695"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="1547.049683"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" x="1638.549667"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1693.349655"/>
+      <use xlink:href="#NVIDIASans-Regular-79" x="1748.549652"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="1799.649643"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1850.549637"/>
+      <use xlink:href="#NVIDIASans-Regular-2f" x="1876.349625"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1910.949615"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="1936.749603"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1987.649597"/>
+      <use xlink:href="#NVIDIASans-Regular-63" x="2042.849594"/>
+      <use xlink:href="#NVIDIASans-Regular-29" x="2095.749588"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_22">
+    <path d="M 569.390357 354.013 
+L 569.390357 26.917 
+" style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 569.390357 354.013 
+L 888.2475 354.013 
+" style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 583.883864 354.013 
+L 599.796616 354.013 
+L 599.796616 304.651418 
+L 583.883864 304.651418 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 626.891301 354.013 
+L 642.804053 354.013 
+L 642.804053 232.750909 
+L 626.891301 232.750909 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 669.898739 354.013 
+L 685.811491 354.013 
+L 685.811491 192.771726 
+L 669.898739 192.771726 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 712.906177 354.013 
+L 728.818929 354.013 
+L 728.818929 123.119624 
+L 712.906177 123.119624 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 755.913614 354.013 
+L 771.826366 354.013 
+L 771.826366 120.66918 
+L 755.913614 120.66918 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 798.921052 354.013 
+L 814.833804 354.013 
+L 814.833804 327.88186 
+L 798.921052 327.88186 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 841.92849 354.013 
+L 857.841242 354.013 
+L 857.841242 312.985553 
+L 841.92849 312.985553 
+z
+" clip-path="url(#pa12a506973)" style="fill: #e11d48"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 599.796616 354.013 
+L 615.709368 354.013 
+L 615.709368 318.753729 
+L 599.796616 318.753729 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 642.804053 354.013 
+L 658.716805 354.013 
+L 658.716805 247.58323 
+L 642.804053 247.58323 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 685.811491 354.013 
+L 701.724243 354.013 
+L 701.724243 242.428533 
+L 685.811491 242.428533 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 728.818929 354.013 
+L 744.731681 354.013 
+L 744.731681 177.493547 
+L 728.818929 177.493547 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 771.826366 354.013 
+L 787.739118 354.013 
+L 787.739118 178.210937 
+L 771.826366 178.210937 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 814.833804 354.013 
+L 830.746556 354.013 
+L 830.746556 335.964165 
+L 814.833804 335.964165 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 857.841242 354.013 
+L 873.753994 354.013 
+L 873.753994 300.832625 
+L 857.841242 300.832625 
+z
+" clip-path="url(#pa12a506973)" style="fill: #d9480f"/>
+   </g>
+   <g id="text_42">
+    <!-- 88 -->
+    <g style="fill: #181c20" transform="translate(587.46024 299.836587) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-38"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_43">
+    <!-- 217 -->
+    <g style="fill: #181c20" transform="translate(628.277677 227.936078) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-32"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_44">
+    <!-- 288 -->
+    <g style="fill: #181c20" transform="translate(671.285115 187.956895) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-32"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_45">
+    <!-- 413 -->
+    <g style="fill: #181c20" transform="translate(714.292553 118.304793) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-34"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_46">
+    <!-- 417 -->
+    <g style="fill: #181c20" transform="translate(757.29999 115.854349) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-34"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_47">
+    <!-- 47 -->
+    <g style="fill: #181c20" transform="translate(802.497428 323.067029) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-34"/>
+     <use xlink:href="#NVIDIASans-Bold-37" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_48">
+    <!-- 73 -->
+    <g style="fill: #181c20" transform="translate(845.504866 308.170722) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-37"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_49">
+    <!-- 63 -->
+    <g style="fill: #181c20" transform="translate(603.372992 313.938898) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-36"/>
+     <use xlink:href="#NVIDIASans-Bold-33" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_50">
+    <!-- 190 -->
+    <g style="fill: #181c20" transform="translate(644.190429 242.7684) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-31"/>
+     <use xlink:href="#NVIDIASans-Bold-39" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_51">
+    <!-- 200 -->
+    <g style="fill: #181c20" transform="translate(687.197867 237.613702) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-32"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-30" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_52">
+    <!-- 316 -->
+    <g style="fill: #181c20" transform="translate(730.205305 172.678716) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-33"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-36" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_53">
+    <!-- 314 -->
+    <g style="fill: #181c20" transform="translate(773.212742 173.396106) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-33"/>
+     <use xlink:href="#NVIDIASans-Bold-31" x="59.999985"/>
+     <use xlink:href="#NVIDIASans-Bold-34" x="119.999969"/>
+    </g>
+   </g>
+   <g id="text_54">
+    <!-- 32 -->
+    <g style="fill: #181c20" transform="translate(818.41018 331.149334) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-33"/>
+     <use xlink:href="#NVIDIASans-Bold-32" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_55">
+    <!-- 95 -->
+    <g style="fill: #181c20" transform="translate(861.417618 296.017794) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Bold-39"/>
+     <use xlink:href="#NVIDIASans-Bold-35" x="59.999985"/>
+    </g>
+   </g>
+   <g id="text_56">
+    <!-- Homelab Edge Lookups: Raspberry Pi 5 &amp; Jetson Orin 8GB -->
+    <g style="fill: #181c20" transform="translate(578.523257 20.917) scale(0.109 -0.109)">
+     <defs>
+      <path id="NVIDIASans-Bold-48" d="M 531 0 
+L 531 4480 
+L 1466 4480 
+L 1466 2682 
+L 3373 2682 
+L 3373 4480 
+L 4307 4480 
+L 4307 0 
+L 3373 0 
+L 3373 1875 
+L 1466 1875 
+L 1466 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-6f" d="M 1856 -90 
+Q 1395 -90 1030 102 
+Q 666 294 454 662 
+Q 243 1030 243 1555 
+L 243 1747 
+Q 243 2278 454 2643 
+Q 666 3008 1030 3200 
+Q 1395 3392 1856 3392 
+L 1901 3392 
+Q 2362 3392 2726 3200 
+Q 3091 3008 3302 2643 
+Q 3514 2278 3514 1747 
+L 3514 1555 
+Q 3514 1030 3302 662 
+Q 3091 294 2726 102 
+Q 2362 -90 1901 -90 
+L 1856 -90 
+z
+M 1856 678 
+L 1901 678 
+Q 2214 678 2416 883 
+Q 2618 1088 2618 1536 
+L 2618 1766 
+Q 2618 2214 2416 2419 
+Q 2214 2624 1901 2624 
+L 1856 2624 
+Q 1542 2624 1340 2419 
+Q 1139 2214 1139 1766 
+L 1139 1536 
+Q 1139 1088 1340 883 
+Q 1542 678 1856 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-6d" d="M 416 0 
+L 416 3302 
+L 1197 3302 
+L 1197 2899 
+Q 1357 3136 1600 3264 
+Q 1843 3392 2150 3392 
+L 2214 3392 
+Q 2906 3392 3206 2854 
+Q 3373 3110 3632 3251 
+Q 3891 3392 4224 3392 
+L 4288 3392 
+Q 4826 3392 5142 3043 
+Q 5459 2694 5459 2048 
+L 5459 0 
+L 4563 0 
+L 4563 1926 
+Q 4563 2259 4438 2441 
+Q 4314 2624 4045 2624 
+L 3994 2624 
+Q 3776 2624 3581 2435 
+Q 3386 2246 3386 1830 
+L 3386 0 
+L 2490 0 
+L 2490 1926 
+Q 2490 2259 2365 2441 
+Q 2240 2624 1971 2624 
+L 1920 2624 
+Q 1702 2624 1507 2435 
+Q 1312 2246 1312 1830 
+L 1312 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-65" d="M 1830 -90 
+Q 1075 -90 659 339 
+Q 243 768 243 1549 
+L 243 1741 
+Q 243 2522 665 2957 
+Q 1088 3392 1830 3392 
+L 1882 3392 
+Q 2586 3392 2979 2966 
+Q 3373 2541 3373 1792 
+L 3373 1389 
+L 1126 1389 
+Q 1171 627 1830 627 
+L 1920 627 
+Q 2426 627 2630 966 
+L 3277 538 
+Q 3098 243 2742 76 
+Q 2387 -90 1926 -90 
+L 1830 -90 
+z
+M 1133 1990 
+L 2502 1990 
+L 2502 2010 
+Q 2502 2675 1882 2675 
+L 1830 2675 
+Q 1216 2675 1133 1990 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-62" d="M 2240 -90 
+Q 1536 -90 1197 410 
+L 1197 0 
+L 416 0 
+L 416 4672 
+L 1312 4672 
+L 1312 2995 
+Q 1645 3392 2240 3392 
+L 2285 3392 
+Q 2688 3392 2998 3203 
+Q 3309 3014 3485 2646 
+Q 3661 2278 3661 1747 
+L 3661 1555 
+Q 3661 1024 3485 656 
+Q 3309 288 2998 99 
+Q 2688 -90 2285 -90 
+L 2240 -90 
+z
+M 1997 678 
+L 2048 678 
+Q 2355 678 2560 886 
+Q 2765 1094 2765 1542 
+L 2765 1754 
+Q 2765 2214 2560 2419 
+Q 2355 2624 2048 2624 
+L 1997 2624 
+Q 1837 2624 1673 2537 
+Q 1510 2451 1404 2262 
+Q 1299 2074 1299 1754 
+L 1299 1549 
+Q 1299 1235 1404 1043 
+Q 1510 851 1673 764 
+Q 1837 678 1997 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-64" d="M 1619 -90 
+Q 1222 -90 908 99 
+Q 595 288 419 659 
+Q 243 1030 243 1562 
+L 243 1754 
+Q 243 2285 419 2649 
+Q 595 3014 908 3203 
+Q 1222 3392 1619 3392 
+L 1664 3392 
+Q 2259 3392 2592 2995 
+L 2592 4672 
+L 3488 4672 
+L 3488 0 
+L 2707 0 
+L 2707 410 
+Q 2368 -90 1664 -90 
+L 1619 -90 
+z
+M 1856 678 
+L 1907 678 
+Q 2080 678 2240 764 
+Q 2400 851 2502 1043 
+Q 2605 1235 2605 1549 
+L 2605 1754 
+Q 2605 2067 2499 2259 
+Q 2394 2451 2234 2537 
+Q 2074 2624 1907 2624 
+L 1856 2624 
+Q 1549 2624 1344 2419 
+Q 1139 2214 1139 1760 
+L 1139 1549 
+Q 1139 1094 1344 886 
+Q 1549 678 1856 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-67" d="M 1760 -1370 
+Q 1274 -1370 950 -1216 
+Q 627 -1062 442 -755 
+L 1069 -275 
+Q 1197 -467 1360 -547 
+Q 1523 -627 1798 -627 
+L 1875 -627 
+Q 2592 -627 2592 218 
+L 2592 422 
+Q 2259 26 1670 26 
+L 1619 26 
+Q 1210 26 899 227 
+Q 589 429 416 790 
+Q 243 1152 243 1632 
+L 243 1786 
+Q 243 2266 416 2627 
+Q 589 2989 899 3190 
+Q 1210 3392 1619 3392 
+L 1670 3392 
+Q 2374 3392 2707 2893 
+L 2707 3296 
+L 3488 3296 
+L 3488 250 
+Q 3488 -531 3078 -950 
+Q 2669 -1370 1907 -1370 
+L 1760 -1370 
+z
+M 1850 794 
+L 1907 794 
+Q 2214 794 2409 1024 
+Q 2605 1254 2605 1626 
+L 2605 1792 
+Q 2605 2163 2409 2393 
+Q 2214 2624 1907 2624 
+L 1850 2624 
+Q 1517 2624 1328 2403 
+Q 1139 2182 1139 1792 
+L 1139 1632 
+Q 1139 1242 1328 1018 
+Q 1517 794 1850 794 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-4c" d="M 531 0 
+L 531 4480 
+L 1466 4480 
+L 1466 806 
+L 3418 806 
+L 3418 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-6b" d="M 416 0 
+L 416 4672 
+L 1312 4672 
+L 1312 2131 
+L 2502 3302 
+L 3603 3302 
+L 2298 2054 
+L 3699 0 
+L 2624 0 
+L 1658 1485 
+L 1312 1152 
+L 1312 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-75" d="M 1562 -90 
+Q 1018 -90 698 259 
+Q 378 608 378 1254 
+L 378 3302 
+L 1274 3302 
+L 1274 1376 
+Q 1274 1043 1402 860 
+Q 1530 678 1805 678 
+L 1856 678 
+Q 2010 678 2150 761 
+Q 2291 845 2384 1021 
+Q 2477 1197 2477 1472 
+L 2477 3302 
+L 3373 3302 
+L 3373 0 
+L 2592 0 
+L 2592 410 
+Q 2432 166 2182 38 
+Q 1933 -90 1626 -90 
+L 1562 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-70" d="M 416 -1280 
+L 416 3302 
+L 1197 3302 
+L 1197 2893 
+Q 1536 3392 2240 3392 
+L 2285 3392 
+Q 2688 3392 2998 3203 
+Q 3309 3014 3485 2646 
+Q 3661 2278 3661 1741 
+L 3661 1549 
+Q 3661 1024 3485 656 
+Q 3309 288 2998 99 
+Q 2688 -90 2285 -90 
+L 2240 -90 
+Q 1645 -90 1312 307 
+L 1312 -1280 
+L 416 -1280 
+z
+M 1997 678 
+L 2048 678 
+Q 2355 678 2560 883 
+Q 2765 1088 2765 1542 
+L 2765 1754 
+Q 2765 2208 2560 2416 
+Q 2355 2624 2048 2624 
+L 1997 2624 
+Q 1830 2624 1667 2537 
+Q 1504 2451 1401 2262 
+Q 1299 2074 1299 1754 
+L 1299 1549 
+Q 1299 1235 1404 1043 
+Q 1510 851 1673 764 
+Q 1837 678 1997 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-3a" d="M 346 0 
+L 346 973 
+L 1286 973 
+L 1286 0 
+L 346 0 
+z
+M 346 2374 
+L 346 3347 
+L 1286 3347 
+L 1286 2374 
+L 346 2374 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-79" d="M 448 -1280 
+L 448 -525 
+L 678 -525 
+Q 960 -525 1097 -435 
+Q 1235 -346 1318 -83 
+L 1344 6 
+L 70 3302 
+L 1037 3302 
+L 1805 973 
+L 2490 3302 
+L 3392 3302 
+L 2227 -45 
+Q 2093 -435 1955 -678 
+Q 1818 -922 1648 -1053 
+Q 1478 -1184 1251 -1232 
+Q 1024 -1280 704 -1280 
+L 448 -1280 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-69" d="M 416 0 
+L 416 3302 
+L 1312 3302 
+L 1312 0 
+L 416 0 
+z
+M 403 3770 
+L 403 4666 
+L 1325 4666 
+L 1325 3770 
+L 403 3770 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-4a" d="M 1670 -90 
+Q 1088 -90 672 192 
+Q 256 474 96 1030 
+L 960 1350 
+Q 1050 1030 1235 880 
+Q 1421 730 1670 730 
+L 1715 730 
+Q 2451 730 2451 1632 
+L 2451 4480 
+L 3386 4480 
+L 3386 1664 
+Q 3386 845 2982 377 
+Q 2579 -90 1722 -90 
+L 1670 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-74" d="M 2003 -38 
+Q 1318 -38 1033 256 
+Q 749 550 749 1133 
+L 749 2554 
+L 58 2554 
+L 58 3302 
+L 749 3302 
+L 749 4243 
+L 1645 4243 
+L 1645 3302 
+L 2662 3302 
+L 2554 2554 
+L 1645 2554 
+L 1645 1165 
+Q 1645 928 1763 822 
+Q 1882 717 2086 717 
+L 2662 717 
+L 2662 -38 
+L 2003 -38 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-6e" d="M 416 0 
+L 416 3302 
+L 1197 3302 
+L 1197 2893 
+Q 1363 3130 1622 3261 
+Q 1882 3392 2202 3392 
+L 2266 3392 
+Q 2829 3392 3158 3043 
+Q 3488 2694 3488 2048 
+L 3488 0 
+L 2592 0 
+L 2592 1926 
+Q 2592 2259 2454 2441 
+Q 2317 2624 2022 2624 
+L 1971 2624 
+Q 1811 2624 1660 2541 
+Q 1510 2458 1411 2285 
+Q 1312 2112 1312 1830 
+L 1312 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-4f" d="M 2406 -90 
+Q 1754 -90 1290 179 
+Q 826 448 579 941 
+Q 333 1434 333 2112 
+L 333 2368 
+Q 333 3046 579 3539 
+Q 826 4032 1290 4301 
+Q 1754 4570 2406 4570 
+L 2470 4570 
+Q 3123 4570 3587 4301 
+Q 4051 4032 4297 3539 
+Q 4544 3046 4544 2368 
+L 4544 2112 
+Q 4544 1434 4297 941 
+Q 4051 448 3587 179 
+Q 3123 -90 2470 -90 
+L 2406 -90 
+z
+M 2413 730 
+L 2464 730 
+Q 2989 730 3299 1069 
+Q 3610 1408 3610 2093 
+L 3610 2387 
+Q 3610 3072 3299 3411 
+Q 2989 3750 2464 3750 
+L 2413 3750 
+Q 1888 3750 1577 3411 
+Q 1267 3072 1267 2387 
+L 1267 2093 
+Q 1267 1408 1577 1069 
+Q 1888 730 2413 730 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-47" d="M 2464 -90 
+Q 333 -90 333 2099 
+L 333 2349 
+Q 333 3046 579 3542 
+Q 826 4038 1286 4304 
+Q 1747 4570 2394 4570 
+L 2451 4570 
+Q 3098 4570 3542 4291 
+Q 3987 4013 4186 3494 
+L 3328 3194 
+Q 3149 3750 2445 3750 
+L 2400 3750 
+Q 1850 3750 1558 3395 
+Q 1267 3040 1267 2362 
+L 1267 2074 
+Q 1267 1382 1555 1056 
+Q 1843 730 2458 730 
+L 2496 730 
+Q 2746 730 2970 768 
+Q 3194 806 3360 883 
+L 3360 1709 
+L 2400 1709 
+L 2509 2490 
+L 4256 2490 
+L 4256 429 
+Q 3930 173 3482 41 
+Q 3034 -90 2515 -90 
+L 2464 -90 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Bold-48"/>
+     <use xlink:href="#NVIDIASans-Bold-6f" x="75.599991"/>
+     <use xlink:href="#NVIDIASans-Bold-6d" x="134.299988"/>
+     <use xlink:href="#NVIDIASans-Bold-65" x="225.499969"/>
+     <use xlink:href="#NVIDIASans-Bold-6c" x="281.59996"/>
+     <use xlink:href="#NVIDIASans-Bold-61" x="308.599945"/>
+     <use xlink:href="#NVIDIASans-Bold-62" x="364.899933"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="425.899918"/>
+     <use xlink:href="#NVIDIASans-Bold-45" x="450.899902"/>
+     <use xlink:href="#NVIDIASans-Bold-64" x="509.299896"/>
+     <use xlink:href="#NVIDIASans-Bold-67" x="570.299881"/>
+     <use xlink:href="#NVIDIASans-Bold-65" x="631.299866"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="687.399857"/>
+     <use xlink:href="#NVIDIASans-Bold-4c" x="712.399841"/>
+     <use xlink:href="#NVIDIASans-Bold-6f" x="768.399826"/>
+     <use xlink:href="#NVIDIASans-Bold-6f" x="827.099823"/>
+     <use xlink:href="#NVIDIASans-Bold-6b" x="885.79982"/>
+     <use xlink:href="#NVIDIASans-Bold-75" x="942.299805"/>
+     <use xlink:href="#NVIDIASans-Bold-70" x="1001.499802"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="1062.499786"/>
+     <use xlink:href="#NVIDIASans-Bold-3a" x="1114.39978"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1139.899765"/>
+     <use xlink:href="#NVIDIASans-Bold-52" x="1164.89975"/>
+     <use xlink:href="#NVIDIASans-Bold-61" x="1230.199738"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="1286.499725"/>
+     <use xlink:href="#NVIDIASans-Bold-70" x="1338.399719"/>
+     <use xlink:href="#NVIDIASans-Bold-62" x="1399.399704"/>
+     <use xlink:href="#NVIDIASans-Bold-65" x="1460.399689"/>
+     <use xlink:href="#NVIDIASans-Bold-72" x="1516.49968"/>
+     <use xlink:href="#NVIDIASans-Bold-72" x="1555.499664"/>
+     <use xlink:href="#NVIDIASans-Bold-79" x="1596.499649"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1650.59964"/>
+     <use xlink:href="#NVIDIASans-Bold-50" x="1675.599625"/>
+     <use xlink:href="#NVIDIASans-Bold-69" x="1738.099609"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1765.099594"/>
+     <use xlink:href="#NVIDIASans-Bold-35" x="1790.099579"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1850.099564"/>
+     <use xlink:href="#NVIDIASans-Bold-26" x="1875.099548"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="1946.699539"/>
+     <use xlink:href="#NVIDIASans-Bold-4a" x="1971.699524"/>
+     <use xlink:href="#NVIDIASans-Bold-65" x="2031.099518"/>
+     <use xlink:href="#NVIDIASans-Bold-74" x="2087.199509"/>
+     <use xlink:href="#NVIDIASans-Bold-73" x="2131.999496"/>
+     <use xlink:href="#NVIDIASans-Bold-6f" x="2183.89949"/>
+     <use xlink:href="#NVIDIASans-Bold-6e" x="2242.599487"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="2302.999481"/>
+     <use xlink:href="#NVIDIASans-Bold-4f" x="2327.999466"/>
+     <use xlink:href="#NVIDIASans-Bold-72" x="2404.199448"/>
+     <use xlink:href="#NVIDIASans-Bold-69" x="2445.199432"/>
+     <use xlink:href="#NVIDIASans-Bold-6e" x="2472.199417"/>
+     <use xlink:href="#NVIDIASans-Bold-20" x="2532.599411"/>
+     <use xlink:href="#NVIDIASans-Bold-38" x="2557.599396"/>
+     <use xlink:href="#NVIDIASans-Bold-47" x="2617.59938"/>
+     <use xlink:href="#NVIDIASans-Bold-42" x="2689.999374"/>
+    </g>
+   </g>
+   <g id="legend_2">
+    <g id="patch_38">
+     <path d="M 574.640357 55.177937 
+L 766.349732 55.177937 
+Q 767.849732 55.177937 767.849732 53.677937 
+L 767.849732 32.167 
+Q 767.849732 30.667 766.349732 30.667 
+L 574.640357 30.667 
+Q 573.140357 30.667 573.140357 32.167 
+L 573.140357 53.677937 
+Q 573.140357 55.177937 574.640357 55.177937 
+z
+" style="fill: #f1f4f9; opacity: 0.95; stroke: #adb5bd; stroke-linejoin: miter"/>
+    </g>
+    <g id="patch_39">
+     <path d="M 576.140357 39.442 
+L 591.140357 39.442 
+L 591.140357 34.192 
+L 576.140357 34.192 
+z
+" style="fill: #e11d48"/>
+    </g>
+    <g id="text_57">
+     <!-- pi: Raspberry Pi 5 (1T Cortex-A76, 500K Large) -->
+     <g style="fill: #181c20" transform="translate(597.140357 39.442) scale(0.075 -0.075)">
+      <defs>
+       <path id="NVIDIASans-Regular-3a" d="M 422 0 
+L 422 646 
+L 1024 646 
+L 1024 0 
+L 422 0 
+z
+M 422 2618 
+L 422 3264 
+L 1024 3264 
+L 1024 2618 
+L 422 2618 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NVIDIASans-Regular-70"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="60.299988"/>
+      <use xlink:href="#NVIDIASans-Regular-3a" x="84.299973"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="106.899963"/>
+      <use xlink:href="#NVIDIASans-Regular-52" x="132.699951"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="196.499939"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="250.799927"/>
+      <use xlink:href="#NVIDIASans-Regular-70" x="301.699921"/>
+      <use xlink:href="#NVIDIASans-Regular-62" x="361.999908"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="422.299896"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="477.499893"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="517.19989"/>
+      <use xlink:href="#NVIDIASans-Regular-79" x="558.649887"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="609.749878"/>
+      <use xlink:href="#NVIDIASans-Regular-50" x="635.549866"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="700.149857"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="724.149841"/>
+      <use xlink:href="#NVIDIASans-Regular-35" x="749.949829"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="809.949814"/>
+      <use xlink:href="#NVIDIASans-Regular-28" x="835.749802"/>
+      <use xlink:href="#NVIDIASans-Regular-31" x="866.049789"/>
+      <use xlink:href="#NVIDIASans-Regular-54" x="926.049774"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="984.149765"/>
+      <use xlink:href="#NVIDIASans-Regular-43" x="1009.949753"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="1077.549744"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1135.349731"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="1175.049728"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1217.549713"/>
+      <use xlink:href="#NVIDIASans-Regular-78" x="1272.74971"/>
+      <use xlink:href="#NVIDIASans-Regular-2d" x="1324.749695"/>
+      <use xlink:href="#NVIDIASans-Regular-41" x="1360.649689"/>
+      <use xlink:href="#NVIDIASans-Regular-37" x="1427.149673"/>
+      <use xlink:href="#NVIDIASans-Regular-36" x="1487.149658"/>
+      <use xlink:href="#NVIDIASans-Regular-2c" x="1547.149643"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1569.749634"/>
+      <use xlink:href="#NVIDIASans-Regular-35" x="1595.549622"/>
+      <use xlink:href="#NVIDIASans-Regular-30" x="1655.549606"/>
+      <use xlink:href="#NVIDIASans-Regular-30" x="1715.549591"/>
+      <use xlink:href="#NVIDIASans-Regular-4b" x="1775.549576"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1840.749573"/>
+      <use xlink:href="#NVIDIASans-Regular-4c" x="1866.549561"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="1921.649551"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1975.949539"/>
+      <use xlink:href="#NVIDIASans-Regular-67" x="2012.899536"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="2073.199524"/>
+      <use xlink:href="#NVIDIASans-Regular-29" x="2128.399521"/>
+     </g>
+    </g>
+    <g id="patch_40">
+     <path d="M 576.140357 50.572469 
+L 591.140357 50.572469 
+L 591.140357 45.322469 
+L 576.140357 45.322469 
+z
+" style="fill: #d9480f"/>
+    </g>
+    <g id="text_58">
+     <!-- orin: Jetson Orin 8GB (Cortex-A78AE, 1M Large) -->
+     <g style="fill: #181c20" transform="translate(597.140357 50.572469) scale(0.075 -0.075)">
+      <use xlink:href="#NVIDIASans-Regular-6f"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="57.799988"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="97.499985"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="121.499969"/>
+      <use xlink:href="#NVIDIASans-Regular-3a" x="181.299957"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="203.899948"/>
+      <use xlink:href="#NVIDIASans-Regular-4a" x="229.699936"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="285.59993"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="340.799927"/>
+      <use xlink:href="#NVIDIASans-Regular-73" x="383.299911"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="434.199905"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="491.999893"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="551.799881"/>
+      <use xlink:href="#NVIDIASans-Regular-4f" x="577.599869"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="652.499863"/>
+      <use xlink:href="#NVIDIASans-Regular-69" x="692.19986"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" x="716.199844"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="775.999832"/>
+      <use xlink:href="#NVIDIASans-Regular-38" x="801.79982"/>
+      <use xlink:href="#NVIDIASans-Regular-47" x="861.799805"/>
+      <use xlink:href="#NVIDIASans-Regular-42" x="932.999786"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="999.299774"/>
+      <use xlink:href="#NVIDIASans-Regular-28" x="1025.099762"/>
+      <use xlink:href="#NVIDIASans-Regular-43" x="1055.39975"/>
+      <use xlink:href="#NVIDIASans-Regular-6f" x="1122.999741"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="1180.799728"/>
+      <use xlink:href="#NVIDIASans-Regular-74" x="1220.499725"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="1262.99971"/>
+      <use xlink:href="#NVIDIASans-Regular-78" x="1318.199707"/>
+      <use xlink:href="#NVIDIASans-Regular-2d" x="1370.199692"/>
+      <use xlink:href="#NVIDIASans-Regular-41" x="1406.099686"/>
+      <use xlink:href="#NVIDIASans-Regular-37" x="1472.59967"/>
+      <use xlink:href="#NVIDIASans-Regular-38" x="1532.599655"/>
+      <use xlink:href="#NVIDIASans-Regular-41" x="1592.59964"/>
+      <use xlink:href="#NVIDIASans-Regular-45" x="1659.099625"/>
+      <use xlink:href="#NVIDIASans-Regular-2c" x="1718.299622"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1740.899612"/>
+      <use xlink:href="#NVIDIASans-Regular-31" x="1766.6996"/>
+      <use xlink:href="#NVIDIASans-Regular-4d" x="1826.699585"/>
+      <use xlink:href="#NVIDIASans-Regular-20" x="1918.19957"/>
+      <use xlink:href="#NVIDIASans-Regular-4c" x="1943.999557"/>
+      <use xlink:href="#NVIDIASans-Regular-61" x="1999.099548"/>
+      <use xlink:href="#NVIDIASans-Regular-72" x="2053.399536"/>
+      <use xlink:href="#NVIDIASans-Regular-67" x="2090.349533"/>
+      <use xlink:href="#NVIDIASans-Regular-65" x="2150.649521"/>
+      <use xlink:href="#NVIDIASans-Regular-29" x="2205.849518"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_41">
+    <path d="M 869.88969 240.187986 
+Q 867.806983 269.512763 865.811402 297.610794 
+" style="fill: none; stroke: #d9480f; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 867.474597 294.801562 
+L 865.811402 297.610794 
+L 864.561933 294.594698 
+" style="fill: none; stroke: #d9480f; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_59">
+    <g id="patch_42">
+     <path d="M 785.588746 237.696887 
+L 957.71134 237.696887 
+Q 960.04734 237.696887 960.04734 235.360887 
+L 960.04734 195.443118 
+Q 960.04734 193.107118 957.71134 193.107118 
+L 785.588746 193.107118 
+Q 783.252746 193.107118 783.252746 195.443118 
+L 783.252746 235.360887 
+Q 783.252746 237.696887 785.588746 237.696887 
+z
+" style="fill: #eef2f7; opacity: 0.95; stroke: #d9480f; stroke-linejoin: miter"/>
+    </g>
+    <!-- Edge RAM &amp; Cache Discipline: -->
+    <g style="fill: #181c20" transform="translate(785.588746 200.772118) scale(0.073 -0.073)">
+     <defs>
+      <path id="NVIDIASans-Regular-26" d="M 1754 -77 
+Q 1037 -77 633 240 
+Q 230 557 230 1126 
+L 230 1210 
+Q 230 1626 467 1926 
+Q 704 2227 1203 2458 
+L 1344 2522 
+L 1274 2592 
+Q 1018 2867 906 3078 
+Q 794 3290 794 3507 
+L 794 3597 
+Q 794 4032 1107 4297 
+Q 1421 4563 1926 4563 
+L 2016 4563 
+Q 2515 4563 2825 4297 
+Q 3136 4032 3136 3597 
+L 3136 3507 
+Q 3136 2854 2342 2502 
+L 2099 2394 
+L 3245 1210 
+Q 3494 1670 3533 2298 
+L 4000 2240 
+Q 3974 1837 3865 1488 
+Q 3757 1139 3578 864 
+L 4410 0 
+L 3757 0 
+L 3283 493 
+Q 3008 224 2649 73 
+Q 2291 -77 1869 -77 
+L 1754 -77 
+z
+M 2963 832 
+L 1645 2202 
+L 1344 2061 
+Q 755 1792 755 1222 
+L 755 1146 
+Q 755 794 1027 586 
+Q 1299 378 1766 378 
+L 1856 378 
+Q 2189 378 2470 496 
+Q 2752 614 2963 832 
+z
+M 1805 2701 
+L 2189 2886 
+Q 2406 2989 2521 3152 
+Q 2637 3315 2637 3514 
+L 2637 3578 
+Q 2637 3821 2461 3974 
+Q 2285 4128 2003 4128 
+L 1939 4128 
+Q 1664 4128 1485 3974 
+Q 1306 3821 1306 3578 
+L 1306 3514 
+Q 1306 3354 1386 3206 
+Q 1466 3059 1677 2835 
+L 1805 2701 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Regular-45"/>
+     <use xlink:href="#NVIDIASans-Regular-64" x="56.449997"/>
+     <use xlink:href="#NVIDIASans-Regular-67" x="116.749985"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="177.049973"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="232.249969"/>
+     <use xlink:href="#NVIDIASans-Regular-52" x="258.049957"/>
+     <use xlink:href="#NVIDIASans-Regular-41" x="321.849945"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="388.34993"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="479.849915"/>
+     <use xlink:href="#NVIDIASans-Regular-26" x="505.649902"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="575.049896"/>
+     <use xlink:href="#NVIDIASans-Regular-43" x="600.849884"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="668.449875"/>
+     <use xlink:href="#NVIDIASans-Regular-63" x="722.749863"/>
+     <use xlink:href="#NVIDIASans-Regular-68" x="775.649857"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="835.449844"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="890.649841"/>
+     <use xlink:href="#NVIDIASans-Regular-44" x="916.449829"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="989.449814"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1013.449799"/>
+     <use xlink:href="#NVIDIASans-Regular-63" x="1064.349792"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1117.249786"/>
+     <use xlink:href="#NVIDIASans-Regular-70" x="1141.249771"/>
+     <use xlink:href="#NVIDIASans-Regular-6c" x="1201.549759"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1225.549744"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="1249.549728"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1309.349716"/>
+     <use xlink:href="#NVIDIASans-Regular-3a" x="1364.549713"/>
+    </g>
+    <!-- • Orin 8GB: &gt;6.23 GiB MemAvailable (0 swap); -->
+    <g style="fill: #181c20" transform="translate(785.588746 209.079975) scale(0.073 -0.073)">
+     <defs>
+      <path id="NVIDIASans-Regular-2022" d="M 1197 1184 
+Q 864 1184 643 1401 
+Q 422 1619 422 1952 
+Q 422 2285 643 2499 
+Q 864 2714 1197 2714 
+Q 1536 2714 1753 2499 
+Q 1971 2285 1971 1952 
+Q 1971 1619 1753 1401 
+Q 1536 1184 1197 1184 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Regular-3e" d="M 602 787 
+L 602 1299 
+L 2675 2176 
+L 602 3053 
+L 602 3578 
+L 3302 2387 
+L 3302 1971 
+L 602 787 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Regular-3b" d="M 506 -902 
+L 314 -653 
+L 493 -512 
+Q 614 -422 659 -352 
+Q 704 -282 704 -115 
+L 704 0 
+L 422 0 
+L 422 646 
+L 1024 646 
+L 1024 -115 
+Q 1024 -294 989 -406 
+Q 954 -518 874 -601 
+Q 794 -685 653 -794 
+L 506 -902 
+z
+M 422 2611 
+L 422 3257 
+L 1024 3257 
+L 1024 2611 
+L 422 2611 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NVIDIASans-Regular-2022"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="37.399994"/>
+     <use xlink:href="#NVIDIASans-Regular-4f" x="63.199982"/>
+     <use xlink:href="#NVIDIASans-Regular-72" x="138.099976"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="177.799973"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="201.799957"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="261.599945"/>
+     <use xlink:href="#NVIDIASans-Regular-38" x="287.399933"/>
+     <use xlink:href="#NVIDIASans-Regular-47" x="347.399918"/>
+     <use xlink:href="#NVIDIASans-Regular-42" x="418.599899"/>
+     <use xlink:href="#NVIDIASans-Regular-3a" x="484.899887"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="507.499878"/>
+     <use xlink:href="#NVIDIASans-Regular-3e" x="533.299866"/>
+     <use xlink:href="#NVIDIASans-Regular-36" x="593.29985"/>
+     <use xlink:href="#NVIDIASans-Regular-2e" x="653.299835"/>
+     <use xlink:href="#NVIDIASans-Regular-32" x="675.899826"/>
+     <use xlink:href="#NVIDIASans-Regular-33" x="735.899811"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="795.899796"/>
+     <use xlink:href="#NVIDIASans-Regular-47" x="821.699783"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="892.899765"/>
+     <use xlink:href="#NVIDIASans-Regular-42" x="916.89975"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="983.199738"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="1008.999725"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1100.49971"/>
+     <use xlink:href="#NVIDIASans-Regular-6d" x="1155.699707"/>
+     <use xlink:href="#NVIDIASans-Regular-41" x="1246.399689"/>
+     <use xlink:href="#NVIDIASans-Regular-76" x="1308.649673"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1357.749664"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1412.049652"/>
+     <use xlink:href="#NVIDIASans-Regular-6c" x="1436.049637"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1460.049622"/>
+     <use xlink:href="#NVIDIASans-Regular-62" x="1514.349609"/>
+     <use xlink:href="#NVIDIASans-Regular-6c" x="1574.649597"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1598.649582"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1653.849579"/>
+     <use xlink:href="#NVIDIASans-Regular-28" x="1679.649567"/>
+     <use xlink:href="#NVIDIASans-Regular-30" x="1709.949554"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1769.949539"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1795.749527"/>
+     <use xlink:href="#NVIDIASans-Regular-77" x="1846.649521"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1922.074509"/>
+     <use xlink:href="#NVIDIASans-Regular-70" x="1976.374496"/>
+     <use xlink:href="#NVIDIASans-Regular-29" x="2036.674484"/>
+     <use xlink:href="#NVIDIASans-Regular-3b" x="2066.974472"/>
+    </g>
+    <!--   1M PilotMphf (327 KiB) is 2.95x faster than CHM! -->
+    <g style="fill: #181c20" transform="translate(785.588746 217.285175) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Regular-20"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="25.799988"/>
+     <use xlink:href="#NVIDIASans-Regular-31" x="51.599976"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="111.59996"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="203.099945"/>
+     <use xlink:href="#NVIDIASans-Regular-50" x="228.899933"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="293.499924"/>
+     <use xlink:href="#NVIDIASans-Regular-6c" x="317.499908"/>
+     <use xlink:href="#NVIDIASans-Regular-6f" x="341.499893"/>
+     <use xlink:href="#NVIDIASans-Regular-74" x="396.299881"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="438.799866"/>
+     <use xlink:href="#NVIDIASans-Regular-70" x="530.29985"/>
+     <use xlink:href="#NVIDIASans-Regular-68" x="590.599838"/>
+     <use xlink:href="#NVIDIASans-Regular-66" x="648.149826"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="690.249817"/>
+     <use xlink:href="#NVIDIASans-Regular-28" x="716.049805"/>
+     <use xlink:href="#NVIDIASans-Regular-33" x="746.349792"/>
+     <use xlink:href="#NVIDIASans-Regular-32" x="806.349777"/>
+     <use xlink:href="#NVIDIASans-Regular-37" x="866.349762"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="926.349747"/>
+     <use xlink:href="#NVIDIASans-Regular-4b" x="952.149734"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1019.349731"/>
+     <use xlink:href="#NVIDIASans-Regular-42" x="1043.349716"/>
+     <use xlink:href="#NVIDIASans-Regular-29" x="1109.649704"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1139.949692"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1165.74968"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1189.749664"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1240.649658"/>
+     <use xlink:href="#NVIDIASans-Regular-32" x="1266.449646"/>
+     <use xlink:href="#NVIDIASans-Regular-2e" x="1326.449631"/>
+     <use xlink:href="#NVIDIASans-Regular-39" x="1349.049622"/>
+     <use xlink:href="#NVIDIASans-Regular-35" x="1409.049606"/>
+     <use xlink:href="#NVIDIASans-Regular-78" x="1469.049591"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1521.049576"/>
+     <use xlink:href="#NVIDIASans-Regular-66" x="1546.849564"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1586.824554"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1641.124542"/>
+     <use xlink:href="#NVIDIASans-Regular-74" x="1692.024536"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1734.524521"/>
+     <use xlink:href="#NVIDIASans-Regular-72" x="1789.724518"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1829.424515"/>
+     <use xlink:href="#NVIDIASans-Regular-74" x="1855.224503"/>
+     <use xlink:href="#NVIDIASans-Regular-68" x="1897.724487"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1957.524475"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="2011.824463"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="2071.624451"/>
+     <use xlink:href="#NVIDIASans-Regular-43" x="2097.424438"/>
+     <use xlink:href="#NVIDIASans-Regular-48" x="2165.024429"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="2239.12442"/>
+     <use xlink:href="#NVIDIASans-Regular-21" x="2330.624405"/>
+    </g>
+    <!-- • Pi 5 gateway: 0 builds, 1T pinned in /dev/shm; -->
+    <g style="fill: #181c20" transform="translate(785.588746 225.490375) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Regular-2022"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="37.399994"/>
+     <use xlink:href="#NVIDIASans-Regular-50" x="63.199982"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="127.799973"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="151.799957"/>
+     <use xlink:href="#NVIDIASans-Regular-35" x="177.599945"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="237.59993"/>
+     <use xlink:href="#NVIDIASans-Regular-67" x="263.399918"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="323.699905"/>
+     <use xlink:href="#NVIDIASans-Regular-74" x="376.499893"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="418.999878"/>
+     <use xlink:href="#NVIDIASans-Regular-77" x="474.199875"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="549.624863"/>
+     <use xlink:href="#NVIDIASans-Regular-79" x="601.92485"/>
+     <use xlink:href="#NVIDIASans-Regular-3a" x="653.024841"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="675.624832"/>
+     <use xlink:href="#NVIDIASans-Regular-30" x="701.42482"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="761.424805"/>
+     <use xlink:href="#NVIDIASans-Regular-62" x="787.224792"/>
+     <use xlink:href="#NVIDIASans-Regular-75" x="847.52478"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="906.124771"/>
+     <use xlink:href="#NVIDIASans-Regular-6c" x="930.124756"/>
+     <use xlink:href="#NVIDIASans-Regular-64" x="954.124741"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1014.424728"/>
+     <use xlink:href="#NVIDIASans-Regular-2c" x="1065.324722"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1087.924713"/>
+     <use xlink:href="#NVIDIASans-Regular-31" x="1113.724701"/>
+     <use xlink:href="#NVIDIASans-Regular-54" x="1173.724686"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1231.824677"/>
+     <use xlink:href="#NVIDIASans-Regular-70" x="1257.624664"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1317.924652"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="1341.924637"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="1401.724625"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1461.524612"/>
+     <use xlink:href="#NVIDIASans-Regular-64" x="1516.724609"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1577.024597"/>
+     <use xlink:href="#NVIDIASans-Regular-69" x="1602.824585"/>
+     <use xlink:href="#NVIDIASans-Regular-6e" x="1626.82457"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1686.624557"/>
+     <use xlink:href="#NVIDIASans-Regular-2f" x="1712.424545"/>
+     <use xlink:href="#NVIDIASans-Regular-64" x="1744.024536"/>
+     <use xlink:href="#NVIDIASans-Regular-65" x="1804.324524"/>
+     <use xlink:href="#NVIDIASans-Regular-76" x="1859.524521"/>
+     <use xlink:href="#NVIDIASans-Regular-2f" x="1910.124512"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1941.724503"/>
+     <use xlink:href="#NVIDIASans-Regular-68" x="1992.624496"/>
+     <use xlink:href="#NVIDIASans-Regular-6d" x="2052.424484"/>
+     <use xlink:href="#NVIDIASans-Regular-3b" x="2143.124466"/>
+    </g>
+    <!--   413-430 M/s Batch/AOT &amp; 60-89 us RawDog JIT! -->
+    <g style="fill: #181c20" transform="translate(785.588746 233.798231) scale(0.073 -0.073)">
+     <use xlink:href="#NVIDIASans-Regular-20"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="25.799988"/>
+     <use xlink:href="#NVIDIASans-Regular-34" x="51.599976"/>
+     <use xlink:href="#NVIDIASans-Regular-31" x="111.59996"/>
+     <use xlink:href="#NVIDIASans-Regular-33" x="171.599945"/>
+     <use xlink:href="#NVIDIASans-Regular-2d" x="231.59993"/>
+     <use xlink:href="#NVIDIASans-Regular-34" x="267.499924"/>
+     <use xlink:href="#NVIDIASans-Regular-33" x="327.499908"/>
+     <use xlink:href="#NVIDIASans-Regular-30" x="387.499893"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="447.499878"/>
+     <use xlink:href="#NVIDIASans-Regular-4d" x="473.299866"/>
+     <use xlink:href="#NVIDIASans-Regular-2f" x="564.79985"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="596.399841"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="647.299835"/>
+     <use xlink:href="#NVIDIASans-Regular-42" x="673.099823"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="739.399811"/>
+     <use xlink:href="#NVIDIASans-Regular-74" x="792.199799"/>
+     <use xlink:href="#NVIDIASans-Regular-63" x="834.699783"/>
+     <use xlink:href="#NVIDIASans-Regular-68" x="887.599777"/>
+     <use xlink:href="#NVIDIASans-Regular-2f" x="950.399765"/>
+     <use xlink:href="#NVIDIASans-Regular-41" x="978.499756"/>
+     <use xlink:href="#NVIDIASans-Regular-4f" x="1041.749741"/>
+     <use xlink:href="#NVIDIASans-Regular-54" x="1113.899734"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1171.999725"/>
+     <use xlink:href="#NVIDIASans-Regular-26" x="1197.799713"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1267.199707"/>
+     <use xlink:href="#NVIDIASans-Regular-36" x="1292.999695"/>
+     <use xlink:href="#NVIDIASans-Regular-30" x="1352.99968"/>
+     <use xlink:href="#NVIDIASans-Regular-2d" x="1412.999664"/>
+     <use xlink:href="#NVIDIASans-Regular-38" x="1448.899658"/>
+     <use xlink:href="#NVIDIASans-Regular-39" x="1508.899643"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1568.899628"/>
+     <use xlink:href="#NVIDIASans-Regular-75" x="1594.699615"/>
+     <use xlink:href="#NVIDIASans-Regular-73" x="1653.299606"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="1704.1996"/>
+     <use xlink:href="#NVIDIASans-Regular-52" x="1729.999588"/>
+     <use xlink:href="#NVIDIASans-Regular-61" x="1793.799576"/>
+     <use xlink:href="#NVIDIASans-Regular-77" x="1848.099564"/>
+     <use xlink:href="#NVIDIASans-Regular-44" x="1925.899551"/>
+     <use xlink:href="#NVIDIASans-Regular-6f" x="1998.899536"/>
+     <use xlink:href="#NVIDIASans-Regular-67" x="2056.699524"/>
+     <use xlink:href="#NVIDIASans-Regular-20" x="2116.999512"/>
+     <use xlink:href="#NVIDIASans-Regular-4a" x="2142.7995"/>
+     <use xlink:href="#NVIDIASans-Regular-49" x="2198.699493"/>
+     <use xlink:href="#NVIDIASans-Regular-54" x="2225.999481"/>
+     <use xlink:href="#NVIDIASans-Regular-21" x="2284.099472"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p865aec5f3b">
+   <rect x="151.6875" y="26.917" width="318.857143" height="327.096"/>
+  </clipPath>
+  <clipPath id="pa12a506973">
+   <rect x="569.390357" y="26.917" width="318.857143" height="327.096"/>
+  </clipPath>
+ </defs>
+</svg>
