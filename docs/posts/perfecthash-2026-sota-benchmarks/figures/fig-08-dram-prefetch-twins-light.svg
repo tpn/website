@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="785.492656pt" height="375.567969pt" viewBox="0 0 785.492656 375.567969" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="785.492656pt" height="375.745pt" viewBox="0 0 785.492656 375.745" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-11T13:24:09.519802</dc:date>
+    <dc:date>2026-12-11T16:18:43.359684</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 375.567969 
-L 785.492656 375.567969 
+   <path d="M 0 375.745 
+L 785.492656 375.745 
 L 785.492656 0 
 L 0 0 
 z
@@ -30,33 +30,33 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 58.292656 331.975312 
-L 371.555814 331.975312 
-L 371.555814 27.055312 
-L 58.292656 27.055312 
+    <path d="M 58.292656 332.152344 
+L 371.555814 332.152344 
+L 371.555814 27.232344 
+L 58.292656 27.232344 
 z
 " style="fill: #f7f9fc"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 102.033899 331.975312 
-L 102.033899 27.055312 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 102.192787 332.152344 
+L 102.192787 27.232344 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="mb1cc0aeeac" d="M 0 0 
+       <path id="m75be8f1e77" d="M 0 0 
 L 0 3.5 
 " style="stroke: #495057; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="102.033899" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="102.192787" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- RawDog Batch -->
-      <g style="fill: #495057" transform="translate(72.833078 345.180312) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(72.991967 345.357344) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-52" d="M 608 0 
 L 608 4480 
@@ -352,7 +352,7 @@ z
        <use xlink:href="#NVIDIASans-Regular-68" transform="translate(627.299866 0)"/>
       </g>
       <!-- 31K (M/s) -->
-      <g style="fill: #495057" transform="translate(83.096164 354.445844) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(83.255053 354.622875) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-33" d="M 1805 -77 
 Q 627 -77 320 646 
@@ -528,18 +528,18 @@ z
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 177.294123 331.975312 
-L 177.294123 27.055312 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 177.347086 332.152344 
+L 177.347086 27.232344 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="177.294123" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="177.347086" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- LLVM Vector -->
-      <g style="fill: #495057" transform="translate(152.183264 345.180312) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(152.236227 345.357344) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-4c" d="M 608 0 
 L 608 4480 
@@ -622,7 +622,7 @@ z
        <use xlink:href="#NVIDIASans-Regular-72" transform="translate(551.149887 0)"/>
       </g>
       <!-- 31K (M/s) -->
-      <g style="fill: #495057" transform="translate(158.356389 354.326312) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(158.409352 354.503344) scale(0.085 -0.085)">
        <use xlink:href="#NVIDIASans-Regular-33"/>
        <use xlink:href="#NVIDIASans-Regular-31" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-4b" transform="translate(119.999969 0)"/>
@@ -637,18 +637,18 @@ z
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 252.554347 331.975312 
-L 252.554347 27.055312 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 252.501385 332.152344 
+L 252.501385 27.232344 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="252.554347" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="252.501385" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- Prefetch 1M -->
-      <g style="fill: #495057" transform="translate(227.918293 345.180312) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(227.86533 345.357344) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-50" d="M 608 0 
 L 608 4480 
@@ -708,7 +708,7 @@ z
        <use xlink:href="#NVIDIASans-Regular-4d" transform="translate(488.174911 0)"/>
       </g>
       <!-- FastRange (M/s) -->
-      <g style="fill: #495057" transform="translate(220.450246 354.734312) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(220.397283 354.911344) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-46" d="M 608 0 
 L 608 4480 
@@ -766,18 +766,18 @@ z
     </g>
     <g id="xtick_4">
      <g id="line2d_7">
-      <path d="M 327.814572 331.975312 
-L 327.814572 27.055312 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 327.655683 332.152344 
+L 327.655683 27.232344 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="327.814572" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="327.655683" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
       <!-- PilotMphf 10M -->
-      <g style="fill: #495057" transform="translate(298.123009 345.222812) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(297.964121 345.399844) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-69" d="M 512 0 
 L 512 3258 
@@ -880,7 +880,7 @@ z
        <use xlink:href="#NVIDIASans-Regular-4d" transform="translate(607.149841 0)"/>
       </g>
       <!-- Build (x10 M/s) -->
-      <g style="fill: #495057" transform="translate(298.431134 354.368812) scale(0.085 -0.085)">
+      <g style="fill: #495057" transform="translate(298.272246 354.545844) scale(0.085 -0.085)">
        <defs>
         <path id="NVIDIASans-Regular-75" d="M 1658 -77 
 Q 1120 -77 793 262 
@@ -979,41 +979,41 @@ z
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_9">
-      <path d="M 58.292656 331.975312 
-L 371.555814 331.975312 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 332.152344 
+L 371.555814 332.152344 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_10">
       <defs>
-       <path id="mfaec0cc228" d="M 0 0 
+       <path id="me5de048962" d="M 0 0 
 L -3.5 0 
 " style="stroke: #495057; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 0 -->
-      <g style="fill: #495057" transform="translate(45.292656 335.625312) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(45.292656 335.802344) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-30"/>
       </g>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_11">
-      <path d="M 58.292656 289.524873 
-L 371.555814 289.524873 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 297.312852 
+L 371.555814 297.312852 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="289.524873" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="297.312852" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
       <!-- 200 -->
-      <g style="fill: #495057" transform="translate(33.292656 293.174873) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(33.292656 300.962852) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-32" d="M 454 0 
 L 454 538 
@@ -1053,18 +1053,18 @@ z
     </g>
     <g id="ytick_3">
      <g id="line2d_13">
-      <path d="M 58.292656 247.074433 
-L 371.555814 247.074433 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 262.473361 
+L 371.555814 262.473361 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_14">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="247.074433" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="262.473361" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
       <!-- 400 -->
-      <g style="fill: #495057" transform="translate(33.292656 250.724433) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(33.292656 266.123361) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-34" d="M 2528 0 
 L 2528 1005 
@@ -1094,18 +1094,18 @@ z
     </g>
     <g id="ytick_4">
      <g id="line2d_15">
-      <path d="M 58.292656 204.623993 
-L 371.555814 204.623993 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 227.633869 
+L 371.555814 227.633869 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_16">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="204.623993" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="227.633869" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
       <!-- 600 -->
-      <g style="fill: #495057" transform="translate(33.292656 208.273993) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(33.292656 231.283869) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-36" d="M 1939 -77 
 Q 1203 -77 784 384 
@@ -1157,18 +1157,18 @@ z
     </g>
     <g id="ytick_5">
      <g id="line2d_17">
-      <path d="M 58.292656 162.173553 
-L 371.555814 162.173553 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 192.794378 
+L 371.555814 192.794378 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_18">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="162.173553" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="192.794378" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
       <!-- 800 -->
-      <g style="fill: #495057" transform="translate(33.292656 165.823553) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(33.292656 196.444378) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-38" d="M 1869 -77 
 Q 1126 -77 729 259 
@@ -1232,18 +1232,18 @@ z
     </g>
     <g id="ytick_6">
      <g id="line2d_19">
-      <path d="M 58.292656 119.723113 
-L 371.555814 119.723113 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 157.954886 
+L 371.555814 157.954886 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_20">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="119.723113" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="157.954886" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
       <!-- 1000 -->
-      <g style="fill: #495057" transform="translate(27.292656 123.373113) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(27.292656 161.604886) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-31"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
@@ -1253,18 +1253,18 @@ L 371.555814 119.723113
     </g>
     <g id="ytick_7">
      <g id="line2d_21">
-      <path d="M 58.292656 77.272673 
-L 371.555814 77.272673 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 123.115395 
+L 371.555814 123.115395 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_22">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="77.272673" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="123.115395" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
       <!-- 1200 -->
-      <g style="fill: #495057" transform="translate(27.292656 80.922673) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(27.292656 126.765395) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-31"/>
        <use xlink:href="#NVIDIASans-Regular-32" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
@@ -1274,18 +1274,18 @@ L 371.555814 77.272673
     </g>
     <g id="ytick_8">
      <g id="line2d_23">
-      <path d="M 58.292656 34.822233 
-L 371.555814 34.822233 
-" clip-path="url(#p812155fefd)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 58.292656 88.275903 
+L 371.555814 88.275903 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_24">
       <g>
-       <use xlink:href="#mfaec0cc228" x="58.292656" y="34.822233" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="58.292656" y="88.275903" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
       <!-- 1400 -->
-      <g style="fill: #495057" transform="translate(27.292656 38.472233) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(27.292656 91.925903) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-31"/>
        <use xlink:href="#NVIDIASans-Regular-34" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
@@ -1293,9 +1293,30 @@ L 371.555814 34.822233
       </g>
      </g>
     </g>
-    <g id="text_13">
+    <g id="ytick_9">
+     <g id="line2d_25">
+      <path d="M 58.292656 53.436412 
+L 371.555814 53.436412 
+" clip-path="url(#p7fabcf9182)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#me5de048962" x="58.292656" y="53.436412" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- 1600 -->
+      <g style="fill: #495057" transform="translate(27.292656 57.086412) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-31"/>
+       <use xlink:href="#NVIDIASans-Regular-36" transform="translate(59.999985 0)"/>
+       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
+       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(179.999954 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_14">
      <!-- Throughput (Mkeys/s; PilotMphf Build scaled 10x) -->
-     <g style="fill: #181c20" transform="translate(21.045 301.053633) rotate(-90) scale(0.105 -0.105)">
+     <g style="fill: #181c20" transform="translate(21.045 301.230664) rotate(-90) scale(0.105 -0.105)">
       <defs>
        <path id="NVIDIASans-Regular-54" d="M 1594 0 
 L 1594 4026 
@@ -1416,146 +1437,210 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 58.292656 331.975312 
-L 58.292656 27.055312 
+    <path d="M 58.292656 332.152344 
+L 58.292656 27.232344 
 " style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 58.292656 331.975312 
-L 371.555814 331.975312 
+    <path d="M 58.292656 332.152344 
+L 371.555814 332.152344 
 " style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 72.531891 331.975312 
-L 86.379772 331.975312 
-L 86.379772 58.196379 
-L 72.531891 58.196379 
+    <path d="M 72.531891 332.152344 
+L 81.750818 332.152344 
+L 81.750818 107.459294 
+L 72.531891 107.459294 
 z
-" clip-path="url(#p812155fefd)" style="fill: #0077b6"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #0077b6"/>
    </g>
    <g id="patch_6">
-    <path d="M 147.792115 331.975312 
-L 161.639996 331.975312 
-L 161.639996 174.470893 
-L 147.792115 174.470893 
+    <path d="M 147.686189 332.152344 
+L 156.905117 332.152344 
+L 156.905117 202.886926 
+L 147.686189 202.886926 
 z
-" clip-path="url(#p812155fefd)" style="fill: #0077b6"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #0077b6"/>
    </g>
    <g id="patch_7">
-    <path d="M 223.052339 331.975312 
-L 236.900221 331.975312 
-L 236.900221 232.643508 
-L 223.052339 232.643508 
+    <path d="M 222.840488 332.152344 
+L 232.059415 332.152344 
+L 232.059415 250.62976 
+L 222.840488 250.62976 
 z
-" clip-path="url(#p812155fefd)" style="fill: #0077b6"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #0077b6"/>
    </g>
    <g id="patch_8">
-    <path d="M 298.312564 331.975312 
-L 312.160445 331.975312 
-L 312.160445 166.644645 
-L 298.312564 166.644645 
+    <path d="M 297.994787 332.152344 
+L 307.213714 332.152344 
+L 307.213714 196.463847 
+L 297.994787 196.463847 
 z
-" clip-path="url(#p812155fefd)" style="fill: #0077b6"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #0077b6"/>
    </g>
    <g id="patch_9">
-    <path d="M 87.583936 331.975312 
-L 101.431817 331.975312 
-L 101.431817 41.575312 
-L 87.583936 41.575312 
+    <path d="M 82.552464 332.152344 
+L 91.771391 332.152344 
+L 91.771391 93.818222 
+L 82.552464 93.818222 
 z
-" clip-path="url(#p812155fefd)" style="fill: #d9480f"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #d9480f"/>
    </g>
    <g id="patch_10">
-    <path d="M 162.84416 331.975312 
-L 176.692041 331.975312 
-L 176.692041 184.933441 
-L 162.84416 184.933441 
+    <path d="M 157.706762 332.152344 
+L 166.92569 332.152344 
+L 166.92569 211.473641 
+L 157.706762 211.473641 
 z
-" clip-path="url(#p812155fefd)" style="fill: #d9480f"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #d9480f"/>
    </g>
    <g id="patch_11">
-    <path d="M 238.104384 331.975312 
-L 251.952266 331.975312 
-L 251.952266 276.378435 
-L 238.104384 276.378435 
+    <path d="M 232.861061 332.152344 
+L 242.079988 332.152344 
+L 242.079988 286.523442 
+L 232.861061 286.523442 
 z
-" clip-path="url(#p812155fefd)" style="fill: #d9480f"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #d9480f"/>
    </g>
    <g id="patch_12">
-    <path d="M 313.364609 331.975312 
-L 327.21249 331.975312 
-L 327.21249 216.093465 
-L 313.364609 216.093465 
+    <path d="M 308.01536 332.152344 
+L 317.234287 332.152344 
+L 317.234287 237.046977 
+L 308.01536 237.046977 
 z
-" clip-path="url(#p812155fefd)" style="fill: #d9480f"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #d9480f"/>
    </g>
    <g id="patch_13">
-    <path d="M 102.63598 331.975312 
-L 116.483862 331.975312 
-L 116.483862 83.579598 
-L 102.63598 83.579598 
+    <path d="M 92.573037 332.152344 
+L 101.791964 332.152344 
+L 101.791964 128.29155 
+L 92.573037 128.29155 
 z
-" clip-path="url(#p812155fefd)" style="fill: #2b8a3e"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #2b8a3e"/>
    </g>
    <g id="patch_14">
-    <path d="M 177.896205 331.975312 
-L 191.744086 331.975312 
-L 191.744086 211.645211 
-L 177.896205 211.645211 
+    <path d="M 167.727336 332.152344 
+L 176.946263 332.152344 
+L 176.946263 233.396251 
+L 167.727336 233.396251 
 z
-" clip-path="url(#p812155fefd)" style="fill: #2b8a3e"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #2b8a3e"/>
    </g>
    <g id="patch_15">
-    <path d="M 253.156429 331.975312 
-L 267.00431 331.975312 
-L 267.00431 297.108421 
-L 253.156429 297.108421 
+    <path d="M 242.881634 332.152344 
+L 252.100562 332.152344 
+L 252.100562 303.536745 
+L 242.881634 303.536745 
 z
-" clip-path="url(#p812155fefd)" style="fill: #2b8a3e"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #2b8a3e"/>
    </g>
    <g id="patch_16">
-    <path d="M 328.416654 331.975312 
-L 342.264535 331.975312 
-L 342.264535 185.02611 
-L 328.416654 185.02611 
+    <path d="M 318.035933 332.152344 
+L 327.25486 332.152344 
+L 327.25486 211.549695 
+L 318.035933 211.549695 
 z
-" clip-path="url(#p812155fefd)" style="fill: #2b8a3e"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #2b8a3e"/>
    </g>
    <g id="patch_17">
-    <path d="M 117.688025 331.975312 
-L 131.535907 331.975312 
-L 131.535907 84.022378 
-L 117.688025 84.022378 
+    <path d="M 102.59361 332.152344 
+L 111.812537 332.152344 
+L 111.812537 128.654944 
+L 102.59361 128.654944 
 z
-" clip-path="url(#p812155fefd)" style="fill: #087f5b"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #087f5b"/>
    </g>
    <g id="patch_18">
-    <path d="M 192.94825 331.975312 
-L 206.796131 331.975312 
-L 206.796131 193.703341 
-L 192.94825 193.703341 
+    <path d="M 177.747909 332.152344 
+L 186.966836 332.152344 
+L 186.966836 218.671184 
+L 177.747909 218.671184 
 z
-" clip-path="url(#p812155fefd)" style="fill: #087f5b"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #087f5b"/>
    </g>
    <g id="patch_19">
-    <path d="M 268.208474 331.975312 
-L 282.056355 331.975312 
-L 282.056355 290.551358 
-L 268.208474 290.551358 
+    <path d="M 252.902207 332.152344 
+L 262.121135 332.152344 
+L 262.121135 298.155299 
+L 252.902207 298.155299 
 z
-" clip-path="url(#p812155fefd)" style="fill: #087f5b"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #087f5b"/>
    </g>
    <g id="patch_20">
-    <path d="M 343.468698 331.975312 
-L 357.31658 331.975312 
-L 357.31658 179.854161 
-L 343.468698 179.854161 
+    <path d="M 328.056506 332.152344 
+L 337.275433 332.152344 
+L 337.275433 207.305026 
+L 328.056506 207.305026 
 z
-" clip-path="url(#p812155fefd)" style="fill: #087f5b"/>
+" clip-path="url(#p7fabcf9182)" style="fill: #087f5b"/>
    </g>
-   <g id="text_14">
-    <!-- Paired-Silicon OS Twins (Zen 4 &amp; Grace) -->
-    <g style="fill: #181c20" transform="translate(111.116891 21.055312) scale(0.11 -0.11)">
+   <g id="patch_21">
+    <path d="M 112.614183 332.152344 
+L 121.833111 332.152344 
+L 121.833111 41.752344 
+L 112.614183 41.752344 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #0284c7"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 187.768482 332.152344 
+L 196.987409 332.152344 
+L 196.987409 179.984977 
+L 187.768482 179.984977 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #0284c7"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 262.922781 332.152344 
+L 272.141708 332.152344 
+L 272.141708 277.490157 
+L 262.922781 277.490157 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #0284c7"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 338.077079 332.152344 
+L 347.296007 332.152344 
+L 347.296007 208.596178 
+L 338.077079 208.596178 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #0284c7"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 122.634756 332.152344 
+L 131.853684 332.152344 
+L 131.853684 260.48751 
+L 122.634756 260.48751 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #6741d9"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 197.789055 332.152344 
+L 207.007982 332.152344 
+L 207.007982 294.199595 
+L 197.789055 294.199595 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #6741d9"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 272.943354 332.152344 
+L 282.162281 332.152344 
+L 282.162281 323.737333 
+L 272.943354 323.737333 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #6741d9"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 348.097652 332.152344 
+L 357.31658 332.152344 
+L 357.31658 320.902324 
+L 348.097652 320.902324 
+z
+" clip-path="url(#p7fabcf9182)" style="fill: #6741d9"/>
+   </g>
+   <g id="text_15">
+    <!-- Paired-Silicon OS Twins (Zen 4, Grace, &amp; GB10/N1X) -->
+    <g style="fill: #181c20" transform="translate(79.31486 21.232344) scale(0.11 -0.11)">
      <defs>
       <path id="NVIDIASans-Bold-50" d="M 531 0 
 L 531 4480 
@@ -1980,6 +2065,52 @@ L 1069 1562
 L 2304 1562 
 z
 " transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-2c" d="M 512 -1165 
+L 230 -768 
+L 467 -602 
+Q 621 -493 697 -387 
+Q 774 -282 774 -32 
+L 774 0 
+L 346 0 
+L 346 973 
+L 1286 973 
+L 1286 -51 
+Q 1286 -320 1219 -489 
+Q 1152 -659 1024 -777 
+Q 896 -896 710 -1024 
+L 512 -1165 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-47" d="M 2464 -90 
+Q 333 -90 333 2099 
+L 333 2349 
+Q 333 3046 579 3542 
+Q 826 4038 1286 4304 
+Q 1747 4570 2394 4570 
+L 2451 4570 
+Q 3098 4570 3542 4291 
+Q 3987 4013 4186 3494 
+L 3328 3194 
+Q 3149 3750 2445 3750 
+L 2400 3750 
+Q 1850 3750 1558 3395 
+Q 1267 3040 1267 2362 
+L 1267 2074 
+Q 1267 1382 1555 1056 
+Q 1843 730 2458 730 
+L 2496 730 
+Q 2746 730 2970 768 
+Q 3194 806 3360 883 
+L 3360 1709 
+L 2400 1709 
+L 2509 2490 
+L 4256 2490 
+L 4256 429 
+Q 3930 173 3482 41 
+Q 3034 -90 2515 -90 
+L 2464 -90 
+z
+" transform="scale(0.015625)"/>
       <path id="NVIDIASans-Bold-26" d="M 1818 -90 
 Q 1024 -90 598 227 
 Q 173 544 173 1139 
@@ -2035,34 +2166,107 @@ Q 1747 3008 1926 2822
 L 1933 2816 
 z
 " transform="scale(0.015625)"/>
-      <path id="NVIDIASans-Bold-47" d="M 2464 -90 
-Q 333 -90 333 2099 
-L 333 2349 
-Q 333 3046 579 3542 
-Q 826 4038 1286 4304 
-Q 1747 4570 2394 4570 
-L 2451 4570 
-Q 3098 4570 3542 4291 
-Q 3987 4013 4186 3494 
-L 3328 3194 
-Q 3149 3750 2445 3750 
-L 2400 3750 
-Q 1850 3750 1558 3395 
-Q 1267 3040 1267 2362 
-L 1267 2074 
-Q 1267 1382 1555 1056 
-Q 1843 730 2458 730 
-L 2496 730 
-Q 2746 730 2970 768 
-Q 3194 806 3360 883 
-L 3360 1709 
-L 2400 1709 
-L 2509 2490 
-L 4256 2490 
-L 4256 429 
-Q 3930 173 3482 41 
-Q 3034 -90 2515 -90 
-L 2464 -90 
+      <path id="NVIDIASans-Bold-42" d="M 531 0 
+L 531 4480 
+L 2355 4480 
+Q 3091 4480 3516 4144 
+Q 3942 3808 3942 3238 
+L 3942 3130 
+Q 3942 2874 3811 2672 
+Q 3680 2470 3443 2336 
+Q 3776 2202 3955 1958 
+Q 4134 1715 4134 1376 
+L 4134 1267 
+Q 4134 672 3715 336 
+Q 3296 0 2547 0 
+L 531 0 
+z
+M 1466 794 
+L 2522 794 
+Q 3200 794 3200 1267 
+L 3200 1389 
+Q 3200 1619 3024 1747 
+Q 2848 1875 2522 1875 
+L 1466 1875 
+L 1466 794 
+z
+M 1466 2656 
+L 2330 2656 
+Q 3008 2656 3008 3117 
+L 3008 3226 
+Q 3008 3443 2832 3564 
+Q 2656 3686 2330 3686 
+L 1466 3686 
+L 1466 2656 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-31" d="M 1645 0 
+L 1645 3616 
+L 877 3616 
+L 986 4403 
+L 2560 4403 
+L 2560 0 
+L 1645 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-30" d="M 1894 -77 
+Q 1030 -77 582 451 
+Q 134 979 134 1965 
+L 134 2438 
+Q 134 3430 582 3955 
+Q 1030 4480 1894 4480 
+L 1952 4480 
+Q 2816 4480 3264 3955 
+Q 3712 3430 3712 2438 
+L 3712 1965 
+Q 3712 979 3264 451 
+Q 2816 -77 1952 -77 
+L 1894 -77 
+z
+M 1894 723 
+L 1952 723 
+Q 2797 723 2797 1978 
+L 2797 2426 
+Q 2797 3680 1952 3680 
+L 1894 3680 
+Q 1050 3680 1050 2426 
+L 1050 1978 
+Q 1050 723 1894 723 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-2f" d="M 960 -832 
+L 32 -832 
+L 1645 4928 
+L 2573 4928 
+L 960 -832 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-4e" d="M 531 0 
+L 531 4480 
+L 1363 4480 
+L 3392 1555 
+L 3392 4480 
+L 4282 4480 
+L 4282 0 
+L 3450 0 
+L 1421 2925 
+L 1421 0 
+L 531 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="NVIDIASans-Bold-58" d="M 3187 0 
+L 2170 1555 
+L 1152 0 
+L 70 0 
+L 1613 2272 
+L 122 4480 
+L 1229 4480 
+L 2195 3002 
+L 3162 4480 
+L 4243 4480 
+L 2752 2272 
+L 4294 0 
+L 3187 0 
 z
 " transform="scale(0.015625)"/>
       <path id="NVIDIASans-Bold-29" d="M 64 -832 
@@ -2110,42 +2314,53 @@ z
      <use xlink:href="#NVIDIASans-Bold-6e" transform="translate(1308.899689 0)"/>
      <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1369.299683 0)"/>
      <use xlink:href="#NVIDIASans-Bold-34" transform="translate(1394.299667 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1454.299652 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-26" transform="translate(1479.299637 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1550.899628 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-47" transform="translate(1575.899612 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-72" transform="translate(1648.299606 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-61" transform="translate(1687.299591 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-63" transform="translate(1743.599579 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-65" transform="translate(1796.599564 0)"/>
-     <use xlink:href="#NVIDIASans-Bold-29" transform="translate(1852.699554 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-2c" transform="translate(1454.299652 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1479.799637 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-47" transform="translate(1504.799622 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-72" transform="translate(1577.199615 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-61" transform="translate(1616.1996 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-63" transform="translate(1672.499588 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-65" transform="translate(1725.499573 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-2c" transform="translate(1779.599564 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1805.099548 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-26" transform="translate(1830.099533 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-20" transform="translate(1901.699524 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-47" transform="translate(1926.699509 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-42" transform="translate(1999.099503 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-31" transform="translate(2066.799484 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-30" transform="translate(2126.799469 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-2f" transform="translate(2186.799454 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-4e" transform="translate(2227.499451 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-31" transform="translate(2302.699432 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-58" transform="translate(2362.699417 0)"/>
+     <use xlink:href="#NVIDIASans-Bold-29" transform="translate(2430.899399 0)"/>
     </g>
    </g>
    <g id="legend_1">
-    <g id="patch_21">
-     <path d="M 255.120814 79.215312 
-L 365.955814 79.215312 
-Q 367.555814 79.215312 367.555814 77.615312 
-L 367.555814 32.655312 
-Q 367.555814 31.055312 365.955814 31.055312 
-L 255.120814 31.055312 
-Q 253.520814 31.055312 253.520814 32.655312 
-L 253.520814 77.615312 
-Q 253.520814 79.215312 255.120814 79.215312 
+    <g id="patch_29">
+     <path d="M 255.120814 102.912344 
+L 365.955814 102.912344 
+Q 367.555814 102.912344 367.555814 101.312344 
+L 367.555814 32.832344 
+Q 367.555814 31.232344 365.955814 31.232344 
+L 255.120814 31.232344 
+Q 253.520814 31.232344 253.520814 32.832344 
+L 253.520814 101.312344 
+Q 253.520814 102.912344 255.120814 102.912344 
 z
 " style="fill: #f1f4f9; opacity: 0.8; stroke: #adb5bd; stroke-linejoin: miter"/>
     </g>
-    <g id="patch_22">
-     <path d="M 256.720814 40.095312 
-L 272.720814 40.095312 
-L 272.720814 34.495312 
-L 256.720814 34.495312 
+    <g id="patch_30">
+     <path d="M 256.720814 40.272344 
+L 272.720814 40.272344 
+L 272.720814 34.672344 
+L 256.720814 34.672344 
 z
 " style="fill: #0077b6"/>
     </g>
-    <g id="text_15">
+    <g id="text_16">
      <!-- nv1 (Zen 4 Linux) -->
-     <g style="fill: #181c20" transform="translate(279.120814 40.095312) scale(0.08 -0.08)">
+     <g style="fill: #181c20" transform="translate(279.120814 40.272344) scale(0.08 -0.08)">
       <defs>
        <path id="NVIDIASans-Regular-76" d="M 1402 0 
 L 115 3258 
@@ -2190,17 +2405,17 @@ z
       <use xlink:href="#NVIDIASans-Regular-29" transform="translate(760.349808 0)"/>
      </g>
     </g>
-    <g id="patch_23">
-     <path d="M 256.720814 51.535312 
-L 272.720814 51.535312 
-L 272.720814 45.935312 
-L 256.720814 45.935312 
+    <g id="patch_31">
+     <path d="M 256.720814 51.712344 
+L 272.720814 51.712344 
+L 272.720814 46.112344 
+L 256.720814 46.112344 
 z
 " style="fill: #d9480f"/>
     </g>
-    <g id="text_16">
+    <g id="text_17">
      <!-- nv4 (Zen 4 Win11) -->
-     <g style="fill: #181c20" transform="translate(279.120814 51.535312) scale(0.08 -0.08)">
+     <g style="fill: #181c20" transform="translate(279.120814 51.712344) scale(0.08 -0.08)">
       <defs>
        <path id="NVIDIASans-Regular-57" d="M 218 4480 
 L 794 4480 
@@ -2238,17 +2453,17 @@ z
       <use xlink:href="#NVIDIASans-Regular-29" transform="translate(813.949799 0)"/>
      </g>
     </g>
-    <g id="patch_24">
-     <path d="M 256.720814 62.975312 
-L 272.720814 62.975312 
-L 272.720814 57.375312 
-L 256.720814 57.375312 
+    <g id="patch_32">
+     <path d="M 256.720814 63.152344 
+L 272.720814 63.152344 
+L 272.720814 57.552344 
+L 256.720814 57.552344 
 z
 " style="fill: #2b8a3e"/>
     </g>
-    <g id="text_17">
+    <g id="text_18">
      <!-- bolt (Grace Win11) -->
-     <g style="fill: #181c20" transform="translate(279.120814 62.975312) scale(0.08 -0.08)">
+     <g style="fill: #181c20" transform="translate(279.120814 63.152344) scale(0.08 -0.08)">
       <defs>
        <path id="NVIDIASans-Regular-62" d="M 2080 -77 
 Q 1683 -77 1404 96 
@@ -2336,17 +2551,17 @@ z
       <use xlink:href="#NVIDIASans-Regular-29" transform="translate(840.149796 0)"/>
      </g>
     </g>
-    <g id="patch_25">
-     <path d="M 256.720814 74.415312 
-L 272.720814 74.415312 
-L 272.720814 68.815312 
-L 256.720814 68.815312 
+    <g id="patch_33">
+     <path d="M 256.720814 74.592344 
+L 272.720814 74.592344 
+L 272.720814 68.992344 
+L 256.720814 68.992344 
 z
 " style="fill: #087f5b"/>
     </g>
-    <g id="text_18">
+    <g id="text_19">
      <!-- bolt-wsl2 (Grace Linux) -->
-     <g style="fill: #181c20" transform="translate(279.120814 74.415312) scale(0.08 -0.08)">
+     <g style="fill: #181c20" transform="translate(279.120814 74.592344) scale(0.08 -0.08)">
       <defs>
        <path id="NVIDIASans-Regular-2d" d="M 230 1638 
 L 230 2118 
@@ -2381,32 +2596,132 @@ z
       <use xlink:href="#NVIDIASans-Regular-29" transform="translate(1035.14975 0)"/>
      </g>
     </g>
+    <g id="patch_34">
+     <path d="M 256.720814 86.352344 
+L 272.720814 86.352344 
+L 272.720814 80.752344 
+L 256.720814 80.752344 
+z
+" style="fill: #0284c7"/>
+    </g>
+    <g id="text_20">
+     <!-- spark (GB10 Linux) -->
+     <g style="fill: #181c20" transform="translate(279.120814 86.352344) scale(0.08 -0.08)">
+      <use xlink:href="#NVIDIASans-Regular-73"/>
+      <use xlink:href="#NVIDIASans-Regular-70" transform="translate(50.899994 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-61" transform="translate(111.199982 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-72" transform="translate(165.499969 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" transform="translate(205.199966 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-20" transform="translate(259.999954 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-28" transform="translate(285.799942 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-47" transform="translate(316.09993 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-42" transform="translate(387.299911 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-31" transform="translate(453.599899 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-30" transform="translate(513.599884 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-20" transform="translate(573.599869 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-4c" transform="translate(599.399857 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-69" transform="translate(654.499847 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" transform="translate(678.499832 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-75" transform="translate(738.29982 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-78" transform="translate(796.899811 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-29" transform="translate(848.899796 0)"/>
+     </g>
+    </g>
+    <g id="patch_35">
+     <path d="M 256.720814 98.112344 
+L 272.720814 98.112344 
+L 272.720814 92.512344 
+L 256.720814 92.512344 
+z
+" style="fill: #6741d9"/>
+    </g>
+    <g id="text_21">
+     <!-- n1x (Spark Win11) -->
+     <g style="fill: #181c20" transform="translate(279.120814 98.112344) scale(0.08 -0.08)">
+      <defs>
+       <path id="NVIDIASans-Regular-53" d="M 1997 -77 
+Q 691 -77 288 890 
+L 742 1126 
+Q 896 755 1200 569 
+Q 1504 384 1990 384 
+L 2061 384 
+Q 2592 384 2877 585 
+Q 3162 787 3162 1152 
+L 3162 1222 
+Q 3162 1536 2982 1728 
+Q 2803 1920 2400 1990 
+L 1581 2125 
+Q 422 2317 422 3290 
+L 422 3373 
+Q 422 3725 617 3993 
+Q 813 4262 1158 4412 
+Q 1504 4563 1958 4563 
+L 2048 4563 
+Q 2624 4563 3030 4326 
+Q 3437 4090 3616 3648 
+L 3149 3450 
+Q 2906 4096 2042 4096 
+L 1965 4096 
+Q 1491 4096 1219 3901 
+Q 947 3706 947 3373 
+L 947 3296 
+Q 947 3002 1126 2838 
+Q 1306 2675 1696 2605 
+L 2515 2470 
+Q 3104 2374 3398 2057 
+Q 3693 1741 3693 1229 
+L 3693 1152 
+Q 3693 582 3261 252 
+Q 2829 -77 2080 -77 
+L 1997 -77 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#NVIDIASans-Regular-6e"/>
+      <use xlink:href="#NVIDIASans-Regular-31" transform="translate(59.799988 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-78" transform="translate(119.799973 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-20" transform="translate(171.799957 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-28" transform="translate(197.599945 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-53" transform="translate(227.899933 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-70" transform="translate(290.09993 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-61" transform="translate(350.399918 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-72" transform="translate(404.699905 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-6b" transform="translate(444.399902 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-20" transform="translate(499.19989 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-57" transform="translate(524.999878 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-69" transform="translate(624.299866 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-6e" transform="translate(648.29985 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-31" transform="translate(708.099838 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-31" transform="translate(768.099823 0)"/>
+      <use xlink:href="#NVIDIASans-Regular-29" transform="translate(828.099808 0)"/>
+     </g>
+    </g>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_26">
-    <path d="M 459.269498 331.975312 
-L 772.532656 331.975312 
-L 772.532656 27.055312 
-L 459.269498 27.055312 
+   <g id="patch_36">
+    <path d="M 459.269498 332.152344 
+L 772.532656 332.152344 
+L 772.532656 27.232344 
+L 459.269498 27.232344 
 z
 " style="fill: #f7f9fc"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_5">
-     <g id="line2d_25">
-      <path d="M 473.508733 331.975312 
-L 473.508733 27.055312 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     <g id="line2d_27">
+      <path d="M 473.508733 332.152344 
+L 473.508733 27.232344 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
-     <g id="line2d_26">
+     <g id="line2d_28">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="473.508733" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="473.508733" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_19">
+     <g id="text_22">
       <!-- $\mathdefault{10^{5}}$ -->
-      <g style="fill: #495057" transform="translate(465.208733 346.275312) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(465.208733 346.452344) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-35" d="M 1837 -77 
 Q 1293 -77 909 124 
@@ -2446,19 +2761,19 @@ z
      </g>
     </g>
     <g id="xtick_6">
-     <g id="line2d_27">
-      <path d="M 615.901077 331.975312 
-L 615.901077 27.055312 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     <g id="line2d_29">
+      <path d="M 615.901077 332.152344 
+L 615.901077 27.232344 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
-     <g id="line2d_28">
+     <g id="line2d_30">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="615.901077" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="615.901077" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_20">
+     <g id="text_23">
       <!-- $\mathdefault{10^{6}}$ -->
-      <g style="fill: #495057" transform="translate(607.601077 346.275312) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(607.601077 346.452344) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-31" transform="translate(0 0.365625)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0.365625)"/>
        <use xlink:href="#NVIDIASans-Regular-36" transform="translate(120.890829 36) scale(0.7)"/>
@@ -2466,19 +2781,19 @@ L 615.901077 27.055312
      </g>
     </g>
     <g id="xtick_7">
-     <g id="line2d_29">
-      <path d="M 758.293422 331.975312 
-L 758.293422 27.055312 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     <g id="line2d_31">
+      <path d="M 758.293422 332.152344 
+L 758.293422 27.232344 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
-     <g id="line2d_30">
+     <g id="line2d_32">
       <g>
-       <use xlink:href="#mb1cc0aeeac" x="758.293422" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#m75be8f1e77" x="758.293422" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_21">
+     <g id="text_24">
       <!-- $\mathdefault{10^{7}}$ -->
-      <g style="fill: #495057" transform="translate(749.993422 346.275312) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(749.993422 346.452344) scale(0.1 -0.1)">
        <defs>
         <path id="NVIDIASans-Regular-37" d="M 1306 0 
 L 1306 506 
@@ -2504,177 +2819,140 @@ z
      </g>
     </g>
     <g id="xtick_8">
-     <g id="line2d_31">
+     <g id="line2d_33">
       <defs>
-       <path id="m9ebc5bd547" d="M 0 0 
+       <path id="m8ee54437a3" d="M 0 0 
 L 0 2 
 " style="stroke: #495057; stroke-width: 0.6"/>
       </defs>
       <g>
-       <use xlink:href="#m9ebc5bd547" x="459.709489" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="459.709489" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_9">
-     <g id="line2d_32">
+     <g id="line2d_34">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="466.993216" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="466.993216" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_10">
-     <g id="line2d_33">
+     <g id="line2d_35">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="516.3731" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="516.3731" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_11">
-     <g id="line2d_34">
+     <g id="line2d_36">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="541.447147" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="541.447147" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_12">
-     <g id="line2d_35">
+     <g id="line2d_37">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="559.237466" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="559.237466" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_13">
-     <g id="line2d_36">
+     <g id="line2d_38">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="573.03671" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="573.03671" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_14">
-     <g id="line2d_37">
+     <g id="line2d_39">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="584.311514" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="584.311514" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_15">
-     <g id="line2d_38">
+     <g id="line2d_40">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="593.844224" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="593.844224" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_16">
-     <g id="line2d_39">
+     <g id="line2d_41">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="602.101833" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="602.101833" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_17">
-     <g id="line2d_40">
+     <g id="line2d_42">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="609.385561" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="609.385561" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_18">
-     <g id="line2d_41">
+     <g id="line2d_43">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="658.765444" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="658.765444" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_19">
-     <g id="line2d_42">
+     <g id="line2d_44">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="683.839491" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="683.839491" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_20">
-     <g id="line2d_43">
+     <g id="line2d_45">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="701.629811" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="701.629811" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_21">
-     <g id="line2d_44">
+     <g id="line2d_46">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="715.429055" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="715.429055" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_22">
-     <g id="line2d_45">
+     <g id="line2d_47">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="726.703858" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="726.703858" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_23">
-     <g id="line2d_46">
+     <g id="line2d_48">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="736.236569" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="736.236569" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_24">
-     <g id="line2d_47">
+     <g id="line2d_49">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="744.494178" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="744.494178" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_25">
-     <g id="line2d_48">
+     <g id="line2d_50">
       <g>
-       <use xlink:href="#m9ebc5bd547" x="751.777905" y="331.975312" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
+       <use xlink:href="#m8ee54437a3" x="751.777905" y="332.152344" style="fill: #495057; stroke: #495057; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="text_22">
+    <g id="text_25">
      <!-- Table Size N (Shuffled Streaming Batch Queries) -->
-     <g style="fill: #181c20" transform="translate(498.07303 360.360312) scale(0.105 -0.105)">
+     <g style="fill: #181c20" transform="translate(498.07303 360.537344) scale(0.105 -0.105)">
       <defs>
-       <path id="NVIDIASans-Regular-53" d="M 1997 -77 
-Q 691 -77 288 890 
-L 742 1126 
-Q 896 755 1200 569 
-Q 1504 384 1990 384 
-L 2061 384 
-Q 2592 384 2877 585 
-Q 3162 787 3162 1152 
-L 3162 1222 
-Q 3162 1536 2982 1728 
-Q 2803 1920 2400 1990 
-L 1581 2125 
-Q 422 2317 422 3290 
-L 422 3373 
-Q 422 3725 617 3993 
-Q 813 4262 1158 4412 
-Q 1504 4563 1958 4563 
-L 2048 4563 
-Q 2624 4563 3030 4326 
-Q 3437 4090 3616 3648 
-L 3149 3450 
-Q 2906 4096 2042 4096 
-L 1965 4096 
-Q 1491 4096 1219 3901 
-Q 947 3706 947 3373 
-L 947 3296 
-Q 947 3002 1126 2838 
-Q 1306 2675 1696 2605 
-L 2515 2470 
-Q 3104 2374 3398 2057 
-Q 3693 1741 3693 1229 
-L 3693 1152 
-Q 3693 582 3261 252 
-Q 2829 -77 2080 -77 
-L 1997 -77 
-z
-" transform="scale(0.015625)"/>
        <path id="NVIDIASans-Regular-7a" d="M 250 0 
 L 250 390 
 L 2067 2829 
@@ -2826,41 +3104,21 @@ z
     </g>
    </g>
    <g id="matplotlib.axis_4">
-    <g id="ytick_9">
-     <g id="line2d_49">
-      <path d="M 459.269498 305.29583 
-L 772.532656 305.29583 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
-     </g>
-     <g id="line2d_50">
-      <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="305.29583" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_23">
-      <!-- 100 -->
-      <g style="fill: #495057" transform="translate(434.269498 308.94583) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-31"/>
-       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
-       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
-      </g>
-     </g>
-    </g>
     <g id="ytick_10">
      <g id="line2d_51">
-      <path d="M 459.269498 264.732153 
-L 772.532656 264.732153 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 305.472861 
+L 772.532656 305.472861 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_52">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="264.732153" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="305.472861" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
-      <!-- 200 -->
-      <g style="fill: #495057" transform="translate(434.269498 268.382153) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-32"/>
+     <g id="text_26">
+      <!-- 100 -->
+      <g style="fill: #495057" transform="translate(434.269498 309.122861) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-31"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
@@ -2868,19 +3126,19 @@ L 772.532656 264.732153
     </g>
     <g id="ytick_11">
      <g id="line2d_53">
-      <path d="M 459.269498 224.168477 
-L 772.532656 224.168477 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 264.909185 
+L 772.532656 264.909185 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_54">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="224.168477" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="264.909185" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_25">
-      <!-- 300 -->
-      <g style="fill: #495057" transform="translate(434.269498 227.818477) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-33"/>
+     <g id="text_27">
+      <!-- 200 -->
+      <g style="fill: #495057" transform="translate(434.269498 268.559185) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-32"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
@@ -2888,19 +3146,19 @@ L 772.532656 224.168477
     </g>
     <g id="ytick_12">
      <g id="line2d_55">
-      <path d="M 459.269498 183.6048 
-L 772.532656 183.6048 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 224.345508 
+L 772.532656 224.345508 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_56">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="183.6048" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="224.345508" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
-      <!-- 400 -->
-      <g style="fill: #495057" transform="translate(434.269498 187.2548) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-34"/>
+     <g id="text_28">
+      <!-- 300 -->
+      <g style="fill: #495057" transform="translate(434.269498 227.995508) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-33"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
@@ -2908,19 +3166,19 @@ L 772.532656 183.6048
     </g>
     <g id="ytick_13">
      <g id="line2d_57">
-      <path d="M 459.269498 143.041123 
-L 772.532656 143.041123 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 183.781831 
+L 772.532656 183.781831 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_58">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="143.041123" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="183.781831" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
-      <!-- 500 -->
-      <g style="fill: #495057" transform="translate(434.269498 146.691123) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-35"/>
+     <g id="text_29">
+      <!-- 400 -->
+      <g style="fill: #495057" transform="translate(434.269498 187.431831) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-34"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
@@ -2928,19 +3186,19 @@ L 772.532656 143.041123
     </g>
     <g id="ytick_14">
      <g id="line2d_59">
-      <path d="M 459.269498 102.477446 
-L 772.532656 102.477446 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 143.218154 
+L 772.532656 143.218154 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_60">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="102.477446" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="143.218154" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
-      <!-- 600 -->
-      <g style="fill: #495057" transform="translate(434.269498 106.127446) scale(0.1 -0.1)">
-       <use xlink:href="#NVIDIASans-Regular-36"/>
+     <g id="text_30">
+      <!-- 500 -->
+      <g style="fill: #495057" transform="translate(434.269498 146.868154) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-35"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
@@ -2948,27 +3206,47 @@ L 772.532656 102.477446
     </g>
     <g id="ytick_15">
      <g id="line2d_61">
-      <path d="M 459.269498 61.91377 
-L 772.532656 61.91377 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+      <path d="M 459.269498 102.654478 
+L 772.532656 102.654478 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
      </g>
      <g id="line2d_62">
       <g>
-       <use xlink:href="#mfaec0cc228" x="459.269498" y="61.91377" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+       <use xlink:href="#me5de048962" x="459.269498" y="102.654478" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_31">
+      <!-- 600 -->
+      <g style="fill: #495057" transform="translate(434.269498 106.304478) scale(0.1 -0.1)">
+       <use xlink:href="#NVIDIASans-Regular-36"/>
+       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
+       <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_63">
+      <path d="M 459.269498 62.090801 
+L 772.532656 62.090801 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 2.59,1.12; stroke-dashoffset: 0; stroke: #dde2ea; stroke-opacity: 0.75; stroke-width: 0.7"/>
+     </g>
+     <g id="line2d_64">
+      <g>
+       <use xlink:href="#me5de048962" x="459.269498" y="62.090801" style="fill: #495057; stroke: #495057; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
       <!-- 700 -->
-      <g style="fill: #495057" transform="translate(434.269498 65.56377) scale(0.1 -0.1)">
+      <g style="fill: #495057" transform="translate(434.269498 65.740801) scale(0.1 -0.1)">
        <use xlink:href="#NVIDIASans-Regular-37"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(59.999985 0)"/>
        <use xlink:href="#NVIDIASans-Regular-30" transform="translate(119.999969 0)"/>
       </g>
      </g>
     </g>
-    <g id="text_30">
+    <g id="text_33">
      <!-- Streaming Lookup Throughput on nv1 (Mkeys / sec) -->
-     <g style="fill: #181c20" transform="translate(428.021842 305.807344) rotate(-90) scale(0.105 -0.105)">
+     <g style="fill: #181c20" transform="translate(428.021842 305.984375) rotate(-90) scale(0.105 -0.105)">
       <use xlink:href="#NVIDIASans-Regular-53"/>
       <use xlink:href="#NVIDIASans-Regular-74" transform="translate(62.199997 0)"/>
       <use xlink:href="#NVIDIASans-Regular-72" transform="translate(104.699982 0)"/>
@@ -3020,14 +3298,14 @@ L 772.532656 61.91377
      </g>
     </g>
    </g>
-   <g id="line2d_63">
-    <path d="M 473.508733 40.915312 
-L 615.901077 255.137381 
-L 672.564688 297.686407 
-L 758.293422 316.133381 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke-dasharray: 8.51,3.68; stroke-dashoffset: 0; stroke: #c92a2a; stroke-width: 2.3"/>
+   <g id="line2d_65">
+    <path d="M 473.508733 41.092344 
+L 615.901077 255.314413 
+L 672.564688 297.863439 
+L 758.293422 316.310412 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke-dasharray: 8.51,3.68; stroke-dashoffset: 0; stroke: #c92a2a; stroke-width: 2.3"/>
     <defs>
-     <path id="m9e2338f057" d="M 0 3.1 
+     <path id="m2b3c08e904" d="M 0 3.1 
 C 0.82213 3.1 1.610698 2.773364 2.192031 2.192031 
 C 2.773364 1.610698 3.1 0.82213 3.1 0 
 C 3.1 -0.82213 2.773364 -1.610698 2.192031 -2.192031 
@@ -3039,88 +3317,88 @@ C -1.610698 2.773364 -0.82213 3.1 0 3.1
 z
 " style="stroke: #c92a2a"/>
     </defs>
-    <g clip-path="url(#p12633e3047)">
-     <use xlink:href="#m9e2338f057" x="473.508733" y="40.915312" style="fill: #c92a2a; stroke: #c92a2a"/>
-     <use xlink:href="#m9e2338f057" x="615.901077" y="255.137381" style="fill: #c92a2a; stroke: #c92a2a"/>
-     <use xlink:href="#m9e2338f057" x="672.564688" y="297.686407" style="fill: #c92a2a; stroke: #c92a2a"/>
-     <use xlink:href="#m9e2338f057" x="758.293422" y="316.133381" style="fill: #c92a2a; stroke: #c92a2a"/>
+    <g clip-path="url(#pee2098a71a)">
+     <use xlink:href="#m2b3c08e904" x="473.508733" y="41.092344" style="fill: #c92a2a; stroke: #c92a2a"/>
+     <use xlink:href="#m2b3c08e904" x="615.901077" y="255.314413" style="fill: #c92a2a; stroke: #c92a2a"/>
+     <use xlink:href="#m2b3c08e904" x="672.564688" y="297.863439" style="fill: #c92a2a; stroke: #c92a2a"/>
+     <use xlink:href="#m2b3c08e904" x="758.293422" y="316.310412" style="fill: #c92a2a; stroke: #c92a2a"/>
     </g>
    </g>
-   <g id="line2d_64">
-    <path d="M 473.508733 147.125115 
-L 615.901077 156.025752 
-L 672.564688 287.1422 
-L 758.293422 317.549721 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke: #0077b6; stroke-width: 2.3; stroke-linecap: square"/>
+   <g id="line2d_66">
+    <path d="M 473.508733 147.302146 
+L 615.901077 156.202783 
+L 672.564688 287.319232 
+L 758.293422 317.726752 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke: #0077b6; stroke-width: 2.3; stroke-linecap: square"/>
     <defs>
-     <path id="m912acd06b4" d="M -3.1 3.1 
+     <path id="mcfb86699c6" d="M -3.1 3.1 
 L 3.1 3.1 
 L 3.1 -3.1 
 L -3.1 -3.1 
 z
 " style="stroke: #0077b6; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#p12633e3047)">
-     <use xlink:href="#m912acd06b4" x="473.508733" y="147.125115" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
-     <use xlink:href="#m912acd06b4" x="615.901077" y="156.025752" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
-     <use xlink:href="#m912acd06b4" x="672.564688" y="287.1422" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
-     <use xlink:href="#m912acd06b4" x="758.293422" y="317.549721" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
+    <g clip-path="url(#pee2098a71a)">
+     <use xlink:href="#mcfb86699c6" x="473.508733" y="147.302146" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
+     <use xlink:href="#mcfb86699c6" x="615.901077" y="156.202783" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
+     <use xlink:href="#mcfb86699c6" x="672.564688" y="287.319232" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
+     <use xlink:href="#mcfb86699c6" x="758.293422" y="317.726752" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_65">
-    <path d="M 473.508733 105.695642 
-L 615.901077 165.536427 
-L 672.564688 277.053867 
-L 758.293422 318.115313 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke: #d9480f; stroke-width: 2.3; stroke-linecap: square"/>
+   <g id="line2d_67">
+    <path d="M 473.508733 105.872673 
+L 615.901077 165.713459 
+L 672.564688 277.230899 
+L 758.293422 318.292344 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke: #d9480f; stroke-width: 2.3; stroke-linecap: square"/>
     <defs>
-     <path id="m99a265980b" d="M -0 4.384062 
+     <path id="m2a7e3a1527" d="M -0 4.384062 
 L 2.630437 0 
 L 0 -4.384062 
 L -2.630437 -0 
 z
 " style="stroke: #d9480f; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#p12633e3047)">
-     <use xlink:href="#m99a265980b" x="473.508733" y="105.695642" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
-     <use xlink:href="#m99a265980b" x="615.901077" y="165.536427" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
-     <use xlink:href="#m99a265980b" x="672.564688" y="277.053867" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
-     <use xlink:href="#m99a265980b" x="758.293422" y="318.115313" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
+    <g clip-path="url(#pee2098a71a)">
+     <use xlink:href="#m2a7e3a1527" x="473.508733" y="105.872673" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
+     <use xlink:href="#m2a7e3a1527" x="615.901077" y="165.713459" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
+     <use xlink:href="#m2a7e3a1527" x="672.564688" y="277.230899" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
+     <use xlink:href="#m2a7e3a1527" x="758.293422" y="318.292344" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_66">
-    <path d="M 473.508733 253.165837 
-L 615.901077 271.515317 
-L 672.564688 271.11944 
-L 758.293422 272.834957 
-" clip-path="url(#p12633e3047)" style="fill: none; stroke: #2b8a3e; stroke-width: 2.3; stroke-linecap: square"/>
+   <g id="line2d_68">
+    <path d="M 473.508733 253.342869 
+L 615.901077 271.692348 
+L 672.564688 271.296471 
+L 758.293422 273.011989 
+" clip-path="url(#pee2098a71a)" style="fill: none; stroke: #2b8a3e; stroke-width: 2.3; stroke-linecap: square"/>
     <defs>
-     <path id="me664fc74a5" d="M 0 -3.1 
+     <path id="md1e1032d82" d="M 0 -3.1 
 L -3.1 3.1 
 L 3.1 3.1 
 z
 " style="stroke: #2b8a3e; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#p12633e3047)">
-     <use xlink:href="#me664fc74a5" x="473.508733" y="253.165837" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
-     <use xlink:href="#me664fc74a5" x="615.901077" y="271.515317" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
-     <use xlink:href="#me664fc74a5" x="672.564688" y="271.11944" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
-     <use xlink:href="#me664fc74a5" x="758.293422" y="272.834957" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
+    <g clip-path="url(#pee2098a71a)">
+     <use xlink:href="#md1e1032d82" x="473.508733" y="253.342869" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
+     <use xlink:href="#md1e1032d82" x="615.901077" y="271.692348" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
+     <use xlink:href="#md1e1032d82" x="672.564688" y="271.296471" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
+     <use xlink:href="#md1e1032d82" x="758.293422" y="273.011989" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="patch_27">
-    <path d="M 459.269498 331.975312 
-L 459.269498 27.055313 
+   <g id="patch_37">
+    <path d="M 459.269498 332.152344 
+L 459.269498 27.232344 
 " style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_28">
-    <path d="M 459.269498 331.975312 
-L 772.532656 331.975312 
+   <g id="patch_38">
+    <path d="M 459.269498 332.152344 
+L 772.532656 332.152344 
 " style="fill: none; stroke: #adb5bd; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_31">
+   <g id="text_34">
     <!-- 2-Stage Ring Prefetch &amp; L3-Resident PilotMphf -->
-    <g style="fill: #181c20" transform="translate(490.981468 21.055312) scale(0.11 -0.11)">
+    <g style="fill: #181c20" transform="translate(490.981468 21.232344) scale(0.11 -0.11)">
      <defs>
       <path id="NVIDIASans-Bold-32" d="M 384 0 
 L 384 678 
@@ -3424,31 +3702,31 @@ z
     </g>
    </g>
    <g id="legend_2">
-    <g id="patch_29">
-     <path d="M 564.383703 79.607594 
-L 767.002656 79.607594 
-Q 768.582656 79.607594 768.582656 78.027594 
-L 768.582656 32.585312 
-Q 768.582656 31.005312 767.002656 31.005312 
-L 564.383703 31.005312 
-Q 562.803703 31.005312 562.803703 32.585312 
-L 562.803703 78.027594 
-Q 562.803703 79.607594 564.383703 79.607594 
+    <g id="patch_39">
+     <path d="M 564.383703 79.784625 
+L 767.002656 79.784625 
+Q 768.582656 79.784625 768.582656 78.204625 
+L 768.582656 32.762344 
+Q 768.582656 31.182344 767.002656 31.182344 
+L 564.383703 31.182344 
+Q 562.803703 31.182344 562.803703 32.762344 
+L 562.803703 78.204625 
+Q 562.803703 79.784625 564.383703 79.784625 
 z
 " style="fill: #f1f4f9; opacity: 0.8; stroke: #adb5bd; stroke-linejoin: miter"/>
     </g>
-    <g id="line2d_67">
-     <path d="M 565.963703 37.206812 
-L 573.863703 37.206812 
-L 581.763703 37.206812 
+    <g id="line2d_69">
+     <path d="M 565.963703 37.383844 
+L 573.863703 37.383844 
+L 581.763703 37.383844 
 " style="fill: none; stroke-dasharray: 8.51,3.68; stroke-dashoffset: 0; stroke: #c92a2a; stroke-width: 2.3"/>
      <g>
-      <use xlink:href="#m9e2338f057" x="573.863703" y="37.206812" style="fill: #c92a2a; stroke: #c92a2a"/>
+      <use xlink:href="#m2b3c08e904" x="573.863703" y="37.383844" style="fill: #c92a2a; stroke: #c92a2a"/>
      </g>
     </g>
-    <g id="text_32">
+    <g id="text_35">
      <!-- FastRange Unprefetched Batch -->
-     <g style="fill: #181c20" transform="translate(588.083703 39.971812) scale(0.079 -0.079)">
+     <g style="fill: #181c20" transform="translate(588.083703 40.148844) scale(0.079 -0.079)">
       <defs>
        <path id="NVIDIASans-Regular-55" d="M 3968 4480 
 L 3968 1754 
@@ -3500,18 +3778,18 @@ z
       <use xlink:href="#NVIDIASans-Regular-68" transform="translate(1407.024734 0)"/>
      </g>
     </g>
-    <g id="line2d_68">
-     <path d="M 565.963703 48.930906 
-L 573.863703 48.930906 
-L 581.763703 48.930906 
+    <g id="line2d_70">
+     <path d="M 565.963703 49.107937 
+L 573.863703 49.107937 
+L 581.763703 49.107937 
 " style="fill: none; stroke: #0077b6; stroke-width: 2.3; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m912acd06b4" x="573.863703" y="48.930906" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
+      <use xlink:href="#mcfb86699c6" x="573.863703" y="49.107937" style="fill: #0077b6; stroke: #0077b6; stroke-linejoin: miter"/>
      </g>
     </g>
-    <g id="text_33">
+    <g id="text_36">
      <!-- FastRange 2-Stage Prefetch (64 lines ahead) -->
-     <g style="fill: #181c20" transform="translate(588.083703 51.695906) scale(0.079 -0.079)">
+     <g style="fill: #181c20" transform="translate(588.083703 51.872937) scale(0.079 -0.079)">
       <use xlink:href="#NVIDIASans-Regular-46"/>
       <use xlink:href="#NVIDIASans-Regular-61" transform="translate(53.899994 0)"/>
       <use xlink:href="#NVIDIASans-Regular-73" transform="translate(108.199982 0)"/>
@@ -3557,18 +3835,18 @@ L 581.763703 48.930906
       <use xlink:href="#NVIDIASans-Regular-29" transform="translate(2044.874573 0)"/>
      </g>
     </g>
-    <g id="line2d_69">
-     <path d="M 565.963703 60.3785 
-L 573.863703 60.3785 
-L 581.763703 60.3785 
+    <g id="line2d_71">
+     <path d="M 565.963703 60.555531 
+L 573.863703 60.555531 
+L 581.763703 60.555531 
 " style="fill: none; stroke: #d9480f; stroke-width: 2.3; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m99a265980b" x="573.863703" y="60.3785" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
+      <use xlink:href="#m2a7e3a1527" x="573.863703" y="60.555531" style="fill: #d9480f; stroke: #d9480f; stroke-linejoin: miter"/>
      </g>
     </g>
-    <g id="text_34">
+    <g id="text_37">
      <!-- Standard CHM 2-Stage Prefetch -->
-     <g style="fill: #181c20" transform="translate(588.083703 63.1435) scale(0.079 -0.079)">
+     <g style="fill: #181c20" transform="translate(588.083703 63.320531) scale(0.079 -0.079)">
       <defs>
        <path id="NVIDIASans-Regular-43" d="M 2323 -77 
 Q 1395 -77 899 496 
@@ -3645,18 +3923,18 @@ z
       <use xlink:href="#NVIDIASans-Regular-68" transform="translate(1454.224731 0)"/>
      </g>
     </g>
-    <g id="line2d_70">
-     <path d="M 565.963703 72.102594 
-L 573.863703 72.102594 
-L 581.763703 72.102594 
+    <g id="line2d_72">
+     <path d="M 565.963703 72.279625 
+L 573.863703 72.279625 
+L 581.763703 72.279625 
 " style="fill: none; stroke: #2b8a3e; stroke-width: 2.3; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#me664fc74a5" x="573.863703" y="72.102594" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
+      <use xlink:href="#md1e1032d82" x="573.863703" y="72.279625" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-linejoin: miter"/>
      </g>
     </g>
-    <g id="text_35">
+    <g id="text_38">
      <!-- PilotMphf 8-bit (~2.62 bits/key, Cache-Resident) -->
-     <g style="fill: #181c20" transform="translate(588.083703 74.867594) scale(0.079 -0.079)">
+     <g style="fill: #181c20" transform="translate(588.083703 75.044625) scale(0.079 -0.079)">
       <defs>
        <path id="NVIDIASans-Regular-7e" d="M 352 1549 
 L 352 1670 
@@ -3767,11 +4045,11 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p812155fefd">
-   <rect x="58.292656" y="27.055312" width="313.263158" height="304.92"/>
+  <clipPath id="p7fabcf9182">
+   <rect x="58.292656" y="27.232344" width="313.263158" height="304.92"/>
   </clipPath>
-  <clipPath id="p12633e3047">
-   <rect x="459.269498" y="27.055312" width="313.263158" height="304.92"/>
+  <clipPath id="pee2098a71a">
+   <rect x="459.269498" y="27.232344" width="313.263158" height="304.92"/>
   </clipPath>
  </defs>
 </svg>

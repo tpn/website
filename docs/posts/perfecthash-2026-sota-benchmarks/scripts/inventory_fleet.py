@@ -187,6 +187,8 @@ HOSTS = {
             "Trent@bolt.trent.me",
         ],
     },
+    "spark": {"kind": "ssh_linux", "ssh": ["ssh", "-x", "-o", "BatchMode=yes", "spark"]},
+    "fuse": {"kind": "ssh_linux", "ssh": ["ssh", "-x", "-o", "BatchMode=yes", "fuse"]},
 }
 
 

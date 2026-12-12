@@ -124,6 +124,30 @@ HOST_CONFIGS = {
         "hw_threads": 20,
         "cuda_devices": [{"index": 0, "name": "NVIDIA RTX Spark N1X"}],
     },
+    "spark": {
+        "kind": "unix_ssh",
+        "ssh": ["ssh", "-x", "-o", "BatchMode=yes", "spark"],
+        "scp_opts": [],
+        "scp_host": "spark",
+        "work": "/tmp/ph_campaign",
+        "out": "/tmp/ph_campaign/results",
+        "arch": "arm64",
+        "hw_threads": 20,
+        "env_prefix": 'export PATH="/usr/local/cuda/bin:$HOME/.cargo/bin:$PATH"',
+        "cuda_devices": [{"index": 0, "name": "NVIDIA GB10"}],
+    },
+    "fuse": {
+        "kind": "unix_ssh",
+        "ssh": ["ssh", "-x", "-o", "BatchMode=yes", "fuse"],
+        "scp_opts": [],
+        "scp_host": "fuse",
+        "work": "/tmp/ph_campaign",
+        "out": "/tmp/ph_campaign/results",
+        "arch": "arm64",
+        "hw_threads": 20,
+        "env_prefix": 'export PATH="/usr/local/cuda/bin:$HOME/.cargo/bin:$PATH"',
+        "cuda_devices": [{"index": 0, "name": "NVIDIA GB10"}],
+    },
 }
 
 
@@ -253,7 +277,7 @@ def main():
             hosts = [x.strip() for x in arg.split("=", 1)[1].split(",") if x.strip()]
 
     target_set = set(hosts)
-    independent = [h for h in ["nv1", "nv4", "air", "n1x", "dgx"] if h in target_set]
+    independent = [h for h in ["nv1", "nv4", "air", "n1x", "dgx", "spark", "fuse"] if h in target_set]
     has_bolt = any(h in target_set for h in ("bolt", "bolt-wsl2"))
 
     all_results = []
