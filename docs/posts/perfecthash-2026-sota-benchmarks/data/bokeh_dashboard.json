@@ -166,6 +166,21 @@
       "best_31k_ns": 0.541
     },
     {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "cpu": "Intel Xeon W-2275 (Cascade Lake-W)",
+      "cores_threads": "14C / 28T",
+      "logical_threads": 28,
+      "l3_mib": 19.25,
+      "cache_hierarchy": "448 KiB / 14 MiB / 19.25 MiB",
+      "isa_tier": "x86-64 AVX-512 + BMI2",
+      "gpu": "NVIDIA RTX A6000 (48 GB GDDR6, SM 8.6)",
+      "os_compiler": "Ubuntu 26.04.1, GCC 15.2.0, LLVM 21.1.8, Rust 1.99.1, CUDA 13.5",
+      "color_key": "lavender",
+      "peak_31k_mkeys_s": 1081.8,
+      "best_31k_ns": 0.924
+    },
+    {
       "host": "dgx",
       "short_name": "dgx (Broadwell + V100)",
       "cpu": "Intel Xeon E5-2698 v4 (Broadwell)",
@@ -525,6 +540,16 @@
         "mt_peak_x": 1.72
       },
       {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "isa_tier": "x86-64 AVX-512 + BMI2",
+        "st_median_x": 1.59,
+        "st_peak_x": 2.15,
+        "mt_median_x": 1.76,
+        "mt_peak_x": 2.65
+      },
+      {
         "host": "dgx",
         "short_name": "dgx (Broadwell + V100)",
         "color_key": "gold",
@@ -587,6 +612,20 @@
         "Mulshrolate3RX": 23.18,
         "Mulshrolate4RX": 11.68,
         "peak_simd_x": 23.18
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (AVX512)",
+        "full_host": "leopard (Xeon W-2275 + A6000)",
+        "isa": "AVX512",
+        "color_key": "lavender",
+        "MultiplyShiftR": 8.04,
+        "MultiplyShiftRX": 2.36,
+        "Mulshrolate1RX": 1.97,
+        "Mulshrolate2RX": 4.28,
+        "Mulshrolate3RX": 6.33,
+        "Mulshrolate4RX": 4.9,
+        "peak_simd_x": 8.04
       },
       {
         "host": "viper",
@@ -953,6 +992,19 @@
         "m10_peak": 42.27,
         "best_10m_ms": 236.6,
         "best_50m_s": 12.21
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "logical_threads": 28,
+        "m1_1t": 4.28,
+        "m1_peak": 10.55,
+        "m10_1t": 4.14,
+        "m10_c0": 33.07,
+        "m10_peak": 35.66,
+        "best_10m_ms": 280.4,
+        "best_50m_s": 11.55
       },
       {
         "host": "air",
@@ -1679,6 +1731,70 @@
         "threads": 32,
         "mkeys_per_sec": 11.67,
         "solve_ms": 85.72
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 1,
+        "mkeys_per_sec": 4.28,
+        "solve_ms": 233.87
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 2,
+        "mkeys_per_sec": 6.89,
+        "solve_ms": 145.17
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 4,
+        "mkeys_per_sec": 9.34,
+        "solve_ms": 107.05
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 6,
+        "mkeys_per_sec": 8.96,
+        "solve_ms": 111.59
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 8,
+        "mkeys_per_sec": 9.92,
+        "solve_ms": 100.79
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 16,
+        "mkeys_per_sec": 9.66,
+        "solve_ms": 103.53
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 24,
+        "mkeys_per_sec": 10.07,
+        "solve_ms": 99.29
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 28,
+        "mkeys_per_sec": 10.55,
+        "solve_ms": 94.78
       },
       {
         "host": "air",
@@ -2523,6 +2639,70 @@
         "solve_ms": 236.55
       },
       {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 1,
+        "mkeys_per_sec": 4.14,
+        "solve_ms": 2412.61
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 2,
+        "mkeys_per_sec": 7.74,
+        "solve_ms": 1291.7
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 4,
+        "mkeys_per_sec": 13.46,
+        "solve_ms": 743.12
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 6,
+        "mkeys_per_sec": 19.0,
+        "solve_ms": 526.29
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 8,
+        "mkeys_per_sec": 23.82,
+        "solve_ms": 419.81
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 16,
+        "mkeys_per_sec": 35.25,
+        "solve_ms": 283.71
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 24,
+        "mkeys_per_sec": 35.66,
+        "solve_ms": 280.44
+      },
+      {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "color_key": "lavender",
+        "threads": 28,
+        "mkeys_per_sec": 31.85,
+        "solve_ms": 313.94
+      },
+      {
         "host": "air",
         "short_name": "air (Apple M1 macOS)",
         "color_key": "rose",
@@ -2779,6 +2959,19 @@
       "peak_pgo_x": 1.078
     },
     {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "os_compiler": "Ubuntu 26.04.1, GCC 15.2.0, LLVM 21.1.8, Rust 1.99.1, CUDA 13.5",
+      "color_key": "lavender",
+      "cli_ms4rx": 1.033,
+      "cli_fastrange": 1.076,
+      "gb_bipartite": 0.994,
+      "gb_fastrange": 0.989,
+      "gb_pilot_1m": 1.039,
+      "gb_cruntime_scalar": 0.999,
+      "peak_pgo_x": 1.076
+    },
+    {
       "host": "b200-node",
       "short_name": "b200-node (2x Xeon + B200)",
       "os_compiler": "Ubuntu 22.04 Server (2.0 TiB RAM), GCC 11.4, Rust 1.93, CUDA 13.0",
@@ -2926,6 +3119,21 @@
         "total_speedup_x": 124.7
       },
       {
+        "gpu_id": "leopard_0",
+        "host": "leopard",
+        "gpu_label": "leopard \u2014 NVIDIA RTX A6000 (48 GB GDDR6, SM 8.6, post-#133)",
+        "color_key": "lavender",
+        "old_peel_ms": 10118.39,
+        "new_peel_ms": 22.89,
+        "peel_speedup_x": 442.0,
+        "old_assign_ms": 826.78,
+        "new_assign_ms": 6.07,
+        "assign_speedup_x": 136.2,
+        "old_total_ms": 10980.7,
+        "new_total_ms": 76.9,
+        "total_speedup_x": 142.8
+      },
+      {
         "gpu_id": "dgx_0",
         "host": "dgx",
         "gpu_label": "dgx \u2014 Tesla V100-DGXS-32GB (HBM2, SM 7.0)",
@@ -3014,6 +3222,20 @@
         "cpu_mt_25m_ms": 793.9,
         "gpu_25m_ms": 260.62,
         "gpu_vs_mt_25m_x": 3.05
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "color_key": "lavender",
+        "cpu_mt_31k_ms": 43.35,
+        "gpu_31k_ms": 3.79,
+        "cpu_1t_1m_ms": 1452.19,
+        "cpu_mt_1m_ms": 442.86,
+        "gpu_1m_ms": 108.74,
+        "gpu_vs_mt_1m_x": 4.07,
+        "cpu_mt_25m_ms": 2180.11,
+        "gpu_25m_ms": 298.39,
+        "gpu_vs_mt_25m_x": 7.31
       },
       {
         "host": "spark",
@@ -3382,6 +3604,168 @@
         "color_key": "sky",
         "n": 2500000,
         "solve_ms": 260.62
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 31016,
+        "solve_ms": 683.69
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 100000,
+        "solve_ms": 28.52
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 250000,
+        "solve_ms": 147.61
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 500000,
+        "solve_ms": 356.6
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 1000000,
+        "solve_ms": 1452.19
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU 1-Thread Chm01",
+        "kind": "CPU 1-Thread Chm01",
+        "color_key": "lavender",
+        "n": 2500000,
+        "solve_ms": 14263.27
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 31016,
+        "solve_ms": 43.35
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 100000,
+        "solve_ms": 22.52
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 250000,
+        "solve_ms": 77.45
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 500000,
+        "solve_ms": 165.41
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 1000000,
+        "solve_ms": 442.86
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: CPU All-Core MT Chm01",
+        "kind": "CPU All-Core MT Chm01",
+        "color_key": "lavender",
+        "n": 2500000,
+        "solve_ms": 2180.11
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 31016,
+        "solve_ms": 3.79
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 100000,
+        "solve_ms": 36.69
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 250000,
+        "solve_ms": 67.82
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 500000,
+        "solve_ms": 86.95
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 1000000,
+        "solve_ms": 108.74
+      },
+      {
+        "host": "leopard",
+        "target_label": "leopard (Xeon W-2275 28T vs RTX A6000)",
+        "series": "leopard: Pure-GPU Chm02",
+        "kind": "Pure-GPU Chm02",
+        "color_key": "lavender",
+        "n": 2500000,
+        "solve_ms": 298.39
       },
       {
         "host": "spark",
@@ -3861,6 +4245,22 @@
         "pilot_50m_s": 6.25
       },
       {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "color_key": "sky",
+        "ms_31k": 4.13,
+        "ms_1m_and": 48.9,
+        "ms_1m_fr": 39.04,
+        "ms_10m_fr": 1922.68,
+        "peel_1m_ms": 18.23,
+        "assign_1m_ms": 5.51,
+        "cpu_1m_ms": 303.25,
+        "cpu_vs_gpu_1m_x": 7.77,
+        "pilot_10m_c0": 106.8,
+        "pilot_10m_peak": 107.9,
+        "pilot_50m_s": 8.09
+      },
+      {
         "host": "viper",
         "system_label": "viper (32T i9-14900K + RTX 5090 SM 12.0 PCIe)",
         "color_key": "emerald",
@@ -3877,20 +4277,20 @@
         "pilot_50m_s": 12.21
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
-        "color_key": "sky",
-        "ms_31k": 4.13,
-        "ms_1m_and": 48.9,
-        "ms_1m_fr": 39.04,
-        "ms_10m_fr": 1922.68,
-        "peel_1m_ms": 18.23,
-        "assign_1m_ms": 5.51,
-        "cpu_1m_ms": 303.25,
-        "cpu_vs_gpu_1m_x": 7.77,
-        "pilot_10m_c0": 106.8,
-        "pilot_10m_peak": 107.9,
-        "pilot_50m_s": 8.09
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
+        "color_key": "lavender",
+        "ms_31k": 3.79,
+        "ms_1m_and": 108.74,
+        "ms_1m_fr": 78.28,
+        "ms_10m_fr": 3005.05,
+        "peel_1m_ms": 22.89,
+        "assign_1m_ms": 6.07,
+        "cpu_1m_ms": 442.86,
+        "cpu_vs_gpu_1m_x": 5.66,
+        "pilot_10m_c0": 33.1,
+        "pilot_10m_peak": 35.7,
+        "pilot_50m_s": 11.55
       },
       {
         "host": "orin",
@@ -3983,6 +4383,78 @@
         "solve_ms": 898.98
       },
       {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 31016,
+        "solve_ms": 4.13
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 100000,
+        "solve_ms": 49.58
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 250000,
+        "solve_ms": 93.61
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 500000,
+        "solve_ms": 108.33
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 1000000,
+        "solve_ms": 48.9
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Standard_And",
+        "color_key": "sky",
+        "n": 2500000,
+        "solve_ms": 158.28
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Key0_FastRange",
+        "color_key": "sky",
+        "n": 100000,
+        "solve_ms": 48.88
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Key0_FastRange",
+        "color_key": "sky",
+        "n": 1000000,
+        "solve_ms": 39.04
+      },
+      {
+        "host": "b200-node",
+        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "mode": "Key0_FastRange",
+        "color_key": "sky",
+        "n": 10000000,
+        "solve_ms": 1922.68
+      },
+      {
         "host": "viper",
         "system_label": "viper (32T i9-14900K + RTX 5090 SM 12.0 PCIe)",
         "mode": "Standard_And",
@@ -4055,76 +4527,76 @@
         "solve_ms": 2258.78
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 31016,
-        "solve_ms": 4.13
+        "solve_ms": 3.79
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 100000,
-        "solve_ms": 49.58
+        "solve_ms": 36.69
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 250000,
-        "solve_ms": 93.61
+        "solve_ms": 67.82
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 500000,
-        "solve_ms": 108.33
+        "solve_ms": 86.95
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 1000000,
-        "solve_ms": 48.9
+        "solve_ms": 108.74
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Standard_And",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 2500000,
-        "solve_ms": 158.28
+        "solve_ms": 298.39
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Key0_FastRange",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 100000,
-        "solve_ms": 48.88
+        "solve_ms": 39.7
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Key0_FastRange",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 1000000,
-        "solve_ms": 39.04
+        "solve_ms": 78.28
       },
       {
-        "host": "b200-node",
-        "system_label": "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)",
+        "host": "leopard",
+        "system_label": "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)",
         "mode": "Key0_FastRange",
-        "color_key": "sky",
+        "color_key": "lavender",
         "n": 10000000,
-        "solve_ms": 1922.68
+        "solve_ms": 3005.05
       },
       {
         "host": "orin",
@@ -4394,6 +4866,23 @@
       "rawdog_compile_us": 21.6,
       "llvm_compile_us": null,
       "compile_speedup_x": null
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "native_mkeys": 85.9,
+      "rawdog_vec_mkeys": 466.1,
+      "llvm_vec_mkeys": 408.0,
+      "rawdog_batch_mkeys": 1006.6,
+      "aot_cpp_mkeys": 1081.8,
+      "aot_rust_mkeys": 303.03,
+      "aot_best_mkeys": 1081.8,
+      "peak_mkeys": 1081.8,
+      "best_ns": 0.924,
+      "rawdog_compile_us": 24.9,
+      "llvm_compile_us": 1819.4,
+      "compile_speedup_x": 73.1
     },
     {
       "host": "dgx",
@@ -5776,6 +6265,116 @@
       "mkeys_per_sec": 613.2
     },
     {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog",
+      "backend_group": "RawDog Scalar/Vec (x1..x16)",
+      "width": 1,
+      "compile_us": 25.74,
+      "mkeys_per_sec": 91.42
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog",
+      "backend_group": "RawDog Scalar/Vec (x1..x16)",
+      "width": 4,
+      "compile_us": 59.95,
+      "mkeys_per_sec": 120.82
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog",
+      "backend_group": "RawDog Scalar/Vec (x1..x16)",
+      "width": 8,
+      "compile_us": 111.19,
+      "mkeys_per_sec": 80.28
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog",
+      "backend_group": "RawDog Scalar/Vec (x1..x16)",
+      "width": 16,
+      "compile_us": 123.01,
+      "mkeys_per_sec": 104.15
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog_batch",
+      "backend_group": "RawDog Index32Batch (Loop-in-JIT)",
+      "width": 1,
+      "compile_us": 65.98,
+      "mkeys_per_sec": 258.37
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog_batch",
+      "backend_group": "RawDog Index32Batch (Loop-in-JIT)",
+      "width": 8,
+      "compile_us": 104.7,
+      "mkeys_per_sec": 258.38
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "rawdog_batch",
+      "backend_group": "RawDog Index32Batch (Loop-in-JIT)",
+      "width": 16,
+      "compile_us": 129.98,
+      "mkeys_per_sec": 238.13
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "llvm",
+      "backend_group": "LLVM OrcJIT (x1..x16)",
+      "width": 1,
+      "compile_us": 2807.5,
+      "mkeys_per_sec": 89.41
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "llvm",
+      "backend_group": "LLVM OrcJIT (x1..x16)",
+      "width": 4,
+      "compile_us": 6577.65,
+      "mkeys_per_sec": 257.38
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "llvm",
+      "backend_group": "LLVM OrcJIT (x1..x16)",
+      "width": 8,
+      "compile_us": 4672.11,
+      "mkeys_per_sec": 270.93
+    },
+    {
+      "host": "leopard",
+      "short_name": "leopard (Xeon W-2275 + A6000)",
+      "color_key": "lavender",
+      "backend": "llvm",
+      "backend_group": "LLVM OrcJIT (x1..x16)",
+      "width": 16,
+      "compile_us": 8835.05,
+      "mkeys_per_sec": 402.41
+    },
+    {
       "host": "dgx",
       "short_name": "dgx (Broadwell + V100)",
       "color_key": "gold",
@@ -6551,6 +7150,19 @@
   "gpu_runtime": {
     "gpus": [
       {
+        "id": "rtxa6000",
+        "label": "RTX A6000\n(leopard)",
+        "hosts": [
+          "leopard"
+        ],
+        "arch": "SM 8.6",
+        "sms": 84,
+        "max_smem_kb": 99,
+        "l2_mb": 6.0,
+        "l2_persist_max_mb": 4.12,
+        "mem": "48 GB GDDR6"
+      },
+      {
         "id": "gb10",
         "label": "GB10\n(spark/fuse)",
         "hosts": [
@@ -6621,6 +7233,7 @@
     ],
     "exp1_small_64kb_gkeys_s": {
       "constant_64kb": [
+        3.27,
         4.71,
         8.68,
         16.3,
@@ -6628,6 +7241,7 @@
         1.8
       ],
       "thread_strided_64b": [
+        56.07,
         11.72,
         52.83,
         104.62,
@@ -6635,6 +7249,7 @@
         136.25
       ],
       "warp_striped_mlp_64b": [
+        55.99,
         20.99,
         71.81,
         141.48,
@@ -6642,6 +7257,7 @@
         275.75
       ],
       "nvrtc_pilot_smem_64b": [
+        54.26,
         27.51,
         104.03,
         177.29,
@@ -6649,6 +7265,7 @@
         274.34
       ],
       "fused_inreg_ldg_32b": [
+        224.89,
         189.76,
         362.77,
         650.64,
@@ -6656,6 +7273,7 @@
         323.53
       ],
       "fused_inreg_smem_32b": [
+        243.32,
         255.28,
         478.45,
         854.93,
@@ -6665,6 +7283,7 @@
     },
     "exp2_medium_256kb_gkeys_s": {
       "cluster_4cta_dsmem": [
+        null,
         2.74,
         7.79,
         12.92,
@@ -6672,6 +7291,7 @@
         24.88
       ],
       "direct_l2_ldg": [
+        41.87,
         18.39,
         39.89,
         57.59,
@@ -6679,6 +7299,7 @@
         222.72
       ],
       "pilot_1cta_smem": [
+        79.11,
         27.51,
         96.45,
         177.29,
@@ -6686,6 +7307,7 @@
         224.71
       ],
       "nvrtc_pilot_full64_smem": [
+        51.08,
         18.9,
         66.13,
         123.81,
@@ -6695,6 +7317,7 @@
     },
     "exp3_l2_persist_32mb_gkeys_s": {
       "unpinned_after_128mb_flush": [
+        4.2,
         2.24,
         12.03,
         26.31,
@@ -6702,6 +7325,7 @@
         64.97
       ],
       "l2_pinned_stream_io": [
+        4.08,
         2.41,
         31.89,
         47.67,
@@ -6709,6 +7333,7 @@
         63.05
       ],
       "nvrtc_unpinned_32mb": [
+        4.18,
         2.11,
         13.37,
         25.05,
@@ -6716,6 +7341,7 @@
         57.28
       ],
       "nvrtc_auto_persist_32mb": [
+        4.17,
         2.41,
         30.79,
         43.4,
@@ -6725,6 +7351,7 @@
     },
     "exp4_beyond_l2_24m_gkeys_s": {
       "monolithic_chm32_208mb": [
+        3.4,
         1.42,
         4.56,
         10.87,
@@ -6732,6 +7359,7 @@
         30.78
       ],
       "cacheline_chm8_115mb": [
+        2.42,
         1.35,
         5.91,
         26.54,
@@ -6739,6 +7367,7 @@
         33.32
       ],
       "twophase_smem_coalesced": [
+        9.54,
         5.9,
         18.06,
         33.18,
@@ -6746,6 +7375,7 @@
         17.11
       ],
       "pilot_mphf_direct": [
+        24.99,
         21.24,
         64.6,
         95.82,
@@ -6753,6 +7383,7 @@
         203.13
       ],
       "nvrtc_pilot_24m_full64": [
+        24.99,
         19.51,
         64.6,
         89.49,
@@ -6842,6 +7473,18 @@
         "peak_mkeys": 428.27,
         "speedup_x": 17.91,
         "color_key": "lime"
+      },
+      {
+        "platform": "leopard \u2014 Xeon W-2275 (Cascade Lake-W)",
+        "isa": "x86-64 Hardware BMI2 PEXT",
+        "scalar_base_mkeys": null,
+        "rawdog_batch_mkeys": 357.21,
+        "prefetch_batch_mkeys": null,
+        "single_key_mkeys": null,
+        "aot_cpp_mkeys": null,
+        "peak_mkeys": 357.21,
+        "speedup_x": null,
+        "color_key": "lavender"
       },
       {
         "platform": "spark \u2014 GB10 Cortex-A725 (2.81 GHz)",

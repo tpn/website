@@ -102,7 +102,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. 14-Host Edge-to-Datacenter Fleet Topology & Hardware Hierarchy
+     1. 15-Host Edge-to-Datacenter Fleet Topology & Hardware Hierarchy
      ------------------------------------------------------------------------ */
   async function renderFleet14(id) {
     const metric = B.ctrlVal(id, "metric") || "peak_31k_mkeys_s";
@@ -153,7 +153,7 @@
       source,
       columns,
       plot: p,
-      note: "Click any column header in the Bokeh DataTable to sort the 14-host fleet, or click rows/bars to cross-highlight hardware configurations.",
+      note: "Click any column header in the Bokeh DataTable to sort the 15-host fleet, or click rows/bars to cross-highlight hardware configurations.",
     });
   }
 
@@ -770,7 +770,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 14-System Lookup Throughput Matrix & JIT Compile-Latency Pareto (Fig 7)
+     6. 15-System Lookup Throughput Matrix & JIT Compile-Latency Pareto (Fig 7)
      ------------------------------------------------------------------------ */
   async function renderLookupPareto(id) {
     const view = B.ctrlVal(id, "view") || "tiers_14";
@@ -778,7 +778,7 @@
     const tableSource = B.colSource(rows);
 
     const columns = [
-      { field: "short_name", title: "Host (14-System Fleet)", width: 215, bold: true },
+      { field: "short_name", title: "Host (15-System Fleet)", width: 215, bold: true },
       { field: "native_mkeys", title: "Native C Index() (M/s)", type: "number", format: "0,0.0", width: 155 },
       { field: "rawdog_vec_mkeys", title: "RawDog Scalar/Vec (M/s)", type: "number", format: "0,0.0", width: 170 },
       { field: "llvm_vec_mkeys", title: "LLVM Vector x8/x16 (M/s)", type: "number", format: "0,0.0", width: 175 },
@@ -842,7 +842,7 @@
         extraSources: secSources,
         columns,
         plot: p,
-        note: "Stars in the upper-left Pareto corner are RawDog Index32Batch: compiling in 14–96 µs warm (79×–319× faster than LLVM OrcJIT's 3.5–18.9 ms) while reaching up to 1,673 Mkeys/s (0.598 ns/key).",
+        note: "Stars in the upper-left Pareto corner are RawDog Index32Batch: compiling in 14–96 µs warm (79×–415× faster than LLVM OrcJIT's 3.5–18.9 ms) while reaching up to 1,673 Mkeys/s (0.598 ns/key).",
       });
       return;
     }
@@ -870,9 +870,9 @@
       source: tableSource,
       columns,
       plot: p,
-      tableHeight: 245,
-      plotHeight: 490,
-      note: "spark and fuse Cortex-X925 cores lead all 14 systems (1,666–1,673 Mkeys/s RawDog Batch, 1,699 Mkeys/s AOT C++17 = 0.59 ns/key), followed by Apple M1 Firestorm (1,522 Mkeys/s) and Zen 4 (1,368 Mkeys/s).",
+      tableHeight: 255,
+      plotHeight: 505,
+      note: "spark and fuse Cortex-X925 cores lead all 15 systems (1,666–1,673 Mkeys/s RawDog Batch, 1,699 Mkeys/s AOT C++17 = 0.59 ns/key), followed by Apple M1 Firestorm (1,522 Mkeys/s), Zen 4 (1,368 Mkeys/s), and Cascade Lake-W Xeon W-2275 (1,082 Mkeys/s).",
     });
   }
 
@@ -1103,9 +1103,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     7.1 & 7.3 Six-GPU Small (14K) & Medium (56K) Runtime + Downsize/Sector (Fig 10)
+     7.1 & 7.3 Seven-GPU Small (14K) & Medium (56K) Runtime + Downsize/Sector (Fig 10)
      ------------------------------------------------------------------------ */
   const GPU_SHORT = [
+    "RTX A6000 (leopard · SM 8.6)",
     "Dual GB10 (spark/fuse · SM 12.1)",
     "RTX 5080 (nv1 · SM 12.0)",
     "RTX 5090 (viper · SM 12.0)",
@@ -1113,6 +1114,7 @@
     "GB300 (bolt-wsl2 · SM 10.3)",
   ];
   const GPU_AXIS = [
+    "RTX A6000 (SM 8.6)",
     "Dual GB10 (SM 12.1)",
     "RTX 5080 (SM 12.0)",
     "RTX 5090 (SM 12.0)",
@@ -1215,7 +1217,7 @@
         pilot_64b_nvrtc: e2.nvrtc_pilot_full64_smem[i],
         pilot_32b_smem: e2.pilot_1cta_smem[i],
         pilot_vs_l2_x: e2.pilot_1cta_smem[i] / e2.direct_l2_ldg[i],
-        pilot_vs_dsmem_x: e2.pilot_1cta_smem[i] / e2.cluster_4cta_dsmem[i],
+        pilot_vs_dsmem_x: e2.cluster_4cta_dsmem[i] ? e2.pilot_1cta_smem[i] / e2.cluster_4cta_dsmem[i] : null,
       }));
       const source = B.colSource(rows);
       const columns = [
@@ -1306,7 +1308,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7.2 Six-GPU L2 Persistence (32 MiB) & Beyond-L2 (24M Keys) (Fig 11)
+     7.2 Seven-GPU L2 Persistence (32 MiB) & Beyond-L2 (24M Keys) (Fig 11)
      ------------------------------------------------------------------------ */
   async function renderGpuBeyondL2(id) {
     const view = B.ctrlVal(id, "view") || "beyond_24m";
@@ -1354,7 +1356,7 @@
         source,
         columns,
         plot: p,
-        note: "PR #139's --l2-persist auto --stream-io delivers 1.73×–2.65× higher multi-tenant throughput on discrete GDDR7 SM 12.0 GPUs while keeping GB10 (24 MiB L2 < 32 MiB table) safely unthrottled.",
+        note: "PR #139's --l2-persist auto --stream-io delivers 1.73×–2.65× higher multi-tenant throughput on discrete GDDR7 SM 12.0 GPUs while keeping RTX A6000 (6 MiB L2; active @ 4 MiB -> 28.5 G/s) and GB10 (24 MiB L2) safely unthrottled at 32 MiB.",
       });
       return;
     }
@@ -1435,7 +1437,7 @@
     ];
 
     if (view === "pilot_224t") {
-      const pHosts = ["gb200-node", "b200-node", "nv1", "bolt-wsl2", "spark", "viper"];
+      const pHosts = ["gb200-node", "b200-node", "nv1", "bolt-wsl2", "spark", "viper", "leopard"];
       const pRows = DATA.pilot_scaling.summary_rows.filter((r) => pHosts.includes(r.host));
       const pTableSrc = B.colSource(pRows);
       const pCols = [
@@ -1789,10 +1791,10 @@
   function registerCards() {
     B.createCard("mount-fleet-14", {
       id: "viz-fleet-14",
-      title: "Table 1 & Linked Chart · Fourteen-System Edge-to-Datacenter Fleet Topology",
-      subtitle: "Raspberry Pi 5 gateway & 8 GB Jetson Orin to Core i9-14900K + RTX 5090, Zen 4, dual GB10, 72C–144C Grace, B200 & GB200",
-      tableHeight: 245,
-      plotHeight: 430,
+      title: "Table 1 & Linked Chart · Fifteen-System Edge-to-Datacenter Fleet Topology",
+      subtitle: "Raspberry Pi 5 & 8 GB Jetson Orin to Xeon W-2275 + RTX A6000, Core i9-14900K + RTX 5090, Zen 4, dual GB10, Grace, B200 & GB200",
+      tableHeight: 255,
+      plotHeight: 445,
       controls: [
         {
           key: "metric",
@@ -1921,17 +1923,17 @@
 
     B.createCard("mount-lookup-pareto", {
       id: "viz-lookup-pareto",
-      title: "Figure 7 & Linked Table · 14-System Lookup Throughput Matrix & JIT Compile-Latency Pareto (HologramWorld-31016)",
+      title: "Figure 7 & Linked Table · 15-System Lookup Throughput Matrix & JIT Compile-Latency Pareto (HologramWorld-31016)",
       subtitle: "Native C Vtbl, RawDog Scalar/Vec, LLVM OrcJIT, RawDog Loop-in-JIT Index32Batch (up to 1,673 M/s), and AOT C++17 / Rust (-O3)",
-      tableHeight: 245,
-      plotHeight: 485,
+      tableHeight: 255,
+      plotHeight: 500,
       controls: [
         {
           key: "view",
           label: "Visualization",
           default: "tiers_14",
           options: [
-            ["tiers_14", "14-System Single-Core Lookup Throughput by Execution Tier (Mkeys/s)"],
+            ["tiers_14", "15-System Single-Core Lookup Throughput by Execution Tier (Mkeys/s)"],
             ["pareto", "In-Process JIT Compile Latency (µs, log) vs. Lookup Throughput Pareto Frontier"],
           ],
         },
@@ -1981,9 +1983,9 @@
 
     B.createCard("mount-gpu-small-med", {
       id: "viz-gpu-small-med",
-      title: "Figure 10 & Linked Table · Six-GPU Small (N = 14K) & Medium (N = 56K) Runtime Lookups (PRs #135–#137)",
-      subtitle: "__constant__ replay collapse vs. 888 Gkeys/s CTA __shared__, 4-CTA DSMEM vs. 17.4 KiB PilotMphf smem, and 32B sector locality",
-      tableHeight: 205,
+      title: "Figure 10 & Linked Table · Seven-GPU Small (N = 14K) & Medium (N = 56K) Runtime Lookups (PRs #135–#137)",
+      subtitle: "SM 8.6 RTX A6000 → SM 12.x/10.3 Blackwell: __constant__ collapse vs. 888 G/s CTA __shared__, 4-CTA DSMEM vs. PilotMphf smem, & 32B sectors",
+      tableHeight: 235,
       plotHeight: 420,
       controls: [
         {
@@ -2002,9 +2004,9 @@
 
     B.createCard("mount-gpu-beyond-l2", {
       id: "viz-gpu-beyond-l2",
-      title: "Figure 11 & Linked Table · Six-GPU Guarded L2 Persistence (32 MiB) & Beyond-L2 (24M Keys) Strategies (PRs #136, #139)",
-      subtitle: "203.13 Gkeys/s L2-resident 24M PilotMphf (7.49 MiB), 3.05×–4.15× Two-Phase CTA smem gather, and 1.73×–2.65× L2 pinning",
-      tableHeight: 205,
+      title: "Figure 11 & Linked Table · Seven-GPU Guarded L2 Persistence (32 MiB) & Beyond-L2 (24M Keys) Strategies (PRs #136, #139)",
+      subtitle: "203.13 Gkeys/s L2-resident 24M PilotMphf (7.49 MiB), 2.81×–4.15× Two-Phase CTA smem gather, and 1.73×–2.65× L2 pinning",
+      tableHeight: 235,
       plotHeight: 420,
       controls: [
         {
@@ -2024,8 +2026,8 @@
     B.createCard("mount-wave2-datacenter", {
       id: "viz-wave2-datacenter",
       title: "Figure 12 & Linked Table · Wave 2 Pure-Device Chm02 (10M Keys in 899 ms, PR #133) & 224-Thread PilotMphf (PR #129)",
-      subtitle: "Jetson Orin 8 GB (200K CPU/GPU crossover), RTX 5090, B200 PCIe, and GB200 NVLink-C2C (1.48 ms 1M CuAssign — 72.5× faster!)",
-      tableHeight: 205,
+      subtitle: "Jetson Orin 8 GB, RTX A6000, RTX 5090, B200 PCIe, and GB200 NVLink-C2C (1.48 ms 1M CuAssign — 72.5× faster!)",
+      tableHeight: 225,
       plotHeight: 430,
       controls: [
         {
@@ -2100,9 +2102,9 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      B.boot(init).catch((err) => console.error("PerfectHash 14-system Bokeh init failed:", err));
+      B.boot(init).catch((err) => console.error("PerfectHash 15-system Bokeh init failed:", err));
     });
   } else {
-    B.boot(init).catch((err) => console.error("PerfectHash 14-system Bokeh init failed:", err));
+    B.boot(init).catch((err) => console.error("PerfectHash 15-system Bokeh init failed:", err));
   }
 })();

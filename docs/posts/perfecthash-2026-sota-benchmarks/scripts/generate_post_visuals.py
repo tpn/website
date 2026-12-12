@@ -1476,13 +1476,13 @@ def build_hero_png(data: dict):
 
     ax_hdr = fig.add_subplot(gs[0, :])
     ax_hdr.set_axis_off()
-    ax_hdr.text(0.0, 0.76, "PerfectHash 2026 SOTA Architecture: 14-System Edge-to-Datacenter Study",
+    ax_hdr.text(0.0, 0.76, "PerfectHash 2026 SOTA Architecture: 15-System Edge-to-Datacenter Study",
                 fontsize=18.2, fontweight="bold", color=p["text"], transform=ax_hdr.transAxes)
     ax_hdr.text(0.0, 0.36,
                 "GraphImpl3  •  Bipartite FastRange  •  2.6 bpk PilotMphf  •  RawDog Batch JIT  •  ARMv9 SVE2 BEXT  •  CUDA Chm02 & NVRTC Runtime",
                 fontsize=10.6, color=p["sky"], fontweight="bold", transform=ax_hdr.transAxes)
     ax_hdr.text(0.0, 0.04,
-                "Pi 5 & Jetson Orin 8GB • Core i9-14900K + RTX 5090 • Zen 4 + RTX 5080 • GB10 spark/fuse • 72C-144C Grace • B200 & GB200",
+                "Pi 5 & Orin 8GB • Xeon W-2275 + RTX A6000 • i9-14900K + RTX 5090 • Zen 4 + RTX 5080 • GB10 spark/fuse • Grace • B200 & GB200",
                 fontsize=9.4, color=p["subtext"], transform=ax_hdr.transAxes)
 
     ref_h = "nv1" if "nv1" in data else next(iter(data.keys()))
@@ -1514,6 +1514,7 @@ def build_hero_png(data: dict):
         "nv1": "nv1 (Zen 4 Linux)",
         "gb200-node": "gb200-node (2x Grace)",
         "viper": "viper (i9-14900K Win11)",
+        "leopard": "leopard (Xeon W-2275)",
         "b200-node": "b200-node (2x Xeon)",
         "pi": "pi (Pi 5 Gateway 1T)",
         "orin": "orin (Jetson 8GB)",

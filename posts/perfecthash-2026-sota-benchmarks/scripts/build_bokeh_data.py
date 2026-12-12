@@ -168,6 +168,19 @@ HOST_SPECS = [
         "color_key": "rose",
     },
     {
+        "host": "leopard",
+        "short_name": "leopard (Xeon W-2275 + A6000)",
+        "cpu": "Intel Xeon W-2275 (Cascade Lake-W)",
+        "cores_threads": "14C / 28T",
+        "logical_threads": 28,
+        "l3_mib": 19.25,
+        "cache_hierarchy": "448 KiB / 14 MiB / 19.25 MiB",
+        "isa_tier": "x86-64 AVX-512 + BMI2",
+        "gpu": "NVIDIA RTX A6000 (48 GB GDDR6, SM 8.6)",
+        "os_compiler": "Ubuntu 26.04.1, GCC 15.2.0, LLVM 21.1.8, Rust 1.99.1, CUDA 13.5",
+        "color_key": "lavender",
+    },
+    {
         "host": "dgx",
         "short_name": "dgx (Broadwell + V100)",
         "cpu": "Intel Xeon E5-2698 v4 (Broadwell)",
@@ -417,7 +430,7 @@ def build_cpu_sota_and_simd(fb: dict) -> dict:
         })
 
     good_hashes = ["MultiplyShiftR", "MultiplyShiftRX", "Mulshrolate1RX", "Mulshrolate2RX", "Mulshrolate3RX", "Mulshrolate4RX"]
-    simd_hosts = ["nv1", "b200-node", "nv4", "viper", "dgx", "spark", "air", "bolt", "gb200-node", "orin"]
+    simd_hosts = ["nv1", "b200-node", "nv4", "leopard", "viper", "dgx", "spark", "air", "bolt", "gb200-node", "orin"]
     simd_rows = []
     for h in simd_hosts:
         sota = (fb.get(h) or {}).get("sota_delta_and_simd") or {}
@@ -501,7 +514,7 @@ def build_pilot_scaling(fb: dict) -> dict:
     curves_1m = []
     curves_10m = []
 
-    order = ["gb200-node", "b200-node", "nv1", "bolt-wsl2", "spark", "fuse", "bolt", "nv4", "viper", "air", "dgx", "n1x", "orin"]
+    order = ["gb200-node", "b200-node", "nv1", "bolt-wsl2", "spark", "fuse", "bolt", "nv4", "viper", "leopard", "air", "dgx", "n1x", "orin"]
     for h in order:
         ps = ((fb.get(h) or {}).get("campaign_sweeps") or {}).get("pilot_scaling") or []
         if not ps:
@@ -621,6 +634,7 @@ def build_chm02_sec5_and_wave2(fb: dict) -> dict:
         ("n1x", 0, "n1x — RTX Spark N1X (64 GB, SM 12.1)", "lavender"),
         ("fuse", 0, "fuse — NVIDIA GB10 Twin (128 GB unified, SM 12.1)", "coral"),
         ("spark", 0, "spark — NVIDIA GB10 (128 GB unified, SM 12.1)", "cyan"),
+        ("leopard", 0, "leopard — NVIDIA RTX A6000 (48 GB GDDR6, SM 8.6, post-#133)", "lavender"),
         ("dgx", 0, "dgx — Tesla V100-DGXS-32GB (HBM2, SM 7.0)", "gold"),
         ("orin", 0, "orin — Jetson Orin Integrated (8 GB, SM 8.7)", "amber"),
         ("bolt", 1, "bolt — NVIDIA GB300 (257 GB, SM 10.3, pre-#133)", "rose"),
@@ -663,6 +677,7 @@ def build_chm02_sec5_and_wave2(fb: dict) -> dict:
     for h, gpu_short, ck in [
         ("viper", "viper (i9-14900K 32T vs RTX 5090)", "emerald"),
         ("nv1", "nv1 (Zen 4 64T vs RTX 5080)", "sky"),
+        ("leopard", "leopard (Xeon W-2275 28T vs RTX A6000)", "lavender"),
         ("spark", "spark (GB10 20C vs Integrated GB10)", "cyan"),
         ("dgx", "dgx (Broadwell 40T vs Tesla V100)", "gold"),
         ("orin", "orin (6C Cortex-A78AE vs Orin SM 8.7)", "amber"),
@@ -714,8 +729,9 @@ def build_chm02_sec5_and_wave2(fb: dict) -> dict:
     w2_curves = []
     for h, label, ck in [
         ("gb200-node", "gb200-node (144C Grace + GB200 SM 10.0 NVLink-C2C)", "lime"),
-        ("viper", "viper (32T i9-14900K + RTX 5090 SM 12.0 PCIe)", "emerald"),
         ("b200-node", "b200-node (224T Xeon 8570 + B200 SM 10.0 PCIe)", "sky"),
+        ("viper", "viper (32T i9-14900K + RTX 5090 SM 12.0 PCIe)", "emerald"),
+        ("leopard", "leopard (28T Xeon W-2275 + RTX A6000 SM 8.6 PCIe)", "lavender"),
         ("orin", "orin (6C Cortex-A78AE + Orin SM 8.7 8 GB Unified)", "amber"),
     ]:
         cd = (fb.get(h) or {}).get("cuda_chm02_and_crossover") or {}
@@ -1042,6 +1058,18 @@ def build_sve2_and_edge(fb: dict) -> dict:
             "peak_mkeys": round(float(gr["sve2_bitperm"]["prefetch_batch_mkeys_s"]), 2),
             "speedup_x": round(float(gr["speedups"]["prefetch_batch_x"]), 2),
             "color_key": "lime",
+        },
+        {
+            "platform": "leopard — Xeon W-2275 (Cascade Lake-W)",
+            "isa": "x86-64 Hardware BMI2 PEXT",
+            "scalar_base_mkeys": None,
+            "rawdog_batch_mkeys": d64_pext("leopard"),
+            "prefetch_batch_mkeys": None,
+            "single_key_mkeys": None,
+            "aot_cpp_mkeys": None,
+            "peak_mkeys": d64_pext("leopard"),
+            "speedup_x": None,
+            "color_key": "lavender",
         },
         {
             "platform": "spark — GB10 Cortex-A725 (2.81 GHz)",

@@ -1,10 +1,10 @@
 ---
-title: "PerfectHash 2026 SOTA Architecture: 14-System Edge-to-Datacenter & GPU Runtime Benchmark Study"
+title: "PerfectHash 2026 SOTA Architecture: 15-System Edge-to-Datacenter & GPU Runtime Benchmark Study"
 subtitle: |
   Quantifying GraphImpl3, Bipartite Lemire FastRange, 2.6 bits/key Sharded PilotMphf,
   RawDog Loop-in-JIT Batching, ARMv9 FEAT_SVE_BitPerm (BEXT), Parallel CUDA Chm02,
   Heterogeneous ARMv9.2 Cores, PGO, and Device Runtime Lookup Optimization Across
-  Fourteen Systems and Eleven NVIDIA GPU Configurations
+  Fifteen Systems and Twelve NVIDIA GPU Configurations
 author: "Trent Nelson"
 date: 2026-12-12
 categories:
@@ -20,11 +20,12 @@ categories:
   - Benchmarks
 image: "figures/hero-preview.png"
 description: |
-  A fourteen-system edge-to-datacenter benchmark study of the 2025–2026 PerfectHash SOTA stack
+  A fifteen-system edge-to-datacenter benchmark study of the 2025–2026 PerfectHash SOTA stack
   (PRs #108–#112 and follow-up PRs #129–#139) spanning a live Raspberry Pi 5 gateway, an 8 GB
-  Jetson Orin Nano Super devkit, Apple M1, Core i9-14900K + RTX 5090, Zen 4 Threadripper PRO
-  (Linux & Windows 11), dual NVIDIA GB10 boxes (spark & fuse, Cortex-X925 vs. Cortex-A725),
-  RTX Spark N1X, 72-core to 144-core NVIDIA Grace, 224-thread Xeon + B200, and GB200 NVLink-C2C.
+  Jetson Orin Nano Super devkit, Apple M1, Cascade Lake-W Xeon W-2275 + RTX A6000, Core i9-14900K
+  + RTX 5090, Zen 4 Threadripper PRO (Linux & Windows 11), dual NVIDIA GB10 boxes (spark & fuse,
+  Cortex-X925 vs. Cortex-A725), RTX Spark N1X, 72-core to 144-core NVIDIA Grace, 224-thread Xeon
+  + B200, and GB200 NVLink-C2C.
 resources:
   - "data/*"
   - "figures/hero-preview.png"
@@ -153,7 +154,7 @@ To evaluate these changes rigorously, including Profile-Guided Optimization (PGO
 versus standard `Release` builds, heterogeneous ARMv9.2 core scaling, ARMv9 SVE2
 `BEXT` vs. x86-64 BMI2 `PEXT`, CUDA device runtime lookup optimization, and strict
 RAM/CPU budgeting on edge devices up through multi-socket Blackwell datacenter nodes,
-we executed automated benchmark campaigns across **fourteen systems** and **eleven
+we executed automated benchmark campaigns across **fifteen systems** and **twelve
 GPU configurations**:
 
 ```{=html}
@@ -285,9 +286,9 @@ Across our 9-host fleet, end-to-end `Chm01` solving accelerated by a median
 Isolating the `HashKeys` kernel on `Uniform32-100000` reveals massive SIMD gains
 on the rotation-heavy `MultiplyShiftR` and `Mulshrolate2RX`/`3RX`/`4RX` kernels:
 
-- **Zen 4 & Emerald Rapids AVX-512 (`nv1` GCC / `nv4` MSVC / `b200-node` Xeon 8570)**: `17.9x`–`18.9x` on `MultiplyShiftR`,
+- **Zen 4, Emerald Rapids, & Cascade Lake-W AVX-512 (`nv1` GCC / `nv4` MSVC / `b200-node` Xeon 8570 / `leopard` Xeon W-2275 GCC 15.2)**: `17.9x`–`18.9x` on `MultiplyShiftR`,
   `15.6x`–`23.0x` on `Mulshrolate2RX`, `18.6x`–`23.2x` on `Mulshrolate3RX`
-  (using hardware `vprord`), and `5.8x`–`11.7x` on 5-seed `Mulshrolate4RX` (`8.17x`–`9.26x` on `b200-node` Xeon Platinum 8570).
+  (using hardware `vprord`), and `5.8x`–`11.7x` on 5-seed `Mulshrolate4RX` (`8.17x`–`9.26x` on `b200-node` Xeon Platinum 8570). On first-generation workstation AVX-512 (`leopard` Intel Xeon W-2275 Cascade Lake-W, where 512-bit vector execution engages license frequency downclocking), AVX-512 `HashKeys` still delivers **`8.04x` on `MultiplyShiftR` (`209 µs -> 26 µs`), `6.33x` on `Mulshrolate3RX` (`472 -> 71 µs`), `4.90x` on `Mulshrolate4RX`, and `4.28x` on `Mulshrolate2RX`** (with `1.59x` ST / `1.76x` MT median end-to-end `GraphImpl3` solver speedup, peaking at `2.65x`).
 - **Raptor Lake & Broadwell AVX2 (`viper` Core i9-14900K MSVC 19.52 / `dgx` Xeon E5-2698 v4 GCC 14.2)**:
   On `viper`, 256-bit AVX2 reaches **`15.33x` on `MultiplyShiftR`, `14.07x` on `Mulshrolate2RX`, `11.81x` on `Mulshrolate3RX`, and `7.99x` on `Mulshrolate4RX`** (with `1.40x` ST / `1.44x` MT median end-to-end `GraphImpl3` solver speedup, peaking at `3.19x`); on older Broadwell `dgx`, AVX2 hits `8.29x` on `MultiplyShiftR` and `4.53x`–`6.96x` on `Mulshrolate2RX`–`4RX`.
 - **ARM64 NEON (`spark`/`fuse` GB10 Cortex-X925, `air` Apple M1, `n1x` Spark, `bolt`/`bolt-wsl2` Neoverse-V2)**:
@@ -455,9 +456,9 @@ device `Memset` on attempts that already failed `HashKeys` collision checks.
 To benchmark **100% pure GPU solving** without CPU threads racing ahead during
 CUDA context initialization, we ran `PerfectHashCreate ... Chm02 ... 1 --CuConcurrency=1`
 (`MaximumConcurrency == CuConcurrency == 1` $\implies$ `0` CPU solver threads)
-across every NVIDIA GPU in the fleet, covering seven GPU configurations spanning
-Volta (`SM 7.0`) through Blackwell Workstation (`SM 12.0`), GB10 / Spark (`SM 12.1`),
-and Data-Center Blackwell (`GB300`, `SM 10.3`):
+across every NVIDIA GPU in the fleet, covering twelve GPU configurations spanning
+Volta (`SM 7.0`) and Ampere (`RTX A6000` `SM 8.6`, `Orin` `SM 8.7`) through Blackwell
+Workstation (`SM 12.0`), GB10 / Spark (`SM 12.1`), and Data-Center Blackwell (`B200`/`GB200` `SM 10.0`, `GB300` `SM 10.3`):
 
 ### Known-Seed Single-Graph Phase Breakdown ($N = 1,000,000$) & Multi-Attempt Crossover
 
@@ -478,13 +479,18 @@ and Data-Center Blackwell (`GB300`, `SM 10.3`):
   parallel GPU frontier peeling overtakes single-threaded and all-core CPUs:
   - At $N = 1,000,000$ (`46` attempts): `nv1`'s RTX 5080 solves in `87.8 ms`
     (`7.3x` faster than 1 Zen 4 thread at `640 ms` and `3.0x` faster than
-    all 64 Zen 4 threads at `265 ms`). On `dgx`, a single Tesla V100 solves
+    all 64 Zen 4 threads at `265 ms`). On `leopard`, `RTX A6000` (`SM 8.6`)
+    solves `1M` keys in `108.7 ms` (`And`, `78.3 ms` Key-`0` `FastRange`, **`4.07x`–`5.66x`
+    faster** than all 28 Xeon W-2275 threads at `442.9 ms`; `19.76 ms` peel = `512.1x` and
+    `5.63 ms` assign = `146.8x` faster than `1ed2404` serial!). On `dgx`, a single Tesla V100 solves
     `1M` keys in `150.7 ms` (`3.5x` faster than all 40 Xeon Broadwell threads
     at `530 ms` and `10.7x` faster than 1 Xeon thread at `1,608 ms`).
   - At $N = 2,500,000$ (`8,388,608` vertices, `46` attempts): RTX 5080 solves in
     `260.6 ms` versus `795 ms` on 64 Zen 4 threads (`3.05x` faster than 64 Zen 4
-    threads, `20.2x` faster than 1 Zen 4 thread at `5,260 ms`), `dgx`'s Tesla V100
-    solves in `498.1 ms` versus `1,610 ms` on 40 Xeon threads (`3.23x` faster),
+    threads, `20.2x` faster than 1 Zen 4 thread at `5,260 ms`), `leopard`'s RTX A6000
+    solves in `298.4 ms` versus `2,180.1 ms` across 28 Xeon W-2275 threads (**`7.31x`
+    faster** than 28 Xeon threads, `47.8x` faster than 1 Xeon thread at `14,263 ms`),
+    `dgx`'s Tesla V100 solves in `498.1 ms` versus `1,610 ms` on 40 Xeon threads (`3.23x` faster),
     `spark`'s integrated GB10 solves in `680.5 ms` (`695.7 ms` on `fuse`) versus
     `978.0 ms` across all 20 hybrid ARMv9.2 cores (`1.44x` faster than 20 CPU
     cores, `8.61x` faster than 1 CPU thread), and `bolt`'s RTX PRO 6000 Blackwell
@@ -546,10 +552,10 @@ Three architectural insights stand out in Figure 7:
    Neoverse-V2), callers must still marshall 8 or 16 arguments across an indirect `Vtbl`
    call every 8–16 keys (`~1.14–1.76 ns/key`), *after* paying `3.5–12.8 ms` (`17 ms` cold)
    of LLVM pass-pipeline latency. RawDog's loop-in-JIT `Index32Batch` compiles in
-   `14–86 µs` warm (`40–180 µs` cold fresh-process), `79x` to `319x` faster
-   compilation, while keeping the entire pointer loop inside the JIT body to
-   reach `1.17–1.67 Billion keys/sec` (`0.60–0.86 ns/key`) across modern x86-64
-   and ARM64 cores, matching `-O3` ahead-of-time C++17 and Rust.
+   `14–89 µs` warm (`40–180 µs` cold fresh-process), `79x` to `415x` faster
+   compilation (`24.9 µs` RawDog vs. `10.35 ms` LLVM 21 on `leopard`), while keeping the entire pointer loop inside the JIT body to
+   reach `1.01–1.67 Billion keys/sec` (`0.60–0.99 ns/key`) across modern x86-64
+   and ARM64 cores (`1,006.6 Mkeys/s` RawDog Batch / `1,081.8 Mkeys/s` `[0.924 ns/key]` AOT C++17 on `leopard` Xeon W-2275), matching `-O3` ahead-of-time C++17 and Rust.
 2. **ARMv9.2 `Cortex-X925` (`spark`/`fuse`) & Apple M1 Firestorm (`air`) Take the Top Single-Core Crown**:
    `spark` and `fuse`'s 3.90 GHz `Cortex-X925` power cores lead the entire 9-host
    fleet across *every* lookup tier (`297 M/s` Native C, `362 M/s` RawDog scalar,
@@ -751,10 +757,11 @@ loads. On a CUDA GPU:
 
 To map the true Pareto frontier across table sizes from `4 KiB` to `208 MiB`, we
 benchmarked both an isolated `nvcc` microarchitectural probe suite and the production
-NVRTC runtime driver (`examples/cpp-console-online-cuda-nvrtc`) across **six GPUs on
-five physical systems** (`spark` and `fuse` dual `GB10` `SM 12.1`, `nv1` `GeForce RTX 5080`
-`SM 12.0`, `viper` `GeForce RTX 5090` `SM 12.0`, and `bolt-wsl2` `RTX PRO 6000 Blackwell`
-`SM 12.0` + `NVIDIA GB300` `SM 10.3`), landing the winning designs in PRs
+NVRTC runtime driver (`examples/cpp-console-online-cuda-nvrtc`) across **seven GPUs on
+six physical systems** (`leopard` `NVIDIA RTX A6000` `SM 8.6`, `spark` and `fuse` dual
+`GB10` `SM 12.1`, `nv1` `GeForce RTX 5080` `SM 12.0`, `viper` `GeForce RTX 5090` `SM 12.0`,
+and `bolt-wsl2` `RTX PRO 6000 Blackwell` `SM 12.0` + `NVIDIA GB300` `SM 10.3`), landing
+the winning designs in PRs
 [`#135`](https://github.com/tpn/perfecthash/pull/135),
 [`#136`](https://github.com/tpn/perfecthash/pull/136),
 [`#137`](https://github.com/tpn/perfecthash/pull/137), and
@@ -762,7 +769,7 @@ five physical systems** (`spark` and `fuse` dual `GB10` `SM 12.1`, `nv1` `GeForc
 
 ## 7.1 Small & Medium Tables ($N = 14\text{K} \to 56\text{K}$): Coalescing, Constant-Time Downsizing, `__constant__` & `DSMEM` Traps, and `PilotMphf` in 1-CTA `smem`
 
-### Six-GPU Small & Medium Table Throughput Matrix (`Gkeys/s`)
+### Seven-GPU Small & Medium Table Throughput Matrix (`Gkeys/s`)
 
 ```{=html}
 <div id="mount-gpu-small-med"></div>
@@ -802,28 +809,30 @@ Five decisive microarchitectural lessons stand out in Figure 10:
    join filters, or multi-feature Sparse-ID embeddings) or amortizes `load_table_to_smem`
    across a persistent grid-stride CTA wave (`cuOccupancyMaxActiveBlocksPerMultiprocessor`),
    32-bank CTA `__shared__` memory eliminates L1 tag checks and L2 traffic altogether,
-   reaching **`255.3 Gkeys/s` on `GB10`, `478.5 Gkeys/s` on `RTX 5080`, `854.9 Gkeys/s`
+   reaching **`243.3 Gkeys/s` on `84-SM` Ampere `RTX A6000` (`56.0 Gkeys/s` = `672 GB/s` [`87.5%` wire peak] on 64b GDDR6 I/O, vs. `3.27 Gkeys/s` `__constant__`), `255.3 Gkeys/s` on `GB10`, `478.5 Gkeys/s` on `84-SM` `RTX 5080` (`1.97x` per-SM generational gain over `RTX A6000`), `854.9 Gkeys/s`
    on `RTX 5090`, `888.0 Gkeys/s` on `RTX PRO 6000`, and `403.5 Gkeys/s` on `GB300`**
    (`+25%` to `+48%` faster than `__ldg`). PR `#135` also guards `index_smem_kernel`
    with PTX `mov.u32 %0, %dynamic_smem_size` so under-allocated dynamic shared-memory
    launches fail safely rather than reading out of bounds.
 5. **Medium Tables (`N = 56K`): Why 4-CTA Cluster `DSMEM` Loses While `PilotMphf` Wins in 1-CTA `smem` (`PR #136`)**:
    At $N = 56,000$, a `230–256 KiB` CHM01 `Assigned16` table exceeds the `99 KiB`
-   per-CTA opt-in shared-memory ceiling on `SM 12.0` / `SM 12.1`. Sharding that
+   per-CTA opt-in shared-memory ceiling on `SM 8.6` / `SM 12.0` / `SM 12.1`. Sharding that
    `256 KiB` table across a 4-CTA Thread Block Cluster via Distributed Shared Memory
-   (`cluster.map_shared_rank`) proved **`4.5x` to `6.7x` slower** than direct L2
-   `__ldg`: under uniform hashing, 75% of vertex loads cross remote CTA cluster links
-   and stall on `cluster.sync()` teardown barriers. Instead, PR `#136` brings compact
-   8-bit sharded `PilotMphf` (`~2.55 bits/key`, supporting full-width 64-bit keys) to
-   CUDA/NVRTC, shrinking all `56,000` keys from `230 KiB` down to **`17.40 KiB`**.
-   That `13.2x` compression fits inside **a single CTA's `__shared__` memory** on every
-   GPU, outperforming CHM01 direct L2 `__ldg` by **`1.66x` (`66.13 Gkeys/s` full-64b,
+   (`cluster.map_shared_rank`) is unavailable on pre-`SM 9.0` Ampere (`RTX A6000`) and
+   proved **`4.5x` to `6.7x` slower** than direct L2 `__ldg` on Blackwell: under uniform
+   hashing, 75% of vertex loads cross remote CTA cluster links and stall on `cluster.sync()`
+   teardown barriers. Instead, PR `#136` brings compact 8-bit sharded `PilotMphf`
+   (`~2.55 bits/key`, supporting full-width 64-bit keys) to CUDA/NVRTC, shrinking all
+   `56,000` keys from `230 KiB` down to **`17.40 KiB`**. That `13.2x` compression fits
+   inside **a single CTA's `__shared__` memory** on every GPU from Ampere `SM 8.6` to
+   Blackwell `SM 12.1`, outperforming CHM01 direct L2 `__ldg` by **`1.36x–1.89x` (`51.08`
+   full-64b / `79.11 Gkeys/s` 32b on `RTX A6000`), `1.66x` (`66.13 Gkeys/s` full-64b,
    `96.45` 32b on `RTX 5080`), `1.75x` (`126.41 Gkeys/s` on `RTX PRO 6000`), and
    `2.31x` (`123.81 Gkeys/s` full-64b, `177.29` 32b [`3.08x`] on `RTX 5090`)**!
 
 ## 7.2 Multi-Tenant L2 Persistence (`32 MiB`) & Beyond-L2 (`24M` Keys, `208 MiB`) Runtime Strategies
 
-### Six-GPU L2-Scale (`N = 1.9M`) & Beyond-L2 (`N = 24M`) Throughput Matrix (`Gkeys/s`)
+### Seven-GPU L2-Scale (`N = 1.9M`) & Beyond-L2 (`N = 24M`) Throughput Matrix (`Gkeys/s`)
 
 ```{=html}
 <div id="mount-gpu-beyond-l2"></div>
@@ -839,17 +848,21 @@ Five decisive microarchitectural lessons stand out in Figure 10:
    cache-streaming hints (`ld.global.cs.u64` / `st.global.cs.u32`) delivers **`2.30x`–`2.65x`
    higher throughput on `RTX 5080` (`13.37 -> 30.79 Gkeys/s` NVRTC)**, **`1.73x`–`1.81x`
    on `RTX 5090` (`25.05 -> 43.40 Gkeys/s`)**, and **`1.78x`–`1.91x` on `RTX PRO 6000`
-   (`26.12 -> 46.55 Gkeys/s`)**. Crucially, on `GB10` (`24 MiB` L2 < `32 MiB` table),
-   forcing a partial L2 window starves remaining unpinned ways (`2.24 -> 1.85 Gkeys/s`);
-   PR `#139`'s `--l2-persist auto` guard activates persistence only when
+   (`26.12 -> 46.55 Gkeys/s`)**. Crucially, on `RTX A6000` (`6.0 MiB` L2, `4.12 MiB` max
+   persist window) and `GB10` (`24 MiB` L2 < `32 MiB` table), forcing a partial L2 window
+   starves remaining unpinned ways (`2.24 -> 1.85 Gkeys/s` on `GB10`); PR `#139`'s
+   `--l2-persist auto` guard activates persistence only when
    `table_bytes <= min(persist_max, window_max, 0.75 * l2_bytes)` and verifies non-zero
-   effective `cudaLimitPersistingL2CacheSize` set-aside, keeping `GB10` safely unthrottled.
-2. **Two-Phase CTA-Partitioned `smem` Streaming (`3.05x`–`4.15x` Speedup When CHM Order Must Be Preserved)**:
+   effective `cudaLimitPersistingL2CacheSize` set-aside, keeping both `RTX A6000` and `GB10`
+   safely unthrottled at `32 MiB` while automatically activating on Ampere-sized `4.0 MiB`
+   tables (`N = 240K -> 28.49 Gkeys/s` after `128 MiB` flush on `RTX A6000`).
+2. **Two-Phase CTA-Partitioned `smem` Streaming (`2.81x`–`4.15x` Speedup When CHM Order Must Be Preserved)**:
    When callers require a classic order-preserving `CHM01` table (`PreserveKeyOrder`)
    at `N = 24,000,000` (`208 MiB`, spilling every GPU's L2 cache), random global probes
    pay two uncoalesced 32-byte DRAM sector reads per key (`1.42 Gkeys/s` on `GB10`,
-   `4.56 Gkeys/s` on `RTX 5080`). PR `#139` implements the two-phase CTA-partitioned
-   streaming architecture (`--lookup-mode twophase-smem` and `twophase-smem-coalesced`):
+   `3.40 Gkeys/s` on `RTX A6000`, `4.56 Gkeys/s` on `RTX 5080`). PR `#139` implements the
+   two-phase CTA-partitioned streaming architecture (`--lookup-mode twophase-smem` and
+   `twophase-smem-coalesced`):
    - **Phase 1 (Count, Prefix-Scan, & Partition Scatter)**: Slices `Assigned[]` into $P$
      CTA-`smem`-sized partitions (`64–96 KiB` each), hashes each probe key once into its
      two `(partition_id, local_slot)` requests, and bins requests contiguously by owning
@@ -857,9 +870,10 @@ Five decisive microarchitectural lessons stand out in Figure 10:
    - **Phase 2 (CTA `smem` Partition Sweep)**: CTA $p$ stages partition $p$ from DRAM
      into `__shared__` memory **exactly once** using coalesced vector loads, answers
      every binned lookup in its partition at shared-memory speed (`129.13 Gkeys/s` isolated
-     Phase 2 throughput on `GB300`), and writes out results. On bandwidth-constrained
-     LPDDR5X and GDDR7 GPUs, Two-Phase CTA `smem` Coalesced accelerates `24M`-key DRAM
-     lookups by **`4.15x` on `GB10` (`1.42 -> 5.90 Gkeys/s`)**, **`3.96x` on `RTX 5080`
+     Phase 2 throughput on `GB300`, `35.67 Gkeys/s` on `RTX A6000`), and writes out results.
+     On bandwidth-constrained GDDR6, LPDDR5X, and GDDR7 GPUs, Two-Phase CTA `smem` Coalesced
+     accelerates `24M`-key DRAM lookups by **`2.81x` on `RTX A6000` (`3.40 -> 9.54 Gkeys/s`)**,
+     **`4.15x` on `GB10` (`1.42 -> 5.90 Gkeys/s`)**, **`3.96x` on `RTX 5080`
      (`4.56 -> 18.06 Gkeys/s`)**, **`3.05x` on `RTX 5090` (`10.87 -> 33.18 Gkeys/s`)**,
      and **`3.08x` on `RTX PRO 6000` (`11.39 -> 35.13 Gkeys/s`)**.
 3. **128-Byte Cache-Line-Aligned Sharded `Assigned8` (`2.44x`–`4.56x` on High-SM GDDR7)**:
@@ -868,13 +882,14 @@ Five decisive microarchitectural lessons stand out in Figure 10:
    that **both** vertices $(v_1, v_2)$ reside inside the exact same 128-byte GPU L1 cache
    line, halving random DRAM activations per key and reaching **`26.54 Gkeys/s` (`2.44x`)
    on `RTX 5090`** and **`51.97 Gkeys/s` (`4.56x`) on `RTX PRO 6000`**.
-4. **The Beyond-L2 Crown — 8-Bit `PilotMphf` on CUDA (`8.8x`–`14.9x` Faster, Up to `203.13 Gkeys/s`)**:
+4. **The Beyond-L2 Crown — 8-Bit `PilotMphf` on CUDA (`7.35x`–`14.9x` Faster, Up to `203.13 Gkeys/s`)**:
    Whenever an arbitrary minimal bijection $[0, N)$ suffices, PR `#136`'s CUDA `PilotMphf`
    backend changes the memory hierarchy tier entirely: `24,000,000` full-width 64-bit keys
    compress into **`7.49 MiB` (`2.62 bits/key`)**, fitting **100% inside L2 cache on every
-   single GPU in the fleet** (even `GB10`'s `24 MiB` L2!). Lookups require just **one**
-   1-byte `Pilots[global_bucket]` L2 hit on `>99%` of keys (touching `Remap[]` on `<1%`
-   overflow slots) with zero 64-to-32 downsizing, sustaining **`19.18–21.24 Gkeys/s` on
+   Blackwell GPU** (even `GB10`'s `24 MiB` L2) and ~80% inside Ampere `RTX A6000`'s `6.0 MiB`
+   L2! Lookups require just **one** 1-byte `Pilots[global_bucket]` L2 hit on `>99%` of keys
+   (touching `Remap[]` on `<1%` overflow slots) with zero 64-to-32 downsizing, sustaining
+   **`24.99 Gkeys/s` on `leopard` `RTX A6000` (`7.35x` faster), `19.18–21.24 Gkeys/s` on
    `fuse`/`spark` `GB10` (`12.3x–14.9x` faster), `64.60 Gkeys/s` on `RTX 5080` (`12.8x`),
    `89.49–95.82 Gkeys/s` on `RTX 5090` (`8.82x`), `109.42–127.55 Gkeys/s` on
    `RTX PRO 6000` (`11.2x`), and `203.13 Gkeys/s` (`0.0049 ns/key`!) on `GB300`**.
@@ -899,7 +914,7 @@ sector-concentrated graph increased device lookup throughput by **`+12.0%` on
 with zero runtime memory or instruction overhead.
 
 
-# 8. Wave 2 Fleet Expansion: Edge (`Pi 5`, `Jetson Orin 8 GB`), `viper` (`RTX 5090`), Datacenter (`B200` & `GB200`), & ARMv9 `FEAT_SVE_BitPerm` (`PRs #129–#134, #138`)
+# 8. Wave 2 Fleet Expansion: Edge (`Pi 5`, `Jetson Orin 8 GB`), Workstations (`leopard` `RTX A6000`, `viper` `RTX 5090`), Datacenter (`B200` & `GB200`), & ARMv9 `FEAT_SVE_BitPerm` (`PRs #129–#134, #138`)
 
 After landing the Wave 1 architectural follow-up pull requests ([`#129`](https://github.com/tpn/perfecthash/pull/129)–[`#134`](https://github.com/tpn/perfecthash/pull/134))
 and ARMv9 `FEAT_SVE_BitPerm` (`BEXT`) 64-bit key downsizing ([`#138`](https://github.com/tpn/perfecthash/pull/138)),
@@ -909,8 +924,9 @@ we expanded the benchmark study in both directions of the compute spectrum:
   running 251+ days of continuous uptime, restricted to zero compilation and pinned
   1-core lookup tests in `/dev/shm`) and `orin` (an 8 GB unified-RAM Jetson Orin Nano
   Super devkit with 6 `Cortex-A78AE` cores and an integrated `SM 8.7` Ampere GPU).
-- **High-Clock Windows 11 Workstation**: `viper` (Intel Core i9-14900K `24C/32T` +
-  NVIDIA GeForce RTX 5090 `32 GB` GDDR7 `SM 12.0`).
+- **Linux AVX-512 & High-Clock Windows 11 Workstations**: `leopard` (Intel Xeon W-2275
+  Cascade Lake-W `14C/28T` AVX-512 + NVIDIA RTX A6000 `48 GB` GDDR6 `SM 8.6`) and `viper`
+  (Intel Core i9-14900K `24C/32T` + NVIDIA GeForce RTX 5090 `32 GB` GDDR7 `SM 12.0`).
 - **Multi-Socket Blackwell Datacenter Systems**: `b200-node` (`2x` Intel Xeon Platinum
   8570 `112C/224T` + `8x` NVIDIA B200 `180 GB` HBM3e `SM 10.0` over x86 PCIe) and
   `gb200-node` (`2x` 72-core NVIDIA Grace `144C/144T` + `4x` NVIDIA GB200 `188 GB`
@@ -937,14 +953,15 @@ Three architectural results stand out in Figure 12:
    keys with literal key `0` in **`18.53 ms`** and breaking the **1-second barrier at
    `10,000,000` keys (`898.98 ms`** across `29` attempts and `244,474,400` vertices =
    `978 MiB` `Assigned[]` table)!
-2. **Why Coherent NVLink-C2C (`GB200`) Beats Discrete PCIe (`B200` & `RTX 5090`) by `2.14x`–`2.51x` at `10M` Keys**:
+2. **Why Coherent NVLink-C2C (`GB200`) Beats Discrete PCIe (`B200`, `RTX 5090`, & `RTX A6000`) by `2.14x`–`3.34x` at `10M` Keys**:
    Look closely at the `1M` kernel phases versus the `10M` end-to-end solve time: on a
    single `1M`-key graph in local VRAM, `viper`'s `RTX 5090` peels in `8.24 ms` (`14.82 ms`
-   on `GB200`, `18.23 ms` on `B200`). At `10,000,000` keys (`978 MiB` solved vertex table),
-   however, x86 PCIe platforms (`b200-node` at `1,922.7 ms` and `viper` at `2,258.8 ms`)
+   on `GB200`, `18.23 ms` on `B200`, `19.76 ms` on `leopard` `RTX A6000`). At `10,000,000`
+   keys (`978 MiB` solved vertex table), however, x86 PCIe platforms (`b200-node` at
+   `1,922.7 ms`, `viper` at `2,258.8 ms`, and `leopard` at `3,005.1 ms`)
    spend over half their wall time staging keys and copying the ~1 GiB solved table back
    across PCIe, whereas `gb200-node`'s coherent 900 GB/s Grace-Blackwell NVLink-C2C link
-   transfers the solved table at `2.14x`–`2.51x` higher end-to-end speed (`899.0 ms`).
+   transfers the solved table at `2.14x`–`3.34x` higher end-to-end speed (`899.0 ms`).
 3. **PR `#129`'s 64-Worker Cap Hits `96.9%`–`99.0%` of Peak on 144C–224T Datacenter Nodes**:
    In the right panel of Figure 12, `10M`-key `PilotMphf` construction scales steeply up
    to `56–72` threads — reaching **`130.2 Mkeys/s` (`76.8 ms` at `10M`, `6.25 s` at `50M`)**
