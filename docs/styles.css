@@ -146,7 +146,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 main.content h1 {
-  font-size: 1.95rem;
+  font-size: 2.2rem;
   margin-top: 2.5rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--tpn-border);
@@ -176,7 +176,7 @@ a:hover {
 .navbar-brand .navbar-title {
   font-family: 'Comic Mono NF', monospace;
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 1.16rem;
   color: var(--tpn-nav-fg) !important;
 }
 
@@ -189,7 +189,7 @@ a:hover {
 .quarto-navbar-tools .quarto-navigation-tool {
   font-family: 'NVIDIA Sans', sans-serif;
   font-weight: 500;
-  font-size: 0.93rem;
+  font-size: 1.02rem;
   color: var(--tpn-text-muted) !important;
   padding: 0.38rem 0.85rem !important;
   border-radius: 999px;
@@ -213,27 +213,27 @@ a:hover {
 .quarto-title-banner .quarto-title .title {
   color: var(--tpn-text-heading) !important;
   font-weight: 700;
-  font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+  font-size: clamp(2.05rem, 3.5vw, 2.85rem);
   letter-spacing: -0.025em;
 }
 
 .quarto-title-banner .subtitle,
 .quarto-title-banner .description {
   color: var(--tpn-text-muted) !important;
-  font-size: 1.05rem;
-  max-width: 74ch;
+  font-size: 1.18rem;
+  max-width: 90ch;
 }
 
 .quarto-title-meta-heading {
   font-family: 'Comic Mono NF', monospace;
-  font-size: 0.72rem !important;
+  font-size: 0.82rem !important;
   color: var(--tpn-accent) !important;
   text-transform: uppercase;
 }
 
 .quarto-title .quarto-categories .quarto-category {
   font-family: 'Comic Mono NF', monospace;
-  font-size: 0.73rem;
+  font-size: 0.82rem;
   text-transform: none;
   background: var(--tpn-accent-soft);
   color: var(--tpn-accent) !important;
@@ -253,7 +253,7 @@ code, kbd, samp, pre, code.sourceCode, pre.sourceCode {
   border: 1px solid var(--tpn-code-inline-border);
   border-radius: 5px;
   padding: 0.12em 0.4em;
-  font-size: 0.85em !important;
+  font-size: 0.89em !important;
 }
 
 a > code {
@@ -268,9 +268,9 @@ div.sourceCode, pre:not(.sourceCode) {
 }
 
 pre.sourceCode, pre:not(.sourceCode) {
-  padding: 1rem 1.15rem !important;
-  font-size: 0.85rem !important;
-  line-height: 1.56 !important;
+  padding: 1.05rem 1.2rem !important;
+  font-size: 0.96rem !important;
+  line-height: 1.58 !important;
   overflow-x: auto;
 }
 
@@ -291,7 +291,7 @@ pre.sourceCode code {
   border-collapse: separate;
   border-spacing: 0;
   margin: 1.6rem 0;
-  font-size: 0.91rem;
+  font-size: 1.02rem;
   font-variant-numeric: tabular-nums;
   border: 1px solid var(--tpn-border);
   border-radius: 10px;
@@ -303,13 +303,13 @@ pre.sourceCode code {
   background: var(--tpn-surface-2);
   color: var(--tpn-text-heading);
   font-weight: 700;
-  font-size: 0.82rem;
-  padding: 0.72rem 0.9rem;
+  font-size: 0.94rem;
+  padding: 0.78rem 0.95rem;
   border-bottom: 1px solid var(--tpn-border-strong);
 }
 
 .content table tbody td, table.table tbody td {
-  padding: 0.65rem 0.9rem;
+  padding: 0.7rem 0.95rem;
   border-bottom: 1px solid var(--tpn-border);
 }
 
@@ -338,7 +338,7 @@ details summary { cursor: pointer; font-weight: 600; }
 #TOC {
   border-left: 1px solid var(--tpn-border);
   padding-left: 1rem;
-  font-size: 0.86rem;
+  font-size: 0.96rem;
 }
 
 .sidebar nav[role=doc-toc] ul>li>a.active,
@@ -444,7 +444,7 @@ details summary { cursor: pointer; font-weight: 600; }
 
 .tpn-domain-tile .label {
   font-family: 'Comic Mono NF', monospace;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: var(--tpn-accent);
   text-transform: uppercase;
   margin-bottom: 0.25rem;
@@ -452,7 +452,7 @@ details summary { cursor: pointer; font-weight: 600; }
 
 .tpn-domain-tile .val {
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 1.06rem;
   color: var(--tpn-text-heading);
 }
 
@@ -465,8 +465,8 @@ details summary { cursor: pointer; font-weight: 600; }
 
 .tpn-pill-links a {
   font-family: 'Comic Mono NF', monospace;
-  font-size: 0.78rem;
-  padding: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+  padding: 0.38rem 0.82rem;
   border-radius: 999px;
   background: var(--tpn-surface-2);
   border: 1px solid var(--tpn-border-strong);
@@ -526,7 +526,7 @@ details summary { cursor: pointer; font-weight: 600; }
 .quarto-grid-item .card-attribution,
 div.quarto-post .metadata {
   font-family: 'Comic Mono NF', monospace;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   color: var(--tpn-text-muted) !important;
 }
 

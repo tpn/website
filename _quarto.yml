@@ -90,10 +90,10 @@ format:
     toc-location: right
     toc-title: "Sections"
     grid:
-      sidebar-width: 230px
-      body-width: 880px
-      margin-width: 300px
-      gutter-width: 2rem
+      sidebar-width: 240px
+      body-width: 1240px
+      margin-width: 280px
+      gutter-width: 1.75rem
   revealjs:
     slide-number: true
     chalkboard:
