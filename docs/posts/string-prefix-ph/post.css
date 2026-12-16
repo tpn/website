@@ -1,0 +1,12 @@
+/* Copyright (c) 2026 Trent Nelson. SPDX-License-Identifier: Apache-2.0 */
+@import url("../perfecthash-2026-sota-benchmarks/post.css");
+
+.ph-viz-mount .ph-link-hint { display: none; }
+.ph-card-header h4 { text-transform: none; }
+.ph-card-actions, .ph-controls { flex-wrap: wrap; }
+@media (max-width: 690px) {
+  .ph-card-title-group { flex: 0 1 auto; min-width: 0; }
+  .ph-card-header, .ph-controls { flex-direction: column; align-items: start; }
+  .ph-controls label, .ph-controls select, .ph-card-actions, .ph-mode-group { max-width: 100%; flex-wrap: wrap; }
+  .ph-viz-card { padding: .5rem; }
+}

@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Trent Nelson">
+<meta name="dcterms.date" content="2026-12-16">
+<meta name="description" content="An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.">
+
+<title>Is Prefix Of String In Table? A million keys later – trent.me</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b2be29f01f6eda0dae632b2c38036b68.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-cbb0cb4f0562f7df2c05ea711faf1ee7.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7da51c9fb1554c35f547fb0ab68bd1ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-d991b9e36e24eae30b4be6beb30d530b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": true,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8RPR4XKPEW"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8RPR4XKPEW', { 'anonymize_ip': false});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="post.css">
+<meta property="og:title" content="Is Prefix Of String In Table? A million keys later – trent.me">
+<meta property="og:description" content="An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.">
+<meta property="og:image" content="https://trent.me/posts/string-prefix-ph/heatmap.png">
+<meta property="og:site_name" content="trent.me">
+<meta property="og:image:height" content="538">
+<meta property="og:image:width" content="941">
+<meta name="twitter:title" content="Is Prefix Of String In Table? A million keys later – trent.me">
+<meta name="twitter:description" content="An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.">
+<meta name="twitter:image" content="https://trent.me/posts/string-prefix-ph/heatmap.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">trent.me</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles/index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../decks/index.html"> 
+<span class="menu-text">Decks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../tools/index.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/tpn" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://twitter.com/trentnelson" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="https://www.linkedin.com/in/trent-p-nelson" title="LinkedIn" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Is Prefix Of String In Table? A million keys later</h1>
+            <p class="subtitle lead">Which eight bytes would you read first?</p>
+                  <div>
+        <div class="description">
+          An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">PerfectHash</div>
+                <div class="quarto-category">SIMD</div>
+                <div class="quarto-category">Benchmarks</div>
+                <div class="quarto-category">C++</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Trent Nelson </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 16, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sections</h2>
+   
+  <ul>
+  <li><a href="#where-would-you-look" id="toc-where-would-you-look" class="nav-link active" data-scroll-target="#where-would-you-look">Where would you look?</a></li>
+  <li><a href="#one-graph-for-many-lengths" id="toc-one-graph-for-many-lengths" class="nav-link" data-scroll-target="#one-graph-for-many-lengths">One graph for many lengths</a></li>
+  <li><a href="#what-happens-to-the-sixteen-lanes" id="toc-what-happens-to-the-sixteen-lanes" class="nav-link" data-scroll-target="#what-happens-to-the-sixteen-lanes">What happens to the sixteen lanes?</a></li>
+  <li><a href="#the-cost-of-being-right" id="toc-the-cost-of-being-right" class="nav-link" data-scroll-target="#the-cost-of-being-right">The cost of being right</a></li>
+  <li><a href="#how-many-times-will-you-reuse-the-index" id="toc-how-many-times-will-you-reuse-the-index" class="nav-link" data-scroll-target="#how-many-times-will-you-reuse-the-index">How many times will you reuse the index?</a></li>
+  <li><a href="#how-to-read-the-measurements" id="toc-how-to-read-the-measurements" class="nav-link" data-scroll-target="#how-to-read-the-measurements">How to read the measurements</a></li>
+  <li><a href="#repeating-a-run" id="toc-repeating-a-run" class="nav-link" data-scroll-target="#repeating-a-run">Repeating a run</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/string-prefix-ph/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+
+<p>Consider two names in the original StringTable2 tests, <code>$Mft</code> and <code>$MftMirr</code>. Given <code>$MftMirr/0</code>, an exact lookup misses. Both stored names match as prefixes. Asking for the shortest returns <code>$Mft</code>. Asking for the longest returns <code>$MftMirr</code>. Change the last <code>r</code> to an <code>x</code> and the longest answer changes, even though the first seven bytes are identical.</p>
+<p><a href="../../articles/is-prefix-of-string-in-table/">Is Prefix Of String In Table?</a> used a byte shuffle to screen up to 16 names at once. Each SIMD lane represented one stored string. What if a lane could represent <strong>every string of one length</strong>?</p>
+<p>I tried it in <a href="https://github.com/tpn/perfecthash/pull/180">PhString and PhPrefix</a>. The <a href="https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash">standalone example</a> uses an installed CPU SDK. A PerfectHash table picks a group of candidates from a few bytes. The final comparison still has to detect that changed <code>r</code>.</p>
+<p><strong>Does it pay to probe several lengths at once?</strong> On 250,000 synthetic prefixes with 95% misses, AVX-512 took 214 ns per query against 267 ns scanning lengths one at a time. ZeroTrie answered in 107 ns. When every query hit, the scalar scan led both runs at 157 and 156 ns per query.</p>
+<p>Why would a serial search win? If you can stop after the first match, testing another fifteen lengths in parallel may be work you could have skipped.</p>
+<section id="where-would-you-look" class="level2">
+<h2 class="anchored" data-anchor-id="where-would-you-look">Where would you look?</h2>
+<p>I started with 44,049 mangled exports from LLVM 18. Within each of 366 lengths, I tried several ways to choose a projection. A key counts as ambiguous if at least one other key of the same length has exactly the same selected bytes.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bytes selected</th>
+<th style="text-align: right;">Ambiguous keys</th>
+<th style="text-align: right;">Largest group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">First eight</td>
+<td style="text-align: right;">42,748</td>
+<td style="text-align: right;">361</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Last eight</td>
+<td style="text-align: right;">24,991</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">First and last eight</td>
+<td style="text-align: right;">17,944</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eight positions ranked independently</td>
+<td style="text-align: right;">16,490</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Two eight-byte windows, chosen greedily</td>
+<td style="text-align: right;">8,790</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eight positions chosen by splitting remaining pairs</td>
+<td style="text-align: right;">3,612</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>The last method asks a different question after each choice. Suppose ten strings still look alike. They form 45 pairs. A column that splits them into two groups of five leaves 20 pairs. One that splits them nine to one leaves 36. Pick the column leaving the fewest pairs across the remaining groups, partition on it and repeat.</p>
+<p>The table above uses all keys and all positions. The executable bounds construction work by sampling up to 512 keys per length and considering the first and last 128 positions. When the sample separates early, it can spend the remaining budget on other columns, breaking ties by alternating between the head and tail. The map below shows the offsets actually chosen by that bounded implementation.</p>
+<div id="mount-heat">
+
+</div>
+<p>Choose <strong>Documentation URLs</strong> to see what happens with a common start. Pick a cell to see the offset measured from either end. Offset zero from the tail means the final byte of the stored prefix. On a longer query that byte can sit in the middle of the input.</p>
+</section>
+<section id="one-graph-for-many-lengths" class="level2">
+<h2 class="anchored" data-anchor-id="one-graph-for-many-lengths">One graph for many lengths</h2>
+<p>Constructing hundreds of tiny tables has a cost. In a setup experiment, I generated distinct 32-bit integers with the LLVM length histogram. Solving one bipartite graph per length took about two seconds across 366 calls. One graph for the same total count took 6–8 milliseconds. The assigned arrays used 531,520 and 524,288 bytes respectively. Those three-trial ranges isolate solver setup with MultiplyShiftRX.</p>
+<p>The implemented version keeps separate offset lists but shares one graph. It folds the selected bytes and the length into a 32-bit integer, sorts the integers and solves the distinct values with XorShiftMultiplyRX. That choice mattered on the million-prefix build. On GB10 the first MultiplyShiftRX trial exceeded 80 seconds. Growing the initial graph took 25.4 seconds in a second trial. A trial with the extra XOR shifts completed construction in 0.32 seconds. These are individual experiments on that input.</p>
+<p>Two different strings can select the same bytes. Two different projections can also fold to the same integer. The table points to a sorted range of original byte strings for each integer. A lookup checks that the candidate integer matches, then checks the bytes and returns the original input position. When the fixed-size graph search exhausts its attempt budget, the API can binary-search the sorted integers. The benchmark rejects fallback runs.</p>
+</section>
+<section id="what-happens-to-the-sixteen-lanes" class="level2">
+<h2 class="anchored" data-anchor-id="what-happens-to-the-sixteen-lanes">What happens to the sixteen lanes?</h2>
+<p>For an exact query only its own length matters. A prefix query considers every populated length that fits. Longest starts at the long end, shortest at the short end. A block of 16 AVX-512 lanes or eight AVX2 lanes computes both graph vertices for each length and gathers the assigned values. An eight-length ARM block uses SVE2 predicates or two groups of four NEON arithmetic lanes with scalar loads. A set bit in the candidate mask gives permission to compare. If verification fails, clear the bit and keep going.</p>
+<p>The SIMD paths can use a byte shuffle when the selection has at least three bytes and fits in a single 16-byte window inside the string. Other selections use individual loads. A mapped page can contain the end of an object. Staying inside the page alone would still allow an out-of-bounds read.</p>
+<div id="mount-size">
+
+</div>
+<p>The two size series answer different questions. Exact uses 16-byte numbered keys. Longest uses repeated names from the <a href="https://github.com/tpn/tracer/tree/221ae67558fa08a8a45ddd82c237417c0085b5a5">tracer sources</a> with unique numbered suffixes. The underlying 1,093 names come from Python exports, C++ tests and two CUDA kernels. The million-name set is synthetic. The scalar line uses the same byte selection with a single length per probe.</p>
+<p>The scalar scan can stop at the first verified length. A vector takes a full block before checking for that early exit. With one million prefixes on the Threadripper, the scalar scan was quicker on hits and AVX-512 was quicker on the miss-heavy stream in the first run. ZeroTrie led both.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">One million prefixes</th>
+<th style="text-align: right;">All hits, ns/query</th>
+<th style="text-align: right;">95% misses, ns/query</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PhPrefix, parallel lengths</td>
+<td style="text-align: right;">266.53</td>
+<td style="text-align: right;">265.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PhPrefix, scalar lengths</td>
+<td style="text-align: right;">227.96</td>
+<td style="text-align: right;">328.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Compressed radix tree</td>
+<td style="text-align: right;">423.92</td>
+<td style="text-align: right;">176.92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Aho-Corasick</td>
+<td style="text-align: right;">267.45</td>
+<td style="text-align: right;">130.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ZeroTrie</td>
+<td style="text-align: right;">204.99</td>
+<td style="text-align: right;">111.34</td>
+</tr>
+</tbody>
+</table>
+<p>I repeated all workloads in fresh processes on both platforms using the same input bytes and method order. Use the <strong>Run</strong> selector to compare the two sets. Unless indicated, the numbers here refer to the first run.</p>
+<p>On hits AVX-512 took 267 ns per query in the first run and 231 ns in the second. The scalar scan took 228 and 221 ns. With 95% misses AVX-512 took 266 and 272 ns per query. Scalar took 328 and 337 ns. The order held on both streams, but the size of the gap changed.</p>
+<p>With one million prefixes on GB10, scalar probes took 339 and 331 ns per hit against 447 and 466 ns with SVE2. The gap narrowed on the miss-heavy stream. Scalar took 415 and 423 ns per query and SVE2 took 420 and 448 ns.</p>
+</section>
+<section id="the-cost-of-being-right" class="level2">
+<h2 class="anchored" data-anchor-id="the-cost-of-being-right">The cost of being right</h2>
+<p>A dictionary of 16,384 numbered keys makes it easy to change the length while holding the distinguishing suffix constant. The six decimal digits stay at the end. The rest of each string is <code>x</code>.</p>
+<div id="mount-length">
+
+</div>
+<p>A projection can use at most eight selected bytes at every length. A successful exact lookup must still check all bytes. A miss that mutates an unselected position can require the same verification work. Extending the shared head also increases the working set. These curves measure the whole lookup, including verification and writing an ID.</p>
+<p>There is a reason a constant byte can be useful. For the 200-byte keys, the five variable digits at offsets 195 through 199 distinguish all 16,384 keys. Looking at just those five bytes would let the implementation pack them with one shuffle. Of the 38,000 misses, <strong>25,886</strong> have the same five bytes as a stored key. Keeping the three additional offsets 0, 1 and 2 cuts that count to <strong>12,508</strong>. Those three positions hold <code>x</code> in every stored key, but queries can change them. The count measures aliases before mixing. It leaves open whether avoiding those comparisons pays for the extra loads.</p>
+<p>On the Threadripper with 95% misses, PhString rose from 11.72 ns at eight bytes to 32.62 ns at 200. At 200 bytes PtrHash took 34.74 ns and Abseil took 29.31 ns. On LLVM’s actual symbols the same traffic took 47.75 ns with PhString and 12.02 ns with PtrHash. The repeat put those two at 49.96 and 11.91 ns. Choosing a better projection helped separate the input keys, but it still left a graph lookup, a tag check and sometimes a long comparison.</p>
+</section>
+<section id="how-many-times-will-you-reuse-the-index" class="level2">
+<h2 class="anchored" data-anchor-id="how-many-times-will-you-reuse-the-index">How many times will you reuse the index?</h2>
+<div id="mount-cost">
+
+</div>
+<p>Call the measured setup cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and the time for one resident pass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. After <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> passes the bill is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>K</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">A + Kp</annotation></semantics></math>. If a pass saves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>p</mi><mrow><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi></mrow></msub><mo>−</mo><mi>p</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = p_{other} - p &gt; 0</annotation></semantics></math>, the first positive integer giving a strict win is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mo>*</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mi>A</mi><mo>−</mo><msub><mi>A</mi><mrow><mi>o</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><mi>s</mi></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K^* = \max\left(1, \left\lfloor\frac{A-A_{other}}{s}\right\rfloor + 1\right).
+</annotation></semantics></math></p>
+<p>A slower pass cannot sustain a win as reuse grows. Equal pass times leave the cheaper setup ahead. The <strong>K* vs row</strong> column shows <strong>Never</strong> when there is no sustained win against that row. This calculation uses one observed setup and the median pass, so a small difference can move the crossing substantially.</p>
+<p>Take the 250,000-prefix all-hit case on the Threadripper. The AVX-512 index took 82.66 ms to build and 6.85 ms per pass. The radix tree took 53.26 ms and 9.20 ms. Set the explorer to 12 passes. The tree still leads that pair by 1.18 ms. Switch to 13 passes and the graph leads by 1.17 ms. The scalar scan over the same graph took 6.28 ms per pass and stayed ahead of AVX-512 at every reuse count.</p>
+<p>The crossing against radix was pass 13 again in the repeat. At a million prefixes it moved from pass 21 to pass 19. The GB10 result shows how fragile that number can be. At a million prefixes SVE2 took 562 passes to beat radix on hits in the first run. In the repeat it no longer saved time per pass.</p>
+<p>Across both sets, neither PhString nor the parallel PhPrefix path had a sustained strict win against every available control in any one comparison. A crossing with one competitor says little about the best choice at a particular reuse count. Check the whole table.</p>
+</section>
+<section id="how-to-read-the-measurements" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-the-measurements">How to read the measurements</h2>
+<p>Each stream has 40,000 queries. A seeded generator selects hits with replacement. For the 95% miss stream it shuffles 38,000 negatives among 2,000 hits, mutates a first, last or random position, and retries if an independent dictionary still finds a match. Prefix queries add <code>/payload</code>. The generator chooses each of three strategies with equal probability. Two target the ends and one chooses any position. This favors offsets near the ends and deliberately includes near misses. Results can change with uniformly placed mutations or real service traffic. None of the measured streams used a fallback pool.</p>
+<p>Each invocation measures one setup per index. The C++ driver frees the graph and its key arena before building the next index. Each method warms up twice and records seven passes in a fixed order. Both drivers check <strong>every output ID</strong> against the independent oracle outside timing. The plots show independent query throughput expressed as time per query. They do not measure a dependent pointer-chasing latency. The working set is reused and the process is pinned to one CPU. The x86-64 machine is a Threadripper PRO 7975WX. Four-second samples immediately before and after each x86 run showed roughly 3–10% CPU use across the machine. The pinned core’s other hardware thread was under 7% busy in those samples. These figures cannot resolve contention during an individual pass. The ARM64 machine is a DGX Spark GB10. User-mode CPU cycles come from Linux hardware counters where available. The GB10 plots use elapsed nanoseconds.</p>
+<p><a href="https://github.com/RagnarGrootKoerkamp/ptr_hash">PtrHash</a> 1.1.0 uses GxHash 3.5.0, unremapped slots and a byte arena for checked membership. Abseil uses a flat hash map of string views over the loaded key file. The NTFS comparison also includes gperf 3.1 and Frozen 1.1.1, whose construction happens before runtime. The prefix controls are a compressed radix tree built from sorted child ranges, an ASCII ZeroTrie cursor and <a href="https://docs.rs/aho-corasick/latest/aho_corasick/enum.MatchKind.html">anchored leftmost-longest Aho-Corasick</a>. Rust controls use a native target on each platform. Before timing, they check the size and uniqueness of the input and release the temporary sorted views. PhString also checks for duplicates while building its sorted ranges, which counts toward setup. Switching between C++ builds reuses that platform’s Rust observations.</p>
+<p>Resident bytes include index data, verification storage and ID payloads. C++ containers count their allocated capacity, including unused slots. The estimates exclude allocator overhead, parsing, query and output buffers. The map includes its backing string. Aho-Corasick reports estimated heap usage. gperf and Frozen estimates include static arrays or the table object plus literals. Timings include runtime construction and exclude compilation. The CPU SDK handles graph construction. No GPU is involved.</p>
+<p>The additional datasets include exports from PyTorch 2.10 CPU and CUDA libraries, JSON schema property names, HTTP route templates, documentation URLs and the printable ASCII subset of <a href="https://github.com/python/cpython/blob/v3.13.0/Lib/test/test_urlparse.py">CPython’s URL parser tests</a>. The route and documentation inputs come from botocore 1.34.46 service definitions. I excluded the route <code>/</code>, which would match every slash-prefixed path. The remaining templates are literal byte strings. I collected the JSON object keys from the schemas in Ajv 8.12.0.</p>
+<p><a href="data/passes.csv">Download the individual passes</a> · <a href="data/results.csv">Median results and storage</a> · <a href="data/positions.csv">Selected positions</a></p>
+<p><a href="data/repeat-passes.csv">Repeat passes</a> · <a href="data/repeat-results.csv">Repeat medians and storage</a></p>
+</section>
+<section id="repeating-a-run" class="level2">
+<h2 class="anchored" data-anchor-id="repeating-a-run">Repeating a run</h2>
+<p>The input order matters because results are original positions. To reconstruct the symbol sets, use a Linux build of LLVM 18.1.3 or PyTorch 2.10.0 with CUDA 13.0. Substitute its shared library in this command.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nm</span> <span class="at">-D</span> <span class="at">--defined-only</span> libLLVM-18.so <span class="kw">|</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">awk</span> <span class="st">'$3 ~ /^_Z/ {sub(/@.*/, "", $3); print $3}'</span> <span class="kw">|</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">LC_ALL</span><span class="op">=</span>C <span class="fu">sort</span> <span class="at">-u</span> <span class="op">&gt;</span> llvm.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>That yielded 44,049 keys for LLVM, 50,068 for <code>libtorch_cpu.so</code> and 20,549 for <code>libtorch_cuda.so</code>. Compare the <a href="data/inputs.sha256">input file digests</a> if your set differs. For the length sweep the generator only needs a nonempty placeholder file. This creates the 200-byte case from the example directory. The commands create a private folder for the keys and generated queries. Start from a trusted checkout.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">work</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> ./ph-inputs.XXXXXXXX<span class="va">)</span> <span class="kw">||</span> <span class="bu">exit</span> 1</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'key\n'</span> <span class="op">&gt;</span> <span class="st">"</span><span class="va">$work</span><span class="st">/seed.txt"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> queries.py <span class="st">"</span><span class="va">$work</span><span class="st">/seed.txt"</span> <span class="st">"</span><span class="va">$work</span><span class="st">/len200"</span> exact <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--expand</span> 16384 <span class="at">--length</span> 200 <span class="at">--miss</span> 95</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">../../build-strings/string-bench</span> <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">$work</span><span class="st">/len200/keys.txt"</span> <span class="st">"</span><span class="va">$work</span><span class="st">/len200/queries.tsv"</span> exact</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="prepare.py">prepare.py</a> reconstructs the six text dictionaries from local source files. It prints a SHA-256 digest for each. Supply an unused output directory, a checkout of the linked tracer revision, the CPython 3.13.0 test file and the two package data directories.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> prepare.py inputs tracer test_urlparse.py botocore/data ajv/lib/refs</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> queries.py inputs/tracer.txt p250k longest <span class="at">--expand</span> 250000 <span class="at">--miss</span> 95</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The numbered prefix sweep cycles through the sorted, unique strings from <code>Python/Python27-Exports.txt</code>, the <code>TEST_METHOD</code> names in <code>StringTable2Test/*.cpp</code> and two kernel names from <code>Cu/TraceStoreKernels.cu</code>, <code>SinglePrecisionAlphaXPlusY</code> and <code>DeltaTimestamp</code>. There are 1,093 source names before numbering.</p>
+<p>To check the published medians and reuse thresholds independently, download <a href="verify.py">verify.py</a> with <a href="data/passes.csv">passes.csv</a> and <a href="data/data.json">data.json</a>, plus <a href="data/repeat-passes.csv">repeat-passes.csv</a> and <a href="data/repeat-data.json">repeat-data.json</a>, in a <code>data/</code> directory beside it. Run <code>python3 verify.py</code>. For each finite threshold it checks the actual costs at the crossing and, when possible, one whole pass earlier.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Copyright (c) 2026 Trent Nelson. MIT / Apache-2.0. -->
+
+<dialog id="ph-viz-dialog" aria-labelledby="ph-dialog-title">
+  <div class="ph-dialog-header">
+    <div class="ph-dialog-title-wrap">
+      <h2 id="ph-dialog-title"></h2>
+      <p id="ph-dialog-subtitle" class="ph-dialog-subtitle"></p>
+    </div>
+    <div class="ph-dialog-nav">
+      <div class="ph-mode-group" role="group" aria-label="Modal view layout">
+        <button id="ph-modal-mode-both" type="button" class="ph-btn ph-mode-btn is-active" data-modal-mode="both">Table + Chart</button>
+        <button id="ph-modal-mode-chart" type="button" class="ph-btn ph-mode-btn" data-modal-mode="chart">Chart Only</button>
+        <button id="ph-modal-mode-table" type="button" class="ph-btn ph-mode-btn" data-modal-mode="table">Table Only</button>
+      </div>
+      <button id="ph-dialog-clear-sel" type="button" class="ph-btn ph-btn-warn" hidden="">Clear Selection ×</button>
+      <button id="ph-dialog-csv" type="button" class="ph-btn">CSV ↓</button>
+      <button id="ph-dialog-prev" type="button" class="ph-btn" aria-label="Previous visualization">← Prev</button>
+      <span id="ph-dialog-counter" class="ph-badge">1 / 1</span>
+      <button id="ph-dialog-next" type="button" class="ph-btn" aria-label="Next visualization">Next →</button>
+      <form method="dialog" style="margin:0">
+        <button type="submit" class="ph-btn ph-btn-accent" autofocus="">✕ Close</button>
+      </form>
+    </div>
+  </div>
+  <div id="ph-dialog-controls"></div>
+  <div id="ph-dialog-stage" class="ph-dialog-stage" data-modal-mode="both">
+    <div id="ph-dialog-table-host" class="ph-dialog-table-host"></div>
+    <div id="ph-dialog-plot-host" class="ph-dialog-plot-host"></div>
+  </div>
+  <p id="ph-dialog-note"></p>
+</dialog>
+
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh.min.js" defer=""></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-widgets.min.js" defer=""></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-tables.min.js" defer=""></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-api.min.js" defer=""></script>
+<script src="../perfecthash-2026-sota-benchmarks/ph-bokeh.js" defer=""></script>
+<script src="charts.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/trent\.me");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Trent Nelson · Set in NVIDIA Sans &amp; Comic Mono NF</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/tpn/website/edit/main/posts/string-prefix-ph/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/tpn/website/issues/new/choose" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tpn">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/trentnelson">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/trent-p-nelson">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

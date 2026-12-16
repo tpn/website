@@ -1,0 +1,352 @@
+---
+title: "Is Prefix Of String In Table? A million keys later"
+subtitle: "Which eight bytes would you read first?"
+author: "Trent Nelson"
+date: 2026-12-16
+categories: [PerfectHash, SIMD, Benchmarks, C++]
+description: "An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64."
+resources:
+  - "data/*"
+  - "charts.js"
+  - "verify.py"
+  - "prepare.py"
+  - "post.css"
+image: heatmap.png
+comments: false
+format:
+  html:
+    html-math-method: mathml
+    toc: true
+    toc-depth: 3
+    css: post.css
+    include-after-body: _modals.html
+---
+
+Consider two names in the original StringTable2 tests, `$Mft` and
+`$MftMirr`. Given `$MftMirr/0`, an exact lookup misses. Both stored
+names match as prefixes. Asking for the shortest returns `$Mft`.
+Asking for the longest returns `$MftMirr`. Change the last `r` to an
+`x` and the longest answer changes, even though the first seven bytes
+are identical.
+
+[Is Prefix Of String In Table?](/articles/is-prefix-of-string-in-table/)
+used a byte shuffle to screen up to 16 names at once. Each SIMD lane
+represented one stored string. What if a lane could represent **every
+string of one length**?
+
+I tried it in [PhString and PhPrefix](https://github.com/tpn/perfecthash/pull/180).
+The [standalone example](https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash)
+uses an installed CPU SDK.
+A PerfectHash table picks a group of candidates from a few bytes.
+The final comparison still has to detect that changed `r`.
+
+**Does it pay to probe several lengths at once?** On 250,000
+synthetic prefixes with 95% misses, AVX-512 took 214 ns per query
+against 267 ns scanning lengths one at a time. ZeroTrie answered in
+107 ns. When every query hit, the scalar scan led both runs at 157
+and 156 ns per query.
+
+Why would a serial search win? If you can stop after the first match,
+testing another fifteen lengths in parallel may be work you could
+have skipped.
+
+## Where would you look?
+
+I started with 44,049 mangled exports from LLVM 18. Within each of
+366 lengths, I tried several ways to choose a projection. A key counts
+as ambiguous if at least one other key of the same length has exactly
+the same selected bytes.
+
+| Bytes selected | Ambiguous keys | Largest group |
+|:---|---:|---:|
+| First eight | 42,748 | 361 |
+| Last eight | 24,991 | 55 |
+| First and last eight | 17,944 | 32 |
+| Eight positions ranked independently | 16,490 | 48 |
+| Two eight-byte windows, chosen greedily | 8,790 | 13 |
+| Eight positions chosen by splitting remaining pairs | 3,612 | 4 |
+
+The last method asks a different question after each choice. Suppose
+ten strings still look alike. They form 45 pairs. A column that splits
+them into two groups of five leaves 20 pairs. One that splits them nine
+to one leaves 36. Pick the column leaving the fewest pairs across the
+remaining groups, partition on it and repeat.
+
+The table above uses all keys and all positions. The executable bounds
+construction work by sampling up to 512 keys per length and considering
+the first and last 128 positions. When the sample separates early, it
+can spend the remaining budget on other columns, breaking ties by
+alternating between the head and tail. The map below
+shows the offsets actually chosen by that bounded implementation.
+
+<div id="mount-heat"></div>
+
+Choose **Documentation URLs** to see what happens with a common start.
+Pick a cell to see the offset measured from either end. Offset zero from
+the tail means the final byte of the stored prefix. On a longer query
+that byte can sit in the middle of the input.
+
+## One graph for many lengths
+
+Constructing hundreds of tiny tables has a cost. In a setup experiment,
+I generated distinct 32-bit integers with the LLVM length histogram.
+Solving one bipartite graph per length took about two seconds across
+366 calls. One graph for the same total count took 6–8 milliseconds.
+The assigned arrays used 531,520 and 524,288 bytes respectively.
+Those three-trial ranges isolate solver setup with MultiplyShiftRX.
+
+The implemented version keeps separate offset lists but shares one graph.
+It folds the selected bytes and the length into a 32-bit integer, sorts
+the integers and solves the distinct values with XorShiftMultiplyRX.
+That choice mattered on the million-prefix build. On GB10 the first
+MultiplyShiftRX trial exceeded 80 seconds. Growing the initial graph
+took 25.4 seconds in a second trial. A trial with the extra XOR shifts
+completed construction in 0.32 seconds. These are individual experiments
+on that input.
+
+Two different strings can select the same bytes. Two different
+projections can also fold to the same integer. The table points to a
+sorted range of original byte strings for each integer. A lookup checks
+that the candidate integer matches, then checks the bytes and returns
+the original input position. When the fixed-size graph search exhausts
+its attempt budget, the API can binary-search the sorted integers.
+The benchmark rejects fallback runs.
+
+## What happens to the sixteen lanes?
+
+For an exact query only its own length matters. A prefix query considers
+every populated length that fits. Longest starts at the long end,
+shortest at the short end. A block of 16 AVX-512 lanes or eight AVX2
+lanes computes both graph vertices for each length and gathers the
+assigned values. An eight-length ARM block uses SVE2 predicates or two
+groups of four NEON arithmetic lanes with scalar loads. A set bit in the
+candidate mask gives permission to compare. If verification fails,
+clear the bit and keep going.
+
+The SIMD paths can use a byte shuffle when the selection has at least
+three bytes and fits in a single 16-byte window inside the string.
+Other selections use individual loads. A mapped page can contain the
+end of an object. Staying inside the page alone would still allow an
+out-of-bounds read.
+
+<div id="mount-size"></div>
+
+The two size series answer different questions. Exact uses 16-byte
+numbered keys. Longest uses repeated names from the
+[tracer sources](https://github.com/tpn/tracer/tree/221ae67558fa08a8a45ddd82c237417c0085b5a5)
+with unique numbered suffixes. The underlying 1,093 names come from
+Python exports, C++ tests and two CUDA kernels. The million-name set
+is synthetic. The scalar line uses the same byte selection with a
+single length per probe.
+
+The scalar scan can stop at the first verified length. A vector takes
+a full block before checking for that early exit. With one million
+prefixes on the Threadripper, the scalar scan was quicker on hits
+and AVX-512 was quicker on the miss-heavy stream in the first run.
+ZeroTrie led both.
+
+| One million prefixes | All hits, ns/query | 95% misses, ns/query |
+|:---|---:|---:|
+| PhPrefix, parallel lengths | 266.53 | 265.55 |
+| PhPrefix, scalar lengths | 227.96 | 328.26 |
+| Compressed radix tree | 423.92 | 176.92 |
+| Aho-Corasick | 267.45 | 130.45 |
+| ZeroTrie | 204.99 | 111.34 |
+
+I repeated all workloads in fresh processes on both platforms using
+the same input bytes and method order. Use the **Run** selector to
+compare the two sets. Unless indicated, the numbers here refer to the
+first run.
+
+On hits AVX-512 took 267 ns per query in the first run and 231 ns
+in the second. The scalar scan took 228 and 221 ns. With 95% misses
+AVX-512 took 266 and 272 ns per query. Scalar took 328 and 337 ns.
+The order held on both streams, but the size of the gap changed.
+
+With one million prefixes on GB10, scalar probes took 339 and 331 ns
+per hit against 447 and 466 ns with SVE2. The gap narrowed on
+the miss-heavy stream. Scalar took 415 and 423 ns per query and
+SVE2 took 420 and 448 ns.
+
+## The cost of being right
+
+A dictionary of 16,384 numbered keys makes it easy to change the length
+while holding the distinguishing suffix constant. The six decimal
+digits stay at the end. The rest of each string is `x`.
+
+<div id="mount-length"></div>
+
+A projection can use at most eight selected bytes at every length. A
+successful exact lookup must still check all bytes. A miss that mutates
+an unselected position can require the same verification work. Extending
+the shared head also increases the working set. These curves measure
+the whole lookup, including verification and writing an ID.
+
+There is a reason a constant byte can be useful. For the 200-byte
+keys, the five variable digits at offsets 195 through 199 distinguish
+all 16,384 keys. Looking at just those five bytes would let the
+implementation pack them with one shuffle. Of the 38,000 misses,
+**25,886** have the same five bytes as a stored key. Keeping the three
+additional offsets 0, 1 and 2 cuts that count to **12,508**. Those
+three positions hold `x` in every stored key, but queries can change
+them. The count measures aliases before mixing. It leaves open whether
+avoiding those comparisons pays for the extra loads.
+
+On the Threadripper with 95% misses, PhString rose from 11.72 ns
+at eight bytes to 32.62 ns at 200. At 200 bytes PtrHash took 34.74 ns
+and Abseil took 29.31 ns. On LLVM's actual symbols the same traffic
+took 47.75 ns with PhString and 12.02 ns with PtrHash. The repeat
+put those two at 49.96 and 11.91 ns. Choosing a better projection
+helped separate the input keys, but it still left a graph lookup,
+a tag check and sometimes a long comparison.
+
+## How many times will you reuse the index?
+
+<div id="mount-cost"></div>
+
+Call the measured setup cost $A$ and the time for one resident pass
+$p$. After $K$ passes the bill is $A + Kp$. If a pass saves
+$s = p_{other} - p > 0$, the first positive integer giving a strict
+win is
+
+$$
+K^* = \max\left(1, \left\lfloor\frac{A-A_{other}}{s}\right\rfloor + 1\right).
+$$
+
+A slower pass cannot sustain a win as reuse grows. Equal pass times
+leave the cheaper setup ahead. The **K\* vs row** column shows **Never** when there is no sustained
+win against that row. This calculation uses one observed setup and the median
+pass, so a small difference can move the crossing substantially.
+
+Take the 250,000-prefix all-hit case on the Threadripper. The AVX-512
+index took 82.66 ms to build and 6.85 ms per pass. The radix tree
+took 53.26 ms and 9.20 ms. Set the explorer to 12 passes. The tree
+still leads that pair by 1.18 ms. Switch to 13 passes and the graph
+leads by 1.17 ms. The scalar scan over the same graph took 6.28 ms
+per pass and stayed ahead of AVX-512 at every reuse count.
+
+The crossing against radix was pass 13 again in the repeat. At a
+million prefixes it moved from pass 21 to pass 19. The GB10 result
+shows how fragile that number can be. At a million prefixes SVE2
+took 562 passes to beat radix on hits in the first run. In the
+repeat it no longer saved time per pass.
+
+Across both sets, neither PhString nor the parallel PhPrefix path
+had a sustained strict win against every available control in any
+one comparison. A crossing with one competitor says little about the
+best choice at a particular reuse count. Check the whole table.
+
+## How to read the measurements
+
+Each stream has 40,000 queries. A seeded generator selects hits with
+replacement. For the 95% miss stream it shuffles 38,000 negatives
+among 2,000 hits, mutates a first, last or random position, and retries
+if an independent dictionary still finds a match. Prefix queries add
+`/payload`. The generator chooses each of three strategies with equal
+probability. Two target the ends and one chooses any position.
+This favors offsets near the ends and deliberately includes near
+misses. Results can change with uniformly placed mutations or real
+service traffic. None of the measured streams used a fallback pool.
+
+Each invocation measures one setup per index. The C++ driver frees
+the graph and its key arena before building the next index. Each
+method warms up twice and records seven passes in a fixed order. Both
+drivers check **every output ID** against the independent oracle
+outside timing. The plots show independent query throughput expressed
+as time per query. They do not measure a dependent pointer-chasing
+latency. The working set is reused and the process is pinned to one CPU.
+The x86-64 machine is a Threadripper PRO 7975WX. Four-second samples
+immediately before and after each x86 run showed roughly 3–10% CPU use across
+the machine. The pinned core's other hardware thread was under 7% busy
+in those samples. These figures cannot resolve contention during an
+individual pass. The ARM64 machine is
+a DGX Spark GB10. User-mode CPU cycles come from Linux hardware counters
+where available. The GB10 plots use elapsed nanoseconds.
+
+[PtrHash](https://github.com/RagnarGrootKoerkamp/ptr_hash) 1.1.0 uses
+GxHash 3.5.0, unremapped slots and a byte arena for checked membership.
+Abseil uses a flat hash map of string views over the loaded key file.
+The NTFS comparison also includes gperf 3.1 and Frozen 1.1.1, whose
+construction happens before runtime. The prefix controls are a
+compressed radix tree built from sorted child ranges, an ASCII ZeroTrie cursor and
+[anchored leftmost-longest Aho-Corasick](https://docs.rs/aho-corasick/latest/aho_corasick/enum.MatchKind.html).
+Rust controls use a native target on each platform. Before timing, they
+check the size and uniqueness of the input and release the temporary
+sorted views. PhString also checks for duplicates while building its
+sorted ranges, which counts toward setup. Switching between
+C++ builds reuses that platform's Rust observations.
+
+Resident bytes include index data, verification storage and ID payloads.
+C++ containers count their allocated capacity, including unused slots.
+The estimates exclude allocator overhead, parsing, query and output
+buffers. The map includes its backing string. Aho-Corasick reports
+estimated heap usage. gperf and Frozen estimates include static arrays
+or the table object plus literals. Timings include runtime construction
+and exclude compilation. The CPU SDK handles graph construction.
+No GPU is involved.
+
+The additional datasets include exports from PyTorch 2.10 CPU and CUDA
+libraries, JSON schema property names, HTTP route templates, documentation
+URLs and the printable ASCII subset of
+[CPython's URL parser tests](https://github.com/python/cpython/blob/v3.13.0/Lib/test/test_urlparse.py).
+The route and documentation inputs come from botocore 1.34.46 service
+definitions. I excluded the route `/`, which would match every
+slash-prefixed path. The remaining templates are literal byte strings.
+I collected the JSON object keys from the schemas in Ajv 8.12.0.
+
+[Download the individual passes](data/passes.csv) ·
+[Median results and storage](data/results.csv) ·
+[Selected positions](data/positions.csv)
+
+[Repeat passes](data/repeat-passes.csv) ·
+[Repeat medians and storage](data/repeat-results.csv)
+
+## Repeating a run
+
+The input order matters because results are original positions. To
+reconstruct the symbol sets, use a Linux build of LLVM 18.1.3 or PyTorch
+2.10.0 with CUDA 13.0. Substitute its shared library in this command.
+
+```sh
+nm -D --defined-only libLLVM-18.so |
+    awk '$3 ~ /^_Z/ {sub(/@.*/, "", $3); print $3}' |
+    LC_ALL=C sort -u > llvm.txt
+```
+
+That yielded 44,049 keys for LLVM, 50,068 for `libtorch_cpu.so` and
+20,549 for `libtorch_cuda.so`. Compare the [input file digests](data/inputs.sha256)
+if your set differs. For the length sweep the generator only needs a
+nonempty placeholder file. This creates the 200-byte case from the
+example directory. The commands create a private folder for the keys
+and generated queries. Start from a trusted checkout.
+
+```sh
+work=$(mktemp -d ./ph-inputs.XXXXXXXX) || exit 1
+printf 'key\n' > "$work/seed.txt"
+python3 queries.py "$work/seed.txt" "$work/len200" exact \
+    --expand 16384 --length 200 --miss 95
+../../build-strings/string-bench \
+    "$work/len200/keys.txt" "$work/len200/queries.tsv" exact
+```
+
+[prepare.py](prepare.py) reconstructs the six text dictionaries from
+local source files. It prints a SHA-256 digest for each. Supply an
+unused output directory, a checkout of the linked tracer revision,
+the CPython 3.13.0 test file and the two package data directories.
+
+```sh
+python3 prepare.py inputs tracer test_urlparse.py botocore/data ajv/lib/refs
+python3 queries.py inputs/tracer.txt p250k longest --expand 250000 --miss 95
+```
+
+The numbered prefix sweep cycles through the sorted, unique strings from
+`Python/Python27-Exports.txt`, the `TEST_METHOD` names in `StringTable2Test/*.cpp`
+and two kernel names from `Cu/TraceStoreKernels.cu`, `SinglePrecisionAlphaXPlusY`
+and `DeltaTimestamp`. There are 1,093 source names before numbering.
+
+To check the published medians and reuse thresholds independently,
+download [verify.py](verify.py) with [passes.csv](data/passes.csv) and
+[data.json](data/data.json), plus [repeat-passes.csv](data/repeat-passes.csv)
+and [repeat-data.json](data/repeat-data.json), in a `data/` directory beside it. Run
+`python3 verify.py`. For each finite threshold it checks the actual
+costs at the crossing and, when possible, one whole pass earlier.

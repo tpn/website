@@ -1,0 +1,38 @@
+<!-- Copyright (c) 2026 Trent Nelson. MIT / Apache-2.0. -->
+
+<dialog id="ph-viz-dialog" aria-labelledby="ph-dialog-title">
+  <div class="ph-dialog-header">
+    <div class="ph-dialog-title-wrap">
+      <h2 id="ph-dialog-title"></h2>
+      <p id="ph-dialog-subtitle" class="ph-dialog-subtitle"></p>
+    </div>
+    <div class="ph-dialog-nav">
+      <div class="ph-mode-group" role="group" aria-label="Modal view layout">
+        <button id="ph-modal-mode-both" type="button" class="ph-btn ph-mode-btn is-active" data-modal-mode="both">Table + Chart</button>
+        <button id="ph-modal-mode-chart" type="button" class="ph-btn ph-mode-btn" data-modal-mode="chart">Chart Only</button>
+        <button id="ph-modal-mode-table" type="button" class="ph-btn ph-mode-btn" data-modal-mode="table">Table Only</button>
+      </div>
+      <button id="ph-dialog-clear-sel" type="button" class="ph-btn ph-btn-warn" hidden>Clear Selection ×</button>
+      <button id="ph-dialog-csv" type="button" class="ph-btn">CSV ↓</button>
+      <button id="ph-dialog-prev" type="button" class="ph-btn" aria-label="Previous visualization">← Prev</button>
+      <span id="ph-dialog-counter" class="ph-badge">1 / 1</span>
+      <button id="ph-dialog-next" type="button" class="ph-btn" aria-label="Next visualization">Next →</button>
+      <form method="dialog" style="margin:0">
+        <button type="submit" class="ph-btn ph-btn-accent" autofocus>✕ Close</button>
+      </form>
+    </div>
+  </div>
+  <div id="ph-dialog-controls"></div>
+  <div id="ph-dialog-stage" class="ph-dialog-stage" data-modal-mode="both">
+    <div id="ph-dialog-table-host" class="ph-dialog-table-host"></div>
+    <div id="ph-dialog-plot-host" class="ph-dialog-plot-host"></div>
+  </div>
+  <p id="ph-dialog-note"></p>
+</dialog>
+
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh.min.js" defer></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-widgets.min.js" defer></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-tables.min.js" defer></script>
+<script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-api.min.js" defer></script>
+<script src="../perfecthash-2026-sota-benchmarks/ph-bokeh.js" defer></script>
+<script src="charts.js" defer></script>
