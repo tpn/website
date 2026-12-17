@@ -26,13 +26,14 @@
   };
   const tones = ["blue", "coral", "green", "purple", "amber", "cyan"];
   const run = choice("run", "Run", [["first","First"],["repeat","Repeat"]]);
-  let data, repeat;
+  let data, repeat, roots, rootsRepeat;
 
   function select(id, op) {
     const arch = B.ctrlVal(id, "arch");
     const host = ["native", "avx2"].includes(arch) ? "x86" : "arm";
     const mix = Number(B.ctrlVal(id, "mix"));
-    const observations = B.ctrlVal(id, "run") === "repeat" ? repeat : data;
+    const again = B.ctrlVal(id, "run") === "repeat";
+    const observations = id === "root" ? (again ? rootsRepeat : roots) : (again ? repeat : data);
     return observations.results.filter(r => r.host === host && r.mode === op && r.miss === mix &&
       (r.arch === arch || r.arch === "rust"));
   }
@@ -94,25 +95,34 @@
 
   async function cost(id) {
     const [op, key] = B.ctrlVal(id, "case").split(":");
-    const passes = Number(B.ctrlVal(id, "passes"));
+    const root = id === "root";
+    const passes = root ? 1 : Number(B.ctrlVal(id, "passes"));
+    const labels = root ? {...name, PhPrefix:"Filtered", original:"Original",
+      scalar:"Filtered scalar", scalar_old:"Original scalar", radix_old:"Radix (old driver)",
+      radix:"Radix (new driver)"} : name;
+    const metric = root ? "ns" : "total";
     const input = select(id, op).filter(r => r.case === key);
     const ph = input.find(r => r.method.startsWith("Ph"));
     const rows = input.map(r => ({
-      method: name[r.method], setup: r.setup / 1e6, ns: r.ns, pass: r.pass / 1e6,
+      method: labels[r.method], setup: r.setup / 1e6, ns: r.ns, pass: r.pass / 1e6,
       kib: r.bytes / 1024, total: (r.setup + passes*r.pass) / 1e6,
       threshold: r === ph ? "—" : String(ph.k[r.method] ?? "Never"),
       color: B.css(r === ph ? "blue" : "teal")
-    })).sort((a,b) => a.total-b.total);
+    })).sort((a,b) => a[metric]-b[metric]);
     const source = B.colSource(rows);
     const p = B.makeFigure(id, {y_range: rows.map(r => r.method).reverse(),
-      x_axis_label: "Setup + "+passes.toLocaleString()+(passes === 1 ? " pass" : " passes")+" (ms)", min_border_left: 155});
+      x_axis_label: root ? "ns/query" : "Setup + "+passes.toLocaleString()+(passes === 1 ? " pass" : " passes")+" (ms)", min_border_left: root ? 126 : 155});
     p.x_range.start = 0;
-    const bars = p.hbar({source, y: {field: "method"}, right: {field: "total"}, left: 0,
+    if (root) p.below[0].ticker.desired_num_ticks = 3;
+    const bars = p.hbar({source, y: {field: "method"}, right: {field: metric}, left: 0,
       height: 0.6, fill_color: {field: "color"}, line_color: null, nonselection_alpha: 0.2});
-    B.addHover(p, [bars], [["Method", "@method"], ["Total ms", "@total{0,0.000}"], ["KiB", "@kib{0,0.0}"]]);
+    B.addHover(p, [bars], [["Method", "@method"], root ? ["ns/query", "@ns{0,0.00}"] : ["Total ms", "@total{0,0.000}"], ["KiB", "@kib{0,0.0}"]]);
     await B.mountLinkedView(id, {source, columns: [
-      text("method", "Method"), num("setup", "Setup ms", "0,0.0000"), num("pass", "Pass ms", "0,0.000"),
-      num("ns", "ns/query"), num("kib", "KiB"), num("total", "Total ms", "0,0.000"), text("threshold", "K* vs row", 100)
+      text("method", "Method", root ? 116 : 140),
+      ...(root ? [num("ns", "ns/query", "0,0.00", 74)] : []),
+      num("setup", "Setup ms", "0,0.0000"), num("pass", "Pass ms", "0,0.000"),
+      ...(root ? [] : [num("ns", "ns/query")]), num("kib", "KiB"),
+      ...(root ? [] : [num("total", "Total ms", "0,0.000")]), text("threshold", "K* vs row", 100)
     ], plot: p, note: "Each pass has 40,000 queries. K* is the first whole pass after which the blue method stays strictly cheaper than that comparison. Never means no sustained win."});
   }
 
@@ -123,8 +133,20 @@
     const second = await fetch(new URL("repeat-data.json", dataUrl));
     if (!second.ok) throw new Error("Missing repeat observations");
     repeat = await second.json();
+    [roots, rootsRepeat] = await Promise.all(["root-data.json", "root-repeat-data.json"].map(async file => {
+      const res = await fetch(new URL(file, dataUrl));
+      if (!res.ok) throw new Error("Missing root-filter observations");
+      return res.json();
+    }));
     const sets = keys => keys.map(k => [k, corpus[k]]);
     const unit = choice("unit", "Metric", [["cycles", "Cycles if available"], ["ns", "Nanoseconds"]]);
+    const inputs = [...[16,256,4096,65536,250000,1000000].map(n => ["size"+n, n.toLocaleString()+" numbered"]),
+      ...sets(["tracer","ntfs","routes","docs"])];
+    B.createCard("mount-root", {id:"root", title:"How much work can the filter skip?",
+      subtitle:"The same queries on the original and filtered builds. Shorter bars mean faster lookup.",
+      controls:[{...choice("case", "Prefixes", inputs.map(([k,label]) => ["longest:"+k, label])), default:"longest:size250000"},
+        traffic, {...cpu,options:cpu.options.filter(([k]) => k === "native" || k === "sve2")}, run],
+      render:cost,plotHeight:365,tableHeight:338});
     B.createCard("mount-heat", {id:"heat", title:"Where the discriminating bytes live",
       subtitle:"Diagonal bands pick out tails. Vertical bands pick out heads.",
       controls:[choice("case","Input",sets(["llvm","torch-cpu","torch-cuda","docs","routes","urls"])),

@@ -9,6 +9,7 @@ resources:
   - "data/*"
   - "charts.js"
   - "verify.py"
+  - "root-mask.py"
   - "prepare.py"
   - "post.css"
 image: heatmap.png
@@ -40,7 +41,7 @@ uses an installed CPU SDK.
 A PerfectHash table picks a group of candidates from a few bytes.
 The final comparison still has to detect that changed `r`.
 
-**Does it pay to probe several lengths at once?** On 250,000
+**Does it pay to probe several lengths at once?** In the first experiment with 250,000
 synthetic prefixes with 95% misses, AVX-512 took 214 ns per query
 against 267 ns scanning lengths one at a time. ZeroTrie answered in
 107 ns. When every query hit, the scalar scan led both runs at 157
@@ -48,7 +49,99 @@ and 156 ns per query.
 
 Why would a serial search win? If you can stop after the first match,
 testing another fifteen lengths in parallel may be work you could
-have skipped.
+have skipped. A second experiment brought the same miss-heavy
+stream down to **38 ns per query** by skipping impossible lengths.
+
+## Can we skip the graph altogether?
+
+I went back to the 250,000 numbered prefixes that lost to ZeroTrie.
+They have 35 different lengths, yet only **23 distinct three-byte
+beginnings**. Even a perfect test of those first three bytes would
+discard just 14,073 of the 38,000 misses. A changed digit near the
+end of a name leaves its first three bytes intact.
+
+[The follow-up](https://github.com/tpn/perfecthash/pull/185) gives each
+length a bit. For each key, the first three bytes select one of 256
+buckets. Construction sets the length bit in that bucket. A second
+column does the same for bytes 3 and 4, counting from zero. Subsequent
+columns sample pairs at offsets 7 and 8, 11 and 12, up to 27 and 28.
+Eight columns of 256 eight-byte masks occupy 16 KiB.
+
+Lookup intersects the masks until no bits remain or we run out of
+samples. The initial bucket alone excluded 13,105 misses. Bucket
+collisions explain the difference from the exact three-byte test.
+With all eight columns, **19,180 of 38,000 misses skipped the graph**.
+Another 17,234 misses left just one candidate length. Across those
+38,000 misses the eligible length probes fell from 751,271 to 20,627.
+These counts come from a [separate replay](root-mask.py) of the masks.
+I didn't measure L1 hits.
+
+What if the answer is shorter than a sample? Consider `a`, `ab` and
+`abcd` against `abx`. A first-byte table gives us the ID for `a` and
+the range of possible second bytes. Shortest can return `a` immediately.
+Longest keeps `ab` when the longer key fails. An empty key also has its
+own ID. Longer keys too short for a particular pair set their length
+bit in every bucket of that column.
+
+A small table counts eligible lengths for queries through 255 bytes.
+The first 64 long lengths have distinct bits. If more than 64 fit,
+a surviving mask falls back to scanning eligible lengths. Either way,
+a surviving long candidate has to pass an exact byte comparison.
+
+<div id="mount-root"></div>
+
+The table shows median nanoseconds per longest-prefix query on
+250,000 prefixes. Both runs use 40,000 queries per pass.
+
+::: {.prefix-pairs}
+| CPU | Traffic | Run | Original | Filtered | ZeroTrie | Radix |
+|:---|:---|:---|---:|---:|---:|---:|
+| Threadripper | 95% misses | First | 219.49 | 38.15 | 106.07 | 127.19 |
+| Threadripper | 95% misses | Repeat | 212.57 | 38.48 | 108.23 | 126.86 |
+| Threadripper | All hits | First | 173.92 | 74.93 | 243.87 | 254.49 |
+| Threadripper | All hits | Repeat | 172.30 | 74.15 | 191.22 | 232.06 |
+| GB10 | 95% misses | First | 224.38 | 31.71 | 101.42 | 122.72 |
+| GB10 | 95% misses | Repeat | 224.63 | 31.12 | 101.36 | 122.38 |
+| GB10 | All hits | First | 196.82 | 58.22 | 178.06 | 233.17 |
+| GB10 | All hits | Repeat | 196.82 | 59.01 | 177.96 | 232.91 |
+:::
+
+On the Threadripper the filtered build needed about 170 user-mode cycles
+per query on the first miss-heavy run, down from 976. Building the
+index took 90.17 ms versus 84.24 ms originally. A median pass saved
+7.25 ms, enough to pay that difference. Radix built in 53.47 ms.
+The filtered index pulled ahead of it on pass 11 in both runs.
+The table uses the new driver's radix measurements.
+
+Try **Documentation URLs** at 95% misses. On the same CPU, the first
+run took 262 ns with filtering versus 66 ns for radix. All 6,599 URLs
+start with the same three bytes. Their 141 lengths also put pressure
+on a 64-bit mask. On **HTTP routes**, with 113 lengths, filtering took
+72 ns versus 47 ns for radix. Once more than 64 lengths fit, a single
+surviving bit costs a scan of the eligible lengths.
+
+The exact and prefix APIs share one index. For the 250,000 numbered
+names, it grew by 16,720 bytes, including the bitmap and metadata. ZeroTrie used 2.01 MiB versus 13.06 MiB for the filtered
+index. Setup, pass time, storage and the first sustained break-even
+pass (K*) appear in the linked table. Select a row to highlight a bar.
+
+I built [the original](https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash)
+and [the filtered example](https://github.com/tpn/perfecthash/tree/f4ccfb0c30caa0174274ce13c90bea9066765b42/examples/string-prefix-perfecthash)
+against the [same SDK](https://github.com/tpn/perfecthash/tree/bd1e52d1237eb69709997641b830953a6a067a8d).
+I used GCC Release builds with `-march=native` on the Threadripper
+and `-march=armv9-a+sve2` on GB10. These are fresh pairs on the original inputs,
+with one pinned CPU per machine. In the first run the original C++
+driver ran first, then the filtered driver, then the Rust controls.
+The repeat reversed that order. Each C++ driver includes its own
+radix measurement. Both are shown. The scalar variant skips the SIMD
+length scan and uses the filter only in the new driver. Each number
+is the median of seven checked passes after two warmups.
+
+[Input digests](data/root-inputs.sha256) ·
+[First passes](data/root-passes.csv) · [First medians](data/root-data.json) ·
+[Repeat passes](data/root-repeat-passes.csv) · [Repeat medians](data/root-repeat-data.json)
+
+The remaining charts describe the original experiment, before filtering.
 
 ## Where would you look?
 
@@ -256,7 +349,7 @@ outside timing. The plots show independent query throughput expressed
 as time per query. They do not measure a dependent pointer-chasing
 latency. The working set is reused and the process is pinned to one CPU.
 The x86-64 machine is a Threadripper PRO 7975WX. Four-second samples
-immediately before and after each x86 run showed roughly 3–10% CPU use across
+immediately before and after each original x86 run showed roughly 3–10% CPU use across
 the machine. The pinned core's other hardware thread was under 7% busy
 in those samples. These figures cannot resolve contention during an
 individual pass. The ARM64 machine is
@@ -337,6 +430,8 @@ the CPython 3.13.0 test file and the two package data directories.
 ```sh
 python3 prepare.py inputs tracer test_urlparse.py botocore/data ajv/lib/refs
 python3 queries.py inputs/tracer.txt p250k longest --expand 250000 --miss 95
+# With Python 3.10+ and the linked replay script
+python3 root-mask.py p250k
 ```
 
 The numbered prefix sweep cycles through the sorted, unique strings from
@@ -347,6 +442,8 @@ and `DeltaTimestamp`. There are 1,093 source names before numbering.
 To check the published medians and reuse thresholds independently,
 download [verify.py](verify.py) with [passes.csv](data/passes.csv) and
 [data.json](data/data.json), plus [repeat-passes.csv](data/repeat-passes.csv)
-and [repeat-data.json](data/repeat-data.json), in a `data/` directory beside it. Run
+and [repeat-data.json](data/repeat-data.json). Save those four files and
+the four [root filter](#can-we-skip-the-graph-altogether) CSV and JSON
+files in a `data/` directory beside the script. Run
 `python3 verify.py`. For each finite threshold it checks the actual
 costs at the crossing and, when possible, one whole pass earlier.

@@ -78,3 +78,5 @@ def verify(prefix):
 if __name__ == "__main__":
     verify("")
     verify("repeat-")
+    verify("root-")
+    verify("root-repeat-")

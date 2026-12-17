@@ -10,3 +10,6 @@
   .ph-controls label, .ph-controls select, .ph-card-actions, .ph-mode-group { max-width: 100%; flex-wrap: wrap; }
   .ph-viz-card { padding: .5rem; }
 }
+
+.prefix-pairs { overflow-x: auto; }
+.prefix-pairs table { white-space: nowrap; font-variant-numeric: tabular-nums; }
