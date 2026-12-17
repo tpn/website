@@ -138,13 +138,14 @@
   }
 
   B.boot(async () => {
-    const response = await fetch("data/charts.json");
+    const response = await fetch("data/charts.json?v=2");
     if (!response.ok) throw new Error("Missing measurements");
     data = await response.json();
     const controls = [cpu, directory, pressure, seed];
     B.createCard("mount-tail", {id:"hft-tail", title:"How long does one checked lookup take?",
       subtitle:"HdrHistogram percentiles on the same trace. Each panel uses its processor’s timer.",
       controls, render:tail, tableHeight:270, plotHeight:375});
+    window.mountPaired(data.paired, {cpu, pressure, select, text, number});
     B.createCard("mount-setup", {id:"hft-setup", title:"Where the startup time goes",
       subtitle:"Construction includes the checks and book IDs needed to serve a query.",
       controls, render:setup, tableHeight:270, plotHeight:320});

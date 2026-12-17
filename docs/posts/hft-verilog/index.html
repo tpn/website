@@ -392,6 +392,12 @@ window.Quarto = {
       </div>
     </div>
     
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">December 16, 2026</p>
+      </div>
+    </div>
       
     </div>
     
@@ -406,6 +412,7 @@ window.Quarto = {
   <ul>
   <li><a href="#two-symbol-formats-one-membership-rule" id="toc-two-symbol-formats-one-membership-rule" class="nav-link active" data-scroll-target="#two-symbol-formats-one-membership-rule">Two symbol formats, one membership rule</a></li>
   <li><a href="#where-the-long-tail-starts" id="toc-where-the-long-tail-starts" class="nav-link" data-scroll-target="#where-the-long-tail-starts">Where the long tail starts</a></li>
+  <li><a href="#packed-pilot" id="toc-packed-pilot" class="nav-link" data-scroll-target="#packed-pilot">Does a single verification slot help?</a></li>
   <li><a href="#from-packed-keys-to-the-first-lookup" id="toc-from-packed-keys-to-the-first-lookup" class="nav-link" data-scroll-target="#from-packed-keys-to-the-first-lookup">From packed keys to the first lookup</a></li>
   <li><a href="#how-much-reuse-pays-for-setup" id="toc-how-much-reuse-pays-for-setup" class="nav-link" data-scroll-target="#how-much-reuse-pays-for-setup">How much reuse pays for setup?</a></li>
   <li><a href="#one-lookup-per-clock" id="toc-one-lookup-per-clock" class="nav-link" data-scroll-target="#one-lookup-per-clock">One lookup per clock</a></li>
@@ -438,6 +445,60 @@ window.Quarto = {
 <p>Turn book updates off and look at the same processor’s L2 read-miss counts in the CSV. CompactPilot recorded 7.13 million and Chm01 9.84 million. With updates those counts rose to 51.87 million and 54.26 million. The counters include the trace and book accesses, so they cannot tell us how often the index itself missed.</p>
 <p>The timer surrounds the lookup. It includes the timestamp fences. The x86 systems use RDTSCP reference ticks and the ARM system uses virtual timer ticks. Neither measures core cycles directly. Compare lines within one processor. The raw data includes the median empty interval for each case. HdrHistogram records three significant digits. Only about ten observations lie beyond p99.9999 in a ten-million-probe run, and about one in each shorter repeat. A scheduling interruption can move that last point substantially.</p>
 </section>
+<section id="packed-pilot" class="level2">
+<h2 class="anchored" data-anchor-id="packed-pilot">Does a single verification slot help?</h2>
+<p>The original CompactPilot lookup calls the SDK once per symbol. It checks the key in one array and reads the book ID from another. That leaves two questions. What happens if the compiler can see the entire lookup? And how much is it worth to have the book ID next to the key?</p>
+<p>For this follow-up, I kept the original routers in the experiment and replayed each trace on every implementation. <strong>InlineSplit</strong> reads the exported index directly in C++ and keeps the two arrays. <strong>InlinePacked</strong> uses the same calculation with an aligned 16-byte slot. The eight-byte key and four-byte ID now fit in one cache line, but four padding bytes per entry cost six million additional bytes. All three CompactPilot variants verify the full key. The checked result is the original book ID or a miss.</p>
+<p>I checked the index and the final result against the SDK for every option and two missing strikes per option. Checking both matters. On a miss, a wrong index can still produce the right answer if the full keys differ. The timed runs also check every sampled result after the timer stops.</p>
+<div id="mount-paired"></div>
+<p>With 64 MiB of book updates, the packed router retained <strong>23.36 MiB</strong> of arrays. Robin Hood retained 96 MiB. Here is the median of three independent-key p99s on each processor. The two x86 processors use TSC ticks. The GB10 uses ARM virtual timer ticks.</p>
+<div class="table-responsive ph-summary">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Router</th>
+<th style="text-align: right;">7975WX</th>
+<th style="text-align: right;">W-2275</th>
+<th style="text-align: right;">GB10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SDK</td>
+<td style="text-align: right;">1,080</td>
+<td style="text-align: right;">1,088</td>
+<td style="text-align: right;">304</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">InlineSplit</td>
+<td style="text-align: right;">1,080</td>
+<td style="text-align: right;">1,066</td>
+<td style="text-align: right;">288</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">InlinePacked</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: right;">718</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Robin Hood</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">634</td>
+<td style="text-align: right;">192</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On the Xeon, changing the layout moved p99 from 1,066 to 718 ticks. Changing the lookup path with the split layout intact moved it from 1,088 to 1,066. Throughput tells a different story. The median pass cost fell from 128.47 to 78.04 ns/query with InlineSplit. Packing the slots brought it to 77.23. The inline path changes how the index is evaluated as well as removing a call, so that first saving cannot be assigned to call overhead alone.</p>
+<p>Select the Threadripper with seed 7 to see how this affects the cost of the trading session. InlinePacked took 256.44 ms to build, 3.52 ms more than CompactPilot. Its pass saved 213.10 ms per ten million queries, enough to recover the difference at <strong>165,248 queries</strong> under the linear model below. Against Robin Hood it took longer both to build and to query. On that trace its advantage was the smaller footprint.</p>
+<p>Seed 13 reversed the order. Robin Hood rose to 1,120 ticks at p99 and 63.56 ns/query, compared with 1,000 ticks and 59.89 ns/query for InlinePacked. That single run would predict a crossover at 46,574,912 queries. The other two runs predict no crossover. I ran the same seed again. On the <a href="data/seed13-repeat.csv">repeat</a> both routers reached 1,000 ticks at p99. Robin Hood took 41.93 ns/query and InlinePacked took 60.18. I kept the original three traces in the chart and medians. The repeat shows how much the crossover can move even with identical inputs.</p>
+<p>Switch the input to <strong>Dependent keys</strong>. Each stored input is encoded with the preceding expected book ID. The real result unlocks the next key with an XOR, including after a miss. That makes the uninterrupted pass a chain of dependent lookups. Fences already limit overlap in the individual latency samples, so use <strong>Pass ns/query</strong> to see the cost of the dependency. On the Threadripper the packed lookup had a slightly lower median dependent p99 than Robin Hood (1,000 vs 1,040 ticks). The pass still favored Robin Hood (46.68 vs 65.63 ns/query).</p>
+<p>In <strong>Eight-key packets</strong> mode the whole packet has already arrived. The plain packed loop handles each of its eight keys in turn. <strong>Prefetch8</strong> first requests all eight pilot bytes, then computes the candidate slots and prefetches their entries, then verifies all eight keys. The comparison includes the work to stage the packet. Percentiles cover the entire packet. A packet’s p99 cannot tell us an individual key’s p99.</p>
+<p>On the Threadripper with seed 7 and book updates, prefetching reduced packet p99 from 1,880 to 1,320 ticks. The uninterrupted pass dropped from 49.87 to 42.41 ns/query. Look farther out and the order reverses. Packet p99.99 rose from 24,047 to 26,447 ticks on that run. Across all three traces, Prefetch8 and Robin Hood had identical packet p99s on this CPU. Their median pass costs were 40.70 and 39.02 ns/query.</p>
+<p>Each of the three new traces contains ten million queries, giving 1.25 million packet intervals and about 125 samples above packet p99.99. When book updates are enabled, each key causes four counter updates. They precede each timed lookup or packet and count toward the uninterrupted pass. The pass always reports time per key. Compare routers within the same run because system load can move the tails between runs. Router order rotates across seeds. The plain packet loop always precedes Prefetch8. That comparison measures staging and prefetch together.</p>
+<p>Download the <a href="data/paired.csv">paired measurements</a> and <a href="data/paired-reuse.csv">matched reuse thresholds</a>. The <a href="https://github.com/tpn/perfecthash/tree/ae4d54f09a71ae23102872ee9a03afe70949ea3b/examples/hft-ticker-routing">follow-up source</a> includes the command to reproduce this comparison. Both inline variants charge setup for solving the table, exporting the index and building the verification arrays. They release the solver and skip the JIT. The remaining charts below use the original runs.</p>
+</section>
 <section id="from-packed-keys-to-the-first-lookup" class="level2">
 <h2 class="anchored" data-anchor-id="from-packed-keys-to-the-first-lookup">From packed keys to the first lookup</h2>
 <p>Once the directory is ready, each router pays its own setup cost. For the PerfectHash methods this includes solving, building the full-key checks, populating book IDs and compiling the scalar RawDog lookup. The JIT interval can be too short to see on the bar. The table reports it in microseconds.</p>
@@ -464,7 +525,7 @@ window.Quarto = {
 </section>
 <section id="reproduce-the-comparisons" class="level2">
 <h2 class="anchored" data-anchor-id="reproduce-the-comparisons">Reproduce the comparisons</h2>
-<p>The <a href="https://github.com/tpn/perfecthash/tree/04df3dc8417676ab1b64d05154cbfd80d19cee22/examples/hft-ticker-routing">example and build instructions</a> cover the SDK, benchmark and RTL tests. The <a href="data/measurements.csv">measurements</a> and <a href="data/thresholds.csv">break-even pairs</a> include all three traces on each processor. Performance counters cover separate replays. An unavailable counter reads <code>NA</code>. Seed 7 uses ten million queries per case. Seeds 10 and 13 use one million each and rotate the router order and popularity map.</p>
+<p>The <a href="https://github.com/tpn/perfecthash/tree/04df3dc8417676ab1b64d05154cbfd80d19cee22/examples/hft-ticker-routing">original example and build instructions</a> cover the SDK, benchmark and RTL tests. The original <a href="data/measurements.csv">measurements</a> and <a href="data/thresholds.csv">break-even pairs</a> include all three traces on each processor. Performance counters cover separate replays. An unavailable counter reads <code>NA</code>. Seed 7 uses ten million queries per case. Seeds 10 and 13 use one million each and rotate the router order and popularity map.</p>
 
 
 </section>
@@ -507,7 +568,8 @@ window.Quarto = {
 <script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-tables.min.js" defer=""></script>
 <script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-api.min.js" defer=""></script>
 <script src="ph-bokeh.js" defer=""></script>
-<script src="charts.js" defer=""></script>
+<script src="paired.js" defer=""></script>
+<script src="charts.js?v=2" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

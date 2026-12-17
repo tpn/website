@@ -1,0 +1,1183 @@
+cpu,directory,keys,seed,queries,misses,pressure_bytes,timer,mode,candidate,baseline,delta_ns,gain_ns,k_passes,k_queries
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,InlinePacked,-5065086,-24651514,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,robin,172665454,-30954120,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,PEXT,184597500,-72531866,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,Chm01,-23662133,141546704,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,CompactPilot,-1543634,97783490,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,InlinePacked,-5065086,-1515031,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,robin,172665454,-205157891,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,PEXT,184597500,-255283353,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,Chm01,-23662133,123301140,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,CompactPilot,-1543634,211586800,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,InlinePacked,-5065086,43004284,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,robin,172665454,-32577755,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,PEXT,184597500,-147087072,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,Chm01,-23662133,163133433,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,CompactPilot,-1543634,62923978,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,InlinePacked,-5065086,10898884,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,robin,172665454,-199068180,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,PEXT,184597500,-287757052,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,Chm01,-23662133,311769166,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,CompactPilot,-1543634,181775966,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,InlinePacked,-5065086,40274952,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,Prefetch8,-5065086,-22972513,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,robin,172665454,-1920628,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,PEXT,184597500,-82660658,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,Chm01,-23662133,171356282,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,CompactPilot,-1543634,46619820,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,InlinePacked,-5065086,-15583429,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,Prefetch8,-5065086,-90270821,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,robin,172665454,-124161961,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,PEXT,184597500,-197908261,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,Chm01,-23662133,118936898,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,CompactPilot,-1543634,38658129,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,InlineSplit,5065086,24651514,1,2054676
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,robin,177730540,-6302606,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,PEXT,189662586,-47880352,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,Chm01,-18597047,166198218,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,CompactPilot,3521452,122435004,1,287619
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,InlineSplit,5065086,1515031,4,33432227
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,robin,177730540,-203642860,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,PEXT,189662586,-253768322,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,Chm01,-18597047,124816171,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,CompactPilot,3521452,213101831,1,165248
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,InlineSplit,5065086,-43004284,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,robin,177730540,-75582039,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,PEXT,189662586,-190091356,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,Chm01,-18597047,120129149,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,CompactPilot,3521452,19919694,1,1767825
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,InlineSplit,5065086,-10898884,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,robin,177730540,-209967064,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,PEXT,189662586,-298655936,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,Chm01,-18597047,300870282,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,CompactPilot,3521452,170877082,1,206082
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,InlineSplit,5065086,-40274952,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,Prefetch8,0,-63247465,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,robin,177730540,-42195580,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,PEXT,189662586,-122935610,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,Chm01,-18597047,131081330,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,CompactPilot,3521452,6344868,1,5550080
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,InlineSplit,5065086,15583429,1,3250303
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-74687392,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,robin,177730540,-108578532,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,PEXT,189662586,-182324832,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,Chm01,-18597047,134520327,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,CompactPilot,3521452,54241558,1,649217
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,InlineSplit,5065086,22972513,1,2204847
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,InlinePacked,0,63247465,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,robin,177730540,21051885,9,84425001
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,PEXT,189662586,-59688145,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,Chm01,-18597047,194328795,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,CompactPilot,3521452,69592333,1,506012
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,InlineSplit,5065086,90270821,1,561099
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,InlinePacked,0,74687392,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,robin,177730540,-33891140,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,PEXT,189662586,-107637440,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,Chm01,-18597047,209207719,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,CompactPilot,3521452,128928950,1,273132
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,InlineSplit,23662133,-141546704,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,InlinePacked,18597047,-166198218,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,robin,196327587,-172500824,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,PEXT,208259633,-214078570,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,CompactPilot,22118499,-43763214,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,InlineSplit,23662133,-123301140,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,InlinePacked,18597047,-124816171,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,robin,196327587,-328459031,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,PEXT,208259633,-378584493,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,CompactPilot,22118499,88285660,1,2505334
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,InlineSplit,23662133,-163133433,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,InlinePacked,18597047,-120129149,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,robin,196327587,-195711188,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,PEXT,208259633,-310220505,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,CompactPilot,22118499,-100209455,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,InlineSplit,23662133,-311769166,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,InlinePacked,18597047,-300870282,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,robin,196327587,-510837346,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,PEXT,208259633,-599526218,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,CompactPilot,22118499,-129993200,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,InlineSplit,23662133,-171356282,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,InlinePacked,18597047,-131081330,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,Prefetch8,18597047,-194328795,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,robin,196327587,-173276910,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,PEXT,208259633,-254016940,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,CompactPilot,22118499,-124736462,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,InlineSplit,23662133,-118936898,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,InlinePacked,18597047,-134520327,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,Prefetch8,18597047,-209207719,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,robin,196327587,-243098859,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,PEXT,208259633,-316845159,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,CompactPilot,22118499,-80278769,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,InlineSplit,1543634,-97783490,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,InlinePacked,-3521452,-122435004,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,robin,174209088,-128737610,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,PEXT,186141134,-170315356,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,Chm01,-22118499,43763214,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,InlineSplit,1543634,-211586800,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,InlinePacked,-3521452,-213101831,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,robin,174209088,-416744691,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,PEXT,186141134,-466870153,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,Chm01,-22118499,-88285660,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,InlineSplit,1543634,-62923978,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,InlinePacked,-3521452,-19919694,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,robin,174209088,-95501733,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,PEXT,186141134,-210011050,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,Chm01,-22118499,100209455,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,InlineSplit,1543634,-181775966,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,InlinePacked,-3521452,-170877082,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,robin,174209088,-380844146,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,PEXT,186141134,-469533018,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,Chm01,-22118499,129993200,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,InlineSplit,1543634,-46619820,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,InlinePacked,-3521452,-6344868,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,Prefetch8,-3521452,-69592333,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,robin,174209088,-48540448,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,PEXT,186141134,-129280478,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,Chm01,-22118499,124736462,0,0
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,InlineSplit,1543634,-38658129,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,InlinePacked,-3521452,-54241558,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,Prefetch8,-3521452,-128928950,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,robin,174209088,-162820090,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,PEXT,186141134,-236566390,never,never
+Threadripper PRO 7975WX,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,Chm01,-22118499,80278769,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,robin,185310439,-5839891,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,PEXT,198587449,-62668259,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,Chm01,4233158,140521927,1,301246
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,CompactPilot,6753769,42324642,1,1595707
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,InlineSplit,9451993,-1080019,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,robin,185310439,-191800379,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,PEXT,198587449,-262050957,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,Chm01,4233158,147674319,1,286655
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,CompactPilot,6753769,173358573,1,389584
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,InlineSplit,9451993,19899339,1,4749903
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,robin,185310439,-66975959,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,PEXT,198587449,-182954091,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,Chm01,4233158,2919327,2,14500459
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,CompactPilot,6753769,-33373271,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,InlineSplit,9451993,-14137098,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,robin,185310439,-218020448,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,PEXT,198587449,-310378818,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,Chm01,4233158,118743577,1,356496
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,CompactPilot,6753769,140851028,1,479498
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,InlineSplit,9451993,12958035,1,7294311
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,Prefetch8,0,-18628132,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,robin,185310439,-7636706,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,PEXT,198587449,-43870766,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,Chm01,4233158,52991979,1,798830
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,CompactPilot,6753769,35292081,1,1913679
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,InlineSplit,9451993,6266682,2,15082931
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-63799633,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,robin,185310439,-111091601,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,PEXT,198587449,-178118676,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,Chm01,4233158,130886429,1,323423
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,CompactPilot,6753769,89037118,1,758535
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,InlineSplit,9451993,35952198,1,2629045
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,InlinePacked,0,18628132,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,robin,185310439,10991426,17,168595448
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,PEXT,198587449,-25242634,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,Chm01,4233158,71620111,1,591058
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,CompactPilot,6753769,53920213,1,1252549
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,InlineSplit,9451993,24894814,1,3796772
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,InlinePacked,0,63799633,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,robin,185310439,-47291968,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,PEXT,198587449,-114319043,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,Chm01,4233158,194686062,1,217436
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,CompactPilot,6753769,152836751,1,441895
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,InlineSplit,9451993,99751831,1,947551
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,InlinePacked,-4233158,-140521927,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,robin,181077281,-146361818,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,PEXT,194354291,-203190186,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,CompactPilot,2520611,-98197285,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,InlineSplit,5218835,-141601946,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,InlinePacked,-4233158,-147674319,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,robin,181077281,-339474698,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,PEXT,194354291,-409725276,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,CompactPilot,2520611,25684254,1,981384
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,InlineSplit,5218835,-127774980,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,InlinePacked,-4233158,-2919327,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,robin,181077281,-69895286,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,PEXT,194354291,-185873418,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,CompactPilot,2520611,-36292598,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,InlineSplit,5218835,-17056425,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,InlinePacked,-4233158,-118743577,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,robin,181077281,-336764025,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,PEXT,194354291,-429122395,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,CompactPilot,2520611,22107451,1,1140164
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,InlineSplit,5218835,-105785542,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,InlinePacked,-4233158,-52991979,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,Prefetch8,-4233158,-71620111,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,robin,181077281,-60628685,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,PEXT,194354291,-96862745,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,CompactPilot,2520611,-17699898,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,InlineSplit,5218835,-46725297,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,InlinePacked,-4233158,-130886429,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,Prefetch8,-4233158,-194686062,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,robin,181077281,-241978030,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,PEXT,194354291,-309005105,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,CompactPilot,2520611,-41849311,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,InlineSplit,5218835,-94934231,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,InlinePacked,-6753769,-42324642,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,robin,178556670,-48164533,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,PEXT,191833680,-104992901,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,Chm01,-2520611,98197285,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,InlineSplit,2698224,-43404661,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,InlinePacked,-6753769,-173358573,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,robin,178556670,-365158952,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,PEXT,191833680,-435409530,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,Chm01,-2520611,-25684254,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,InlineSplit,2698224,-153459234,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,InlinePacked,-6753769,33373271,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,robin,178556670,-33602688,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,PEXT,191833680,-149580820,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,Chm01,-2520611,36292598,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,InlineSplit,2698224,19236173,1,1402683
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,InlinePacked,-6753769,-140851028,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,robin,178556670,-358871476,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,PEXT,191833680,-451229846,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,Chm01,-2520611,-22107451,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,InlineSplit,2698224,-127892993,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,InlinePacked,-6753769,-35292081,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,Prefetch8,-6753769,-53920213,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,robin,178556670,-42928787,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,PEXT,191833680,-79162847,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,Chm01,-2520611,17699898,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,InlineSplit,2698224,-29025399,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,InlinePacked,-6753769,-89037118,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,Prefetch8,-6753769,-152836751,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,robin,178556670,-200128719,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,PEXT,191833680,-267155794,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,Chm01,-2520611,41849311,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,InlineSplit,2698224,-53084920,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,InlinePacked,-9451993,1080019,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,robin,175858446,-4759872,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,PEXT,189135456,-61588240,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,Chm01,-5218835,141601946,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,CompactPilot,-2698224,43404661,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,InlinePacked,-9451993,-19899339,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,robin,175858446,-211699718,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,PEXT,189135456,-281950296,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,Chm01,-5218835,127774980,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,CompactPilot,-2698224,153459234,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,InlinePacked,-9451993,14137098,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,robin,175858446,-52838861,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,PEXT,189135456,-168816993,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,Chm01,-5218835,17056425,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,CompactPilot,-2698224,-19236173,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,InlinePacked,-9451993,-12958035,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,robin,175858446,-230978483,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,PEXT,189135456,-323336853,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,Chm01,-5218835,105785542,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,CompactPilot,-2698224,127892993,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,InlinePacked,-9451993,-6266682,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,Prefetch8,-9451993,-24894814,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,robin,175858446,-13903388,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,PEXT,189135456,-50137448,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,Chm01,-5218835,46725297,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,CompactPilot,-2698224,29025399,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,InlinePacked,-9451993,-35952198,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,Prefetch8,-9451993,-99751831,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,robin,175858446,-147043799,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,PEXT,189135456,-214070874,never,never
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,Chm01,-5218835,94934231,0,0
+Threadripper PRO 7975WX,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,CompactPilot,-2698224,53084920,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,robin,345068292,-261905491,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,PEXT,361797656,-337417597,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,CompactPilot,169143666,-203820485,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,InlineSplit,189144997,-261282826,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,InlinePacked,173873049,-264982730,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,robin,345068292,-164261720,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,PEXT,361797656,-466226403,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,CompactPilot,169143666,13130959,13,128812882
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,InlineSplit,189144997,-212438298,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,InlinePacked,173873049,-201018686,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,robin,345068292,62113473,6,55554500
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,PEXT,361797656,-127275042,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,CompactPilot,169143666,-24300134,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,InlineSplit,189144997,21044052,9,89880503
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,InlinePacked,173873049,14153555,13,122847617
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,robin,345068292,-317372397,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,PEXT,361797656,-469294272,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,CompactPilot,169143666,11861306,15,142601217
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,InlineSplit,189144997,-189373613,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,InlinePacked,173873049,-165007002,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,robin,345068292,-130098459,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,PEXT,361797656,-189607799,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,CompactPilot,169143666,-101402060,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,InlineSplit,189144997,-109152995,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,InlinePacked,173873049,-118174635,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,Prefetch8,173873049,-106847907,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,robin,345068292,-192815272,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,PEXT,361797656,-296880457,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,CompactPilot,169143666,-60836325,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,InlineSplit,189144997,-143389973,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,InlinePacked,173873049,-113133268,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,Prefetch8,173873049,-209559380,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,robin,175924626,-58085006,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,PEXT,192653990,-133597112,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,Chm01,-169143666,203820485,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,InlineSplit,20001331,-57462341,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,InlinePacked,4729383,-61162245,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,robin,175924626,-177392679,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,PEXT,192653990,-479357362,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,Chm01,-169143666,-13130959,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,InlineSplit,20001331,-225569257,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,InlinePacked,4729383,-214149645,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,robin,175924626,86413607,3,20358441
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,PEXT,192653990,-102974908,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,Chm01,-169143666,24300134,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,InlineSplit,20001331,45344186,1,4411003
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,InlinePacked,4729383,38453689,1,1229891
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,robin,175924626,-329233703,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,PEXT,192653990,-481155578,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,Chm01,-169143666,-11861306,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,InlineSplit,20001331,-201234919,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,InlinePacked,4729383,-176868308,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,robin,175924626,-28696399,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,PEXT,192653990,-88205739,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,Chm01,-169143666,101402060,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,InlineSplit,20001331,-7750935,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,InlinePacked,4729383,-16772575,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,Prefetch8,4729383,-5445847,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,robin,175924626,-131978947,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,PEXT,192653990,-236044132,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,Chm01,-169143666,60836325,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,InlineSplit,20001331,-82553648,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,InlinePacked,4729383,-52296943,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,Prefetch8,4729383,-148723055,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,robin,155923295,-622665,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,PEXT,172652659,-76134771,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,Chm01,-189144997,261282826,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,CompactPilot,-20001331,57462341,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,InlinePacked,-15271948,-3699904,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,robin,155923295,48176578,4,32364959
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,PEXT,172652659,-253788105,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,Chm01,-189144997,212438298,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,CompactPilot,-20001331,225569257,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,InlinePacked,-15271948,11419612,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,robin,155923295,41069421,4,37965789
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,PEXT,172652659,-148319094,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,Chm01,-189144997,-21044052,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,CompactPilot,-20001331,-45344186,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,InlinePacked,-15271948,-6890497,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,robin,155923295,-127998784,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,PEXT,172652659,-279920659,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,Chm01,-189144997,189373613,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,CompactPilot,-20001331,201234919,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,InlinePacked,-15271948,24366611,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,robin,155923295,-20945464,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,PEXT,172652659,-80454804,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,Chm01,-189144997,109152995,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,CompactPilot,-20001331,7750935,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,InlinePacked,-15271948,-9021640,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,Prefetch8,-15271948,2305088,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,robin,155923295,-49425299,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,PEXT,172652659,-153490484,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,Chm01,-189144997,143389973,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,CompactPilot,-20001331,82553648,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,InlinePacked,-15271948,30256705,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,Prefetch8,-15271948,-66169407,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,robin,171195243,3077239,56,556327419
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,PEXT,187924607,-72434867,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,Chm01,-173873049,264982730,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,CompactPilot,-4729383,61162245,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,InlineSplit,15271948,3699904,5,41276607
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,robin,171195243,36756966,5,46574912
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,PEXT,187924607,-265207717,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,Chm01,-173873049,201018686,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,CompactPilot,-4729383,214149645,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,InlineSplit,15271948,-11419612,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,robin,171195243,47959918,4,35695483
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,PEXT,187924607,-141428597,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,Chm01,-173873049,-14153555,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,CompactPilot,-4729383,-38453689,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,InlineSplit,15271948,6890497,3,22163783
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,robin,171195243,-152365395,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,PEXT,187924607,-304287270,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,Chm01,-173873049,165007002,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,CompactPilot,-4729383,176868308,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,InlineSplit,15271948,-24366611,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,robin,171195243,-11923824,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,PEXT,187924607,-71433164,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,Chm01,-173873049,118174635,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,CompactPilot,-4729383,16772575,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,InlineSplit,15271948,9021640,2,16928129
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,Prefetch8,0,11326728,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,robin,171195243,-79682004,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,PEXT,187924607,-183747189,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,Chm01,-173873049,113133268,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,CompactPilot,-4729383,52296943,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,InlineSplit,15271948,-30256705,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-96426112,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,robin,171195243,-23250552,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,PEXT,187924607,-82759892,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,Chm01,-173873049,106847907,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,CompactPilot,-4729383,5445847,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,InlineSplit,15271948,-2305088,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,InlinePacked,0,-11326728,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,robin,171195243,16744108,11,102242081
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,PEXT,187924607,-87321077,never,never
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,Chm01,-173873049,209559380,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,CompactPilot,-4729383,148723055,0,0
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,InlineSplit,15271948,66169407,1,2308008
+Threadripper PRO 7975WX,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,InlinePacked,0,96426112,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,InlinePacked,-33960432,-6763371,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,robin,224689209,-40656739,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,PEXT,252953063,-90526400,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,Chm01,-199186239,145930971,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlineSplit,CompactPilot,-7862737,95097715,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,InlinePacked,-33960432,-45243701,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,robin,224689209,-219901240,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,PEXT,252953063,-253090683,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,Chm01,-199186239,205354794,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlineSplit,CompactPilot,-7862737,465584274,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,InlinePacked,-33960432,-2834654,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,robin,224689209,-62563941,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,PEXT,252953063,-166877807,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,Chm01,-199186239,100990151,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlineSplit,CompactPilot,-7862737,10291487,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,InlinePacked,-33960432,-11479326,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,robin,224689209,-209450963,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,PEXT,252953063,-244918961,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,Chm01,-199186239,233318566,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlineSplit,CompactPilot,-7862737,463110013,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,InlinePacked,-33960432,-6136155,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,Prefetch8,-33960432,-21144939,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,robin,224689209,-22356584,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,PEXT,252953063,-106103119,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,Chm01,-199186239,124198244,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlineSplit,CompactPilot,-7862737,61981934,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,InlinePacked,-33960432,-21802238,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,Prefetch8,-33960432,-77235690,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,robin,224689209,-168079583,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,PEXT,252953063,-219599642,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,Chm01,-199186239,134885971,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlineSplit,CompactPilot,-7862737,88266541,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,InlineSplit,33960432,6763371,6,50212287
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,robin,258649641,-33893368,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,PEXT,286913495,-83763029,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,Chm01,-165225807,152694342,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,InlinePacked,CompactPilot,26097695,101861086,1,2562087
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,InlineSplit,33960432,45243701,1,7506113
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,robin,258649641,-174657539,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,PEXT,286913495,-207846982,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,Chm01,-165225807,250598495,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,InlinePacked,CompactPilot,26097695,510827975,1,510891
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,InlineSplit,33960432,2834654,12,119804506
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,robin,258649641,-59729287,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,PEXT,286913495,-164043153,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,Chm01,-165225807,103824805,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,InlinePacked,CompactPilot,26097695,13126141,2,19882230
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,InlineSplit,33960432,11479326,3,29583995
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,robin,258649641,-197971637,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,PEXT,286913495,-233439635,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,Chm01,-165225807,244797892,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,InlinePacked,CompactPilot,26097695,474589339,1,549901
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,InlineSplit,33960432,6136155,6,55344808
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,Prefetch8,0,-15008784,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,robin,258649641,-16220429,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,PEXT,286913495,-99966964,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,Chm01,-165225807,130334399,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,InlinePacked,CompactPilot,26097695,68118089,1,3831243
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,InlineSplit,33960432,21802238,2,15576581
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-55433452,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,robin,258649641,-146277345,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,PEXT,286913495,-197797404,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,Chm01,-165225807,156688209,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,InlinePacked,CompactPilot,26097695,110068779,1,2371036
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,InlineSplit,33960432,21144939,2,16060786
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,InlinePacked,0,15008784,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,robin,258649641,-1211645,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,PEXT,286913495,-84958180,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,Chm01,-165225807,145343183,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Prefetch8,CompactPilot,26097695,83126873,1,3139502
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,InlineSplit,33960432,77235690,1,4396987
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,InlinePacked,0,55433452,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,robin,258649641,-90843893,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,PEXT,286913495,-142363952,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,Chm01,-165225807,212121661,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Prefetch8,CompactPilot,26097695,165502231,1,1576879
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,InlineSplit,199186239,-145930971,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,InlinePacked,165225807,-152694342,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,robin,423875448,-186587710,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,PEXT,452139302,-236457371,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,Chm01,CompactPilot,191323502,-50833256,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,InlineSplit,199186239,-205354794,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,InlinePacked,165225807,-250598495,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,robin,423875448,-425256034,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,PEXT,452139302,-458445477,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,Chm01,CompactPilot,191323502,260229480,1,7352108
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,InlineSplit,199186239,-100990151,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,InlinePacked,165225807,-103824805,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,robin,423875448,-163554092,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,PEXT,452139302,-267867958,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,Chm01,CompactPilot,191323502,-90698664,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,InlineSplit,199186239,-233318566,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,InlinePacked,165225807,-244797892,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,robin,423875448,-442769529,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,PEXT,452139302,-478237527,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,Chm01,CompactPilot,191323502,229791447,1,8325963
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,InlineSplit,199186239,-124198244,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,InlinePacked,165225807,-130334399,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,Prefetch8,165225807,-145343183,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,robin,423875448,-146554828,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,PEXT,452139302,-230301363,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,Chm01,CompactPilot,191323502,-62216310,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,InlineSplit,199186239,-134885971,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,InlinePacked,165225807,-156688209,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,Prefetch8,165225807,-212121661,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,robin,423875448,-302965554,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,PEXT,452139302,-354485613,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,Chm01,CompactPilot,191323502,-46619430,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,InlineSplit,7862737,-95097715,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,InlinePacked,-26097695,-101861086,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,robin,232551946,-135754454,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,PEXT,260815800,-185624115,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,independent,CompactPilot,Chm01,-191323502,50833256,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,InlineSplit,7862737,-465584274,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,InlinePacked,-26097695,-510827975,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,robin,232551946,-685485514,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,PEXT,260815800,-718674957,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,independent,CompactPilot,Chm01,-191323502,-260229480,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,InlineSplit,7862737,-10291487,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,InlinePacked,-26097695,-13126141,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,robin,232551946,-72855428,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,PEXT,260815800,-177169294,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,dependent,CompactPilot,Chm01,-191323502,90698664,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,InlineSplit,7862737,-463110013,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,InlinePacked,-26097695,-474589339,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,robin,232551946,-672560976,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,PEXT,260815800,-708028974,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,dependent,CompactPilot,Chm01,-191323502,-229791447,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,InlineSplit,7862737,-61981934,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,InlinePacked,-26097695,-68118089,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,Prefetch8,-26097695,-83126873,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,robin,232551946,-84338518,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,PEXT,260815800,-168085053,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,0,tsc,packet8,CompactPilot,Chm01,-191323502,62216310,0,0
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,InlineSplit,7862737,-88266541,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,InlinePacked,-26097695,-110068779,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,Prefetch8,-26097695,-165502231,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,robin,232551946,-256346124,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,PEXT,260815800,-307866183,never,never
+Xeon W-2275,options,1500000,7,10000000,999122,67108864,tsc,packet8,CompactPilot,Chm01,-191323502,46619430,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,robin,245147623,-17448099,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,PEXT,269059037,-84794328,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,Chm01,-182603441,156882383,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,CompactPilot,10504078,71785886,1,1463252
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlinePacked,InlineSplit,25929222,3328521,8,77900131
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,robin,245147623,-208507322,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,PEXT,269059037,-239083303,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,Chm01,-182603441,251723737,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,CompactPilot,10504078,499645284,1,210231
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlinePacked,InlineSplit,25929222,-4666529,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,robin,245147623,-61446747,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,PEXT,269059037,-143718196,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,Chm01,-182603441,94940410,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,CompactPilot,10504078,12124187,1,8663739
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlinePacked,InlineSplit,25929222,-11130307,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,robin,245147623,-201339250,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,PEXT,269059037,-271438682,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,Chm01,-182603441,229250927,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,CompactPilot,10504078,465333754,1,225733
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlinePacked,InlineSplit,25929222,-17168143,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,Prefetch8,0,7914955,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,robin,245147623,-30633232,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,PEXT,269059037,-97512781,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,Chm01,-182603441,129010223,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,CompactPilot,10504078,63387963,1,1657110
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlinePacked,InlineSplit,25929222,3821424,7,67852251
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-58566149,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,robin,245147623,-134145721,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,PEXT,269059037,-179906588,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,Chm01,-182603441,158010942,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,CompactPilot,10504078,109967004,1,955203
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlinePacked,InlineSplit,25929222,518750,50,499840425
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,InlinePacked,0,-7914955,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,robin,245147623,-38548187,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,PEXT,269059037,-105427736,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,Chm01,-182603441,121095268,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,CompactPilot,10504078,55473008,1,1893548
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Prefetch8,InlineSplit,25929222,-4093531,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,InlinePacked,0,58566149,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,robin,245147623,-75579572,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,PEXT,269059037,-121340439,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,Chm01,-182603441,216577091,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,CompactPilot,10504078,168533153,1,623265
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Prefetch8,InlineSplit,25929222,59084899,1,4388469
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,InlinePacked,182603441,-156882383,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,robin,427751064,-174330482,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,PEXT,451662478,-241676711,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,CompactPilot,193107519,-85096497,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,Chm01,InlineSplit,208532663,-153553862,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,InlinePacked,182603441,-251723737,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,robin,427751064,-460231059,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,PEXT,451662478,-490807040,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,CompactPilot,193107519,247921547,1,7789058
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,Chm01,InlineSplit,208532663,-256390266,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,InlinePacked,182603441,-94940410,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,robin,427751064,-156387157,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,PEXT,451662478,-238658606,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,CompactPilot,193107519,-82816223,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,Chm01,InlineSplit,208532663,-106070717,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,InlinePacked,182603441,-229250927,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,robin,427751064,-430590177,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,PEXT,451662478,-500689609,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,CompactPilot,193107519,236082827,1,8179652
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,Chm01,InlineSplit,208532663,-246419070,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,InlinePacked,182603441,-129010223,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,Prefetch8,182603441,-121095268,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,robin,427751064,-159643455,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,PEXT,451662478,-226523004,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,CompactPilot,193107519,-65622260,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,Chm01,InlineSplit,208532663,-125188799,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,InlinePacked,182603441,-158010942,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,Prefetch8,182603441,-216577091,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,robin,427751064,-292156663,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,PEXT,451662478,-337917530,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,CompactPilot,193107519,-48043938,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,Chm01,InlineSplit,208532663,-157492192,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,InlinePacked,-10504078,-71785886,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,robin,234643545,-89233985,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,PEXT,258554959,-156580214,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,Chm01,-193107519,85096497,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,CompactPilot,InlineSplit,15425144,-68457365,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,InlinePacked,-10504078,-499645284,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,robin,234643545,-708152606,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,PEXT,258554959,-738728587,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,Chm01,-193107519,-247921547,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,CompactPilot,InlineSplit,15425144,-504311813,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,InlinePacked,-10504078,-12124187,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,robin,234643545,-73570934,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,PEXT,258554959,-155842383,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,Chm01,-193107519,82816223,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,CompactPilot,InlineSplit,15425144,-23254494,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,InlinePacked,-10504078,-465333754,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,robin,234643545,-666673004,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,PEXT,258554959,-736772436,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,Chm01,-193107519,-236082827,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,CompactPilot,InlineSplit,15425144,-482501897,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,InlinePacked,-10504078,-63387963,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,Prefetch8,-10504078,-55473008,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,robin,234643545,-94021195,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,PEXT,258554959,-160900744,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,Chm01,-193107519,65622260,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,CompactPilot,InlineSplit,15425144,-59566539,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,InlinePacked,-10504078,-109967004,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,Prefetch8,-10504078,-168533153,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,robin,234643545,-244112725,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,PEXT,258554959,-289873592,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,Chm01,-193107519,48043938,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,CompactPilot,InlineSplit,15425144,-109448254,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,InlinePacked,-25929222,-3328521,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,robin,219218401,-20776620,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,PEXT,243129815,-88122849,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,Chm01,-208532663,153553862,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,independent,InlineSplit,CompactPilot,-15425144,68457365,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,InlinePacked,-25929222,4666529,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,robin,219218401,-203840793,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,PEXT,243129815,-234416774,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,Chm01,-208532663,256390266,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,independent,InlineSplit,CompactPilot,-15425144,504311813,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,InlinePacked,-25929222,11130307,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,robin,219218401,-50316440,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,PEXT,243129815,-132587889,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,Chm01,-208532663,106070717,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,dependent,InlineSplit,CompactPilot,-15425144,23254494,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,InlinePacked,-25929222,17168143,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,robin,219218401,-184171107,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,PEXT,243129815,-254270539,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,Chm01,-208532663,246419070,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,dependent,InlineSplit,CompactPilot,-15425144,482501897,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,InlinePacked,-25929222,-3821424,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,Prefetch8,-25929222,4093531,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,robin,219218401,-34454656,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,PEXT,243129815,-101334205,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,Chm01,-208532663,125188799,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,0,tsc,packet8,InlineSplit,CompactPilot,-15425144,59566539,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,InlinePacked,-25929222,-518750,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,Prefetch8,-25929222,-59084899,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,robin,219218401,-134664471,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,PEXT,243129815,-180425338,never,never
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,Chm01,-208532663,157492192,0,0
+Xeon W-2275,options,1500000,10,10000000,999442,67108864,tsc,packet8,InlineSplit,CompactPilot,-15425144,109448254,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,robin,478843328,-226354556,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,PEXT,505300275,-271677588,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,CompactPilot,244914401,-95010704,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,InlineSplit,234095930,-187451303,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,Chm01,InlinePacked,234755903,-189836872,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,robin,478843328,-444053299,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,PEXT,505300275,-476892517,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,CompactPilot,244914401,276141137,1,8869175
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,InlineSplit,234095930,-257883126,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,Chm01,InlinePacked,234755903,-269699840,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,robin,478843328,-135495310,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,PEXT,505300275,-253294859,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,CompactPilot,244914401,-78476763,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,InlineSplit,234095930,-106247203,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,Chm01,InlinePacked,234755903,-94462494,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,robin,478843328,-464947282,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,PEXT,505300275,-504196861,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,CompactPilot,244914401,213065175,2,11494812
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,InlineSplit,234095930,-253370207,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,Chm01,InlinePacked,234755903,-266224497,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,robin,478843328,-157480349,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,PEXT,505300275,-227662794,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,CompactPilot,244914401,-68798318,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,InlineSplit,234095930,-127885542,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,InlinePacked,234755903,-132102489,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Chm01,Prefetch8,234755903,-145850409,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,robin,478843328,-319556985,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,PEXT,505300275,-354002606,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,CompactPilot,244914401,-39197710,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,InlineSplit,234095930,-170345168,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,InlinePacked,234755903,-184481365,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Chm01,Prefetch8,234755903,-242450134,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,robin,233928927,-131343852,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,PEXT,260385874,-176666884,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,Chm01,-244914401,95010704,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,InlineSplit,-10818471,-92440599,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,CompactPilot,InlinePacked,-10158498,-94826168,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,robin,233928927,-720194436,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,PEXT,260385874,-753033654,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,Chm01,-244914401,-276141137,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,InlineSplit,-10818471,-534024263,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,CompactPilot,InlinePacked,-10158498,-545840977,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,robin,233928927,-57018547,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,PEXT,260385874,-174818096,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,Chm01,-244914401,78476763,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,InlineSplit,-10818471,-27770440,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,CompactPilot,InlinePacked,-10158498,-15985731,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,robin,233928927,-678012457,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,PEXT,260385874,-717262036,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,Chm01,-244914401,-213065175,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,InlineSplit,-10818471,-466435382,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,CompactPilot,InlinePacked,-10158498,-479289672,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,robin,233928927,-88682031,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,PEXT,260385874,-158864476,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,Chm01,-244914401,68798318,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,InlineSplit,-10818471,-59087224,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,InlinePacked,-10158498,-63304171,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,CompactPilot,Prefetch8,-10158498,-77052091,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,robin,233928927,-280359275,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,PEXT,260385874,-314804896,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,Chm01,-244914401,39197710,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,InlineSplit,-10818471,-131147458,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,InlinePacked,-10158498,-145283655,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,CompactPilot,Prefetch8,-10158498,-203252424,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,robin,244747398,-38903253,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,PEXT,271204345,-84226285,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,Chm01,-234095930,187451303,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,CompactPilot,10818471,92440599,1,1170316
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlineSplit,InlinePacked,659973,-2385569,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,robin,244747398,-186170173,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,PEXT,271204345,-219009391,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,Chm01,-234095930,257883126,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,CompactPilot,10818471,534024263,1,202584
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlineSplit,InlinePacked,659973,-11816714,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,robin,244747398,-29248107,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,PEXT,271204345,-147047656,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,Chm01,-234095930,106247203,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,CompactPilot,10818471,27770440,1,3895679
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlineSplit,InlinePacked,659973,11784709,1,560025
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,robin,244747398,-211577075,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,PEXT,271204345,-250826654,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,Chm01,-234095930,253370207,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,CompactPilot,10818471,466435382,1,231940
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlineSplit,InlinePacked,659973,-12854290,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,robin,244747398,-29594807,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,PEXT,271204345,-99777252,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,Chm01,-234095930,127885542,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,CompactPilot,10818471,59087224,1,1830933
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,InlinePacked,659973,-4216947,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlineSplit,Prefetch8,659973,-17964867,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,robin,244747398,-149211817,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,PEXT,271204345,-183657438,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,Chm01,-234095930,170345168,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,CompactPilot,10818471,131147458,1,824909
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,InlinePacked,659973,-14136197,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlineSplit,Prefetch8,659973,-72104966,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,robin,244087425,-36517684,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,PEXT,270544372,-81840716,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,Chm01,-234755903,189836872,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,CompactPilot,10158498,94826168,1,1071276
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,independent,InlinePacked,InlineSplit,-659973,2385569,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,robin,244087425,-174353459,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,PEXT,270544372,-207192677,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,Chm01,-234755903,269699840,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,CompactPilot,10158498,545840977,1,186108
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,independent,InlinePacked,InlineSplit,-659973,11816714,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,robin,244087425,-41032816,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,PEXT,270544372,-158832365,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,Chm01,-234755903,94462494,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,CompactPilot,10158498,15985731,1,6354729
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,dependent,InlinePacked,InlineSplit,-659973,-11784709,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,robin,244087425,-198722785,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,PEXT,270544372,-237972364,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,Chm01,-234755903,266224497,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,CompactPilot,10158498,479289672,1,211950
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,dependent,InlinePacked,InlineSplit,-659973,12854290,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,robin,244087425,-25377860,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,PEXT,270544372,-95560305,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,Chm01,-234755903,132102489,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,CompactPilot,10158498,63304171,1,1604713
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,InlineSplit,-659973,4216947,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,InlinePacked,Prefetch8,0,-13747920,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,robin,244087425,-135075620,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,PEXT,270544372,-169521241,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,Chm01,-234755903,184481365,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,CompactPilot,10158498,145283655,1,699219
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,InlineSplit,-659973,14136197,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,InlinePacked,Prefetch8,0,-57968769,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,robin,244087425,-11629940,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,PEXT,270544372,-81812385,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,Chm01,-234755903,145850409,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,CompactPilot,10158498,77052091,1,1318394
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,InlineSplit,-659973,17964867,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,0,tsc,packet8,Prefetch8,InlinePacked,0,13747920,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,robin,244087425,-77106851,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,PEXT,270544372,-111552472,never,never
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,Chm01,-234755903,242450134,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,CompactPilot,10158498,203252424,1,499798
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,InlineSplit,-659973,72104966,0,0
+Xeon W-2275,options,1500000,13,10000000,999300,67108864,tsc,packet8,Prefetch8,InlinePacked,0,57968769,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlineSplit,InlinePacked,-8216971,-7849023,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlineSplit,robin,144586240,-18949442,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlineSplit,Chm01,-115946150,248572447,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlineSplit,CompactPilot,-13721293,433995588,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlineSplit,InlinePacked,-8216971,-5826558,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlineSplit,robin,144586240,-104304740,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlineSplit,Chm01,-115946150,379917562,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlineSplit,CompactPilot,-13721293,1261399156,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-8216971,-11755622,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlineSplit,robin,144586240,-52061467,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlineSplit,Chm01,-115946150,194172768,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-13721293,246973757,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-8216971,1320541,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlineSplit,robin,144586240,-112815523,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlineSplit,Chm01,-115946150,337566591,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-13721293,1106201036,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-8216971,-12354902,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-8216971,-32665143,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlineSplit,robin,144586240,-35213949,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlineSplit,Chm01,-115946150,214433237,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-13721293,391786745,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-8216971,-7968417,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-8216971,-59944999,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlineSplit,robin,144586240,-81753821,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlineSplit,Chm01,-115946150,352004473,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-13721293,644644110,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlinePacked,InlineSplit,8216971,7849023,2,10468782
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlinePacked,robin,152803211,-11100419,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlinePacked,Chm01,-107729179,256421470,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,InlinePacked,CompactPilot,-5504322,441844611,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlinePacked,InlineSplit,8216971,5826558,2,14102616
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlinePacked,robin,152803211,-98478182,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlinePacked,Chm01,-107729179,385744120,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,InlinePacked,CompactPilot,-5504322,1267225714,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlinePacked,InlineSplit,8216971,11755622,1,6989823
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlinePacked,robin,152803211,-40305845,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlinePacked,Chm01,-107729179,205928390,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-5504322,258729379,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlinePacked,InlineSplit,8216971,-1320541,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlinePacked,robin,152803211,-114136064,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlinePacked,Chm01,-107729179,336246050,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-5504322,1104880495,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlinePacked,InlineSplit,8216971,12354902,1,6650778
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-20310241,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlinePacked,robin,152803211,-22859047,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlinePacked,Chm01,-107729179,226788139,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-5504322,404141647,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlinePacked,InlineSplit,8216971,7968417,2,10311924
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-51976582,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlinePacked,robin,152803211,-73785404,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlinePacked,Chm01,-107729179,359972890,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-5504322,652612527,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Prefetch8,InlineSplit,8216971,32665143,1,2515517
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,20310241,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Prefetch8,robin,152803211,-2548806,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Prefetch8,Chm01,-107729179,247098380,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-5504322,424451888,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Prefetch8,InlineSplit,8216971,59944999,1,1370752
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,51976582,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Prefetch8,robin,152803211,-21808822,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Prefetch8,Chm01,-107729179,411949472,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-5504322,704589109,0,0
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,Chm01,InlineSplit,115946150,-248572447,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,Chm01,InlinePacked,107729179,-256421470,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,Chm01,robin,260532390,-267521889,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,Chm01,CompactPilot,102224857,185423141,1,5513059
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,Chm01,InlineSplit,115946150,-379917562,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,Chm01,InlinePacked,107729179,-385744120,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,Chm01,robin,260532390,-484222302,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,Chm01,CompactPilot,102224857,881481594,1,1159694
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,Chm01,InlineSplit,115946150,-194172768,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,Chm01,InlinePacked,107729179,-205928390,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,Chm01,robin,260532390,-246234235,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,Chm01,CompactPilot,102224857,52800989,2,19360406
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,Chm01,InlineSplit,115946150,-337566591,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,Chm01,InlinePacked,107729179,-336246050,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,Chm01,robin,260532390,-450382114,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,Chm01,CompactPilot,102224857,768634445,1,1329955
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Chm01,InlineSplit,115946150,-214433237,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Chm01,InlinePacked,107729179,-226788139,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Chm01,Prefetch8,107729179,-247098380,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Chm01,robin,260532390,-249647186,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,Chm01,CompactPilot,102224857,177353508,1,5763904
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Chm01,InlineSplit,115946150,-352004473,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Chm01,InlinePacked,107729179,-359972890,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Chm01,Prefetch8,107729179,-411949472,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Chm01,robin,260532390,-433758294,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,Chm01,CompactPilot,102224857,292639637,1,3493200
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,CompactPilot,InlineSplit,13721293,-433995588,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,CompactPilot,InlinePacked,5504322,-441844611,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,CompactPilot,robin,158307533,-452945030,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,independent,CompactPilot,Chm01,-102224857,-185423141,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,CompactPilot,InlineSplit,13721293,-1261399156,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,CompactPilot,InlinePacked,5504322,-1267225714,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,CompactPilot,robin,158307533,-1365703896,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,independent,CompactPilot,Chm01,-102224857,-881481594,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,CompactPilot,InlineSplit,13721293,-246973757,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,CompactPilot,InlinePacked,5504322,-258729379,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,CompactPilot,robin,158307533,-299035224,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,dependent,CompactPilot,Chm01,-102224857,-52800989,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,CompactPilot,InlineSplit,13721293,-1106201036,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,CompactPilot,InlinePacked,5504322,-1104880495,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,CompactPilot,robin,158307533,-1219016559,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,dependent,CompactPilot,Chm01,-102224857,-768634445,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,CompactPilot,InlineSplit,13721293,-391786745,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,CompactPilot,InlinePacked,5504322,-404141647,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,CompactPilot,Prefetch8,5504322,-424451888,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,CompactPilot,robin,158307533,-427000694,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,0,cntvct_1000000000,packet8,CompactPilot,Chm01,-102224857,-177353508,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,CompactPilot,InlineSplit,13721293,-644644110,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,CompactPilot,InlinePacked,5504322,-652612527,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,CompactPilot,Prefetch8,5504322,-704589109,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,CompactPilot,robin,158307533,-726397931,never,never
+DGX Spark GB10,options,1500000,7,10000000,999122,67108864,cntvct_1000000000,packet8,CompactPilot,Chm01,-102224857,-292639637,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlinePacked,robin,155215370,-20048967,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlinePacked,Chm01,-112237789,256515548,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlinePacked,CompactPilot,-2600843,441891721,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlinePacked,InlineSplit,14693674,9073477,2,16194095
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlinePacked,robin,155215370,-105161741,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlinePacked,Chm01,-112237789,381688871,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlinePacked,CompactPilot,-2600843,1285745338,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlinePacked,InlineSplit,14693674,2067360,8,71074579
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlinePacked,robin,155215370,-40353282,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlinePacked,Chm01,-112237789,203763337,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-2600843,262334724,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlinePacked,InlineSplit,14693674,11359861,2,12934731
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlinePacked,robin,155215370,-118782670,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlinePacked,Chm01,-112237789,325994714,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-2600843,1126615970,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlinePacked,InlineSplit,14693674,-885975,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-20712918,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlinePacked,robin,155215370,-27738993,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlinePacked,Chm01,-112237789,227428815,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-2600843,413573071,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlinePacked,InlineSplit,14693674,13429724,2,10941159
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-53028658,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlinePacked,robin,155215370,-77876272,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlinePacked,Chm01,-112237789,360356127,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-2600843,658864290,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlinePacked,InlineSplit,14693674,6830162,3,21512922
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,20712918,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Prefetch8,robin,155215370,-7026075,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Prefetch8,Chm01,-112237789,248141733,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-2600843,434285989,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Prefetch8,InlineSplit,14693674,34142642,1,4303614
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,53028658,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Prefetch8,robin,155215370,-24847614,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Prefetch8,Chm01,-112237789,413384785,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-2600843,711892948,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Prefetch8,InlineSplit,14693674,59858820,1,2454722
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,Chm01,InlinePacked,112237789,-256515548,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,Chm01,robin,267453159,-276564515,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,Chm01,CompactPilot,109636946,185376173,1,5914296
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,Chm01,InlineSplit,126931463,-247442071,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,Chm01,InlinePacked,112237789,-381688871,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,Chm01,robin,267453159,-486850612,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,Chm01,CompactPilot,109636946,904056467,1,1212723
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,Chm01,InlineSplit,126931463,-379621511,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,Chm01,InlinePacked,112237789,-203763337,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,Chm01,robin,267453159,-244116619,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,Chm01,CompactPilot,109636946,58571387,2,18718517
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,Chm01,InlineSplit,126931463,-192403476,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,Chm01,InlinePacked,112237789,-325994714,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,Chm01,robin,267453159,-444777384,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,Chm01,CompactPilot,109636946,800621256,1,1369399
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,Chm01,InlineSplit,126931463,-326880689,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Chm01,InlinePacked,112237789,-227428815,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Chm01,Prefetch8,112237789,-248141733,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Chm01,robin,267453159,-255167808,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Chm01,CompactPilot,109636946,186144256,1,5889892
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,Chm01,InlineSplit,126931463,-213999091,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Chm01,InlinePacked,112237789,-360356127,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Chm01,Prefetch8,112237789,-413384785,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Chm01,robin,267453159,-438232399,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Chm01,CompactPilot,109636946,298508163,1,3672830
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,Chm01,InlineSplit,126931463,-353525965,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,CompactPilot,InlinePacked,2600843,-441891721,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,CompactPilot,robin,157816213,-461940688,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,CompactPilot,Chm01,-109636946,-185376173,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,CompactPilot,InlineSplit,17294517,-432818244,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,CompactPilot,InlinePacked,2600843,-1285745338,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,CompactPilot,robin,157816213,-1390907079,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,CompactPilot,Chm01,-109636946,-904056467,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,CompactPilot,InlineSplit,17294517,-1283677978,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,CompactPilot,InlinePacked,2600843,-262334724,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,CompactPilot,robin,157816213,-302688006,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,CompactPilot,Chm01,-109636946,-58571387,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,CompactPilot,InlineSplit,17294517,-250974863,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,CompactPilot,InlinePacked,2600843,-1126615970,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,CompactPilot,robin,157816213,-1245398640,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,CompactPilot,Chm01,-109636946,-800621256,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,CompactPilot,InlineSplit,17294517,-1127501945,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,CompactPilot,InlinePacked,2600843,-413573071,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,CompactPilot,Prefetch8,2600843,-434285989,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,CompactPilot,robin,157816213,-441312064,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,CompactPilot,Chm01,-109636946,-186144256,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,CompactPilot,InlineSplit,17294517,-400143347,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,CompactPilot,InlinePacked,2600843,-658864290,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,CompactPilot,Prefetch8,2600843,-711892948,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,CompactPilot,robin,157816213,-736740562,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,CompactPilot,Chm01,-109636946,-298508163,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,CompactPilot,InlineSplit,17294517,-652034128,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlineSplit,InlinePacked,-14693674,-9073477,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlineSplit,robin,140521696,-29122444,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlineSplit,Chm01,-126931463,247442071,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,independent,InlineSplit,CompactPilot,-17294517,432818244,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlineSplit,InlinePacked,-14693674,-2067360,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlineSplit,robin,140521696,-107229101,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlineSplit,Chm01,-126931463,379621511,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,independent,InlineSplit,CompactPilot,-17294517,1283677978,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-14693674,-11359861,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlineSplit,robin,140521696,-51713143,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlineSplit,Chm01,-126931463,192403476,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-17294517,250974863,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-14693674,885975,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlineSplit,robin,140521696,-117896695,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlineSplit,Chm01,-126931463,326880689,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-17294517,1127501945,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-14693674,-13429724,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-14693674,-34142642,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlineSplit,robin,140521696,-41168717,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlineSplit,Chm01,-126931463,213999091,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,0,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-17294517,400143347,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-14693674,-6830162,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-14693674,-59858820,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlineSplit,robin,140521696,-84706434,never,never
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlineSplit,Chm01,-126931463,353525965,0,0
+DGX Spark GB10,options,1500000,10,10000000,999442,67108864,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-17294517,652034128,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,Chm01,robin,267742827,-263127067,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,Chm01,CompactPilot,107784561,179185766,1,6015242
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,Chm01,InlineSplit,124035886,-202656424,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,Chm01,InlinePacked,112941716,-239911689,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,Chm01,robin,267742827,-484517489,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,Chm01,CompactPilot,107784561,884430747,1,1218689
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,Chm01,InlineSplit,124035886,-362870233,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,Chm01,InlinePacked,112941716,-382055310,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,Chm01,robin,267742827,-247118224,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,Chm01,CompactPilot,107784561,48051955,3,22430838
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,Chm01,InlineSplit,124035886,-197960326,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,Chm01,InlinePacked,112941716,-204444706,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,Chm01,robin,267742827,-448249730,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,Chm01,CompactPilot,107784561,798645183,1,1349593
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,Chm01,InlineSplit,124035886,-332942771,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,Chm01,InlinePacked,112941716,-330983438,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Chm01,robin,267742827,-250099482,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Chm01,CompactPilot,107784561,197174716,1,5466450
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Chm01,InlineSplit,124035886,-212984222,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Chm01,InlinePacked,112941716,-223819154,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Chm01,Prefetch8,112941716,-243768763,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Chm01,robin,267742827,-433089409,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Chm01,CompactPilot,107784561,374128712,1,2880949
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Chm01,InlineSplit,124035886,-350089999,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Chm01,InlinePacked,112941716,-356006077,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Chm01,Prefetch8,112941716,-407370193,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,CompactPilot,robin,159958266,-442312833,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,CompactPilot,Chm01,-107784561,-179185766,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,CompactPilot,InlineSplit,16251325,-381842190,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,CompactPilot,InlinePacked,5157155,-419097455,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,CompactPilot,robin,159958266,-1368948236,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,CompactPilot,Chm01,-107784561,-884430747,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,CompactPilot,InlineSplit,16251325,-1247300980,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,CompactPilot,InlinePacked,5157155,-1266486057,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,CompactPilot,robin,159958266,-295170179,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,CompactPilot,Chm01,-107784561,-48051955,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,CompactPilot,InlineSplit,16251325,-246012281,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,CompactPilot,InlinePacked,5157155,-252496661,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,CompactPilot,robin,159958266,-1246894913,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,CompactPilot,Chm01,-107784561,-798645183,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,CompactPilot,InlineSplit,16251325,-1131587954,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,CompactPilot,InlinePacked,5157155,-1129628621,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,CompactPilot,robin,159958266,-447274198,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,CompactPilot,Chm01,-107784561,-197174716,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,CompactPilot,InlineSplit,16251325,-410158938,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,CompactPilot,InlinePacked,5157155,-420993870,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,CompactPilot,Prefetch8,5157155,-440943479,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,CompactPilot,robin,159958266,-807218121,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,CompactPilot,Chm01,-107784561,-374128712,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,CompactPilot,InlineSplit,16251325,-724218711,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,CompactPilot,InlinePacked,5157155,-730134789,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,CompactPilot,Prefetch8,5157155,-781498905,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlineSplit,robin,143706941,-60470643,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlineSplit,Chm01,-124035886,202656424,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlineSplit,CompactPilot,-16251325,381842190,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlineSplit,InlinePacked,-11094170,-37255265,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlineSplit,robin,143706941,-121647256,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlineSplit,Chm01,-124035886,362870233,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlineSplit,CompactPilot,-16251325,1247300980,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlineSplit,InlinePacked,-11094170,-19185077,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlineSplit,robin,143706941,-49157898,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlineSplit,Chm01,-124035886,197960326,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-16251325,246012281,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-11094170,-6484380,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlineSplit,robin,143706941,-115306959,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlineSplit,Chm01,-124035886,332942771,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlineSplit,CompactPilot,-16251325,1131587954,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlineSplit,InlinePacked,-11094170,1959333,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlineSplit,robin,143706941,-37115260,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlineSplit,Chm01,-124035886,212984222,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-16251325,410158938,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-11094170,-10834932,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-11094170,-30784541,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlineSplit,robin,143706941,-82999410,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlineSplit,Chm01,-124035886,350089999,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlineSplit,CompactPilot,-16251325,724218711,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlineSplit,InlinePacked,-11094170,-5916078,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlineSplit,Prefetch8,-11094170,-57280194,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlinePacked,robin,154801111,-23215378,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlinePacked,Chm01,-112941716,239911689,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlinePacked,CompactPilot,-5157155,419097455,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,independent,InlinePacked,InlineSplit,11094170,37255265,1,2977880
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlinePacked,robin,154801111,-102462179,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlinePacked,Chm01,-112941716,382055310,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlinePacked,CompactPilot,-5157155,1266486057,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,independent,InlinePacked,InlineSplit,11094170,19185077,1,5782709
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlinePacked,robin,154801111,-42673518,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlinePacked,Chm01,-112941716,204444706,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-5157155,252496661,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,dependent,InlinePacked,InlineSplit,11094170,6484380,2,17109069
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlinePacked,robin,154801111,-117266292,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlinePacked,Chm01,-112941716,330983438,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlinePacked,CompactPilot,-5157155,1129628621,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,dependent,InlinePacked,InlineSplit,11094170,-1959333,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlinePacked,robin,154801111,-26280328,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlinePacked,Chm01,-112941716,223819154,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-5157155,420993870,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlinePacked,InlineSplit,11094170,10834932,2,10239262
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-19949609,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlinePacked,robin,154801111,-77083332,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlinePacked,Chm01,-112941716,356006077,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlinePacked,CompactPilot,-5157155,730134789,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlinePacked,InlineSplit,11094170,5916078,2,18752576
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,InlinePacked,Prefetch8,0,-51364116,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Prefetch8,robin,154801111,-6330719,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Prefetch8,Chm01,-112941716,243768763,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-5157155,440943479,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Prefetch8,InlineSplit,11094170,30784541,1,3603813
+DGX Spark GB10,options,1500000,13,10000000,999300,0,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,19949609,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Prefetch8,robin,154801111,-25719216,never,never
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Prefetch8,Chm01,-112941716,407370193,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Prefetch8,CompactPilot,-5157155,781498905,0,0
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Prefetch8,InlineSplit,11094170,57280194,1,1936825
+DGX Spark GB10,options,1500000,13,10000000,999300,67108864,cntvct_1000000000,packet8,Prefetch8,InlinePacked,0,51364116,0,0

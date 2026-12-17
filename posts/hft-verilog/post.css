@@ -537,3 +537,13 @@ html:has(#ph-viz-dialog[open]) {
 @media (min-width: 701px) and (max-width: 900px) {
   .quarto-title-banner.page-full { max-width: 100vw; }
 }
+
+@media (max-width: 540px) {
+  #packed-pilot .ph-summary table {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #packed-pilot .ph-summary :is(th, td) {
+    padding: 0.5rem 0.16rem;
+  }
+}

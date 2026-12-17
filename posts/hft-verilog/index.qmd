@@ -3,10 +3,11 @@ title: "Routing market symbols with PerfectHash and two banks of FPGA memory"
 subtitle: "What a half-megabyte index buys on a CPU, and why one lookup per clock takes five clocks"
 author: "Trent Nelson"
 date: 2026-12-15
+date-modified: 2026-12-16
 categories: [PerfectHash, FPGA, JIT, Benchmarks]
 image: "pipeline.png"
 description: "A checked symbol router for 10,000 equities and 1.5 million options, with CPU latency distributions and a simulated SystemVerilog pipeline."
-resources: ["data/*", "pipeline.png", "ph-bokeh.js", "charts.js", "post.css"]
+resources: ["data/*", "pipeline.png", "ph-bokeh.js", "charts.js", "paired.js", "post.css"]
 comments: false
 format:
   html:
@@ -87,6 +88,110 @@ case. HdrHistogram records three significant digits. Only about ten
 observations lie beyond p99.9999 in a ten-million-probe run, and about one
 in each shorter repeat. A scheduling interruption can move that last point
 substantially.
+
+## Does a single verification slot help? {#packed-pilot}
+
+The original CompactPilot lookup calls the SDK once per symbol. It checks
+the key in one array and reads the book ID from another. That leaves two
+questions. What happens if the compiler can see the entire lookup? And
+how much is it worth to have the book ID next to the key?
+
+For this follow-up, I kept the original routers in the experiment and
+replayed each trace on every implementation. **InlineSplit** reads the
+exported index directly in C++ and keeps the two arrays. **InlinePacked**
+uses the same calculation with an aligned 16-byte slot. The eight-byte
+key and four-byte ID now fit in one cache line, but four padding bytes per
+entry cost six million additional bytes. All three CompactPilot variants
+verify the full key. The checked result is the original book ID or a miss.
+
+I checked the index and the final result against the SDK for every
+option and two missing strikes per option. Checking both matters. On a
+miss, a wrong index can still produce the right answer if the full keys
+differ. The timed runs also check every sampled result after the timer
+stops.
+
+```{=html}
+<div id="mount-paired"></div>
+```
+
+With 64 MiB of book updates, the packed router retained **23.36 MiB**
+of arrays. Robin Hood retained 96 MiB. Here is the median of three
+independent-key p99s on each processor. The two x86 processors use TSC ticks.
+The GB10 uses ARM virtual timer ticks.
+
+::: {.table-responsive .ph-summary}
+| Router | 7975WX | W-2275 | GB10 |
+|:---|---:|---:|---:|
+| SDK | 1,080 | 1,088 | 304 |
+| InlineSplit | 1,080 | 1,066 | 288 |
+| InlinePacked | 1,040 | 718 | 240 |
+| Robin Hood | 920 | 634 | 192 |
+:::
+
+On the Xeon, changing the layout moved p99 from 1,066 to 718 ticks.
+Changing the lookup path with the split layout intact moved it from
+1,088 to 1,066. Throughput tells a different story. The median pass
+cost fell from 128.47 to 78.04 ns/query with InlineSplit. Packing the
+slots brought it to 77.23. The inline path changes how the index is
+evaluated as well as removing a call, so that first saving cannot be
+assigned to call overhead alone.
+
+Select the Threadripper with seed 7 to see how this affects the cost of
+the trading session. InlinePacked took 256.44 ms to build, 3.52 ms more
+than CompactPilot. Its pass saved 213.10 ms per ten million queries,
+enough to recover the difference at **165,248 queries** under the
+linear model below. Against Robin Hood it took longer both to build and
+to query. On that trace its advantage was the smaller footprint.
+
+Seed 13 reversed the order. Robin Hood rose to 1,120 ticks at p99 and
+63.56 ns/query, compared with 1,000 ticks and 59.89 ns/query for
+InlinePacked. That single run would predict a crossover at 46,574,912
+queries. The other two runs predict no crossover. I ran the same seed
+again. On the [repeat](data/seed13-repeat.csv) both routers reached
+1,000 ticks at p99. Robin Hood took 41.93 ns/query and InlinePacked took
+60.18. I kept the original three traces in the chart and medians. The
+repeat shows how much the crossover can move even with identical inputs.
+
+Switch the input to **Dependent keys**. Each stored input is encoded with
+the preceding expected book ID. The real result unlocks the next key
+with an XOR, including after a miss. That makes the uninterrupted pass a
+chain of dependent lookups. Fences already limit overlap in the individual
+latency samples, so use **Pass ns/query** to see the cost of the dependency.
+On the Threadripper the packed lookup had a slightly lower median
+dependent p99 than Robin Hood (1,000 vs 1,040 ticks). The pass still
+favored Robin Hood (46.68 vs 65.63 ns/query).
+
+In **Eight-key packets** mode the whole packet has already arrived.
+The plain packed loop handles each of its eight keys in turn.
+**Prefetch8** first requests all eight pilot bytes, then computes the
+candidate slots and prefetches their entries, then verifies all eight
+keys. The comparison includes the work to stage the packet. Percentiles
+cover the entire packet. A packet's p99 cannot tell us an individual
+key's p99.
+
+On the Threadripper with seed 7 and book updates, prefetching reduced
+packet p99 from 1,880 to 1,320 ticks. The uninterrupted pass dropped
+from 49.87 to 42.41 ns/query. Look farther out and the order reverses.
+Packet p99.99 rose from 24,047 to 26,447 ticks on that run. Across all
+three traces, Prefetch8 and Robin Hood had identical packet p99s on
+this CPU. Their median pass costs were 40.70 and 39.02 ns/query.
+
+Each of the three new traces contains ten million queries, giving
+1.25 million packet intervals and about 125 samples above packet p99.99.
+When book updates are enabled, each key causes four counter updates.
+They precede each timed lookup or packet and count toward the uninterrupted
+pass. The pass always reports time per key. Compare routers within the
+same run because system load can move the tails between runs. Router
+order rotates across seeds. The plain packet loop always precedes
+Prefetch8. That comparison measures staging and prefetch together.
+
+Download the [paired measurements](data/paired.csv) and
+[matched reuse thresholds](data/paired-reuse.csv). The
+[follow-up source](https://github.com/tpn/perfecthash/tree/ae4d54f09a71ae23102872ee9a03afe70949ea3b/examples/hft-ticker-routing)
+includes the command to reproduce this comparison. Both inline variants
+charge setup for solving the table, exporting the index and building the
+verification arrays. They release the solver and skip the JIT. The
+remaining charts below use the original runs.
 
 ## From packed keys to the first lookup
 
@@ -178,8 +283,9 @@ no place-and-route timing result or board measurement.
 
 ## Reproduce the comparisons
 
-The [example and build instructions](https://github.com/tpn/perfecthash/tree/04df3dc8417676ab1b64d05154cbfd80d19cee22/examples/hft-ticker-routing)
-cover the SDK, benchmark and RTL tests. The [measurements](data/measurements.csv)
+The [original example and build instructions](https://github.com/tpn/perfecthash/tree/04df3dc8417676ab1b64d05154cbfd80d19cee22/examples/hft-ticker-routing)
+cover the SDK, benchmark and RTL tests. The original
+[measurements](data/measurements.csv)
 and [break-even pairs](data/thresholds.csv) include all three traces on each
 processor. Performance counters cover separate replays. An unavailable
 counter reads `NA`. Seed 7 uses ten million queries per case. Seeds 10 and
