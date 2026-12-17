@@ -1,0 +1,234 @@
+---
+title: "When a perfect hash pays for an IPv6 lookup"
+subtitle: "Five million hosts, two routing tables and a miss stream that changes the winner"
+author: "Trent Nelson"
+date: 2026-12-17
+categories: [PerfectHash, Networking, IPv6, eBPF, Benchmarks]
+image: "prefix.png"
+description: "Compare tries, perfect hashing and Abseil for routes and exact flows. Explore prefix lengths, lookup budgets, build cost and two offline XDP classifiers."
+resources: ["vendor/*", "prefix.png", "ph-bokeh.js", "network-data.js", "charts.js", "post.css", "measurements.csv", "repeat.csv", "validation.csv", "v6.csv"]
+comments: false
+format:
+  html:
+    toc: true
+    css: post.css
+    include-after-body: _modals.html
+---
+
+I gave a lookup table five million IPv6 addresses and asked for the
+row number of a random member. On a Threadripper PRO 7975WX, CompactPilot
+returned **54.40 million answers per second**. Abseil's flat hash map
+returned **38.33 million**. CompactPilot used about half the lookup
+storage.
+
+Then I changed one bit in each query to make every lookup miss.
+Abseil answered **182.43 million** queries per second. CompactPilot
+managed **86.81 million**. A router that spends most of its time
+rejecting unknown hosts has a good reason to care about the second test.
+
+A forwarding table poses a different question. Many routes can match the
+same address. Which one has the longest prefix?
+
+## Where the prefixes are {#prefixes}
+
+I took the [RouteViews IPv6 snapshot](https://archive.routeviews.org/route-views6/bgpdata/2025.12/RIBS/rib.20251201.0000.bz2)
+from December 1, 2025 at 00:00 UTC, cleared host bits and kept one copy of
+each network across peers. That left 245,009 networks at 52 lengths.
+The /48s alone account for 111,145 entries. Just 21 networks extend
+beyond /64.
+
+If I had 16 slots for the most common lengths through /64, how much of
+the table would fit? Change **Length slots** to see which prefixes
+move. Select a bar to find its row. Each chart has a fullscreen view
+and exports the table as CSV.
+
+```{=html}
+<div id="mount-prefix"></div>
+```
+
+Sixteen lengths cover **97.86%** of the networks. The tail has 5,241
+entries, of which 5,220 are at or below /64. A fallback that handles
+only longer lengths would lose almost the entire tail. And prefix counts
+tell us nothing about the fraction of packets headed to those networks.
+
+Suppose the first group contains a /48 and the other group has a /56
+inside it. Finding the /48 still leaves work to do. The two-tier
+reference checks all remaining lengths that could improve the match.
+It simulates the groups with scalar lookups. The slider changes the
+assignment diagram only.
+
+I also tried [PhPrefix](/posts/string-prefix-ph/). It compares byte
+strings, so I emitted a byte for each octet boundary and for each
+populated length between boundaries. The last byte at an intermediate
+boundary contains the relevant high bits. A /47 can now end one byte
+before its /48 child. A root bitmap can eliminate most candidate
+lengths before probing.
+
+That filter mattered. Instrumenting the correctness replay on both
+AVX-512F and AVX2 showed **zero entries into the vector candidate loop**
+on the two public snapshots. A synthetic boundary test reached it
+8,405 and 17,477 times respectively. A wide build alone says little
+about which instructions actually handle the routes.
+
+## A lookup budget per packet {#throughput}
+
+The second snapshot is [RouteViews IPv4](https://archive.routeviews.org/bgpdata/2025.12/RIBS/rib.20251201.0000.bz2)
+at the same time from a different collector. It contains 1,076,659
+unique networks. For both families I used each network's row number as
+the forwarding result and checked the endpoints against a binary radix
+trie. This avoids assigning a routing policy to a collection of BGP
+announcements.
+
+Select **IPv6 LPM** and **Zipf** to sample popular networks. A random
+host in a sampled network can fall into a more specific one. The radix
+trie supplies the expected answer for the actual address. **Uniform**
+samples the entire address space. Both collectors carry a default
+route, so even the addresses that match nothing else are hits.
+
+```{=html}
+<div id="mount-rate"></div>
+```
+
+On the 7975WX the multibit trie handled **39.29 million** Zipf IPv6
+queries per second. PhPrefix handled 5.94 million. The two-tier reference
+handled 0.78 million. On IPv4, DIR-24-8 spent 64 MiB on the first 24 bits
+alone and answered 649.49 million Zipf queries per second.
+
+For scale, the dashed lines charge 84 bytes per packet, including the
+preamble and gap. At 100 Gb/s that leaves about 6.72 ns for a packet.
+These bars assume one lookup per packet. They omit reception, parsing,
+queueing, policy and transmission. A batch rate also hides the latency
+of an individual dependent lookup.
+
+## Paying for exact membership {#reuse}
+
+For the host test I put 16 synthetic IPv6 addresses in each /64.
+The 104-bit flow key contains two IPv4 addresses, two ports and a
+protocol. The 128-bit variant adds a 24-bit tenant identifier. Each
+fixture has five million rows. The port pair is a permutation of the row
+number, a regularity that real traffic need not share.
+
+The [wide-key builder](https://github.com/tpn/perfecthash/pull/174)
+looks for bits that distinguish members. Its 32-bit search exhausted
+the candidates it tried on each large fixture. The separate 64-bit
+CompactPilot build found a projection using both words in each case.
+A projection that distinguishes all members can still send an unknown
+address to a perfectly good row. I keep the original 16 bytes at each
+slot, check the key and return a four-byte ID only for a match.
+
+This table needs 80 million bytes for verification keys and 20 million
+for IDs. The index and plan add 1,661,682 bytes. The chain baseline
+uses 153,554,432 bytes. The estimate for Abseil with XXH3 is 209,715,175
+bytes from slot capacity, value size and one control byte per slot.
+The charts report MiB and exclude allocator overhead, compiled code,
+temporary buffers and build scratch.
+
+```{=html}
+<div id="mount-reuse"></div>
+```
+
+Set the reference to **AbseilXXH3**, choose **IPv6 hosts** and change
+the workload to **Uniform**. For the 7975WX, try 676 and 677 passes.
+CompactPilot spent 1.565 seconds building the table compared with
+0.198 seconds for Abseil. It saved about 2.02 milliseconds per pass.
+At 677 passes the savings finally exceed the extra setup cost.
+On the GB10 CPU that takes 2,383 passes. On the 104-bit miss stream
+Abseil beats CompactPilot at every reuse count on both CPUs.
+Chaining costs less to set up. On the 7975WX it wins the first eight
+passes on total time. Abseil takes the lead at pass nine there and
+at pass one on GB10.
+
+The explorer computes $A + Kp$ for build time $A$ and median batch time
+$p$. It uses integer nanoseconds to find the first strictly cheaper
+positive pass count and the last one if an advantage expires. Each
+pass contains 262,144 queries. The calculation assumes a fixed workload
+and unchanged tables across passes.
+
+### How much does the crossover move?
+
+I repeated the full experiment twice. All 120 rows agreed on methods,
+query counts, misses, storage and output checksums. CompactPilot won
+the uniform host lookup each time. The size of its advantage varied.
+
+| CPU | Run | Time saved per batch | First cheaper batch |
+|---|---:|---:|---:|
+| 7975WX | 1 | 2.020 ms | 677 |
+| 7975WX | 2 | 2.625 ms | 525 |
+| 7975WX | 3 | 3.688 ms | 353 |
+| GB10 | 1 | 0.401 ms | 2,383 |
+| GB10 | 2 | 0.244 ms | 3,924 |
+| GB10 | 3 | 0.436 ms | 2,191 |
+
+On GB10 a change of just 157 microseconds per batch between the first
+two runs moved the crossover by over 1,500 passes. The charts use the
+first run throughout. Treat each threshold as the answer for those
+particular measurements. The [second](repeat.csv) and
+[third](validation.csv) runs give two more sets of inputs for the
+same calculation.
+
+## What fits in an XDP classifier? {#xdp}
+
+I generated two eBPF classifiers for five million synthetic IPv4 sources.
+Each one checks an untagged, unfragmented IPv4 frame without options,
+looks up a single array value, computes a candidate and verifies the
+source address before returning a drop decision. Unsupported inputs pass.
+
+```{=html}
+<div id="mount-xdp"></div>
+```
+
+Chm01 took 86 decoded instructions and an 87,108,872-byte array
+value. CompactPilot took 173 instructions and 21,661,660 bytes.
+Some instructions occupy two encoded slots. The smaller data image
+therefore came with a larger program. Neither count predicts how much
+time a packet spends in the kernel.
+
+I compiled with Clang targeting BPF, checked the disassembled control
+flow for cycles and replayed 5,010,054 cases per program in uBPF,
+including 9,980 confirmed nonmembers. The harness supplies the map
+value in userspace. Kernel allocation of such large values, verifier
+acceptance and live forwarding remain untested.
+
+Checking every member has a subtle blind spot. I removed one complete
+address from a 1,001-rule file and replayed the other 1,000 against
+the original classifier. Every remaining member still matched, and
+the one guaranteed miss still missed. The harness now checks a rule
+count and an index length in the first two words of the map. Those
+numbers also let it reject an extra word at the end of the image
+before running the classifier. In the program itself, a declared
+count or index length that differs from the compiled value returns
+`XDP_PASS`. I tested each comparison by changing just that word and
+confirming that a known member passed. These checks added four bytes
+to each map and two instructions to each program.
+
+## Reproduce the measurements {#data}
+
+The [example and build instructions](https://github.com/tpn/perfecthash/tree/a154a9f9f4cf66868c6260e4ab384664530791e2/examples/networking-ipv6-xdp)
+include the archive checksums, generator and replay commands. Download
+the [120 measurements](measurements.csv), [run two](repeat.csv),
+[run three](validation.csv) and the [IPv6 histogram](v6.csv). The [first benchmark revision](https://github.com/tpn/perfecthash/commit/f76acf9114354d2593c63c456be2053ea1f96704),
+[second revision](https://github.com/tpn/perfecthash/commit/12406032b892bbc858cd2cd653bba36fb4e45b1d)
+and [third revision](https://github.com/tpn/perfecthash/commit/ec65aad51ad816eb6cf32ce9b1031886d84d19b8)
+pin the code used for each run.
+
+I used one pinned CPU thread on a Threadripper PRO 7975WX with Clang
+and AVX-512F, and one on a DGX Spark GB10 with GCC and Armv8-A.
+Each method builds once. The two PhPrefix modes share an index.
+The exact-key SDK build includes projection, solving, compilation
+and slot mapping. The SDK processes a 128-bit batch in chunks of 64.
+With the requested width of one, the installed probe has no prefetch.
+For the five-million-key CompactPilot tables, all 262,144 probes in a
+timed pass took the SDK's portable prefetch path. The reported
+throughput includes projection and full-key verification.
+
+I excluded input decoding and query generation,
+warmed each workload once and took the median of seven passes.
+Checks compare every returned ID outside the timed region.
+The full membership check also tests one independently confirmed
+nonmember per input row. Host misses change a network bit. Tuple
+misses change a protocol bit.
+
+For these snapshots I'd keep the multibit trie for IPv6 routes.
+For a stable set of exact hosts I'd first measure the miss rate and
+the time between rebuilds. Those two numbers can change the answer
+even when the keys and the CPU stay the same.
