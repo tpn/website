@@ -1,0 +1,40 @@
+/* Copyright (c) 2026 Trent Nelson. SPDX-License-Identifier: Apache-2.0 */
+@import url("../perfecthash-2026-sota-benchmarks/post.css");
+.scene, .sector-view { padding: 1.3rem; border-radius: .8rem; background: #0b1827; color: #d0f6f6; }
+.scene input, .sector-view input { width: 100%; accent-color: #5fe3c8; }
+.scene canvas { display: block; width: 100%; }
+.sector-view { margin: 1rem 0 1.5rem; font-variant-numeric: tabular-nums; }
+.sector-view label, .sector-view output { font-size: .86rem; color: #d0f6f6; }
+.sector-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.sector-controls select { margin-left: .4rem; padding: .3rem; background: #152e44; border: 1px solid #7091a6; border-radius: .3rem; color: #fff; }
+.sector-view input { display: block; margin: .7rem 0; }
+.sector-view :focus-visible { outline: 2px solid #ffdf85; outline-offset: 4px; }
+.heatmaps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.heatmaps canvas { width: 100%; image-rendering: pixelated; border: 1px solid #355271; display: block; }
+.heatmaps figure { margin: 0; }
+.heatmaps figcaption { color: #d0f6f6; font-size: .88rem; margin-bottom: .45rem; }
+.heatmaps figcaption span { display: block; color: #95e4d3; font-size: .78rem; }
+.sector-view .legend { display: flex; align-items: center; gap: .7rem; margin: .9rem 0 .55rem; font-size: .8rem; }
+.sector-view .legend[hidden] { display: none; }
+.sector-view .legend div { flex: 1; height: .65rem; background: linear-gradient(90deg,#0c2036,#197a97,#64d6bc,#ffdf85); }
+#sector-summary { display: block; margin-top: .75rem; }
+@media (max-width: 620px) {
+  .heatmaps { grid-template-columns: 1fr; }
+  .sector-view { padding: .9rem; }
+  .sector-controls select { margin-left: .15rem; }
+}
+.ph-card-actions, .ph-dialog-nav { flex-shrink: 1; min-width: 0; max-width: 100%; }
+.ph-card-header, .ph-controls { min-width: 0; }
+.ph-viz-card { overflow: clip; }
+@media (max-width: 700px) {
+  .ph-controls, .ph-card-header { padding: .8rem; gap: .6rem; }
+  .ph-controls label { flex: 1 1 115px; min-width: 0; }
+  .ph-controls label:has(select:is([id$="-run"], [id$="-area"], [id$="-base"])) {
+    flex-basis: 200px;
+  }
+  .ph-controls select { min-width: 0; width: 100%; padding: .35rem; }
+  .ph-card-title-group { min-width: 0; }
+  .ph-card-actions { gap: .35rem; }
+  .ph-btn { font-size: .8rem; padding: .35rem; }
+  .ph-plot-slot, .ph-table-slot { padding-inline: .15rem; }
+}
