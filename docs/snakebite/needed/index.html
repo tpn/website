@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Trent Nelson (archive layout only) -->
+<!-- Original text and artwork © 2012 Snakebite, Inc.
+     Source: https://web.archive.org/web/20121130084137/http://www.snakebite.net/needed -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Needed · Snakebite · 2012 time capsule</title>
+  <link rel="canonical" href="https://trent.me/snakebite/needed/">
+  <link rel="icon" href="../images/favicon.ico">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../archive.js" defer></script>
+</head>
+<body>
+  <aside class="capsule" aria-label="Historical notice">
+    <strong>Snakebite · 2012 time capsule</strong>
+    The project began winding down around 2013.
+    <button type="button" aria-label="Dismiss historical notice">×</button>
+  </aside>
+  <header>
+    <nav aria-label="Snakebite">
+      <a href="../">Home</a>
+      <a href="../news/">News</a>
+      <a href="../network/">Network</a>
+      <a href="../vision/">Vision</a>
+      <a href="../needed/" aria-current="page">Needed</a>
+      <a href="../donate/">Donate</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <a class="brand" href="../">
+      <img src="../images/logo.gif" alt="" width="50" height="44">
+      <span>snakebite<small>the open source development network</small></span>
+    </a>
+    <img class="banner" src="../images/snakebite-header-rough.jpg" alt="" width="1280" height="350">
+  </header>
+  <main>
+    <h1>Needed</h1>
+    <p class="context">This was Snakebite’s hardware and software wish list in 2012.</p>
+    <h2 id="microsoft">Microsoft</h2>
+    <p>Dear Microsoft, guess what we need from you?  Nothing.  Well, apart from money, nothing.</p>
+    <p>You pledged support for Snakebite as soon as the idea was brought to your attention some four and half years ago.  Providing us with an MSDN Subscription has allowed us to access any and all the Microsoft software we’ve needed from day one.</p>
+    <p>Thanks Microsoft.  You’re ace.  And we’d love for you to become an official sponsor.</p>
+    <h2 id="hp">HP</h2>
+    <p>You guys were fantastic from day one, too.  The fact that you had a public-facing website for your open source division with a contact form was a small but significant aspect that seems to be overlooked by other enterprises.  Being able to actually contact someone in your open source division was invaluable.</p>
+    <p>And your subsequent donations of not only licenses and software for Tru64 and HP-UX but also hardware (two Itanium rx5670s) were incredible.</p>
+    <p>Thanks HP, your initial support helped get Snakebite to where it is today.</p>
+    <p>That being said, here’s a list of new things we need ;-)</p>
+    <ul>
+      <li>Access to patches/updates for HP-UX 11iv2 and 11iv3.</li>
+      <li>Access to Tru64 UNIX software updates.</li>
+      <li>Licenses for Tru64 UNIX (the initial licenses you provided have long since expired, and we’ve only just recently set the AlphaServer back up.)</li>
+      <li>Licenses for your aC/C++ compiler suite.  I’ve been making use of the evaluation versions on the build slaves for the past few months.</li>
+      <li>Access to OpenVMS software.  We’ve already got one of the rx5670s set up running HP-UX, and we’d like to put OpenVMS on the other one.</li>
+      <li>If you’re able to still issue licenses for HP SAN Switches (based on Brocade Silkworms), that would be incredibly useful.  Our entire SAN fabric is comprised of HP SAN Switch 2/16EVs, and it would be useful to have access to some of the advanced trunking and port health monitoring facilities.</li>
+    </ul>
+    <h2 id="oracle">Oracle</h2>
+    <p>In general, accessibility to your software offerings is outstanding.  I’ve been able to set up Solaris 9, 10 and 11 servers with the Sun Studio 12.3 Compiler Suite via downloads direct from oracle.com.  (Side note: Solaris 11.1 is fantastic.  And that’s coming from someone who has worked with just about every version of UNIX over the past few years.)</p>
+    <p>We’re only left with a couple of things we need from you:</p>
+    <ul>
+      <li>Access to firmware updates for our Sun Fire v20z, v40z and 280R servers.</li>
+      <li>Access to legacy compilers for our SPARC Solaris 9 box (the SUNWspro compiler suite?).</li>
+    </ul>
+    <p>If you’re feeling generous, we’d love a slightly more contemporary SPARC box than the 8-year-old Sun Fire 280Rs (UltraSPARC IIIs) we’ve currently got.  Something that could at least run Solaris 11 would be fantastic.</p>
+    <h2 id="apple">Apple</h2>
+    <p>For the first few years, Snakebite’s Apple/OS X coverage was non-existent.  In order to rectify that, I reluctantly donated my Mac Pro (which was previously being used as my Windows 7-based flight simulator, of all things) to the Snakebite cause.</p>
+    <p>So, we now have decent hardware (dual quad-core Xeons with 32GB of RAM) running OS X 10.8.  However, we’d like to increase coverage to previous OS X versions as well.  OS X isn’t the easiest thing to (legally) virtualize though, so we’re open to suggestions.  Perhaps we need OS X Server versions of previous releases that we could run via VMWare?</p>
+    <h2 id="ibm">IBM</h2>
+    <p>I struggled relentlessly to find some open source contacts at IBM in the early days in order to get access to AIX.  It was impossible.  I spent about $4500 on a bunch of IntelliStation 275s just so I could have some RS/6000 coverage, but couldn’t find anyone to help me put AIX on them.  I ended up giving up and spent hundreds and hundreds of dollars on eBay buying AIX media.  So, the good news is that I now have access to every version of AIX from 4.3.x to 7.1.</p>
+    <p>And not to be all doom-and-gloom: now that I’ve got an AIX 7.1 system up and running, I’ve been able to get updates to it for free.  Your patching/upgrade system is quite nice and simply required web registration, nothing else.  That’s great.</p>
+    <p>The biggest thing we need for now is licenses for the xlc 12.1 compiler suite.  I installed an evaluation copy on the AIX 7.1 system, but it has since expired (which has resulted in the build slave on that box being pretty useless).</p>
+    <p>Also, if you’re feeling generous, it’d be nice to have some more contemporary PowerPC servers.  The Power4 IntelliStations are showing their age.</p>
+    <h2 id="sgi">SGI</h2>
+    <p>I couldn’t consider Snakebite to be complete without some IRIX/MIPS coverage, so I sourced a quad R14K Origin 300 off eBay a while ago.  However, as it shipped with no hard drives, putting IRIX on it has been a challenge, to say the least.</p>
+    <p>I realize IRIX/MIPS is a legacy platform now, but you have an active and enthusiastic open source fan base (nekoware et al), and I’m keen to keep that magic alive.  So, we need:</p>
+    <ul>
+      <li>Access to IRIX.</li>
+      <li>Access/licenses for the MIPS Pro 7.4 compiler suite.</li>
+    </ul>
+    <h2 id="intel">Intel</h2>
+    <p>Snakebite’s all about providing developers with access to as many different tools as possible, and compilers are obviously no exception to that.  It would be great to get access to the Intel C compilers.</p>
+    <h2>Red Hat, Canonical, Novell et al</h2>
+    <p>Snakebite’s Linux coverage is non-existent at the moment.  However, we’re keen to add Linux coverage in the future, especially with enterprise offerings that wouldn’t normally be available to open source developers for free.</p>
+  </main>
+  <footer>
+    © 2012 Snakebite, Inc. All Rights Reserved. ·
+    <a href="https://web.archive.org/web/20121130084137/http://www.snakebite.net/needed">Wayback capture</a> ·
+    <a href="https://trent.me/projects/">trent.me</a>
+  </footer>
+</body>
+</html>

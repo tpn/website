@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Trent Nelson -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 228"
+     font-family="sans-serif" font-size="21" fill="#433b61" text-anchor="middle">
+  <title>Vendors and projects connected through Snakebite</title>
+  <path stroke="#807890" stroke-width="2" fill="none" d="M150 48L260 114 M150 114H260 M150 180L260 114 M450 48L340 114 M450 114H340 M450 180L340 114"/>
+  <rect x="20" y="27" width="130" height="42" rx="5" fill="#ede9f3"/>
+  <text x="85" y="55">Vendor A</text>
+  <rect x="20" y="93" width="130" height="42" rx="5" fill="#ede9f3"/>
+  <text x="85" y="121">Vendor B</text>
+  <rect x="20" y="159" width="130" height="42" rx="5" fill="#ede9f3"/>
+  <text x="85" y="187">Vendor C</text>
+  <rect x="450" y="27" width="130" height="42" rx="5" fill="#e2f2ed"/>
+  <text x="515" y="55">Project A</text>
+  <rect x="450" y="93" width="130" height="42" rx="5" fill="#e2f2ed"/>
+  <text x="515" y="121">Project B</text>
+  <rect x="450" y="159" width="130" height="42" rx="5" fill="#e2f2ed"/>
+  <text x="515" y="187">Project C</text>
+  <rect x="225" y="90" width="150" height="48" rx="5" fill="#736882"/>
+  <text x="300" y="121" fill="white" font-weight="bold">Snakebite</text>
+</svg>
