@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Trent Nelson
 
 const notice = document.querySelector('.capsule');
-const key = 'snakebite-2012-dismissed';
+const key = 'snakebite-history-dismissed';
 
 try {
   notice.hidden = sessionStorage.getItem(key) === 'yes';
