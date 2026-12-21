@@ -176,8 +176,24 @@
         {...choice("passes", "Passes", [1,5,10,12,13,18,19,20,21,50,100,561,562,1000,10000].map(n=>[String(n),n.toLocaleString()])), default:"10"}],
       render:cost,plotHeight:320,tableHeight:185});
   }
-  B.boot(init).catch(e => {
+  // The browser can follow a fragment before the charts above it
+  // have any height. Revisit that section once, unless the reader moved on.
+  const target = document.getElementById(location.hash.slice(1));
+  const ready = B.boot(init).catch(e => {
     document.getElementById("mount-heat").textContent = "Interactive charts could not load. Use the downloadable CSV tables below.";
     console.error(e);
   });
+  if (target?.querySelector(":scope > .lookup-diagram")) {
+    const input = new AbortController();
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, () => input.abort(), {passive: true, signal: input.signal});
+    }
+    ready.then(async () => {
+      await document.fonts.ready;
+      if (!input.signal.aborted && location.hash === "#" + target.id) {
+        target.scrollIntoView({behavior: "instant"});
+      }
+      input.abort();
+    });
+  }
 })();
