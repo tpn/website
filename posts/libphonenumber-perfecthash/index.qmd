@@ -1,0 +1,236 @@
+---
+title: "How much of a phone lookup is the prefix?"
+subtitle: "Swapping the map inside Google’s C++ libphonenumber"
+author: "Trent Nelson"
+date: 2026-12-21
+categories: [PerfectHash, C++, Benchmarks, libphonenumber]
+description: "PhPrefix cut the cost of a shuffled map lookup by about two thirds. What survives when we parse the number and ask for a place name?"
+image: prefix.png
+image-alt: "1201200 matches Jersey City, NJ. 1201201 falls back to 1201, New Jersey."
+resources: [prefix.png, results.csv, setup.csv, counts.csv, replay.py, ../prefix-lab/study.js, ../prefix-lab/study.css]
+comments: false
+format:
+  html:
+    toc: true
+    css: ../prefix-lab/study.css
+---
+
+Look up `+1 201 200` in the [English prefix map](https://github.com/google/libphonenumber/blob/48eba20d8b96f304d59d0a0f268949cb68b1103f/resources/geocoding/en/1.txt#L22-L26)
+and you get **Jersey City, NJ**. Change the last digit to a one
+and you get **New Jersey**. The second exchange is in service too.
+The map just has a less specific answer for it.
+
+In [A million keys later](/posts/string-prefix-ph/) I managed to
+skip the perfect hash table altogether on half of the misses in a
+synthetic workload. Here I used 198,011 in-service exchanges from
+[NANPA](https://nanpa.com/reports/co-code-reports/cocodes_assign),
+once each. Only 1,354 inputs missed. The bitmap couldn't rule out
+a single one of them.
+
+I replaced the map in Google's C++ libphonenumber with
+[PhPrefix](https://github.com/tpn/perfecthash/tree/ca03b8ccd5edf35497c3cecf240fe3545202e1de/examples/string-prefix-perfecthash).
+On shuffled inputs the lookup went from **318 to 105 ns** in the
+first run and **290 to 86 ns** in the second. When I timed the
+whole geocoder on those same parsed numbers, the new map saved
+only **3.6% to 4.7%**. I wanted to know where the rest went.
+
+## Which digits matter? {#exchange}
+
+Google ships 32,498 English prefixes for country calling code 1.
+[AreaCodeMap::Lookup](https://github.com/google/libphonenumber/blob/48eba20d8b96f304d59d0a0f268949cb68b1103f/cpp/src/phonenumbers/geocoding/area_code_map.cc#L42-L91)
+takes a parsed `PhoneNumber`. It gets the national digits, prepends the
+country code and converts the result to an integer. At each possible
+length it converts back to decimal text, truncates if necessary, parses
+the shorter prefix and binary searches a sorted integer array. The last
+search bounds the next one.
+
+PhPrefix uses the same national digits and country code. It keeps
+the string and asks for the longest matching prefix. Both paths return
+a pointer into Google's description array, or null on a miss.
+
+Try `1201201`. Seven digits miss, six miss, and the second bitmap
+column lets us skip five. Four digits hit. Then try `1670233`. We
+can skip two lengths and still have to check the other two.
+
+```{=html}
+<div class="prefix-study trace" data-study="phone" hidden></div>
+```
+
+There are only four lengths. Each gets a bit in two columns of
+256 64-bit masks, **4 KiB** in total. The first column samples the
+first three bytes. The second samples bytes 3 and 4, counting from
+zero. A four-digit key has no byte 4, so we have to allow its
+length in every bucket of the second column.
+
+::: {.study-table}
+| Prefix length | Stored prefixes | Longest matches |
+|:---|---:|---:|
+| 7 | 31,257 | 28,619 |
+| 6 | 809 | 6,337 |
+| 5 | 22 | 1,128 |
+| 4 | 410 | 160,573 |
+| No match | | 1,354 |
+:::
+
+Just 410 entries answer **81%** of the queries. They're the last
+ones we try. In an [untimed replay](replay.py), Google needed
+692,385 binary searches. PhPrefix needed 520,581 length probes.
+Those operations cost different amounts. With four lengths and
+keys at most seven bytes long, this lookup uses the
+[scalar path](https://github.com/tpn/perfecthash/blob/ca03b8ccd5edf35497c3cecf240fe3545202e1de/examples/string-prefix-perfecthash/src/PhString.cpp#L628-L696).
+The timings include changes to decimal conversion and to the search
+itself. They can't tell us how much each saved.
+
+## What if we keep the integer? {#measurements}
+
+All my inputs have ten national digits. I can divide the national
+number by 10,000, add 1,000,000 for the country code and search
+Google's existing array. On a miss, divide by ten and try again.
+This version assumes the exact number format and prefix lengths
+above. It needs no new index.
+
+Select **Sorted** to put adjacent exchanges back together.
+**Geocode** starts with a parsed object. **Parse + geocode** starts
+with a string. Each stage has its own scale.
+
+```{=html}
+<div class="prefix-study compare" data-study="phone" hidden></div>
+```
+
+These are nanoseconds per map lookup. Each pair gives the first run
+and the repeat in reverse method order.
+
+::: {.study-table}
+| Input | Google | PhPrefix | Integer search | Google again |
+|:---|---:|---:|---:|---:|
+| Shuffled | 317.54 / 290.38 | 104.85 / 86.20 | 118.53 / 113.23 | 301.95 / 288.58 |
+| Sorted | 200.32 / 187.68 | 89.21 / 71.99 | 31.25 / 29.62 | 199.07 / 187.80 |
+:::
+
+The integer version took about 30 ns on sorted input and over
+110 ns on the same numbers shuffled. PhPrefix led both shuffled
+lookup runs. The integer version led both sorted runs. The sequences
+contain precisely the same prefix lengths and answers. I didn't
+measure cache or branch misses.
+
+I ran the stock code twice in each round. On the first shuffled
+run, even those two medians differed by about 5%. I repeated the
+[map tests](https://github.com/tpn/website/tree/main/posts/libphonenumber-perfecthash/bench/sensitivity)
+when the machine was quieter. This time shuffled queries took
+292 and 296 ns with Google, 91 and 90 ns with PhPrefix, and
+112 and 114 ns with the integer search. The sorted integer
+search still came in under 30 ns.
+
+## The map doesn't have the last word {#geocoder}
+
+I compiled two extra copies of
+[PhoneNumberOfflineGeocoder](https://github.com/google/libphonenumber/blob/48eba20d8b96f304d59d0a0f268949cb68b1103f/cpp/src/phonenumbers/geocoding/phonenumber_offline_geocoder.cc#L165-L213).
+One uses PhPrefix, the other the integer search. The original
+geocoder is the baseline. Each copy still checks the number type,
+takes the map lock, selects the language and handles fallback.
+
+Of the 1,354 raw map misses, the geocoder returned a country for
+1,318 geographical numbers and 11 nongeographical ones. The
+remaining 25 got an empty string because the type was unknown.
+That's **197,986 nonempty descriptions** from only 196,657 map
+hits. I checked [those counts](counts.csv) separately. A geographical
+miss can even visit the English map twice when the requested
+language is already English.
+
+Now the unit is **microseconds per number**. Each row times the
+whole operation named in the first column.
+
+::: {.study-table}
+| Operation | Input | Google | PhPrefix | Integer search | Google again |
+|:---|:---|---:|---:|---:|---:|
+| Geocode | Shuffled | 6.676 / 6.557 | 6.365 / 6.322 | 6.372 / 6.381 | 6.538 / 6.595 |
+| Geocode | Sorted | 6.271 / 6.546 | 6.155 / 6.662 | 6.073 / 6.286 | 6.304 / 6.499 |
+| Parse + geocode | Shuffled | 13.905 / 14.054 | 13.821 / 13.763 | 14.015 / 13.832 | 13.938 / 14.028 |
+| Parse + geocode | Sorted | 13.778 / 13.706 | 13.599 / 13.610 | 13.658 / 13.453 | 13.714 / 13.697 |
+:::
+
+On shuffled numbers the new map saved about 0.2 µs per lookup.
+For scale, the entire stock map lookup took about 0.3 µs alongside
+a 6.6 µs geocoder call. With sorted inputs, PhPrefix edged out
+Google in the first geocoder run and fell behind in the second.
+
+Starting with the phone number as a string, the shuffled test
+went from 13.905 to 13.821 µs in the first run and from 14.054
+to 13.763 µs in the repeat. That's **0.6% and 2.1%** less time
+per number. One PhPrefix pass took 18.9 µs per number on this
+shared machine. I'd want a much steadier result before counting on
+a small saving like that in a service.
+
+## Would I build the index? {#cost}
+
+Google's [default storage](https://github.com/google/libphonenumber/blob/48eba20d8b96f304d59d0a0f268949cb68b1103f/cpp/src/phonenumbers/geocoding/default_map_storage.cc)
+already has the integers and descriptions compiled in.
+The PhPrefix adapter keeps those arrays and adds an estimated
+1,145,547 bytes of index storage per English +1 map.
+In the two shuffled map runs, initializing the adapter took 14.26
+and 11.98 ms. Google's map just points at the compiled arrays.
+
+If I divide the extra setup time by the difference between the
+two lookup medians, I get about **67,000 and 59,000 shuffled
+lookups** to break even against Google. Against the integer search
+it takes roughly **1.04 million and 443,000**. These are estimates
+at the observed warm rates. I didn't time a job at each crossover.
+
+Try **198,011**, one pass over the file. The integer search wins
+once we charge for construction. At **1 million**, the two runs
+disagree. Each estimate adds one measured map initialization to
+the selected number of shuffled lookups at the median time per
+lookup. It excludes parsing and geocoding.
+
+```{=html}
+<div class="prefix-study estimate" hidden></div>
+```
+
+For a service that already has parsed numbers, reuses its English
+map and receives exchanges out of order, I'd try PhPrefix. For
+a one-off job over this sorted file, I'd use the integer search.
+It costs less to set up and less per query. I wouldn't use either
+of those lookup ratios to size a service that starts with raw text.
+
+## Repeating the experiment {#reproduce}
+
+I used the December 21, 2026 [NANPA all-states assignment report](https://nanpa.com/reports/co-code-reports/cocodes_assign).
+I kept one copy of every assigned, in-service area code and
+exchange (`Use = AS`, `In Service = Yes`). I prepended `+1` and
+appended four synthetic zeros so the parser would see a full
+number. The longest key in this table ends before those zeros.
+The test includes no subscriber records. Every exchange gets the
+same weight, regardless of call volume. The label describes a
+numbering prefix. It tells us nothing about a caller's whereabouts.
+The synthetic digits can affect how Google classifies the number.
+
+I built [libphonenumber 9.0.46](https://github.com/google/libphonenumber/tree/48eba20d8b96f304d59d0a0f268949cb68b1103f/cpp)
+and the adapters with GCC 13.3, Release and `-march=native` on a
+Threadripper PRO 7975WX. One pinned thread ran two warmups and
+seven timed passes per method. The repeat reversed method and
+input-order scheduling. Each cell reports the median time per
+number over complete passes. A second stock run in each pass
+shows the variation from measuring the same code twice.
+
+I checked all 198,011 map results against an independent search
+for the longest key, including the identity of the description
+pointer. Two entries can share a place name. In a [separate replay](https://github.com/tpn/website/blob/main/posts/libphonenumber-perfecthash/bench/Sentinels.cpp)
+I gave each prefix a unique label and checked that the map returned
+the right row. All three methods agreed, covering 29,673 distinct
+matching keys. I compared every geocoder output string with stock.
+The checks run outside the timer. The parsing test includes
+`PhoneNumberUtil::Parse` on each string. All tests reuse their
+maps after warmup.
+
+[Benchmark source and build instructions](https://github.com/tpn/website/tree/main/posts/libphonenumber-perfecthash/bench)
+ · [All passes](results.csv)
+ · [Setup](setup.csv)
+ · [Length replay](replay.py)
+
+The [other experiment](/posts/wordpiece-perfecthash/) replaces the
+WordPiece search inside Hugging Face's Rust tokenizer. There the
+first question is how often we even reach the prefix code.
+
+```{=html}
+<script src="../prefix-lab/study.js"></script>
+```

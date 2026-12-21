@@ -1,0 +1,13 @@
+stage,dataset,order,stock,control,ph,numeric,ph_index_bytes
+map,shuffle,forward,170,41,14262420,470,1145547
+map,shuffle,reverse,201,40,11983423,360,1145547
+map,sorted,forward,170,40,13955749,511,1145547
+map,sorted,reverse,120,40,11547723,330,1145547
+geo,shuffle,forward,121,40,12633473,320,1145547
+geo,shuffle,reverse,190,30,12055191,351,1145547
+geo,sorted,forward,330,40,11616768,170,1145547
+geo,sorted,reverse,200,41,11967766,441,1145547
+parse,shuffle,forward,180,40,12498061,401,1145547
+parse,shuffle,reverse,170,111,12512699,251,1145547
+parse,sorted,forward,320,40,12538050,311,1145547
+parse,sorted,reverse,160,40,12273062,321,1145547

@@ -1,0 +1,5 @@
+stage,dataset,order,stock,control,ph,numeric,ph_index_bytes
+map,shuffle,forward,381,40,12746381,441,1145547
+map,shuffle,reverse,160,40,12023420,330,1145547
+map,sorted,forward,340,110,12530049,401,1145547
+map,sorted,reverse,330,120,12386609,320,1145547

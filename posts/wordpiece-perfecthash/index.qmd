@@ -1,0 +1,231 @@
+---
+title: "How often does WordPiece need a prefix search?"
+subtitle: "Putting PhString and PhPrefix inside Hugging Face’s Rust tokenizer"
+author: "Trent Nelson"
+date: 2026-12-21
+categories: [PerfectHash, Rust, C++, NLP, Benchmarks]
+description: "I swapped the search inside two releases of Hugging Face’s Rust tokenizer, timed 11,873 complete questions and counted how often the tokenizer reached the index."
+image: prefix.png
+image-alt: "BERT splits disobedience into di, ##so, ##bed and ##ience."
+resources: [prefix.png, results.csv, results-0.22.2.csv, replay.py, ../prefix-lab/study.js, ../prefix-lab/study.css]
+comments: false
+format:
+  html:
+    toc: true
+    css: ../prefix-lab/study.css
+---
+
+How many candidates does WordPiece try when it tokenizes
+`civil disobedience`?
+
+The uncased BERT vocabulary has `civil`. It doesn't have
+`disobedience`. Hugging Face's Rust WordPiece implementation in
+version 0.22.2 gets the first word in one try. For the second
+it tries 27 candidate strings before settling on four tokens.
+My version processes that second word with one exact lookup and
+four longest-prefix calls. Across all the words that needed
+splitting, my version was **1.33× as fast**. On complete questions
+I couldn't find a speedup.
+
+Then I tried Hugging Face's **1.0.0** release. With a fresh tokenizer,
+the stock implementation took **3.23 µs per question** against
+**3.58 µs** for mine. On the second trip through the questions,
+the word cache could answer every request.
+
+## Twenty-seven candidates for one word {#pieces}
+
+Try `civil`, then `disobedience`. Each row in the lower diagram
+starts with all the text left to match. Each gray block drops one
+more character. The green block ends the search for that piece.
+
+```{=html}
+<div class="prefix-study trace" data-study="words" hidden></div>
+```
+
+The [0.22.2 loop](https://github.com/huggingface/tokenizers/blob/6573f2c56172bac56f211e77934be3215adef2c2/tokenizers/src/models/wordpiece/mod.rs#L224-L280)
+tries `disobedience`, `disobedienc` and so on down to `di`.
+That takes eleven tries. Now we're in the middle of the word.
+It prepends `##` to each candidate, starting with `##sobedience`.
+Nine tries get us to `##so`. Six more find `##bed`. The last piece,
+`##ience`, fits on the first try. The two hash signs mark a
+continuation in the vocabulary and consume no input bytes.
+
+In [A million keys later](/posts/string-prefix-ph/) I built a
+table with both `Find` and `Longest`. I put all 30,522
+[BERT vocabulary entries](https://huggingface.co/google-bert/bert-base-uncased/blob/86b5e0934494bd15c9632b12f734a8a67f723594/vocab.txt)
+in one table. In a second table I put the 5,828 continuation
+entries, stripped off the two hash signs and saved the original ID
+of each entry. Both indexes have to solve their PerfectHash graphs
+for the benchmark to run.
+
+An exact hit in the full table finishes the word. After a miss,
+`Longest` finds the first piece in the full table and the rest
+in the continuation table. A failed continuation discards every
+piece of that word and emits one `[UNK]`. The diagrams count calls
+and candidate strings. A single `Longest` call can try several
+lengths and still has to verify the bytes.
+
+## What happens on a whole question? {#measurements}
+
+I ran the 11,873 development questions from
+[SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) in file order.
+I used just the question text. BERT normalization and pre-tokenization
+produced 135,770 inputs to WordPiece. I'll call one such input a
+*pretoken*. Punctuation counts too.
+
+In [1.0.0](https://github.com/huggingface/tokenizers/blob/e052d36970e84c51e8e7763688c0ef089f849b52/tokenizers/tk-encode/src/models/wordpiece/mod.rs#L152-L204)
+a double-array trie finds matching prefixes in a single walk per
+piece. And [a cache](https://github.com/huggingface/tokenizers/blob/e052d36970e84c51e8e7763688c0ef089f849b52/tokenizers/tk-encode/src/models/wordpiece/mod.rs#L252-L299)
+gets the first shot at each word. A hit appends the token IDs
+directly. I left that cache in front of every implementation.
+
+**Fresh** starts each timed pass with an empty cache and lets it
+fill across all 11,873 questions. **Warm** reuses the tokenizer
+across passes. **Model** starts from the same prepared pretokens.
+**Distinct** takes just the first occurrence of each pretoken,
+in order, with a fresh cache. The time unit changes with the work.
+
+```{=html}
+<div class="prefix-study compare" data-study="current" hidden></div>
+```
+
+Each pair below gives the first run and a repeat in a new process.
+The first two rows include normalization, pre-tokenization, the
+model and special tokens. Tokenizer construction is timed separately.
+
+::: {.study-table}
+| Work | Hugging Face | PhString + PhPrefix | Rust AHashMap | Trie control |
+|:---|---:|---:|---:|---:|
+| Encode, fresh (µs/question) | 3.227 / 3.181 | 3.580 / 3.531 | 3.354 / 3.279 | 3.246 / 3.204 |
+| Encode, warm (µs/question) | 3.220 / 3.085 | 3.241 / 3.081 | 3.231 / 3.084 | 3.254 / 3.092 |
+| Model, fresh (ns/pretoken) | 21.13 / 21.53 | 31.52 / 30.63 | 29.42 / 32.19 | 21.91 / 23.16 |
+| Model, warm (ns/pretoken) | 14.72 / 18.21 | 15.78 / 19.73 | 15.75 / 20.31 | 15.70 / 19.81 |
+| Distinct splits (ns/pretoken) | 102.25 / 109.33 | 263.08 / 297.25 | 189.29 / 233.21 | 105.83 / 109.66 |
+| Build (ms) | 25.35 / 25.18 | 22.11 / 22.71 | 6.34 / 6.15 | 25.71 / 25.31 |
+:::
+
+My version took **11% longer** to encode a question with a fresh
+cache in both runs. On warm input the order flipped, with less
+than 1% between us in either run. The second build with the original
+trie moved by about as much on warm input.
+
+The model saw just **10,036 distinct pretokens**. I replayed the
+same inputs against the [65,536-slot word cache](https://github.com/huggingface/tokenizers/blob/e052d36970e84c51e8e7763688c0ef089f849b52/tokenizers/tk-encode/src/utils/cache.rs#L2)
+in a separate untimed check. On the first pass it returned 125,734
+hits. On the next two passes it returned 135,770 hits each time.
+Those counts come from the model replay. I didn't instrument the
+timed encoder.
+
+On that second model pass the tokenizer never had to call
+the prefix search. To see how fast each implementation is when
+it has to do the work, select **Distinct · split**. The 2,665
+different words that split took 102 and 109 ns apiece with the trie.
+My implementation took 263 and 297 ns. The gap favored the trie
+in both runs.
+
+The setup cost did go the other way. My 1.0.0 tokenizer loaded
+about 3 ms faster than stock. The two native indexes occupy about
+1.29 MiB together, excluding the Rust vocabulary, continuation IDs
+and cache. The hash map version loaded in a little over 6 ms.
+For a program that only handles a few questions before exiting,
+I'd measure startup too.
+
+## Where did the 1.33× go? {#earlier}
+
+Back to 0.22.2, the version I used for the first correctness check.
+Out of 135,770 pretokens, **129,567 were whole vocabulary hits**.
+Only 6,203 needed splitting. Here's the same experiment using that
+release's Rust `Model` interface, which returns a vector of tokens
+with strings and offsets.
+
+```{=html}
+<div class="prefix-study compare" data-study="earlier" hidden></div>
+```
+
+::: {.study-table}
+| Work | Hugging Face | PhString + PhPrefix | Rust AHashMap | Second stock model |
+|:---|---:|---:|---:|---:|
+| Encode (µs/question) | 15.910 / 15.970 | 15.970 / 16.038 | 15.827 / 15.818 | 15.934 / 16.052 |
+| All (ns/pretoken) | 72.18 / 76.66 | 73.60 / 76.04 | 58.61 / 62.73 | 72.02 / 75.25 |
+| Whole (ns/pretoken) | 58.85 / 58.24 | 60.86 / 60.96 | 50.83 / 49.60 | 58.82 / 57.98 |
+| Split (ns/pretoken) | 320.79 / 322.03 | 241.27 / 241.58 | 181.01 / 182.05 | 321.82 / 321.52 |
+| Build (ms) | 3.72 / 3.69 | 18.55 / 18.47 | 2.43 / 2.38 | 3.49 / 3.75 |
+:::
+
+I used the third implementation to see what the perfect hash was
+buying me. It uses the same two dictionaries, with Rust
+`AHashMap` in place of both indexes. It tries shorter borrowed
+slices, so it doesn't have to allocate a new `##` string at each
+step. This was the fastest of the three at splitting words on
+0.22.2. It also beat both on the mixed stream.
+
+In an [untimed replay](replay.py) of the original candidate loop,
+25,854 of the 189,614 candidates had a continuation marker.
+A change in how we represent those candidates can matter even
+if we keep using ordinary hash tables. The experiment changes
+several things together, including a Rust-to-C++ call for each
+PhString operation. It doesn't isolate the cost of any one of them.
+
+## Which version would I use? {#decision}
+
+I'd keep the stock 1.0.0 WordPiece implementation for these questions.
+It wins the first pass. On repeated input, the cache leaves the
+prefix search very little to do. On a different corpus I'd first
+count the distinct pretokens and the fraction that need splitting.
+For a stream of mostly new words, the measurements on distinct
+inputs are more useful than another pass through the same questions.
+
+The two releases do different work. In particular, the new model
+emits IDs into a reusable buffer. The older one also materializes
+token strings and byte offsets. I wouldn't attribute the difference
+between the releases to the trie alone.
+
+## Repeating the experiment {#reproduce}
+
+I linked the unmodified Rust crate and, for 1.0.0, a second build
+in the same executable. The latter lets me select the original
+trie, the pair of hash maps or the
+[PhString implementation](https://github.com/tpn/perfecthash/tree/ca03b8ccd5edf35497c3cecf240fe3545202e1de/examples/string-prefix-perfecthash).
+The second trie build lets me measure the effect of changing the
+build and dispatch while keeping the algorithm. In 0.22.2 the
+control is a separate instance of the original model. Each variant
+runs inside its release's Rust tokenizer. Python prepared the common
+input files outside the timer.
+
+Every variant reproduced all 146,112 WordPiece IDs, or **169,858**
+with `[CLS]` and `[SEP]` around each question. I compared IDs,
+type IDs and attention masks where present on 1.0.0. On 0.22.2
+I compared the complete encoding and each token, including strings
+and offsets. The drivers also check all vocabulary rows and 13 edge
+cases, including failed continuations and the 100-character limit.
+
+I used one pinned thread on a Threadripper PRO 7975WX, native
+Release builds and one question per encode call. Each timing is
+the median of eight complete passes after two warmups. I rotated
+the four methods so each ran twice in each position, then reversed
+the case and method schedules in the repeat. Input order stayed
+fixed. The 1.0.0 setup measurement builds a tokenizer from
+in-memory canonical JSON. The 0.22.2 setup measurement builds a
+model from an in-memory vocabulary. Neither includes disk I/O.
+Fresh model passes allocate the empty cache before timing. The
+first call to encode allocates its scratch space inside the timer.
+
+The machine was shared, and some of the shortest passes varied
+appreciably. I ran [two more 1.0.0 trials](https://github.com/tpn/website/tree/main/posts/wordpiece-perfecthash/bench/results/hf1-check)
+with the same binary. Across all four trials, stock won 31 of 32
+paired rounds of fresh encoding. My median time per question was
+9.7% to 11.0% higher. The warm differences ranged from 0.7%
+faster to 1.1% slower.
+
+[Benchmark source and build instructions](https://github.com/tpn/website/tree/main/posts/wordpiece-perfecthash/bench)
+ · [1.0.0 passes](results.csv)
+ · [0.22.2 passes](results-0.22.2.csv)
+ · [Candidate replay](replay.py)
+
+In the [phone number experiment](/posts/libphonenumber-perfecthash/),
+every exchange is different. That gives the prefix search a chance
+to pay for itself.
+
+```{=html}
+<script src="../prefix-lab/study.js"></script>
+```

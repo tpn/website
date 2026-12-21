@@ -1,0 +1,15 @@
+Loaded hf from in-memory vocab in 7198723 ns
+CHM required, native bytes full=1115490 continuation=241435 (excluding Rust containers)
+Loaded ph from in-memory vocab in 19462886 ns
+Loaded map from in-memory vocab in 3288859 ns
+Loaded hf_copy from in-memory vocab in 4992960 ns
+All 30,522 vocabulary rows and 13 extra inputs matched
+Example normans -> [Token { id: 5879, value: "norman", offsets: (0, 6) }, Token { id: 2015, value: "##s", offsets: (6, 7) }]
+Example normans -> [Token { id: 5879, value: "norman", offsets: (0, 6) }, Token { id: 2015, value: "##s", offsets: (6, 7) }]
+Example fealty -> [Token { id: 10768, value: "fe", offsets: (0, 2) }, Token { id: 2389, value: "##al", offsets: (2, 4) }, Token { id: 3723, value: "##ty", offsets: (4, 6) }]
+Example normans -> [Token { id: 5879, value: "norman", offsets: (0, 6) }, Token { id: 2015, value: "##s", offsets: (6, 7) }]
+Example assimilted -> [Token { id: 4632, value: "ass", offsets: (0, 3) }, Token { id: 27605, value: "##imi", offsets: (3, 6) }, Token { id: 7096, value: "##lt", offsets: (6, 8) }, Token { id: 2098, value: "##ed", offsets: (8, 10) }]
+Example conquerer -> [Token { id: 16152, value: "conquer", offsets: (0, 7) }, Token { id: 2121, value: "##er", offsets: (7, 9) }]
+Example normans -> [Token { id: 5879, value: "norman", offsets: (0, 6) }, Token { id: 2015, value: "##s", offsets: (6, 7) }]
+Example normanz -> [Token { id: 5879, value: "norman", offsets: (0, 6) }, Token { id: 2480, value: "##z", offsets: (6, 7) }]
+All 11,873 encodings and 135,770 pretokens matched. 146,112 IDs before [CLS] and [SEP], 169,858 after.

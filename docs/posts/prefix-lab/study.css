@@ -1,0 +1,138 @@
+/* Copyright (c) 2026 Trent Nelson
+ * SPDX-License-Identifier: Apache-2.0 */
+@import url("../perfecthash-2026-sota-benchmarks/post.css");
+
+.prefix-study {
+  max-width: 940px;
+  container-type: inline-size;
+  margin: 1.6rem auto;
+  padding: clamp(10px, 2.5vw, 26px);
+  color: var(--ph-fg);
+  background: var(--ph-panel);
+  border: 1px solid var(--ph-border);
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  --mono: ui-monospace, Consolas, monospace;
+}
+.prefix-study .choices, .prefix-study .line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prefix-study .choices + .choices { margin-top: 8px; }
+.prefix-study button {
+  background: var(--ph-panel-alt);
+  color: var(--ph-fg);
+  border: 1px solid var(--ph-border);
+  border-radius: 6px;
+  font: inherit;
+  padding: 7px 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.prefix-study button[aria-pressed=true] {
+  border-color: var(--ph-blue);
+  background: var(--ph-select-bg);
+  box-shadow: inset 0 -2px var(--ph-blue);
+  font-weight: 600;
+}
+.prefix-study button:focus-visible, .prefix-study button:hover {
+  outline: 2px solid var(--ph-blue);
+  outline-offset: 1px;
+}
+.prefix-study .result {
+  border-top: 1px solid var(--ph-border);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.prefix-study .line { justify-content: space-between; gap: 2px 12px; }
+.prefix-study .muted { color: var(--ph-muted); font-size: 14px; }
+.prefix-study .mono, .prefix-study.trace button { font: 15px/1.5 var(--mono); }
+.prefix-study .tokens {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.prefix-study .piece {
+  border-top: 3px solid var(--ph-emerald);
+  background: var(--ph-panel-alt);
+  padding: 10px 12px;
+  text-align: center;
+  flex-grow: 1;
+}
+.prefix-study .piece:first-child { border-color: var(--ph-blue); }
+.prefix-study .piece strong { display: block; font: bold 18px/1.6 var(--mono); }
+.prefix-study .calls, .prefix-study .digits {
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  margin: 5px 0;
+}
+.prefix-study .calls { grid-template-columns: 7em 1fr 4.5em; }
+.prefix-study .calls .marks { display: flex; flex-wrap: wrap; gap: 3px; }
+.prefix-study .calls i {
+  width: clamp(6px, 2.8cqw, 18px);
+  height: 14px;
+  background: var(--ph-grid);
+}
+.prefix-study .calls .hit { background: var(--ph-emerald); }
+.prefix-study .digits { grid-template-columns: 8em repeat(4,minmax(0,1fr)); }
+.prefix-study .digits span { text-align: center; padding: 9px 1px; }
+.prefix-study .digits .check { background: var(--ph-grid); }
+.prefix-study .digits .match {
+  background: color-mix(in srgb, var(--ph-emerald) 22%, var(--ph-panel));
+  font-weight: bold;
+}
+.prefix-study .digits .skip { color: var(--ph-muted); }
+.prefix-study .summary { margin-top: 14px; font-weight: 600; }
+.prefix-study .series { margin-top: 14px; }
+.prefix-study .track {
+  height: 22px;
+  position: relative;
+  margin: 6px 0;
+  background: linear-gradient(90deg, var(--ph-grid) 1px, transparent 1px) 0/25% 100%;
+  background-color: var(--ph-panel-alt);
+}
+.prefix-study .bar { height: 100%; background: var(--series); opacity: .74; }
+.prefix-study .sample {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ph-fg);
+  box-shadow: 0 0 0 1px var(--ph-panel);
+}
+.prefix-study .axis { display: flex; justify-content: space-between; }
+.prefix-study details { margin: 14px 0 0; }
+.prefix-study details summary { font-size: 15px; cursor: pointer; color: var(--ph-fg); }
+.prefix-study .series .line strong { font-weight: 600; }
+.prefix-study .raw { margin: 8px 0 0; font-size: 14px; }
+.prefix-study .totals {
+  display: grid;
+  margin: 10px 0;
+  gap: 15px 26px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.prefix-study .totals .line { padding: 6px; }
+.prefix-study .totals .best { background: var(--ph-accent-soft); font-weight: bold; }
+.study-table { overflow-x: auto; margin: 1.35rem 0; }
+.study-table table { white-space: nowrap; font-variant-numeric: tabular-nums; }
+main.content :is(a, code) { overflow-wrap: anywhere; }
+@container (max-width: 560px) {
+  .prefix-study button { font-size: 14px; padding: 7px; min-height: 44px; }
+  .prefix-study.trace button { font-size: 13px; }
+  .prefix-study .piece { padding: 6px; }
+  .prefix-study .piece strong { font-size: 15px; }
+  .prefix-study .calls { grid-template-columns: 5.5em 1fr 3.75em; font-size: 14px; }
+  .prefix-study .calls .mono { font-size: 13px; }
+  .prefix-study .calls i { width: 5px; }
+  .prefix-study .calls .marks { gap: 2px; }
+  .prefix-study .digits { grid-template-columns: 5.7em repeat(4,minmax(0,1fr)); font-size: 13px; gap: 2px; }
+  .prefix-study .digits .mono { font-size: 13px; }
+  .prefix-study .digits .head { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; }
+}

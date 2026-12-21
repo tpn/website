@@ -1,0 +1,19 @@
+{
+  "google_ref": "48eba20d8b96f304d59d0a0f268949cb68b1103f",
+  "google_tar_sha256": "cb35d453513f7a71485ad34dc58021140465d049b5fd42f7c21eafef6d5338d9",
+  "geocoding_file": "resources/geocoding/en/1.txt",
+  "geocoding_sha256": "c19641bcd99f823989f35c546afdd9d6d1a203318819260b9d87b37be789db42",
+  "sdk_ref": "bd1e52d1237eb69709997641b830953a6a067a8d",
+  "ph_ref": "ca03b8ccd5edf35497c3cecf240fe3545202e1de",
+  "report": "https://nanpa.com/reports/co-code-reports/cocodes_assign",
+  "report_download": "https://reports.nanpa.com/public/CoCodeAssignment_Utilized_AllStates_Public.zip",
+  "report_sha256": "12578f3378c5cde277950fc79513b1d413f1dc8e956fc33fb6af2523d86f5826",
+  "report_modified": "Mon, 21 Dec 2026 06:19:47 GMT",
+  "membership_sha256": "7e4bf7b15271e5242f508f8b97bb1f6c53635185d8809762a3be127d1ad37651",
+  "fixture_sha256": {
+    "nanp-shuffle.tsv": "97bca374e2e56f233e9534cf5f4a0fb541b3df39a63b431e4ab9bf32e5887c69",
+    "nanp-sorted.tsv": "829ffa2c1408533c9c6bf27a957b02689308dba893f98af525b3c352517ba463"
+  },
+  "shuffle_seed": 20261221,
+  "probe_sha256": "4f0ee289d520957f0a91caf25f67423b2193ea324736e4d2c36589bd1ff5c757"
+}
