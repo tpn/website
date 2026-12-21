@@ -227,8 +227,8 @@
     }));
   }
 
-  // A late CSV can move the section a reader linked to. Re-align it once
-  // after the plots expand, unless the reader has already moved on.
+  // A late CSV can move the section a reader linked to. Chrome may still
+  // apply a pending frame of its smooth fragment scroll after the jump.
   const initial = document.getElementById(location.hash.slice(1));
   if (initial?.closest("main")) {
     const input = new AbortController();
@@ -237,7 +237,9 @@
     }
     Promise.all(ready).then(async () => {
       await document.fonts.ready;
-      if (!input.signal.aborted && location.hash === "#" + initial.id) {
+      for (let frame = 0; frame < 2; ++frame) {
+        await new Promise(requestAnimationFrame);
+        if (input.signal.aborted || location.hash !== "#" + initial.id) break;
         initial.scrollIntoView({behavior:"instant"});
       }
       input.abort();
