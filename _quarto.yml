@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - site-analytics.js
   preview:
     host: 0.0.0.0
     port: 8080
@@ -16,10 +18,6 @@ website:
   site-url: "https://trent.me"
   repo-url: "https://github.com/tpn/website"
   issue-url: "https://github.com/tpn/website/issues/new/choose"
-  google-analytics:
-    tracking-id: "G-8RPR4XKPEW"
-    anonymize-ip: false
-    version: 4
   repo-actions: [edit, issue]
   twitter-card: true
   open-graph: true
@@ -67,6 +65,9 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/in/trent-p-nelson
         text: LinkedIn
+
+include-in-header:
+  - text: <script defer src="/site-analytics.js"></script>
 
 format:
   html:
