@@ -13,3 +13,11 @@
 
 .prefix-pairs { overflow-x: auto; }
 .prefix-pairs table { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 420px) {
+  main section > table.table,
+  main math[display="block"] {
+    display: block;
+    overflow-x: auto;
+  }
+}

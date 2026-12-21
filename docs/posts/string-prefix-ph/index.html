@@ -120,6 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="diagrams.css">
 <meta property="og:title" content="Is Prefix Of String In Table? A million keys later – trent.me">
 <meta property="og:description" content="An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.">
 <meta property="og:image" content="https://trent.me/posts/string-prefix-ph/heatmap.png">
@@ -402,9 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Sections</h2>
    
   <ul>
-  <li><a href="#can-we-skip-the-graph-altogether" id="toc-can-we-skip-the-graph-altogether" class="nav-link active" data-scroll-target="#can-we-skip-the-graph-altogether">Can we skip the graph altogether?</a></li>
+  <li><a href="#ntfs-prefixes" id="toc-ntfs-prefixes" class="nav-link active" data-scroll-target="#ntfs-prefixes">Which names survive?</a></li>
+  <li><a href="#can-we-skip-the-graph-altogether" id="toc-can-we-skip-the-graph-altogether" class="nav-link" data-scroll-target="#can-we-skip-the-graph-altogether">Can we skip the graph altogether?</a></li>
+  <li><a href="#string-table-layout" id="toc-string-table-layout" class="nav-link" data-scroll-target="#string-table-layout">Where do the bytes go?</a></li>
   <li><a href="#where-would-you-look" id="toc-where-would-you-look" class="nav-link" data-scroll-target="#where-would-you-look">Where would you look?</a></li>
   <li><a href="#one-graph-for-many-lengths" id="toc-one-graph-for-many-lengths" class="nav-link" data-scroll-target="#one-graph-for-many-lengths">One graph for many lengths</a></li>
+  <li><a href="#prefix-probe" id="toc-prefix-probe" class="nav-link" data-scroll-target="#prefix-probe">Two keys and a miss in the same slot</a></li>
   <li><a href="#what-happens-to-the-sixteen-lanes" id="toc-what-happens-to-the-sixteen-lanes" class="nav-link" data-scroll-target="#what-happens-to-the-sixteen-lanes">What happens to the sixteen lanes?</a></li>
   <li><a href="#the-cost-of-being-right" id="toc-the-cost-of-being-right" class="nav-link" data-scroll-target="#the-cost-of-being-right">The cost of being right</a></li>
   <li><a href="#how-many-times-will-you-reuse-the-index" id="toc-how-many-times-will-you-reuse-the-index" class="nav-link" data-scroll-target="#how-many-times-will-you-reuse-the-index">How many times will you reuse the index?</a></li>
@@ -421,11 +425,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>Consider two names in the original StringTable2 tests, <code>$Mft</code> and <code>$MftMirr</code>. Given <code>$MftMirr/0</code>, an exact lookup misses. Both stored names match as prefixes. Asking for the shortest returns <code>$Mft</code>. Asking for the longest returns <code>$MftMirr</code>. Change the last <code>r</code> to an <code>x</code> and the longest answer changes, even though the first seven bytes are identical.</p>
+<p>Consider two names in the original StringTable2 tests, <code>$Mft</code> and <code>$MftMirr</code>. Given <code>$MftMirr/0</code>, an exact lookup misses. Both stored names match as prefixes. Asking for the shortest returns <code>$Mft</code>. Asking for the longest returns <code>$MftMirr</code>. Change the <code>i</code> to an <code>x</code> and the longest answer changes, even though the last two bytes of the stored name still match.</p>
 <p><a href="../../articles/is-prefix-of-string-in-table/">Is Prefix Of String In Table?</a> used a byte shuffle to screen up to 16 names at once. Each SIMD lane represented one stored string. What if a lane could represent <strong>every string of one length</strong>?</p>
-<p>I tried it in <a href="https://github.com/tpn/perfecthash/pull/180">PhString and PhPrefix</a>. The <a href="https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash">standalone example</a> uses an installed CPU SDK. A PerfectHash table picks a group of candidates from a few bytes. The final comparison still has to detect that changed <code>r</code>.</p>
+<p>I tried it in <a href="https://github.com/tpn/perfecthash/pull/180">PhString and PhPrefix</a>. The <a href="https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash">standalone example</a> uses an installed CPU SDK. A PerfectHash table picks a group of candidates from a few bytes. The final comparison still has to detect that changed <code>i</code>.</p>
 <p><strong>Does it pay to probe several lengths at once?</strong> In the first experiment with 250,000 synthetic prefixes with 95% misses, AVX-512 took 214 ns per query against 267 ns scanning lengths one at a time. ZeroTrie answered in 107 ns. When every query hit, the scalar scan led both runs at 157 and 156 ns per query.</p>
 <p>Why would a serial search win? If you can stop after the first match, testing another fifteen lengths in parallel may be work you could have skipped. A second experiment brought the same miss-heavy stream down to <strong>38 ns per query</strong> by skipping impossible lengths.</p>
+<section id="ntfs-prefixes" class="level2">
+<h2 class="anchored" data-anchor-id="ntfs-prefixes">Which names survive?</h2>
+<p>I put the <a href="../../articles/is-prefix-of-string-in-table/#ntfs-reserved-names">original 16 NTFS names</a> back in the same order. In the old table, slot 6 tests the <code>M</code> at offset 1 and slot 7 tests the <code>$</code> at offset 0. Both pass for <code>$MftMirr/0</code>. The first verified slot wins, so I had to put <code>$MftMirr</code> before <code>$Mft</code>.</p>
+<p>PhPrefix groups names by length. Each bit in the lower diagram represents a length that might match. For each surviving length, we read the bytes that best distinguish names in that group. The four eight-byte names end in <code>f</code>, <code>s</code>, <code>e</code> and <code>r</code>, so reading byte 7 distinguishes all four. Try <code>$MftMxrr/0</code>. The <code>r</code> still picks <code>$MftMirr</code>, but the full comparison catches the <code>x</code> at offset 5. Now try <code>$MftXirr/0</code>. The second mask rules out the entire eight-byte group before we get to the graph.</p>
+<div class="lookup-diagram" id="ph-ntfs" hidden="">
+  <div class="part"><div class="diagram-title">16 NTFS names in the original order</div></div>
+  <div class="diagram-controls" role="group" aria-label="NTFS query">
+    <button type="button" class="ph-btn" aria-pressed="true">$MftMirr/0</button>
+    <button type="button" class="ph-btn" aria-pressed="false">$MftMxrr/0</button>
+    <button type="button" class="ph-btn" aria-pressed="false">$MftXirr/0</button>
+    <button type="button" class="ph-btn" aria-pressed="false">$ZftMirr/0</button>
+  </div>
+  <div class="part"><strong>STRING_TABLE</strong><span class="note">One SIMD lane per name</span></div>
+  <div id="ph-old-grid" class="matrix" role="img"></div>
+  <div class="result oldout" id="ph-old-result" aria-live="polite"></div>
+  <hr>
+  <div class="part"><strong>PhPrefix · PrefixRoots</strong><span class="note">2 columns · 4 KiB · separate one-byte lookup for “.”</span></div>
+  <div id="ph-new-grid" class="matrix modern" role="img"></div>
+  <div class="result" id="ph-new-result" aria-live="polite"></div>
+  <div class="case-note" id="ph-ntfs-footer"></div>
+</div>
+</section>
 <section id="can-we-skip-the-graph-altogether" class="level2">
 <h2 class="anchored" data-anchor-id="can-we-skip-the-graph-altogether">Can we skip the graph altogether?</h2>
 <p>I went back to the 250,000 numbered prefixes that lost to ZeroTrie. They have 35 different lengths, yet only <strong>23 distinct three-byte beginnings</strong>. Even a perfect test of those first three bytes would discard just 14,073 of the 38,000 misses. A changed digit near the end of a name leaves its first three bytes intact.</p>
@@ -540,7 +566,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The exact and prefix APIs share one index. For the 250,000 numbered names, it grew by 16,720 bytes, including the bitmap and metadata. ZeroTrie used 2.01 MiB versus 13.06 MiB for the filtered index. Setup, pass time, storage and the first sustained break-even pass (K*) appear in the linked table. Select a row to highlight a bar.</p>
 <p>I built <a href="https://github.com/tpn/perfecthash/tree/8c06b0a8cebd9348aef4f0bf7f6a1c2e0848b33d/examples/string-prefix-perfecthash">the original</a> and <a href="https://github.com/tpn/perfecthash/tree/f4ccfb0c30caa0174274ce13c90bea9066765b42/examples/string-prefix-perfecthash">the filtered example</a> against the <a href="https://github.com/tpn/perfecthash/tree/bd1e52d1237eb69709997641b830953a6a067a8d">same SDK</a>. I used GCC Release builds with <code>-march=native</code> on the Threadripper and <code>-march=armv9-a+sve2</code> on GB10. These are fresh pairs on the original inputs, with one pinned CPU per machine. In the first run the original C++ driver ran first, then the filtered driver, then the Rust controls. The repeat reversed that order. Each C++ driver includes its own radix measurement. Both are shown. The scalar variant skips the SIMD length scan and uses the filter only in the new driver. Each number is the median of seven checked passes after two warmups.</p>
 <p><a href="data/root-inputs.sha256">Input digests</a> · <a href="data/root-passes.csv">First passes</a> · <a href="data/root-data.json">First medians</a> · <a href="data/root-repeat-passes.csv">Repeat passes</a> · <a href="data/root-repeat-data.json">Repeat medians</a></p>
-<p>The remaining charts describe the original experiment, before filtering.</p>
+</section>
+<section id="string-table-layout" class="level2">
+<h2 class="anchored" data-anchor-id="string-table-layout">Where do the bytes go?</h2>
+<p>The <a href="../../articles/is-prefix-of-string-in-table/#string_table">original <code>STRING_TABLE</code></a> fits in 512 bytes. Its backing strings can live outside that structure. <a href="https://github.com/tpn/perfecthash/blob/d047b7255c2ace8093b74dd19abb3808e5f0a6de/examples/string-prefix-perfecthash/include/PerfectHash/PhString.hpp#L23-L47">PhString and PhPrefix share one table</a>. Switch between the two key sets to see which allocations grow. The 16 KiB limit applies to the bitmap columns alone.</p>
+<div class="lookup-diagram" id="ph-layout" hidden="">
+  <div class="diagram-title">STRING_TABLE · 512 B on x64</div>
+  <div class="old" role="img" aria-label="64-byte header, 256-byte slots and 192 bytes of optional inline storage">
+    <div class="zone">64 B</div>
+    <div class="zone"><span class="mono">Slots[16]</span><span class="subtext">16 × 16 B</span></div>
+    <div class="zone"><span>192 B</span><span class="subtext">Array or padding</span></div>
+  </div>
+  <div class="old-caption subtext">64 B header · Three 16-byte vectors, pointer, flags and two bitmaps</div>
+  <hr>
+  <div class="diagram-title">_PH_STRING_TABLE · x86-64 with libstdc++</div>
+  <div class="diagram-controls" role="group" aria-label="Key set for the shared index">
+    <button type="button" class="ph-btn" aria-pressed="true">250,000 numbered prefixes</button>
+    <button type="button" class="ph-btn" aria-pressed="false">16 NTFS names</button>
+  </div>
+  <div class="measure" aria-live="polite"><span class="stat" id="ph-size"></span><span class="subtext" id="ph-codes"></span></div>
+  <div class="diagram" id="ph-memory"></div>
+  <div class="detail subtext"><span class="largeOnly">Header offsets in bytes · </span>Buffers include spare capacity · Total includes 8 B owner</div>
+</div>
+<p>These are the offsets and allocated capacities I saw in an x86-64 build with GCC 13.3 and libstdc++. The <a href="https://github.com/tpn/perfecthash/blob/d047b7255c2ace8093b74dd19abb3808e5f0a6de/examples/string-prefix-perfecthash/src/PhString.cpp#L420-L480">table layout</a> can vary with the C++ implementation. The NTFS set uses two bitmap columns and a first-byte table for <code>.</code>. The numbered set uses all eight columns and has no one- or two-byte keys.</p>
+<p>The remaining benchmark charts describe the original experiment, before filtering.</p>
 </section>
 <section id="where-would-you-look" class="level2">
 <h2 class="anchored" data-anchor-id="where-would-you-look">Where would you look?</h2>
@@ -598,6 +647,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Constructing hundreds of tiny tables has a cost. In a setup experiment, I generated distinct 32-bit integers with the LLVM length histogram. Solving one bipartite graph per length took about two seconds across 366 calls. One graph for the same total count took 6–8 milliseconds. The assigned arrays used 531,520 and 524,288 bytes respectively. Those three-trial ranges isolate solver setup with MultiplyShiftRX.</p>
 <p>The implemented version keeps separate offset lists but shares one graph. It folds the selected bytes and the length into a 32-bit integer, sorts the integers and solves the distinct values with XorShiftMultiplyRX. That choice mattered on the million-prefix build. On GB10 the first MultiplyShiftRX trial exceeded 80 seconds. Growing the initial graph took 25.4 seconds in a second trial. A trial with the extra XOR shifts completed construction in 0.32 seconds. These are individual experiments on that input.</p>
 <p>Two different strings can select the same bytes. Two different projections can also fold to the same integer. The table points to a sorted range of original byte strings for each integer. A lookup checks that the candidate integer matches, then checks the bytes and returns the original input position. When the fixed-size graph search exhausts its attempt budget, the API can binary-search the sorted integers. The benchmark rejects fallback runs.</p>
+</section>
+<section id="prefix-probe" class="level2">
+<h2 class="anchored" data-anchor-id="prefix-probe">Two keys and a miss in the same slot</h2>
+<p>In the filtered build, the 250,000 numbered keys produced 249,116 distinct codes. Exactly 884 codes had two rows each. Here is one of those pairs and a miss from the 95%-miss stream.</p>
+<p>Try <strong>GetObject</strong>, <strong>SetObject</strong> and <strong>Last-byte miss</strong>. All three select the same eight bytes, <code>j54yO12s</code>. We skipped offset 6, where <code>GetObject</code> and <code>SetObject</code> differ, and offset 21, the last digit. The graph takes us to slot 154,750 every time. Only the comparison against the bytes in <code>Arena</code> tells us which ID to return, if any.</p>
+<div class="lookup-diagram" id="ph-probe" hidden="">
+  <div class="diagram-title">Longest prefix · 250,000 numbered keys</div>
+  <div class="cap">
+    <div class="diagram-controls" role="group" aria-label="Lookup example">
+      <button type="button" class="ph-btn" aria-pressed="true">Last-byte miss</button>
+      <button type="button" class="ph-btn" aria-pressed="false">GetObject</button>
+      <button type="button" class="ph-btn" aria-pressed="false">SetObject</button>
+      <button type="button" class="ph-btn" aria-pressed="false">Filter miss</button>
+      <button type="button" class="ph-btn" aria-pressed="false">SIMD shuffle</button>
+    </div>
+  </div>
+  <div class="query" id="ph-input" aria-live="polite"></div>
+  <div class="cap"><strong>PrefixRoots.Columns</strong><span class="small">Running intersection · 35 lengths in a 64-bit mask</span></div>
+  <div class="board" id="ph-bits" role="img"></div>
+  <div class="more" id="ph-left"></div>
+  <div id="ph-details">
+    <hr>
+    <div class="cap"><strong id="ph-length"></strong><span class="small" id="ph-shuffle"></span></div>
+    <div class="tape" id="ph-tape" role="img"></div>
+    <div class="extract" id="ph-extract"></div>
+    <div class="cap"><strong>CHM · XorShiftMultiplyRX</strong><span class="small" id="ph-slot"></span></div>
+    <div class="flow" id="ph-graph"></div>
+    <div class="cap"><strong>Rows and Arena</strong><span class="small" id="ph-under"></span></div>
+    <div class="rows" id="ph-rows"></div>
+  </div>
+  <div class="verdict" id="ph-verdict" aria-live="polite"></div>
+</div>
+<p>I appended <code>/payload</code> to each stored key for the two hits. In the miss, the query generator replaced the last digit with <code>{</code>. The diagram replays one solved graph. Another solve can choose different vertices for the same slot.</p>
+<p>Try <strong>Filter miss</strong> to see the mask reach zero. <strong>SIMD shuffle</strong> shows a different key whose eight selected bytes fit in a single 16-byte load. The 22-byte example above needs individual loads.</p>
 </section>
 <section id="what-happens-to-the-sixteen-lanes" class="level2">
 <h2 class="anchored" data-anchor-id="what-happens-to-the-sixteen-lanes">What happens to the sixteen lanes?</h2>
@@ -739,6 +822,7 @@ K^* = \max\left(1, \left\lfloor\frac{A-A_{other}}{s}\right\rfloor + 1\right).
   <p id="ph-dialog-note"></p>
 </dialog>
 
+<script src="diagrams.js" defer=""></script>
 <script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh.min.js" defer=""></script>
 <script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-widgets.min.js" defer=""></script>
 <script src="../perfecthash-2026-sota-benchmarks/vendor/bokeh-tables.min.js" defer=""></script>
