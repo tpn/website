@@ -1,0 +1,32 @@
+# Trent Nelson — trent.me
+
+> Trent Nelson writes about systems performance, perfect hashing, GPU computing, SIMD and free-threaded Python. His posts include benchmarks, implementation details and crash investigations.
+
+## Site and projects
+
+- [About Trent Nelson](https://trent.me/)
+- [Projects and repositories](https://trent.me/projects/)
+- [Tools and references](https://trent.me/tools/)
+- [Snakebite archive](https://trent.me/snakebite/)
+- [PerfectHash user guide and configuration advisor](https://perfecthash.trent.me/llms.txt)
+
+## Posts
+
+- [How much of a phone lookup is the prefix?](https://trent.me/posts/libphonenumber-perfecthash/): PhPrefix cut the cost of a shuffled map lookup by about two thirds. What survives when we parse the number and ask for a place name?
+- [How often does WordPiece need a prefix search?](https://trent.me/posts/wordpiece-perfecthash/): I swapped the search inside two releases of Hugging Face’s Rust tokenizer, timed 11,873 complete questions and counted how often the tokenizer reached the index.
+- [What a ray reads on its way through empty space](https://trent.me/posts/game-engine/): How a 16 MiB occupancy mask changes the cost of 4 million voxel queries, plus the cost of checked 128-bit shader masks and ECS transitions.
+- [When a perfect hash pays for an IPv6 lookup](https://trent.me/posts/perfecthash-networking-ipv6-xdp/): Compare tries, perfect hashing and Abseil for routes and exact flows. Explore prefix lengths, lookup budgets, build cost and two offline XDP classifiers.
+- [Is Prefix Of String In Table? A million keys later](https://trent.me/posts/string-prefix-ph/): An experiment in selecting bytes for exact lookup and searching multiple prefix lengths in parallel, with measured costs on x86-64 and AArch64.
+- [Routing market symbols with PerfectHash and two banks of FPGA memory](https://trent.me/posts/hft-verilog/): A checked symbol router for 10,000 equities and 1.5 million options, with CPU latency distributions and a simulated SystemVerilog pipeline.
+- [PerfectHash 2026 SOTA Architecture: 15-System Edge-to-Datacenter & GPU Runtime Benchmark Study](https://trent.me/posts/perfecthash-2026-sota-benchmarks/): A fifteen-system edge-to-datacenter benchmark study of the 2025–2026 PerfectHash SOTA stack (PRs #108–#112 and follow-up PRs #129–#139) spanning a live Raspberry Pi 5 gateway, an 8 GB Jetson Orin Nano Super devkit, Apple M1, Cascade Lake-W Xeon W-2275 + RTX A6000, Core i9-14900K + RTX 5090, Zen 4 Threadripper PRO (Linux & Windows 11), dual NVIDIA GB10 boxes (spark & fuse, Cortex-X925 vs. Cortex-A725), RTX Spark N1X, 72-core to 144-core NVIDIA Grace, 224-thread Xeon + B200, and GB200 NVLink-C2C.
+- [Falcon BMS 4.38.2 crashes with fixed foveated rendering on PS VR2 and Steam Frame](https://trent.me/posts/falcon-bms-4382u2-vr-ffr-crash/): WinDbg analysis of four Falcon BMS crashes and a live hang in NVIDIA’s D3D11 driver.
+
+## Articles
+
+- [PyTorch and Python Free-Threading](https://trent.me/articles/pytorch-and-python-free-threading/): This post examines multi-threaded parallel inference on PyTorch models using the new No-GIL, free-threaded version of Python. Using a simple 124M parameter GPT2 model that we train from scratch, we explore the novel new territory unlocked by free-threaded Python: parallel PyTorch model inference, where multiple threads, unimpeded by the Python GIL, attempt to generate text from a transformer-based model in parallel.
+- [Is Prefix Of String In Table?](https://trent.me/articles/is-prefix-of-string-in-table/): This article details an approach for efficiently determining if a given string prefix-matches a set of known strings. That is, do any of the known strings represent the prefix of a given string? A custom data structure is employed with successive implementations benchmarked to find the fastest possible solution.
+
+## Slide decks
+
+- [Unlocking Parallel PyTorch Inference (and More!) with Python Free-Threading](https://trent.me/decks/pytorch-and-python-free-threading/): This talk will explore how free-threading unlocks cool new practical ways to enhance the next generation of Python programs.
+- [Git Carpentry](https://trent.me/decks/git-carpentry/): Crafting PRs Reviewers Will Love
