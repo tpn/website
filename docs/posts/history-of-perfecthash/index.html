@@ -788,128 +788,85 @@ User time      : 165778.25 (1051.4%)</code></pre>
 <section id="apples-to-apples-sys32-bulkcreate-replay-v0.34-pgo-to-2026-head" class="level3">
 <h3 class="anchored" data-anchor-id="apples-to-apples-sys32-bulkcreate-replay-v0.34-pgo-to-2026-head">Apples-to-Apples <code>sys32</code> <code>BulkCreate</code> Replay (<code>v0.34-PGO</code> to <code>2026 HEAD</code>)</h3>
 <p>Running ten historical Windows x64 builds under <code>timemem.exe</code> on <code>tornado</code> (AMD Ryzen 9 7950X3D, 16 cores / 32 threads, DDR5-6000, <code>--NoFileIo --Silent</code> across all <code>13,637</code> PE export key files in <code>perfecthash-keys/sys32</code>) turned up an immediate surprise in the earliest binary. On paper, <code>v0.34-PGO</code> from January 2020 (<code>RotateMultiplyXorRotate</code>) finished in <code>21.52 s</code> wall time and only <code>12.68 CPU-s</code> of user-mode compute. Inspecting its emitted CSV revealed why: from 2018 all the way through <code>v0.41</code>, <code>GRAPH_SOLVING_ATTEMPTS_THRESHOLD</code> in <code>PerfectHashTableCreate.c</code> was hard-coded to <code>18</code>! Whenever a worker thread failed 18 seed draws in a row, <code>v0.34-PGO</code> silently triggered <code>TableResize</code>, firing <code>1,400</code> resize events across <code>1,356</code> <code>sys32</code> tables and bloating their vertex arrays <code>2×</code> to <code>16×</code>.</p>
-<p>Tag <code>v0.42-PGO</code> (February 21, 2020, built ten hours after <a href="https://github.com/tpn/perfecthash/commit/69f69dc4"><code>69f69dc4</code></a> removed <code>WaitForMultipleObjects</code> and <a href="https://github.com/tpn/perfecthash/commit/ef3a75b6"><code>ef3a75b6</code></a> raised the pre-resize threshold to <code>1,000,000,000</code>) established the first honest zero-resize baseline across <code>sys32</code>: <code>34.04 s</code> wall clock, <code>436.23 CPU-s</code> of user-mode solver work, and <code>744,723</code> total attempts with <code>0</code> resizes. From that baseline on identical Zen 4 silicon, every major solver milestone registers cleanly in user CPU time: <code>--HashAllKeysFirst</code> in <code>v0.48-PGO</code> dropped solver compute to <code>340.66 CPU-s</code>; <code>GraphAssign2</code> and flat vertex-pair arrays in <code>v0.55-PGO</code> cut it in half to <code>171.03 CPU-s</code> (<code>22.12 s</code> wall); AVX-512 <code>HashKeys</code> and 16-bit <code>Assigned16</code> tables in <code>v0.60-PGO</code> halved it again to <code>82.08 CPU-s</code> (<code>18.46 s</code> wall); and maskless <code>MultiplyShiftRX</code> in <code>v0.62-PGO</code> trimmed it to <code>71.07 CPU-s</code> (<code>270,048</code> attempts).</p>
-<p>Jumping to December 2026 <code>HEAD</code> shows what happens when microarchitectural graph peeling and seed algebra improve together. Keeping the exact same 2020 <code>MultiplyShiftR</code> hash, packed 32-bit <code>(Degree &lt;&lt; 24) | Edges</code> single-pass chain peeling (<code>GraphImpl3</code>, <code>PR #108</code>) cuts wall-clock time more than <code>3.3×</code> down to <code>10.06 s</code>. Switching to odd-seed <code>MultiplyShiftRX</code> (<code>PR #142</code>) drops user CPU to <code>38.79 CPU-s</code> (<code>8.20 s</code> wall, <code>165,198</code> attempts). Switching to <code>XorShiftMultiplyRX --Bipartite --FastRange</code> (<code>PRs #111</code> and <code>#143</code>) collapses total user-mode solver CPU across all <code>13,637</code> <code>System32</code> tables from <code>436.23 CPU-s</code> down to <code>4.82 CPU-s</code> (<code>90.5×</code> less solver CPU, <code>56,665</code> total attempts, or <code>4.15</code> attempts per table!). Spread across 32 threads, pure graph solving for the entire Windows <code>System32</code> export corpus now takes <code>0.15</code> seconds of compute; nearly six of the <code>6.94</code> wall-clock seconds are spent inside Windows <code>NtCreateFile</code> and <code>NtCreateSection</code> opening 13,637 separate <code>.keys</code> files on NTFS.</p>
+<p>Tag <code>v0.42-PGO</code> (February 21, 2020, built ten hours after <a href="https://github.com/tpn/perfecthash/commit/69f69dc4"><code>69f69dc4</code></a> removed <code>WaitForMultipleObjects</code> and <a href="https://github.com/tpn/perfecthash/commit/ef3a75b6"><code>ef3a75b6</code></a> raised the pre-resize threshold to <code>1,000,000,000</code>) established the first honest zero-resize baseline across <code>sys32</code>: <code>34.04 s</code> wall clock, <code>436.23 CPU-s</code> of user-mode solver work, and <code>744,723</code> total attempts with <code>0</code> resizes. From that baseline on identical Zen 4 silicon, every major solver milestone registers cleanly in user CPU time: <code>--HashAllKeysFirst</code> in <code>v0.48-PGO</code> dropped solver compute to <code>340.66 CPU-s</code>; <code>GraphAssign2</code> and flat vertex-pair arrays in <code>v0.55-PGO</code> cut it in half to <code>171.03 CPU-s</code> (<code>22.12 s</code> wall); AVX-512 <code>HashKeys</code> and 16-bit <code>Assigned16</code> tables in <code>v0.60-PGO</code> halved it again to <code>82.08 CPU-s</code> (<code>18.46 s</code> wall); and maskless <code>MultiplyShiftRX</code> in <code>v0.62-PGO</code> trimmed it to <code>71.07 CPU-s</code> (<code>270,048</code> attempts). Notice the temporary step back up to <code>85.19 CPU-s</code> in <code>v0.74.0</code> (<code>93.52 CPU-s</code> without <code>--TryUseAvx512HashFunction</code>): the solver code did not regress, rather <code>v0.34-PGO</code> through <code>v0.62-PGO</code> were local Visual Studio <code>/GL</code> + <code>/LTCG:PGOptimize</code> builds trained on <code>BulkCreate</code> runs, whereas <code>v0.74.0</code> was a portable GitHub Actions CMake <code>/O2</code> binary without PGO (matching non-PGO <code>v0.62-Release</code> at <code>83.41 CPU-s</code>).</p>
+<p>Jumping to December 2026 <code>HEAD</code> (also a standard CMake <code>/O2</code> build without PGO, now auto-dispatching SIMD <code>HashKeys</code> without needing <code>--TryUseAvx512HashFunction</code>) shows what happens when microarchitectural graph peeling and seed algebra improve together. Keeping the exact same 2020 <code>MultiplyShiftR</code> hash, packed 32-bit <code>(Degree &lt;&lt; 24) | Edges</code> single-pass chain peeling (<code>GraphImpl3</code>, <code>PR #108</code>) cuts wall-clock time more than <code>3.3×</code> down to <code>10.06 s</code>. Switching to odd-seed <code>MultiplyShiftRX</code> (<code>PR #142</code>) drops user CPU to <code>38.79 CPU-s</code> (<code>8.20 s</code> wall, <code>165,198</code> attempts). Switching to <code>XorShiftMultiplyRX --Bipartite --FastRange</code> (<code>PRs #111</code> and <code>#143</code>) collapses total user-mode solver CPU across all <code>13,637</code> <code>System32</code> tables from <code>436.23 CPU-s</code> down to <code>4.82 CPU-s</code> (<code>90.5×</code> less solver CPU, <code>56,665</code> total attempts, or <code>4.15</code> attempts per table!). Spread across 32 threads, pure graph solving for the entire Windows <code>System32</code> export corpus now takes <code>0.15</code> seconds of compute; nearly six of the <code>6.94</code> wall-clock seconds are spent inside Windows <code>NtCreateFile</code> and <code>NtCreateSection</code> opening 13,637 separate <code>.keys</code> files on NTFS.</p>
 </section>
 <section id="solve-probability-solutionsfoundratio-vs.-lookup-speed" class="level3">
 <h3 class="anchored" data-anchor-id="solve-probability-solutionsfoundratio-vs.-lookup-speed">Solve Probability (<code>SolutionsFoundRatio</code>) vs.&nbsp;Lookup Speed</h3>
-<p>For six years I lived with a painful tension between how fast a hash function solved large graphs and how fast the compiled table ran at lookup time. Mining the 322,307-row <code>PerfectHashBulkCreateBest_C4A9612D.parquet</code> and 223,652-row <code>results-sfr.parquet</code> archives generated on <code>cougar</code> in January–March 2020 alongside a fresh 24-table <code>set1</code> stress run on <code>tornado</code> (<code>HologramWorld_31016</code> up to 283,263-key <code>msedge_283263</code>, 12-second per-table timeout) quantifies that tradeoff across every generation of hashes:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Hash Function</th>
-<th>Era</th>
-<th><code>sys32 &gt;= 25K</code> Zero-Resize <code>SFR</code> (<code>1 / Pred</code>)</th>
-<th style="text-align: right;"><code>HologramWorld</code> (<code>31,016</code> keys)</th>
-<th style="text-align: right;"><code>msedge</code> (<code>283,263</code> keys)</th>
-<th style="text-align: right;">24-Table <code>set1</code> User CPU</th>
-<th style="text-align: right;"><code>tornado</code> Lookup (<code>TSC</code> / <code>ns</code>)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>Crc32RotateX / XY</code></td>
-<td>2019 (<code>v0.28</code>)</td>
-<td><code>0.000000</code> (<code>0%</code> without resize)</td>
-<td style="text-align: right;">Unsolved @ <code>2N</code></td>
-<td style="text-align: right;">Unsolved @ <code>2N</code></td>
-<td style="text-align: right;">Requires <code>TableResize</code></td>
-<td style="text-align: right;"><code>~19.5 cyc</code> / <code>4.64 ns</code></td>
-</tr>
-<tr class="even">
-<td><code>Crc32RotateWXYZ</code></td>
-<td>2019 (<code>v0.28</code>)</td>
-<td><code>0.000156</code> (<code>1 / 6,412</code>, min <code>1 / 785K</code>)</td>
-<td style="text-align: right;">Resizes / stalls</td>
-<td style="text-align: right;">Unsolved @ <code>2N</code></td>
-<td style="text-align: right;">Retired (<code>PR #141</code>)</td>
-<td style="text-align: right;"><code>~20.8 cyc</code> / <code>4.95 ns</code></td>
-</tr>
-<tr class="odd">
-<td><code>Jenkins</code></td>
-<td>2018 (<code>v0.1</code>)</td>
-<td><code>0.488618</code> (<code>1 / 2.05</code>, ideal limit)</td>
-<td style="text-align: right;"><code>3</code> attempts</td>
-<td style="text-align: right;"><code>15</code> attempts</td>
-<td style="text-align: right;"><code>0.98 CPU-s</code> (<code>24/24</code>, <code>146</code> att)</td>
-<td style="text-align: right;"><code>18.98 cyc</code> / <code>4.52 ns</code></td>
-</tr>
-<tr class="even">
-<td><code>RotateMultiplyXorRotate2</code></td>
-<td>2020 (<code>v0.37</code>)</td>
-<td><code>0.347370</code> (<code>1 / 2.88</code>, min <code>1 / 16</code>)</td>
-<td style="text-align: right;"><code>~14</code> attempts</td>
-<td style="text-align: right;"><code>~22</code> attempts</td>
-<td style="text-align: right;"><code>0.91 CPU-s</code> (<code>24/24</code>, <code>336</code> att)</td>
-<td style="text-align: right;"><code>6.13 cyc</code> / <code>1.46 ns</code></td>
-</tr>
-<tr class="odd">
-<td><code>ShiftMultiplyXorShift2</code></td>
-<td>2019 (<code>v0.30</code>)</td>
-<td><code>0.018552</code> (<code>1 / 54</code>, min <code>1 / 113</code>)</td>
-<td style="text-align: right;"><code>~106</code> attempts</td>
-<td style="text-align: right;">Solved</td>
-<td style="text-align: right;">Retired (<code>PR #141</code>)</td>
-<td style="text-align: right;"><code>~6.80 cyc</code> / <code>1.62 ns</code></td>
-</tr>
-<tr class="even">
-<td><code>MultiplyShiftR</code></td>
-<td>2020 (<code>v0.39</code>)</td>
-<td><code>0.000551</code> (<code>1 / 1,814</code>, min <code>1 / 117K</code>)</td>
-<td style="text-align: right;"><code>200,385</code> attempts</td>
-<td style="text-align: right;">Timeout (<code>&gt;12 s</code>)</td>
-<td style="text-align: right;"><code>229.25 CPU-s</code> (<code>23/24</code>)</td>
-<td style="text-align: right;"><code>4.49 cyc</code> / <code>1.07 ns</code></td>
-</tr>
-<tr class="odd">
-<td><code>Mulshrolate2RX</code></td>
-<td>2024 (<code>v0.62</code>)</td>
-<td>Maskless <code>rotr32</code> + <code>RX</code> shift</td>
-<td style="text-align: right;"><code>22,525</code> attempts</td>
-<td style="text-align: right;">Timeout (<code>&gt;12 s</code>)</td>
-<td style="text-align: right;"><code>179.75 CPU-s</code> (<code>23/24</code>)</td>
-<td style="text-align: right;"><code>4.58 cyc</code> / <code>1.09 ns</code></td>
-</tr>
-<tr class="even">
-<td><code>Mulshrolate4RX</code></td>
-<td>2024 + Odd Seeds</td>
-<td>2 odd multiplies + <code>rotr32</code> / leg</td>
-<td style="text-align: right;"><code>116</code> attempts</td>
-<td style="text-align: right;"><code>270</code> attempts</td>
-<td style="text-align: right;"><code>5.80 CPU-s</code> (<code>24/24</code>, <code>587</code> att)</td>
-<td style="text-align: right;"><code>5.17 cyc</code> / <code>1.23 ns</code></td>
-</tr>
-<tr class="odd">
-<td><code>XorShiftMultiplyRX</code></td>
-<td>Dec 2026 (<code>#143</code>)</td>
-<td>Pre-xorshift + 1 odd multiply / leg</td>
-<td style="text-align: right;"><code>12</code> attempts</td>
-<td style="text-align: right;"><code>13</code> attempts</td>
-<td style="text-align: right;"><code>0.80 CPU-s</code> (<code>24/24</code>, <code>134</code> att)</td>
-<td style="text-align: right;"><code>~4.45 cyc</code> / <code>1.06 ns</code></td>
-</tr>
-<tr class="even">
-<td><code>MultiplyXorShiftMultiplyRX</code></td>
-<td>Dec 2026 (<code>#143</code>)</td>
-<td>SplitMix32 <code>mul -&gt; xorshift -&gt; mul</code></td>
-<td style="text-align: right;"><code>2</code> attempts</td>
-<td style="text-align: right;"><code>6</code> attempts</td>
-<td style="text-align: right;"><code>0.55 CPU-s</code> (<code>24/24</code>, <code>92</code> att)</td>
-<td style="text-align: right;"><code>~4.95 cyc</code> / <code>1.18 ns</code></td>
-</tr>
-</tbody>
-</table>
-<p>Look at the gap between <code>Jenkins</code> and <code>MultiplyShiftR</code> on <code>HologramWorld_31016</code> and <code>msedge_283263</code>. Because <code>Jenkins</code> mixes all 32 key bits thoroughly in both directions, its empirical <code>SolutionsFoundRatio</code> at zero resizes (<code>0.489</code> across <code>N &gt;= 25,000</code>) sits right on the theoretical random-hypergraph acyclicity limit <span class="math inline">\(\sqrt{1 - (2N/V)^2}\)</span>, solving <code>HologramWorld_31016</code> in <code>3</code> attempts and 283K-key <code>msedge_283263</code> in <code>15</code> attempts (<code>146</code> total attempts across all 24 <code>set1</code> files). Paying <code>18.98</code> TSC cycles (<code>4.52 ns</code>) on every single runtime lookup, however, made <code>Jenkins</code> more than four times slower than a one-multiply hash. Conversely, <code>MultiplyShiftR</code> achieved a <code>4.49</code>-cycle scalar lookup by stripping each vertex down to <code>(Key * Seed) &gt;&gt; Shift</code>, which meant upper key bits could never influence lower product bits before the shift and half of all random seeds were non-invertible even numbers. On structured PE export RVAs, <code>MultiplyShiftR</code> needed <code>200,385</code> attempts to solve <code>HologramWorld_31016</code> (<code>66,795×</code> more attempts than <code>Jenkins</code>!) and failed to solve <code>msedge_283263</code> inside 12 seconds across 32 Zen 4 threads (<code>229.25 CPU-s</code>, over a trillion clock cycles).</p>
-<p>December 2026’s odd-seed bijection rule (<code>PR #142</code>) and <code>XorShiftMultiplyRX</code> / <code>MultiplyXorShiftMultiplyRX</code> (<code>PR #143</code>) closed that trade-off completely. Folding upper bits downward with a seeded <code>k ^ (k &gt;&gt; s)</code> before a guaranteed-invertible odd multiply solved all 24 <code>set1</code> tables in <code>134</code> total attempts (<code>0.80 CPU-s</code>) under <code>XorShiftMultiplyRX</code> and <code>92</code> total attempts (<code>0.55 CPU-s</code>, <code>417×</code> less solver CPU than <code>MultiplyShiftR</code> and fewer attempts than <code>Jenkins</code>!) under <code>MultiplyXorShiftMultiplyRX</code>, while preserving <code>MultiplyShiftRX</code>-class sub-nanosecond lookup speed.</p>
+<p>For six years I lived with a painful tension between how fast a hash function solved large graphs and how fast the compiled table ran at lookup time. Mining the 322,307-row <code>PerfectHashBulkCreateBest_C4A9612D.parquet</code> and 223,652-row <code>results-sfr.parquet</code> archives generated on <code>cougar</code> in January–March 2020 alongside a fresh 24-table <code>set1</code> stress run on <code>tornado</code> (<code>HologramWorld_31016</code> up to 283,263-key <code>msedge_283263</code>, 12-second per-table timeout) maps that trade-off across three angles: the 2D Pareto frontier between lookup cycles and log-scale solve attempts, the total 24-table solver CPU budget versus scalar lookup latency, and a per-table survival matrix showing exactly which key distributions break single-multiply hashes.</p>
+<div class="ph-sfr-suite" id="ph-sfr-suite">
+  <div class="ph-sfr-panel">
+    <div class="ph-sfr-panel-head">
+      <div class="ph-sfr-panel-kicker">1 · 2D Pareto Frontier: Zero-Resize Solve Attempts vs. Scalar Lookup Latency</div>
+      <div class="ph-sfr-controls" role="tablist" aria-label="Select Y-axis solve effort corpus">
+        <button type="button" class="ph-chip-btn active" data-sfr-metric="hologram">HologramWorld (31K keys)</button>
+        <button type="button" class="ph-chip-btn" data-sfr-metric="msedge">msedge (283K keys)</button>
+        <button type="button" class="ph-chip-btn" data-sfr-metric="sfr25k">sys32 ≥25K Expected (1/SFR)</button>
+      </div>
+    </div>
+    <div class="ph-sfr-panel-sub">
+      Bottom-left is the ideal corner: sub-5-cycle (~1.05 ns) scalar lookups on the X-axis and single-digit zero-resize solve attempts near the theoretical random-hypergraph acyclicity bound (~2.05 attempts) on the log10 Y-axis. Switch corpora or hover any node to inspect its C vertex expression.
+    </div>
+    <div class="ph-pareto-svg-wrap" id="ph-pareto-svg-wrap"></div>
+    <div class="ph-sfr-inspector" id="ph-sfr-inspector"></div>
+  </div>
+
+  <div class="ph-sfr-panel">
+    <div class="ph-sfr-panel-head">
+      <div class="ph-sfr-panel-kicker">2 · Diverging Budget: 24-Table set1 Solver CPU vs. Scalar Lookup Cycles</div>
+      <div class="ph-sfr-controls" role="tablist" aria-label="Sort butterfly chart">
+        <button type="button" class="ph-chip-btn active" data-bfly-sort="tradeoff">By Solver Wall → Ideal</button>
+        <button type="button" class="ph-chip-btn" data-bfly-sort="chrono">Chronological (2018 → 2026)</button>
+        <button type="button" class="ph-chip-btn" data-bfly-sort="lookup">Fastest Lookup First</button>
+      </div>
+    </div>
+    <div class="ph-sfr-panel-sub">
+      Left bars measure total user CPU-seconds across all 24 hard <code>set1</code> tables (log10 scale; striped crimson indicates hashes that hit the 12s/32-thread timeout on <code>msedge_283263</code> or required <code>TableResize</code>). Right bars measure scalar lookup cost in <code>tornado</code> TSC cycles (linear scale; emerald highlights ≤5.25-cycle hashes). Only the bottom two 2026 hashes keep both wings short at once.
+    </div>
+    <div class="ph-bfly-header">
+      <div class="ph-bfly-h-left">← 24-Table set1 Solver CPU (log10)</div>
+      <div class="ph-bfly-h-mid">Hash Family &amp; Per-Leg Ops</div>
+      <div class="ph-bfly-h-right">Scalar Lookup Cycles (tornado) →</div>
+    </div>
+    <div class="ph-bfly-rows" id="ph-bfly-rows"></div>
+  </div>
+
+  <div class="ph-sfr-panel">
+    <div class="ph-sfr-panel-head">
+      <div class="ph-sfr-panel-kicker">3 · Hard-Table Zero-Resize Attempt Matrix (Uniform Control vs. Clustered PE RVAs)</div>
+    </div>
+    <div class="ph-sfr-panel-sub">
+      Notice the first column (<code>ipv4_169_65536</code>, 65,536 well-spread IPv4 keys): every non-CRC32 hash solves it in 2 to 60 attempts. Moving right into structured PE export RVAs exposes why key count alone was never the culprit: all 31,016 keys in <code>HologramWorld_31016</code> share a constant upper 12-bit prefix (<code>0x98000101..0x980B49EC</code>), starving one-way LSB-to-MSB multiplication until downward bit mixing arrives.
+    </div>
+    <div class="ph-hm-legend" aria-label="Attempt effort tiers">
+      <span class="ph-hm-pill ph-hm-tier-ideal">1 – 20 att · Near Random-Graph Limit</span>
+      <span class="ph-hm-pill ph-hm-tier-good">21 – 250 att · Fast</span>
+      <span class="ph-hm-pill ph-hm-tier-warn">251 – 5,000 att · Moderate Tail</span>
+      <span class="ph-hm-pill ph-hm-tier-hard">5,001 – 250K att · Heavy Tail</span>
+      <span class="ph-hm-pill ph-hm-tier-fail">TIMEOUT (&gt;12s / 32T) or 0% @ 2N</span>
+    </div>
+    <div class="ph-hm-wrap">
+      <table class="ph-hm-table" data-quarto-disable-processing="true">
+        <thead>
+          <tr>
+            <th>Hash Configuration<span>Lookup cost on tornado</span></th>
+            <th>ipv4_169<span>65,536 IPv4 (ctrl)</span></th>
+            <th>mshtml<span>37,417 PE RVAs</span></th>
+            <th>Hydrogen<span>40,147 PE RVAs</span></th>
+            <th>edgehtml<span>43,852 PE RVAs</span></th>
+            <th>HologramWorld<span>31,016 (0x980…)</span></th>
+            <th>msedge<span>283,263 PE RVAs</span></th>
+            <th>set1 Total<span>24 hard tables</span></th>
+          </tr>
+        </thead>
+        <tbody id="ph-hm-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<p>Following <code>Jenkins</code>, <code>MultiplyShiftR</code>, and <code>MultiplyShiftRX</code> across those three panels tells the whole eight-year algebraic story. Because <code>Jenkins</code> mixes all 32 key bits thoroughly in both directions, its empirical <code>SolutionsFoundRatio</code> at zero resizes (<code>0.489</code> across <code>N &gt;= 25,000</code>) sits right on the theoretical random-hypergraph acyclicity limit <span class="math inline">\(\sqrt{1 - (2N/V)^2}\)</span>, solving <code>HologramWorld_31016</code> in <code>3</code> attempts and 283K-key <code>msedge_283263</code> in <code>15</code> attempts (<code>146</code> total attempts across all 24 <code>set1</code> files). Paying <code>18.98</code> TSC cycles (<code>4.52 ns</code>) on every runtime lookup, however, stranded <code>Jenkins</code> far on the right side of the Pareto chart, more than four times slower than a single-multiply hash.</p>
+<p><code>MultiplyShiftR</code> (<code>4.49</code> cycles) and 2023’s maskless <code>MultiplyShiftRX</code> (<code>4.37</code> cycles / <code>1.04 ns</code>, still the fastest pure scalar lookup routine in the catalog) jumped all the way to the left edge of the lookup axis by stripping each vertex down to <code>(Key * Seed) &gt;&gt; Shift</code>, at the price of shooting up the vertical solve-attempt axis. In <code>v0.62</code>, where half of all randomly drawn 32-bit multipliers were non-invertible even integers, <code>MultiplyShiftRX</code> needed <code>158,981</code> attempts on <code>HologramWorld_31016</code> (<code>200,385</code> for <code>MultiplyShiftR</code>) and burned over <code>17.2 CPU-hours</code> across 32 Zen 4 threads on <code>msedge_283263</code> without finding a single zero-resize solution. Enforcing odd-seed bijections (<code>Seed |= 1u</code>, <code>PR #142</code>) cut <code>MultiplyShiftRX</code>’s <code>HologramWorld_31016</code> attempts fivefold down to <code>31,956</code> and dropped total attempts across the 23 solved <code>set1</code> tables fourfold from <code>164,236</code> to <code>41,257</code>, yet <code>msedge_283263</code> still timed out! Why? Multiplication mod <span class="math inline">\(2^{32}\)</span> propagates carries strictly from right to left (LSB toward MSB), so clustered upper key bits can never influence lower product bits unless a right-shift or rotation feeds them downward <em>before</em> the multiply.</p>
+<p>December 2026’s <code>XorShiftMultiplyRX</code> and <code>MultiplyXorShiftMultiplyRX</code> (<code>PR #143</code>) added that exact missing step. Folding upper bits downward with a seeded <code>k ^ (k &gt;&gt; s)</code> ahead of an odd multiply dropped <code>HologramWorld_31016</code> to <code>12</code> attempts and <code>msedge_283263</code> to <code>13</code> attempts (<code>134</code> total attempts across all 24 <code>set1</code> tables in <code>0.80 CPU-s</code>) at <code>4.45</code> TSC cycles (<code>1.06 ns/key</code>), within <code>0.08</code> cycles of <code>MultiplyShiftRX</code>. Adding a second odd multiply in <code>MultiplyXorShiftMultiplyRX</code> solved all 24 <code>set1</code> tables in <code>92</code> total attempts (<code>0.55 CPU-s</code>, <code>417×</code> less solver CPU than <code>MultiplyShiftR</code> and fewer attempts than <code>Jenkins</code>!), landing both 2026 hashes squarely inside the bottom-left frontier.</p>
 </section>
 <section id="lowest-observed-lookup-latency-2018-to-2026" class="level3">
 <h3 class="anchored" data-anchor-id="lowest-observed-lookup-latency-2018-to-2026">Lowest Observed Lookup Latency (<code>2018</code> to <code>2026</code>)</h3>

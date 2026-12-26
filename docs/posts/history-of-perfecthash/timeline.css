@@ -944,6 +944,438 @@ a.ph-ms-pill:hover {
 }
 
 /* ==========================================================================
+   Multi-View Solve Probability vs. Lookup Latency Suite (#ph-sfr-suite)
+   1. 2D Log-Attempt vs. Lookup-Cycle Pareto Frontier SVG
+   2. Diverging Solver-CPU vs. Lookup-Cycles Butterfly Chart
+   3. Hard-Table Zero-Resize Attempt Heatmap Matrix
+   ========================================================================== */
+
+.ph-sfr-suite {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.45rem 0 1.85rem 0;
+}
+
+.ph-sfr-panel {
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  padding: 1.2rem 1.35rem 1.15rem 1.35rem;
+}
+
+.ph-sfr-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.ph-sfr-panel-kicker {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ph-sfr-panel-sub {
+  font-size: 0.9rem;
+  color: var(--tpn-text-muted);
+  margin-bottom: 0.85rem;
+  line-height: 1.48;
+}
+
+.ph-sfr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.ph-pareto-svg-wrap {
+  width: 100%;
+  background: var(--tpn-bg);
+  border: 1px solid var(--tpn-border);
+  border-radius: 11px;
+  padding: 0.45rem 0.5rem 0.25rem 0.5rem;
+  overflow-x: auto;
+}
+
+.ph-pareto-svg {
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+  display: block;
+}
+
+.ph-pareto-node {
+  cursor: pointer;
+}
+
+.ph-pareto-node circle.ph-node-dot {
+  transition: r 0.14s ease, stroke-width 0.14s ease;
+}
+
+.ph-pareto-node:hover circle.ph-node-dot,
+.ph-pareto-node.is-selected circle.ph-node-dot {
+  stroke-width: 3px;
+}
+
+.ph-sfr-inspector {
+  margin-top: 0.8rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  background: var(--tpn-surface-2);
+  border: 1px solid var(--tpn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.ph-sfr-insp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.8rem;
+}
+
+.ph-sfr-insp-formula {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.76rem;
+  color: var(--tpn-accent);
+  background: var(--tpn-bg);
+  border: 1px solid var(--tpn-border);
+  border-radius: 6px;
+  padding: 0.28rem 0.55rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ph-sfr-insp-note {
+  font-size: 0.85rem;
+  color: var(--tpn-text);
+  line-height: 1.42;
+}
+
+/* Panel 2: Diverging Butterfly Split-Bar Chart */
+.ph-bfly-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 246px minmax(0, 1fr);
+  gap: 0.75rem;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--tpn-text-muted);
+  padding: 0 0.55rem 0.4rem 0.55rem;
+  border-bottom: 1px dashed var(--tpn-border);
+  margin-bottom: 0.45rem;
+}
+
+.ph-bfly-h-left {
+  text-align: right;
+}
+
+.ph-bfly-h-mid {
+  text-align: center;
+}
+
+.ph-bfly-h-right {
+  text-align: left;
+}
+
+.ph-bfly-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.ph-bfly-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 246px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  background: var(--tpn-bg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.13s ease, background 0.13s ease;
+}
+
+.ph-bfly-row:hover,
+.ph-bfly-row.is-selected {
+  border-color: var(--era-fg);
+  background: var(--tpn-surface-2);
+}
+
+.ph-bfly-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ph-bfly-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ph-bfly-track-l,
+.ph-bfly-track-r {
+  flex: 1;
+  max-width: 190px;
+  height: 11px;
+  background: var(--tpn-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.ph-bfly-track-l {
+  justify-content: flex-end;
+}
+
+.ph-bfly-fill-l {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--era-fg);
+}
+
+.ph-bfly-fill-l.is-timeout {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ph-del),
+    var(--ph-del) 5px,
+    rgba(239, 68, 68, 0.45) 5px,
+    rgba(239, 68, 68, 0.45) 10px
+  );
+}
+
+.ph-bfly-fill-r {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tpn-text-muted);
+  opacity: 0.72;
+}
+
+.ph-bfly-fill-r.is-fast {
+  background: var(--ph-hand);
+  opacity: 0.92;
+}
+
+.ph-bfly-val {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.74rem;
+  color: var(--tpn-text-heading);
+  white-space: nowrap;
+}
+
+.ph-bfly-mid {
+  text-align: center;
+  min-width: 0;
+}
+
+.ph-bfly-name {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-bfly-ops {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.68rem;
+  color: var(--tpn-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 860px) {
+  .ph-bfly-header {
+    display: none;
+  }
+  .ph-bfly-row {
+    grid-template-columns: 1fr;
+    gap: 0.28rem;
+  }
+  .ph-bfly-mid {
+    text-align: left;
+    order: -1;
+  }
+  .ph-bfly-left {
+    justify-content: flex-start;
+    flex-direction: row-reverse;
+  }
+  .ph-bfly-track-l {
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .ph-bfly-track-r {
+    max-width: none;
+  }
+}
+
+/* Panel 3: Hard-Table Log-Attempt Survival Heatmap */
+.ph-hm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.7rem;
+}
+
+.ph-hm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--tpn-border);
+}
+
+.ph-hm-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--tpn-border);
+  border-radius: 10px;
+}
+
+.ph-hm-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate !important;
+  border-spacing: 4px !important;
+  margin: 0 !important;
+  background: var(--tpn-bg);
+  padding: 4px;
+}
+
+.ph-hm-table thead th {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.71rem !important;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  background: var(--tpn-surface-2);
+  padding: 0.42rem 0.45rem !important;
+  border-radius: 6px;
+  text-align: center;
+  border: none !important;
+  line-height: 1.25;
+}
+
+.ph-hm-table thead th:first-child {
+  text-align: left;
+  padding-left: 0.65rem !important;
+}
+
+.ph-hm-table thead th span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 400;
+  color: var(--tpn-text-muted);
+}
+
+.ph-hm-table tbody td {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.74rem;
+  padding: 0.38rem 0.45rem !important;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid transparent !important;
+  white-space: nowrap;
+}
+
+.ph-hm-table tbody td.ph-hm-rowhead {
+  text-align: left;
+  background: var(--tpn-surface);
+  border-color: var(--tpn-border) !important;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  padding-left: 0.6rem !important;
+}
+
+.ph-hm-rowhead small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.65rem;
+  color: var(--tpn-text-muted);
+}
+
+/* 5 Log10 Solve-Effort Tiers (Light & Dark accessible) */
+.ph-hm-tier-ideal {
+  background: rgba(34, 197, 94, 0.17);
+  color: #15803d;
+  border-color: rgba(34, 197, 94, 0.36) !important;
+  font-weight: 700;
+}
+body.quarto-dark .ph-hm-tier-ideal {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.35) !important;
+}
+
+.ph-hm-tier-good {
+  background: rgba(132, 204, 22, 0.16);
+  color: #3f6212;
+  border-color: rgba(132, 204, 22, 0.34) !important;
+}
+body.quarto-dark .ph-hm-tier-good {
+  background: rgba(163, 230, 53, 0.14);
+  color: #d9f99d;
+  border-color: rgba(163, 230, 53, 0.3) !important;
+}
+
+.ph-hm-tier-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.36) !important;
+}
+body.quarto-dark .ph-hm-tier-warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.34) !important;
+}
+
+.ph-hm-tier-hard {
+  background: rgba(249, 115, 22, 0.18);
+  color: #c2410c;
+  border-color: rgba(249, 115, 22, 0.4) !important;
+  font-weight: 700;
+}
+body.quarto-dark .ph-hm-tier-hard {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.38) !important;
+}
+
+.ph-hm-tier-fail {
+  background: rgba(239, 68, 68, 0.17);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.42) !important;
+  font-weight: 700;
+}
+body.quarto-dark .ph-hm-tier-fail {
+  background: rgba(248, 113, 113, 0.19);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.42) !important;
+}
+
+/* ==========================================================================
    Responsive Collapse (<1080px): Sticky Top Timeline Drawer + Inline LHS Spine
    ========================================================================== */
 

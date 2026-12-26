@@ -440,7 +440,7 @@
         const maxLog = Math.log10(1000000);
         const maxCyc = 22.0;
         if (subEl) {
-          subEl.textContent = "Zero-resize solve effort vs. scalar lookup speed across 11 hash families, combining the 322,307-row March 2020 cougar Parquet archive (N >= 25,000 keys) with a live 24-table hard corpus replay (set1: HologramWorld_31016 through msedge_283263) on tornado. Colored bar = log10 expected attempts at 0 resizes (shorter is better); thin gray bar = scalar lookup TSC cycles (shorter is faster).";
+          subEl.textContent = "Zero-resize solve effort vs. scalar lookup speed across 12 hash configurations (including MultiplyShiftRX before and after PR #142 odd-seed bijections), combining the 322,307-row March 2020 cougar Parquet archive (N >= 25,000 keys) with a live 24-table hard corpus replay (set1: HologramWorld_31016 through msedge_283263) on tornado. Colored bar = log10 expected attempts at 0 resizes (shorter is better); thin gray bar = scalar lookup TSC cycles (shorter is faster).";
         }
         if (kpiEl) {
           kpiEl.innerHTML = `
@@ -539,6 +539,403 @@
     });
 
     draw();
+  }
+
+  function renderSfrSuite(data) {
+    const suite = document.getElementById("ph-sfr-suite");
+    if (!suite || !data.perf || !data.perf.hash_tradeoff) return;
+
+    const rows = data.perf.hash_tradeoff;
+    const paretoWrap = document.getElementById("ph-pareto-svg-wrap");
+    const inspectorEl = document.getElementById("ph-sfr-inspector");
+    const bflyMount = document.getElementById("ph-bfly-rows");
+    const hmBody = document.getElementById("ph-hm-tbody");
+
+    let metric = "hologram"; // "hologram" | "msedge" | "sfr25k"
+    let bflySort = "tradeoff"; // "tradeoff" | "chrono" | "lookup"
+    let selectedId = "xsmrx";
+
+    const ERA_COLOR_VAR = {
+      hand: "var(--ph-hand)",
+      copilot: "var(--ph-copilot)",
+      codex: "var(--ph-codex)",
+      carbon: "var(--ph-carbon)",
+    };
+
+    function getRow(id) {
+      return rows.find((r) => r.id === id) || rows[rows.length - 1];
+    }
+
+    function metricVal(r) {
+      if (metric === "hologram") return r.att_hologram; // null => unsolved ceiling
+      if (metric === "msedge") return r.att_msedge;     // null => timeout/unsolved ceiling
+      return r.pred_25k >= 999999 ? null : r.pred_25k;
+    }
+
+    function fmtAttShort(v, isTimeoutLabel) {
+      if (v === null || v === undefined) return isTimeoutLabel || "TIMEOUT";
+      if (v >= 100000) return `${Math.round(v / 1000)}K`;
+      if (v >= 10000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}K`;
+      if (v >= 1000) return fmtNum(Math.round(v));
+      if (!Number.isInteger(v)) return v.toFixed(2);
+      return String(v);
+    }
+
+    function updateInspector() {
+      if (!inspectorEl) return;
+      const r = getRow(selectedId);
+      const holStr = r.att_hologram == null ? "Unsolved @ 2N" : `${fmtNum(r.att_hologram)} att`;
+      const mseStr = r.att_msedge == null ? "Timeout / Unsolved @ 2N" : `${fmtNum(r.att_msedge)} att`;
+      inspectorEl.setAttribute("data-era", r.era);
+      inspectorEl.innerHTML = `
+        <div class="ph-sfr-insp-top">
+          <span><span class="ph-era-dot"></span><strong>${r.hash}</strong> · <span style="color:var(--tpn-text-muted)">${r.ops}</span></span>
+          <span>Lookup: <strong>${r.tsc_cycles.toFixed(2)} TSC cyc</strong> (${r.ns_tornado.toFixed(2)} ns) · HologramWorld: <strong>${holStr}</strong> · msedge: <strong>${mseStr}</strong></span>
+        </div>
+        <div class="ph-sfr-insp-formula">${r.formula}</div>
+        <div class="ph-sfr-insp-note">${r.note}</div>
+      `;
+
+      suite.querySelectorAll("[data-hash-id]").forEach((el) => {
+        el.classList.toggle("is-selected", el.dataset.hashId === selectedId);
+      });
+    }
+
+    function drawPareto() {
+      if (!paretoWrap) return;
+      const W = 880;
+      const H = 456;
+      const padL = 74;
+      const padR = 34;
+      const padT = 62;
+      const padB = 54;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // X-axis: log2(tsc_cycles) from 3.95 to 22.8 so 4.37..6.80 RX/rotate cluster has breathing room
+      const minXLog = Math.log2(3.95);
+      const maxXLog = Math.log2(22.8);
+      function xOf(cyc) {
+        const t = (Math.log2(cyc) - minXLog) / (maxXLog - minXLog);
+        return padL + Math.max(0, Math.min(1, t)) * plotW;
+      }
+
+      // Y-axis: log10(attempts) from -0.28 (~0.52 att, leaving clean room below 2.05 bound) up to 5.85 (ceiling above)
+      const minYLog = -0.28;
+      const maxYLog = 5.85;
+      const ceilingY = padT - 4;
+      function yOf(att) {
+        if (att === null || att === undefined) return ceilingY;
+        const clamped = Math.max(1.0, Math.min(650000, att));
+        const t = (Math.log10(clamped) - minYLog) / (maxYLog - minYLog);
+        return padT + plotH * (1 - t);
+      }
+
+      // Grid lines
+      const yTicks = [
+        { v: 1, lbl: "1" },
+        { v: 10, lbl: "10" },
+        { v: 100, lbl: "100" },
+        { v: 1000, lbl: "1K" },
+        { v: 10000, lbl: "10K" },
+        { v: 100000, lbl: "100K" },
+      ];
+      const xTicks = [
+        { c: 4.37, lbl: "4.4 cyc (1.04 ns)" },
+        { c: 6.0,  lbl: "6 cyc (1.4 ns)" },
+        { c: 9.0,  lbl: "9 cyc (2.1 ns)" },
+        { c: 14.0, lbl: "14 cyc (3.3 ns)" },
+        { c: 19.5, lbl: "19.5 cyc (4.6 ns)" },
+      ];
+
+      // Ideal bottom-left zone: <= 5.35 cycles & <= 18 attempts
+      const idealX2 = xOf(5.35);
+      const idealY1 = yOf(18);
+      const idealY2 = padT + plotH;
+      const limitY = yOf(2.05);
+
+      const pts = rows.map((r) => {
+        const val = metricVal(r);
+        let px = xOf(r.tsc_cycles);
+        // Slightly nudge identical-cycle MSRX ('23 vs '26) horizontally by ±4px when both sit on the ceiling
+        if (val === null && r.id === "msrx_v062") px -= 5;
+        if (val === null && r.id === "msrx_odd") px += 5;
+        return {
+          r,
+          val,
+          x: px,
+          y: yOf(val),
+          isRight: r.tsc_cycles >= 12.0,
+        };
+      });
+
+      // Collision-free vertical relaxation per side; ceiling labels start cleanly below the banner box
+      function relaxLabels(group) {
+        const sorted = [...group].sort((a, b) => (a.y - b.y) || (a.r.year - b.r.year));
+        const minGap = 17.5;
+        const topBound = padT + 18;
+        const botBound = padT + plotH - 24;
+        sorted.forEach((p) => {
+          const seedY = p.r.id === "ms4rx" ? (p.y - 10) : p.y;
+          p.ly = Math.max(topBound, Math.min(botBound, seedY));
+        });
+        for (let pass = 0; pass < 6; pass++) {
+          for (let i = 1; i < sorted.length; i++) {
+            if (sorted[i].ly - sorted[i - 1].ly < minGap) {
+              sorted[i].ly = sorted[i - 1].ly + minGap;
+            }
+          }
+          if (sorted.length && sorted[sorted.length - 1].ly > botBound) {
+            sorted[sorted.length - 1].ly = botBound;
+            for (let i = sorted.length - 2; i >= 0; i--) {
+              if (sorted[i + 1].ly - sorted[i].ly < minGap) {
+                sorted[i].ly = Math.max(topBound, sorted[i + 1].ly - minGap);
+              }
+            }
+          }
+        }
+        return sorted;
+      }
+
+      const leftPts = relaxLabels(pts.filter((p) => !p.isRight));
+      const rightPts = relaxLabels(pts.filter((p) => p.isRight));
+      const allPts = [...leftPts, ...rightPts];
+      const byId = Object.fromEntries(allPts.map((p) => [p.r.id, p]));
+
+      // Historical evolution trajectory curve
+      const pathOrder = ["crc32xy", "jenkins", "rmxr2", "msr", "msrx_v062", "msrx_odd", "xsmrx", "mxsmrx"];
+      const pathCoords = pathOrder.map((id) => byId[id]).filter(Boolean);
+      const polyPoints = pathCoords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+      const metricTitle = metric === "hologram"
+        ? "Zero-Resize Attempts on HologramWorld_31016 (log10)"
+        : (metric === "msedge"
+          ? "Zero-Resize Attempts on 283K-Key msedge_283263 (log10)"
+          : "Expected Attempts (1/SFR) on sys32 >= 25K Keys (log10)");
+
+      let svg = `<svg class="ph-pareto-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2D Pareto frontier of hash solve effort versus scalar lookup latency">`;
+
+      // Timeout / Unsolved ceiling band at top (header caption placed above ceilingY dots)
+      svg += `
+        <rect x="${padL}" y="${padT - 34}" width="${plotW}" height="40" rx="6"
+              fill="rgba(239, 68, 68, 0.10)" stroke="rgba(239, 68, 68, 0.38)" stroke-dasharray="4,3" />
+        <text x="${padL + plotW / 2}" y="${padT - 19}" text-anchor="middle" fill="var(--ph-del)" font-family="'Comic Mono NF', monospace" font-size="10.2" font-weight="700">
+          ▲ 12s (32-THREAD) TIMEOUT / 0% ZERO-RESIZE CEILING (FORCED TABLERESIZE)
+        </text>
+      `;
+
+      // Ideal bottom-left Holy Grail target zone (caption tucked cleanly along bottom margin below 1-att tick)
+      svg += `
+        <rect x="${padL}" y="${idealY1.toFixed(1)}" width="${(idealX2 - padL).toFixed(1)}" height="${(idealY2 - idealY1).toFixed(1)}" rx="8"
+              fill="rgba(74, 222, 128, 0.09)" stroke="var(--ph-hand-border)" stroke-width="1.2" />
+        <text x="${padL + 8}" y="${(idealY2 - 6).toFixed(1)}" fill="var(--ph-hand)" font-family="'Comic Mono NF', monospace" font-size="9.5" font-weight="700">
+          ★ IDEAL FRONTIER (≤15 ATT · ~1.05 ns)
+        </text>
+      `;
+
+      // Horizontal & vertical grid lines
+      for (const yt of yTicks) {
+        const y = yOf(yt.v);
+        svg += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--tpn-border)" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="var(--tpn-text-muted)" font-family="'Comic Mono NF', monospace" font-size="10.5">${yt.lbl}</text>
+        `;
+      }
+      for (const xt of xTicks) {
+        const x = xOf(xt.c);
+        svg += `
+          <line x1="${x.toFixed(1)}" y1="${padT + 14}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="var(--tpn-border)" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--tpn-text-muted)" font-family="'Comic Mono NF', monospace" font-size="10.5">${xt.lbl}</text>
+        `;
+      }
+
+      // Theoretical random-hypergraph acyclicity bound (1 / 0.4886 = 2.05 attempts)
+      svg += `
+        <line x1="${padL}" y1="${limitY.toFixed(1)}" x2="${W - padR}" y2="${limitY.toFixed(1)}" stroke="var(--ph-hand)" stroke-dasharray="5,4" stroke-width="1.2" opacity="0.7" />
+        <text x="${(padL + plotW * 0.56).toFixed(1)}" y="${(limitY + 12).toFixed(1)}" text-anchor="middle" fill="var(--ph-hand)" font-family="'Comic Mono NF', monospace" font-size="9.6" opacity="0.9">
+          Random-Hypergraph Acyclicity Bound (~2.05 attempts)
+        </text>
+      `;
+
+      // Axis titles
+      svg += `
+        <text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="var(--tpn-text-heading)" font-family="'Comic Mono NF', monospace" font-size="11" font-weight="700">
+          ← FASTER LOOKUP · Scalar Lookup Latency on tornado (log2 TSC cycles / ns per key) · SLOWER LOOKUP →
+        </text>
+        <text transform="translate(17, ${padT + plotH / 2}) rotate(-90)" text-anchor="middle" fill="var(--tpn-text-heading)" font-family="'Comic Mono NF', monospace" font-size="10.8" font-weight="700">
+          ${metricTitle}
+        </text>
+      `;
+
+      // Evolution trajectory polyline
+      if (polyPoints) {
+        svg += `<polyline points="${polyPoints}" fill="none" stroke="var(--tpn-text-muted)" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.48" />`;
+      }
+
+      // Leader lines first, then nodes & labels
+      for (const p of allPts) {
+        const lx = p.isRight ? (p.x - 14) : (p.x + 16);
+        if (Math.abs(p.ly - p.y) > 2.5 || Math.abs(lx - p.x) > 12) {
+          svg += `<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${(p.isRight ? lx + 3 : lx - 3).toFixed(1)}" y2="${p.ly.toFixed(1)}" stroke="var(--tpn-border-strong)" stroke-width="1" stroke-dasharray="2,2" />`;
+        }
+      }
+
+      for (const p of allPts) {
+        const col = ERA_COLOR_VAR[p.r.era] || "var(--tpn-accent)";
+        const isSel = p.r.id === selectedId;
+        const isFail = p.val === null || p.val === undefined;
+        const lx = p.isRight ? (p.x - 15) : (p.x + 17);
+        const anchor = p.isRight ? "end" : "start";
+        const valBadge = fmtAttShort(p.val, metric === "msedge" ? "TIMEOUT" : "0% @ 2N");
+        const rad = isSel ? 7.4 : 5.8;
+
+        svg += `
+          <g class="ph-pareto-node ${isSel ? "is-selected" : ""}" data-hash-id="${p.r.id}">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" />
+            <circle class="ph-node-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}"
+                    fill="${isFail ? "var(--ph-del)" : col}" stroke="var(--tpn-bg)" stroke-width="${isSel ? 2.8 : 1.8}" />
+            <text x="${lx.toFixed(1)}" y="${(p.ly + 3.6).toFixed(1)}" text-anchor="${anchor}"
+                  fill="var(--tpn-text-heading)" font-family="'Comic Mono NF', monospace" font-size="10.6" font-weight="${isSel ? "700" : "600"}">
+              ${p.r.short} <tspan fill="${isFail ? "var(--ph-del)" : col}" font-weight="700">[${valBadge}]</tspan>
+            </text>
+          </g>
+        `;
+      }
+
+      svg += `</svg>`;
+      paretoWrap.innerHTML = svg;
+
+      paretoWrap.querySelectorAll(".ph-pareto-node").forEach((g) => {
+        const pick = () => {
+          selectedId = g.dataset.hashId;
+          drawPareto();
+          updateInspector();
+        };
+        g.addEventListener("mouseenter", pick);
+        g.addEventListener("click", pick);
+      });
+    }
+
+    function drawButterfly() {
+      if (!bflyMount) return;
+      const ordered = [...rows];
+      if (bflySort === "chrono") {
+        ordered.sort((a, b) => (a.year - b.year) || (a.tsc_cycles - b.tsc_cycles));
+      } else if (bflySort === "lookup") {
+        ordered.sort((a, b) => a.tsc_cycles - b.tsc_cycles);
+      } else {
+        // Default: worst solver walls at top -> clean bottom-left winners at bottom
+        const score = (r) => (r.set1_cpu_num == null ? 900 : r.set1_cpu_num) + (r.att_msedge == null ? 400 : 0);
+        ordered.sort((a, b) => score(b) - score(a));
+      }
+
+      const maxLogCpu = Math.log10(320 / 0.4); // 0.4s -> 320s span
+      const maxCyc = 21.5;
+
+      bflyMount.innerHTML = ordered.map((r) => {
+        const isTimeout = r.att_msedge == null;
+        const rawCpu = r.set1_cpu_num == null ? 300 : r.set1_cpu_num;
+        const leftPct = Math.max(4, Math.min(100, (Math.log10(Math.max(0.42, rawCpu) / 0.4) / maxLogCpu) * 100));
+        const rightPct = Math.max(5, Math.min(100, (r.tsc_cycles / maxCyc) * 100));
+        const leftTxt = r.set1_cpu_num != null
+          ? `${r.set1_cpu_num.toFixed(2)}s (${r.set1_solved.split(" ")[0]})`
+          : r.set1_solved;
+        const fastLookup = r.tsc_cycles <= 5.25;
+
+        return `
+          <div class="ph-bfly-row ${r.id === selectedId ? "is-selected" : ""}" data-era="${r.era}" data-hash-id="${r.id}">
+            <div class="ph-bfly-left">
+              <span class="ph-bfly-val">${leftTxt}</span>
+              <div class="ph-bfly-track-l" title="24-table set1 solver CPU: ${r.set1_cpu_s}">
+                <div class="ph-bfly-fill-l ${isTimeout ? "is-timeout" : ""}" style="width:${leftPct.toFixed(1)}%"></div>
+              </div>
+            </div>
+            <div class="ph-bfly-mid">
+              <div class="ph-bfly-name"><span class="ph-era-dot"></span>${r.short}</div>
+              <div class="ph-bfly-ops">${r.ops}</div>
+            </div>
+            <div class="ph-bfly-right">
+              <div class="ph-bfly-track-r" title="Scalar lookup on tornado: ${r.tsc_cycles.toFixed(2)} TSC cycles (${r.ns_tornado.toFixed(2)} ns/key)">
+                <div class="ph-bfly-fill-r ${fastLookup ? "is-fast" : ""}" style="width:${rightPct.toFixed(1)}%"></div>
+              </div>
+              <span class="ph-bfly-val">${r.tsc_cycles.toFixed(2)} cyc · ${r.ns_tornado.toFixed(2)} ns</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      bflyMount.querySelectorAll(".ph-bfly-row").forEach((el) => {
+        const pick = () => {
+          selectedId = el.dataset.hashId;
+          drawPareto();
+          updateInspector();
+        };
+        el.addEventListener("mouseenter", pick);
+        el.addEventListener("click", pick);
+      });
+    }
+
+    function tierClass(v) {
+      if (v === null || v === undefined) return "ph-hm-tier-fail";
+      if (v <= 20) return "ph-hm-tier-ideal";
+      if (v <= 250) return "ph-hm-tier-good";
+      if (v <= 5000) return "ph-hm-tier-warn";
+      return "ph-hm-tier-hard";
+    }
+
+    function drawHeatmap() {
+      if (!hmBody) return;
+      const cols = ["ipv4_65k", "mshtml_37k", "hydrogen_40k", "edgehtml_44k", "hologram_31k", "msedge_283k"];
+      hmBody.innerHTML = rows.map((r) => {
+        const t = r.tables || {};
+        const cells = cols.map((ck) => {
+          const v = t[ck];
+          const cls = tierClass(v);
+          const txt = v == null ? (r.id === "crc32xy" ? "0% @ 2N" : "TIMEOUT") : fmtNum(v);
+          return `<td class="${cls}" title="${r.hash} on ${ck}: ${txt === "TIMEOUT" ? ">12s (32-thread timeout)" : txt + " attempts"}">${txt}</td>`;
+        }).join("");
+        const solvedCls = r.att_msedge == null ? "ph-hm-tier-fail" : "ph-hm-tier-ideal";
+        const totTxt = r.set1_total_att != null ? `${r.set1_solved.split(" ")[0]} · ${fmtShortK(r.set1_total_att)}` : r.set1_solved;
+        return `
+          <tr data-era="${r.era}" data-hash-id="${r.id}" style="cursor:pointer">
+            <td class="ph-hm-rowhead"><span class="ph-era-dot"></span>${r.short}<small>${r.tsc_cycles.toFixed(2)} cyc (${r.ns_tornado.toFixed(2)} ns)</small></td>
+            ${cells}
+            <td class="${solvedCls}">${totTxt}</td>
+          </tr>
+        `;
+      }).join("");
+
+      hmBody.querySelectorAll("tr[data-hash-id]").forEach((tr) => {
+        const pick = () => {
+          selectedId = tr.dataset.hashId;
+          drawPareto();
+          updateInspector();
+        };
+        tr.addEventListener("mouseenter", pick);
+        tr.addEventListener("click", pick);
+      });
+    }
+
+    suite.querySelectorAll("[data-sfr-metric]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        metric = btn.dataset.sfrMetric;
+        suite.querySelectorAll("[data-sfr-metric]").forEach((b) => b.classList.toggle("active", b === btn));
+        drawPareto();
+      });
+    });
+
+    suite.querySelectorAll("[data-bfly-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bflySort = btn.dataset.bflySort;
+        suite.querySelectorAll("[data-bfly-sort]").forEach((b) => b.classList.toggle("active", b === btn));
+        drawButterfly();
+      });
+    });
+
+    drawPareto();
+    drawButterfly();
+    drawHeatmap();
+    updateInspector();
   }
 
   function renderReleaseExplorer(data) {
@@ -698,6 +1095,7 @@
       if (lhs) lhs.filterEra(era);
     });
     renderPerfExplorer(data);
+    renderSfrSuite(data);
     renderReleaseExplorer(data);
 
     if (initialTarget && document.fonts?.ready) {
