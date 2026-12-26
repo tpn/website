@@ -1,0 +1,520 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Trent Nelson
+// Interactive LHS Vertical Timeline, Monthly Velocity Chart, and Release/PR Archive.
+
+(function () {
+  const ERA_META = {
+    hand:    { label: "I · Hand-Written",   short: "Hand-Written", years: "2018–2021" },
+    copilot: { label: "II · Vim + Copilot", short: "Vim + Copilot", years: "2022–2025" },
+    codex:   { label: "III · Codex",        short: "Codex",         years: "Q1–Q2 2026" },
+    carbon:  { label: "IV · Carbon",        short: "Carbon",        years: "Nov–Dec 2026" },
+  };
+
+  function fmtNum(n) {
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function fmtShortK(n) {
+    if (n >= 1000) {
+      const k = n / 1000;
+      return (k >= 100 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, "")) + "k";
+    }
+    return String(n);
+  }
+
+  function buildDiffBlocks(ins, dels) {
+    const total = Math.max(1, ins + dels);
+    const slots = 5;
+    const insBlocks = ins === 0 ? 0 : Math.max(1, Math.round((ins / total) * slots));
+    const delBlocks = dels === 0 ? 0 : Math.min(slots - insBlocks, Math.max(1, Math.round((dels / total) * slots)));
+    let html = '<span class="ph-ms-blocks" aria-hidden="true">';
+    for (let i = 0; i < slots; i++) {
+      const cls = i < insBlocks ? "ins" : (i < insBlocks + delBlocks ? "del" : "");
+      html += `<span class="ph-ms-blk ${cls}"></span>`;
+    }
+    html += "</span>";
+    return html;
+  }
+
+  function renderEraCards(data, onSelectEra) {
+    const mount = document.getElementById("ph-era-strip");
+    if (!mount) return;
+    const firstByEra = {};
+    for (const ms of data.milestones) {
+      if (!firstByEra[ms.era]) firstByEra[ms.era] = ms.id;
+    }
+    mount.innerHTML = data.eras.map((e, idx) => `
+      <button type="button" class="ph-era-card" data-era="${e.id}" data-target="${firstByEra[e.id] || ""}">
+        <div class="ph-era-eyebrow">Era 0${idx + 1} // ${e.window}</div>
+        <div class="ph-era-title">${e.name}</div>
+        <div class="ph-era-metric">${fmtNum(e.commits)} commits</div>
+        <div class="ph-era-sub">${e.releases}<br>${fmtShortK(e.end_loc)} first-party LOC</div>
+      </button>
+    `).join("");
+
+    mount.querySelectorAll(".ph-era-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const era = btn.dataset.era;
+        const targetId = btn.dataset.target;
+        if (onSelectEra) onSelectEra(era);
+        const el = targetId && document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderVelocityChart(data) {
+    const wrap = document.getElementById("ph-velocity-svg-wrap");
+    const readout = document.getElementById("ph-velocity-readout");
+    if (!wrap) return;
+
+    let scaleMode = "sqrt";
+    const months = data.monthly;
+    const maxCommits = Math.max(...months.map((m) => m.total_commits));
+
+    // Interpolate approximate monthly LOC from milestone LOC anchors
+    const locAnchors = [
+      { ym: "2018-05", loc: 3900 },
+      { ym: "2018-08", loc: 25496 },
+      { ym: "2018-10", loc: 61400 },
+      { ym: "2018-12", loc: 72226 },
+      { ym: "2019-05", loc: 85124 },
+      { ym: "2020-05", loc: 106741 },
+      { ym: "2021-01", loc: 114811 },
+      { ym: "2023-02", loc: 151252 },
+      { ym: "2024-11", loc: 176475 },
+      { ym: "2026-02", loc: 238841 },
+      { ym: "2026-03", loc: 247388 },
+      { ym: "2026-04", loc: 238455 },
+      { ym: "2026-11", loc: 244293 },
+      { ym: "2026-12", loc: 398653 },
+    ];
+
+    function locAt(ym) {
+      let cur = locAnchors[0].loc;
+      for (let i = 0; i < locAnchors.length; i++) {
+        if (ym >= locAnchors[i].ym) cur = locAnchors[i].loc;
+      }
+      return cur;
+    }
+
+    const maxLoc = 400000;
+
+    function draw() {
+      const W = 1120;
+      const H = 215;
+      const padL = 44;
+      const padR = 54;
+      const padT = 18;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const step = plotW / months.length;
+      const barW = Math.max(2.6, step - 2.0);
+
+      const yGrid = [0.25, 0.5, 0.75, 1.0].map((f) => {
+        const y = padT + plotH * (1 - f);
+        const val = scaleMode === "sqrt"
+          ? Math.round(Math.pow(f * Math.sqrt(maxCommits), 2))
+          : Math.round(f * maxCommits);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--tpn-border)" stroke-dasharray="3,3" stroke-width="1"/>
+                <text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--tpn-text-muted)" font-family="'Comic Mono NF', monospace" font-size="10.5">${val}</text>`;
+      }).join("");
+
+      const locTicks = [100000, 200000, 300000, 400000].map((lv) => {
+        const y = padT + plotH * (1 - lv / maxLoc);
+        return `<text x="${W - padR + 7}" y="${(y + 4).toFixed(1)}" text-anchor="start" fill="var(--tpn-text-muted)" font-family="'Comic Mono NF', monospace" font-size="10.5">${lv / 1000}k</text>`;
+      }).join("");
+
+      const locPts = months.map((m, i) => {
+        const x = padL + i * step + barW / 2;
+        const lv = locAt(m.ym);
+        const y = padT + plotH * (1 - lv / maxLoc);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+
+      const bars = months.map((m, i) => {
+        const x = padL + i * step;
+        const v = m.total_commits;
+        const ratio = v === 0 ? 0 : (
+          scaleMode === "sqrt"
+            ? Math.sqrt(v) / Math.sqrt(maxCommits)
+            : v / maxCommits
+        );
+        const bh = v === 0 ? 1.5 : Math.max(3.5, ratio * plotH);
+        const y = padT + plotH - bh;
+        const colorVar = `var(--ph-${m.era})`;
+        const op = v === 0 ? "0.22" : "0.92";
+        const lv = locAt(m.ym);
+        return `<g class="ph-mbar" data-ym="${m.ym}" data-c="${v}" data-tr="${m.tracer_commits}" data-ph="${m.repo_commits}" data-era="${m.era}" data-loc="${lv}">
+          <rect x="${x.toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent"/>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.8" fill="${colorVar}" opacity="${op}"/>
+        </g>`;
+      }).join("");
+
+      const xLabels = months.map((m, i) => {
+        if (m.ym === "2018-05" || m.ym.endsWith("-01")) {
+          const x = padL + i * step;
+          return `<text x="${x.toFixed(1)}" y="${H - 9}" fill="var(--tpn-text-muted)" font-family="'Comic Mono NF', monospace" font-size="11">${m.ym.slice(0, 4)}</text>`;
+        }
+        return "";
+      }).join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly PerfectHash commits and first-party lines of code from May 2018 through December 2026">
+          ${yGrid}
+          ${locTicks}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--tpn-border-strong)" stroke-width="1"/>
+          ${bars}
+          <polyline fill="none" stroke="var(--tpn-text-heading)" stroke-opacity="0.62" stroke-width="1.8" stroke-dasharray="4,3" points="${locPts}"/>
+          ${xLabels}
+        </svg>
+      `;
+
+      wrap.querySelectorAll(".ph-mbar").forEach((g) => {
+        g.addEventListener("mouseenter", () => {
+          if (!readout) return;
+          const ym = g.dataset.ym;
+          const c = Number(g.dataset.c);
+          const tr = Number(g.dataset.tr);
+          const ph = Number(g.dataset.ph);
+          const era = ERA_META[g.dataset.era]?.short || g.dataset.era;
+          const loc = Number(g.dataset.loc);
+          const detail = tr > 0 ? ` (${tr} in tpn/tracer, ${ph} in tpn/perfecthash)` : "";
+          readout.innerHTML = `<span><strong>${ym}</strong> · ${era} · <strong>${fmtNum(c)}</strong> commits${detail}</span><span>~${fmtNum(loc)} first-party LOC</span>`;
+        });
+      });
+    }
+
+    draw();
+
+    document.querySelectorAll("[data-velocity-scale]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scaleMode = btn.dataset.velocityScale;
+        document.querySelectorAll("[data-velocity-scale]").forEach((b) => b.classList.toggle("active", b === btn));
+        draw();
+      });
+    });
+  }
+
+  function hydrateMilestoneCards(data) {
+    for (const ms of data.milestones) {
+      const card = document.getElementById(ms.id);
+      if (!card) continue;
+      card.setAttribute("data-era", ms.era);
+      const heading = card.querySelector("h2, h3, h4");
+      const eraLabel = ERA_META[ms.era]?.short || ms.era;
+      const diffBlocks = buildDiffBlocks(ms.ins, ms.dels);
+      const delPart = ms.dels > 0 ? ` <span class="ph-ms-del">−${fmtNum(ms.dels)}</span>` : "";
+      const bar = document.createElement("div");
+      bar.className = "ph-ms-telemetry";
+      bar.innerHTML = `
+        <span class="ph-ms-date">${ms.date}</span>
+        <a class="ph-ms-pill" href="${ms.url}" target="_blank" rel="noopener">${ms.badge} ↗</a>
+        <span>${eraLabel}</span>
+        <span class="ph-ms-diff">
+          <strong>${fmtNum(ms.commits)}</strong> commits ·
+          <span class="ph-ms-ins">+${fmtNum(ms.ins)}</span>${delPart}
+          ${diffBlocks}
+        </span>
+        <span class="ph-ms-loc">${fmtShortK(ms.loc)} LOC</span>
+      `;
+      if (heading) {
+        heading.before(bar);
+      } else {
+        card.prepend(bar);
+      }
+    }
+  }
+
+  function buildLhsTimeline(data) {
+    const rail = document.getElementById("ph-lhs-rail");
+    const list = document.getElementById("ph-rail-list");
+    const progressTxt = document.getElementById("ph-rail-progress");
+    const mobileBtn = document.getElementById("ph-rail-mobile-toggle");
+    if (!rail || !list) return null;
+
+    const maxChurn = Math.max(...data.milestones.map((m) => m.ins + m.dels));
+    const eraCommits = Object.fromEntries(data.eras.map((e) => [e.id, e.commits]));
+
+    let html = '<div class="ph-rail-beam" id="ph-rail-beam"></div>';
+    let lastEra = null;
+
+    for (const ms of data.milestones) {
+      if (ms.era !== lastEra) {
+        const meta = ERA_META[ms.era];
+        html += `<div class="ph-rail-era-divider" data-era="${ms.era}">
+          <span>${meta.label}</span>
+          <span>${fmtNum(eraCommits[ms.era] || 0)}c</span>
+        </div>`;
+        lastEra = ms.era;
+      }
+      const churn = ms.ins + ms.dels;
+      const totalPct = Math.max(10, Math.round((Math.sqrt(churn) / Math.sqrt(maxChurn)) * 100));
+      const insShare = churn > 0 ? Math.round((ms.ins / churn) * totalPct) : totalPct;
+      const delShare = Math.max(0, totalPct - insShare);
+      const statStr = ms.dels > 0
+        ? `${ms.commits}c · +${fmtShortK(ms.ins)}/−${fmtShortK(ms.dels)}`
+        : `${ms.commits}c · +${fmtShortK(ms.ins)}`;
+
+      html += `
+        <a class="ph-rail-node" href="#${ms.id}" data-node-id="${ms.id}" data-era="${ms.era}">
+          <div class="ph-rn-top">
+            <span class="ph-rn-date">${ms.date}</span>
+            <span class="ph-rn-badge">${ms.badge}</span>
+          </div>
+          <div class="ph-rn-title">${ms.short_title}</div>
+          <div class="ph-rn-bar-row">
+            <div class="ph-rn-bar-track" title="${fmtNum(ms.commits)} commits, +${fmtNum(ms.ins)} / -${fmtNum(ms.dels)} lines">
+              <span class="ph-rn-bar-ins" style="width:${insShare}%"></span>
+              <span class="ph-rn-bar-del" style="width:${delShare}%"></span>
+            </div>
+            <span class="ph-rn-stat">${statStr}</span>
+          </div>
+        </a>
+      `;
+    }
+    list.innerHTML = html;
+
+    const beam = document.getElementById("ph-rail-beam");
+    const nodeEls = [...list.querySelectorAll(".ph-rail-node")];
+    const scrollBox = rail.querySelector(".ph-rail-scroll");
+
+    function setActive(id, scrollRail = true) {
+      const idx = nodeEls.findIndex((n) => n.dataset.nodeId === id);
+      if (idx < 0) return;
+      nodeEls.forEach((n, i) => {
+        n.classList.toggle("is-active", i === idx);
+        n.classList.toggle("is-passed", i < idx);
+      });
+      document.querySelectorAll(".ph-ms").forEach((el) => {
+        el.classList.toggle("is-active", el.id === id);
+      });
+
+      const activeNode = nodeEls[idx];
+      if (beam && activeNode) {
+        const y = activeNode.offsetTop + 14;
+        beam.style.height = `${Math.max(8, y)}px`;
+      }
+      if (progressTxt) {
+        progressTxt.textContent = `${idx + 1} / ${nodeEls.length}`;
+      }
+      if (mobileBtn) {
+        const ms = data.milestones[idx];
+        mobileBtn.textContent = `${ms.date} · ${ms.short_title} ▾`;
+      }
+      if (scrollRail && scrollBox && activeNode && window.innerWidth > 1080) {
+        const targetScroll = activeNode.offsetTop - scrollBox.clientHeight / 2 + activeNode.offsetHeight / 2;
+        scrollBox.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+      }
+    }
+
+    nodeEls.forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        const id = a.dataset.nodeId;
+        const target = document.getElementById(id);
+        if (target) {
+          ev.preventDefault();
+          history.replaceState(null, "", `#${id}`);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          setActive(id, false);
+          rail.classList.remove("is-open");
+        }
+      });
+    });
+
+    if (mobileBtn) {
+      mobileBtn.addEventListener("click", () => {
+        rail.classList.toggle("is-open");
+      });
+    }
+
+    function filterEra(era) {
+      rail.querySelectorAll(".ph-rail-filter").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filterEra === era);
+      });
+      document.querySelectorAll(".ph-era-card").forEach((c) => {
+        c.classList.toggle("is-selected", era !== "all" && c.dataset.era === era);
+      });
+      list.querySelectorAll(".ph-rail-node, .ph-rail-era-divider").forEach((el) => {
+        const match = era === "all" || el.dataset.era === era;
+        el.classList.toggle("is-filtered-out", !match);
+      });
+    }
+
+    rail.querySelectorAll(".ph-rail-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterEra(btn.dataset.filterEra);
+      });
+    });
+
+    // Scroll-spy across all 20 milestones
+    const sectionEls = data.milestones
+      .map((m) => document.getElementById(m.id))
+      .filter(Boolean);
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const probeY = window.innerHeight * 0.28;
+        let current = sectionEls[0]?.id;
+        for (const sec of sectionEls) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY) {
+            current = sec.id;
+          } else {
+            break;
+          }
+        }
+        if (current) setActive(current, true);
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return { filterEra, setActive };
+  }
+
+  function renderReleaseExplorer(data) {
+    const tbody = document.getElementById("ph-ledger-tbody");
+    const thead = document.getElementById("ph-ledger-thead");
+    const countEl = document.getElementById("ph-ledger-count");
+    const searchEl = document.getElementById("ph-ledger-search");
+    if (!tbody || !thead) return;
+
+    let mode = "tags"; // "tags" | "prs"
+    let era = "all";
+    let query = "";
+
+    function update() {
+      const q = query.trim().toLowerCase();
+      if (mode === "tags") {
+        thead.innerHTML = `<tr>
+          <th>Release</th>
+          <th>Date</th>
+          <th>Era</th>
+          <th>Commits</th>
+          <th>Anchor</th>
+          <th>Summary</th>
+        </tr>`;
+        const rows = data.tags.filter((r) => {
+          if (era !== "all" && r.era !== era) return false;
+          if (!q) return true;
+          return (
+            r.tag.toLowerCase().includes(q) ||
+            r.date.includes(q) ||
+            r.commit.toLowerCase().includes(q) ||
+            r.summary.toLowerCase().includes(q)
+          );
+        });
+        if (countEl) countEl.textContent = `Showing ${rows.length} of ${data.tags.length} tagged releases (v0.1 → v0.74.0; note v0.20 was skipped in 2018).`;
+        tbody.innerHTML = rows.map((r) => `
+          <tr data-era="${r.era}">
+            <td class="mono"><a href="https://github.com/tpn/perfecthash/releases/tag/${r.tag}" target="_blank" rel="noopener"><strong>${r.tag}</strong></a></td>
+            <td class="mono">${r.date}</td>
+            <td class="mono"><span class="ph-era-dot"></span>${ERA_META[r.era]?.short || r.era}</td>
+            <td class="mono">${r.commits}</td>
+            <td class="mono"><a href="https://github.com/tpn/perfecthash/commit/${r.commit}" target="_blank" rel="noopener"><code>${r.commit}</code></a></td>
+            <td>${r.summary}</td>
+          </tr>
+        `).join("");
+      } else {
+        thead.innerHTML = `<tr>
+          <th>PR Wave</th>
+          <th>Window</th>
+          <th>Era</th>
+          <th>Subsystem</th>
+          <th>Highlights</th>
+        </tr>`;
+        const rows = data.pr_waves.filter((r) => {
+          if (era !== "all" && r.era !== era) return false;
+          if (!q) return true;
+          return (
+            r.range.toLowerCase().includes(q) ||
+            r.date.toLowerCase().includes(q) ||
+            r.area.toLowerCase().includes(q) ||
+            r.summary.toLowerCase().includes(q)
+          );
+        });
+        if (countEl) countEl.textContent = `Showing ${rows.length} of ${data.pr_waves.length} 2026 agentic pull-request waves (PRs #80 → #293).`;
+        tbody.innerHTML = rows.map((r) => `
+          <tr data-era="${r.era}">
+            <td class="mono"><strong>${r.range}</strong></td>
+            <td class="mono">${r.date}</td>
+            <td class="mono"><span class="ph-era-dot"></span>${ERA_META[r.era]?.short || r.era}</td>
+            <td class="mono">${r.area}</td>
+            <td>${r.summary}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    document.querySelectorAll("[data-ledger-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.ledgerMode;
+        document.querySelectorAll("[data-ledger-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        update();
+      });
+    });
+
+    document.querySelectorAll("[data-ledger-era]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        era = btn.dataset.ledgerEra;
+        document.querySelectorAll("[data-ledger-era]").forEach((b) => b.classList.toggle("active", b === btn));
+        update();
+      });
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        query = searchEl.value || "";
+        update();
+      });
+    }
+
+    update();
+  }
+
+  async function init() {
+    // Preserve direct fragment navigation after async hydration (mirrors 5c52e1a).
+    const initialId = location.hash ? location.hash.slice(1) : "";
+    const initialTarget = initialId ? document.getElementById(initialId) : null;
+    const abortInput = new AbortController();
+    if (initialTarget) {
+      for (const evt of ["wheel", "touchstart", "keydown", "mousedown"]) {
+        window.addEventListener(evt, () => abortInput.abort(), { passive: true, signal: abortInput.signal });
+      }
+    }
+
+    const resp = await fetch("data/history.json");
+    const data = await resp.json();
+
+    hydrateMilestoneCards(data);
+    renderVelocityChart(data);
+    const lhs = buildLhsTimeline(data);
+    renderEraCards(data, (era) => {
+      if (lhs) lhs.filterEra(era);
+    });
+    renderReleaseExplorer(data);
+
+    if (initialTarget && document.fonts?.ready) {
+      await document.fonts.ready;
+      for (let frame = 0; frame < 2; ++frame) {
+        await new Promise(requestAnimationFrame);
+        if (abortInput.signal.aborted || location.hash !== "#" + initialId) break;
+        initialTarget.scrollIntoView({ behavior: "instant" });
+      }
+      abortInput.abort();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,776 @@
+/* ==========================================================================
+   The History of PerfectHash — Custom LHS Vertical Timeline & Git Telemetry
+   Compatible with Blackwell Emerald Light & Dark Themes
+   ========================================================================== */
+
+:root,
+body.quarto-light {
+  --ph-hand: #2f7400;
+  --ph-hand-soft: rgba(47, 116, 0, 0.11);
+  --ph-hand-border: rgba(47, 116, 0, 0.34);
+  --ph-copilot: #0369a1;
+  --ph-copilot-soft: rgba(3, 105, 161, 0.11);
+  --ph-copilot-border: rgba(3, 105, 161, 0.34);
+  --ph-codex: #b45309;
+  --ph-codex-soft: rgba(180, 83, 9, 0.11);
+  --ph-codex-border: rgba(180, 83, 9, 0.34);
+  --ph-carbon: #6d28d9;
+  --ph-carbon-soft: rgba(109, 40, 217, 0.11);
+  --ph-carbon-border: rgba(109, 40, 217, 0.34);
+  --ph-ins: #15803d;
+  --ph-del: #dc2626;
+  --ph-rail-track: #cfd8e3;
+  --ph-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body.quarto-dark {
+  --ph-hand: #9ae62e;
+  --ph-hand-soft: rgba(154, 230, 46, 0.11);
+  --ph-hand-border: rgba(154, 230, 46, 0.36);
+  --ph-copilot: #38bdf8;
+  --ph-copilot-soft: rgba(56, 189, 248, 0.12);
+  --ph-copilot-border: rgba(56, 189, 248, 0.36);
+  --ph-codex: #fbbf24;
+  --ph-codex-soft: rgba(251, 191, 36, 0.12);
+  --ph-codex-border: rgba(251, 191, 36, 0.36);
+  --ph-carbon: #c084fc;
+  --ph-carbon-soft: rgba(192, 132, 252, 0.13);
+  --ph-carbon-border: rgba(192, 132, 252, 0.38);
+  --ph-ins: #4ade80;
+  --ph-del: #f87171;
+  --ph-rail-track: #243041;
+  --ph-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+}
+
+[data-era="hand"] {
+  --era-fg: var(--ph-hand);
+  --era-soft: var(--ph-hand-soft);
+  --era-border: var(--ph-hand-border);
+}
+[data-era="copilot"] {
+  --era-fg: var(--ph-copilot);
+  --era-soft: var(--ph-copilot-soft);
+  --era-border: var(--ph-copilot-border);
+}
+[data-era="codex"] {
+  --era-fg: var(--ph-codex);
+  --era-soft: var(--ph-codex-soft);
+  --era-border: var(--ph-codex-border);
+}
+[data-era="carbon"] {
+  --era-fg: var(--ph-carbon);
+  --era-soft: var(--ph-carbon-soft);
+  --era-border: var(--ph-carbon-border);
+}
+
+/* Top Era Cards & Monthly Velocity Chart */
+.ph-era-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0 1.15rem 0;
+}
+
+@media (max-width: 980px) {
+  .ph-era-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ph-era-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ph-era-card {
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-top: 3px solid var(--era-fg);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ph-era-card:hover,
+.ph-era-card.is-selected {
+  border-color: var(--era-fg);
+  box-shadow: var(--ph-shadow);
+  transform: translateY(-1px);
+}
+
+.ph-era-eyebrow {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--era-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ph-era-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  margin: 0.22rem 0 0.35rem 0;
+}
+
+.ph-era-metric {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  line-height: 1.2;
+}
+
+.ph-era-sub {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.76rem;
+  color: var(--tpn-text-muted);
+  margin-top: 0.32rem;
+  line-height: 1.45;
+}
+
+.ph-velocity-box {
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  padding: 1.05rem 1.2rem 0.95rem 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.ph-velocity-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.ph-velocity-title {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+}
+
+.ph-velocity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ph-chip-btn {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.76rem;
+  padding: 0.24rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid var(--tpn-border-strong);
+  background: var(--tpn-surface-2);
+  color: var(--tpn-text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ph-chip-btn:hover,
+.ph-chip-btn.active {
+  border-color: var(--tpn-accent);
+  color: var(--tpn-accent);
+  background: var(--tpn-accent-soft);
+}
+
+.ph-velocity-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ph-velocity-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ph-velocity-readout {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem;
+  color: var(--tpn-text-muted);
+  margin-top: 0.45rem;
+  min-height: 1.25em;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Two-Column LHS Vertical Timeline Shell
+   ========================================================================== */
+
+.ph-history-shell {
+  display: grid !important;
+  grid-template-columns: 344px minmax(0, 1fr) !important;
+  gap: 2.25rem !important;
+  align-items: start;
+  margin-top: 1.2rem;
+}
+
+/* Sticky LHS Timeline Rail */
+.ph-lhs-rail {
+  position: sticky;
+  top: 4.65rem;
+  max-height: calc(100vh - 5.4rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--ph-shadow);
+}
+
+.ph-rail-header {
+  padding: 0.82rem 0.95rem 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--tpn-border);
+  background: var(--tpn-surface-2);
+}
+
+.ph-rail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ph-rail-title {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ph-rail-progress-txt {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.73rem;
+  color: var(--tpn-accent);
+}
+
+.ph-rail-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.ph-rail-filter {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.7rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  border: 1px solid var(--tpn-border-strong);
+  background: var(--tpn-surface);
+  color: var(--tpn-text-muted);
+  cursor: pointer;
+}
+
+.ph-rail-filter.active {
+  border-color: var(--tpn-accent);
+  color: var(--tpn-accent);
+  background: var(--tpn-accent-soft);
+  font-weight: 700;
+}
+
+.ph-rail-mobile-toggle {
+  display: none;
+}
+
+.ph-rail-scroll {
+  overflow-y: auto;
+  padding: 0.85rem 0.85rem 1.1rem 0.85rem;
+  position: relative;
+  scrollbar-width: thin;
+}
+
+/* Continuous vertical spine inside LHS rail */
+.ph-rail-list {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.ph-rail-list::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--ph-rail-track);
+  border-radius: 2px;
+}
+
+.ph-rail-beam {
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 2px;
+  height: 0px;
+  background: linear-gradient(
+    180deg,
+    var(--ph-hand) 0%,
+    var(--ph-copilot) 42%,
+    var(--ph-codex) 68%,
+    var(--ph-carbon) 100%
+  );
+  border-radius: 2px;
+  transition: height 0.18s ease-out;
+  z-index: 1;
+}
+
+.ph-rail-era-divider {
+  position: relative;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--era-fg);
+  margin: 0.85rem 0 0.42rem 0;
+  padding: 0.2rem 0.48rem;
+  background: var(--era-soft);
+  border: 1px solid var(--era-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ph-rail-era-divider:first-of-type {
+  margin-top: 0;
+}
+
+.ph-rail-node {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0.46rem 0.58rem;
+  margin-bottom: 0.26rem;
+  cursor: pointer;
+  color: var(--tpn-text);
+  text-decoration: none !important;
+  transition: background 0.13s ease, border-color 0.13s ease, transform 0.13s ease;
+}
+
+.ph-rail-node::before {
+  content: "";
+  position: absolute;
+  left: -1.32rem;
+  top: 0.72rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--tpn-surface);
+  border: 2.5px solid var(--era-fg);
+  z-index: 2;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ph-rail-node:hover {
+  background: var(--tpn-surface-2);
+  border-color: var(--tpn-border-strong);
+}
+
+.ph-rail-node.is-passed::before {
+  background: var(--era-fg);
+}
+
+.ph-rail-node.is-active {
+  background: var(--era-soft);
+  border-color: var(--era-border);
+}
+
+.ph-rail-node.is-active::before {
+  background: var(--era-fg);
+  transform: scale(1.26);
+  box-shadow: 0 0 0 4px var(--era-soft);
+}
+
+.ph-rail-node.is-filtered-out {
+  display: none;
+}
+
+.ph-rail-era-divider.is-filtered-out {
+  display: none;
+}
+
+.ph-rn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.69rem;
+}
+
+.ph-rn-date {
+  color: var(--tpn-text-muted);
+}
+
+.ph-rn-badge {
+  color: var(--era-fg);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ph-rn-title {
+  font-family: 'NVIDIA Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  margin: 0.14rem 0 0.3rem 0;
+  line-height: 1.26;
+}
+
+/* Mini commit + diffstat bar embedded inside every LHS timeline node */
+.ph-rn-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ph-rn-bar-track {
+  flex: 1;
+  height: 5px;
+  background: var(--tpn-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.ph-rn-bar-ins {
+  height: 100%;
+  background: var(--era-fg);
+}
+
+.ph-rn-bar-del {
+  height: 100%;
+  background: var(--ph-del);
+  opacity: 0.85;
+}
+
+.ph-rn-stat {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.66rem;
+  color: var(--tpn-text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Right-Column Narrative Stream with Connected Inline LHS Spine
+   ========================================================================== */
+
+.ph-stream {
+  position: relative;
+  min-width: 0;
+}
+
+.ph-era-banner {
+  margin: 2.4rem 0 1.25rem 0;
+  padding: 1.1rem 1.35rem;
+  border-radius: 13px;
+  background: var(--era-soft);
+  border: 1px solid var(--era-border);
+  border-left: 5px solid var(--era-fg);
+}
+
+.ph-era-banner:first-child {
+  margin-top: 0;
+}
+
+.ph-era-banner-kicker {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--era-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ph-era-banner h2 {
+  margin: 0.25rem 0 0.35rem 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1.58rem !important;
+}
+
+.ph-era-banner p {
+  margin: 0 !important;
+  font-size: 0.98rem;
+  color: var(--tpn-text);
+}
+
+/* Individual Milestone Cards along the reading column's LHS spine */
+.ph-ms {
+  position: relative;
+  padding: 1.3rem 1.45rem 1.25rem 1.55rem;
+  margin: 0 0 1.35rem 0.65rem;
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  scroll-margin-top: 5.4rem;
+  transition: border-color 0.16s ease;
+}
+
+.ph-ms::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 0;
+  bottom: -1.4rem;
+  width: 2px;
+  background: var(--era-border);
+}
+
+.ph-ms:last-of-type::before {
+  bottom: 0;
+}
+
+.ph-ms::after {
+  content: "";
+  position: absolute;
+  left: -1.03rem;
+  top: 1.55rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--era-fg);
+  box-shadow: 0 0 0 3px var(--tpn-bg);
+}
+
+.ph-ms.is-active {
+  border-color: var(--era-fg);
+}
+
+.ph-ms h3 {
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.7rem !important;
+  font-size: 1.32rem !important;
+}
+
+.ph-ms p:last-child,
+.ph-ms ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Git Telemetry Ribbon automatically hydrated on each milestone */
+.ph-ms-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.77rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--tpn-border);
+}
+
+.ph-ms-pill {
+  padding: 0.16rem 0.52rem;
+  border-radius: 6px;
+  background: var(--era-soft);
+  border: 1px solid var(--era-border);
+  color: var(--era-fg);
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+a.ph-ms-pill:hover {
+  filter: brightness(1.12);
+  text-decoration: none !important;
+}
+
+.ph-ms-date {
+  color: var(--tpn-text-muted);
+  font-weight: 700;
+}
+
+.ph-ms-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ph-ms-ins {
+  color: var(--ph-ins);
+  font-weight: 700;
+}
+
+.ph-ms-del {
+  color: var(--ph-del);
+  font-weight: 700;
+}
+
+.ph-ms-blocks {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.ph-ms-blk {
+  width: 6px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: var(--tpn-border-strong);
+}
+
+.ph-ms-blk.ins { background: var(--ph-ins); }
+.ph-ms-blk.del { background: var(--ph-del); }
+
+.ph-ms-loc {
+  margin-left: auto;
+  color: var(--tpn-text-muted);
+}
+
+/* ==========================================================================
+   Interactive Complete Release & PR Wave Archive
+   ========================================================================== */
+
+.ph-ledger-box {
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  margin-top: 2rem;
+}
+
+.ph-ledger-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ph-ledger-tabs,
+.ph-ledger-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.ph-ledger-search {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.82rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--tpn-border-strong);
+  background: var(--tpn-bg);
+  color: var(--tpn-text);
+  min-width: 230px;
+}
+
+.ph-ledger-search:focus {
+  outline: none;
+  border-color: var(--tpn-accent);
+}
+
+.ph-ledger-count {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem;
+  color: var(--tpn-text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.ph-ledger-table-wrap {
+  max-height: 540px;
+  overflow-y: auto;
+  border: 1px solid var(--tpn-border);
+  border-radius: 10px;
+}
+
+.ph-ledger-table {
+  width: 100%;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  border: none !important;
+  font-size: 0.92rem !important;
+}
+
+.ph-ledger-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tpn-surface-2);
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+}
+
+.ph-ledger-table td.mono,
+.ph-ledger-table td.mono code {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.ph-era-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--era-fg);
+  margin-right: 0.38rem;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Responsive Collapse (<1080px): Sticky Top Timeline Drawer + Inline LHS Spine
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .ph-history-shell {
+    grid-template-columns: 1fr !important;
+    gap: 1.15rem !important;
+  }
+
+  .ph-lhs-rail {
+    position: sticky;
+    top: 3.9rem;
+    z-index: 30;
+    max-height: none;
+  }
+
+  .ph-rail-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Comic Mono NF', monospace;
+    font-size: 0.74rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--tpn-border-strong);
+    background: var(--tpn-surface);
+    color: var(--tpn-text-heading);
+    cursor: pointer;
+  }
+
+  .ph-lhs-rail:not(.is-open) .ph-rail-filters,
+  .ph-lhs-rail:not(.is-open) .ph-rail-scroll {
+    display: none;
+  }
+
+  .ph-lhs-rail.is-open .ph-rail-scroll {
+    max-height: 56vh;
+  }
+
+  .ph-ms-loc {
+    margin-left: 0;
+  }
+}

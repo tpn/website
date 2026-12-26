@@ -1,0 +1,1799 @@
+{
+  "generated_at": "2026-12-26",
+  "totals": {
+    "tracer_commits": 122,
+    "repo_commits": 2663,
+    "combined_commits": 2785,
+    "tags": 75,
+    "highest_pr": 293,
+    "tracked_files": 1303,
+    "first_party_loc": 398653
+  },
+  "eras": [
+    {
+      "id": "hand",
+      "name": "Hand-Written C & x64 ASM",
+      "window": "May 2018 \u2013 Jan 2021",
+      "tool": "Vim / Visual Studio \u00b7 100% Manual",
+      "commits": 869,
+      "repo_commits": 747,
+      "tracer_commits": 122,
+      "releases": "v0.1 \u2013 v0.55 (54 tags)",
+      "end_loc": 114811
+    },
+    {
+      "id": "copilot",
+      "name": "Vim + GitHub Copilot",
+      "window": "Nov 2022 \u2013 Jun 2025",
+      "tool": "Vim + Copilot Autocomplete",
+      "commits": 284,
+      "repo_commits": 284,
+      "tracer_commits": 0,
+      "releases": "v0.56 \u2013 v0.62 \u00b7 PRs #39\u2013#64",
+      "end_loc": 176475
+    },
+    {
+      "id": "codex",
+      "name": "Agentic Wave I: Codex",
+      "window": "Jan \u2013 May 2026",
+      "tool": "OpenAI Codex CLI + roborev",
+      "commits": 211,
+      "repo_commits": 211,
+      "tracer_commits": 0,
+      "releases": "v0.70.0 \u2013 v0.74.0 \u00b7 PRs #66\u2013#84",
+      "end_loc": 238455
+    },
+    {
+      "id": "carbon",
+      "name": "Agentic Wave II: Carbon",
+      "window": "Nov \u2013 Dec 2026",
+      "tool": "Carbon + Multi-Agent Fleet",
+      "commits": 1421,
+      "repo_commits": 1421,
+      "tracer_commits": 0,
+      "releases": "PRs #89 \u2013 #293 (188 merges)",
+      "end_loc": 398653
+    }
+  ],
+  "monthly": [
+    {
+      "ym": "2018-05",
+      "tracer_commits": 41,
+      "repo_commits": 2,
+      "total_commits": 43,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-06",
+      "tracer_commits": 77,
+      "repo_commits": 4,
+      "total_commits": 81,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-07",
+      "tracer_commits": 2,
+      "repo_commits": 0,
+      "total_commits": 2,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-08",
+      "tracer_commits": 0,
+      "repo_commits": 38,
+      "total_commits": 38,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-09",
+      "tracer_commits": 0,
+      "repo_commits": 57,
+      "total_commits": 57,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-10",
+      "tracer_commits": 0,
+      "repo_commits": 186,
+      "total_commits": 186,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-11",
+      "tracer_commits": 0,
+      "repo_commits": 169,
+      "total_commits": 169,
+      "era": "hand"
+    },
+    {
+      "ym": "2018-12",
+      "tracer_commits": 0,
+      "repo_commits": 8,
+      "total_commits": 8,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-01",
+      "tracer_commits": 0,
+      "repo_commits": 60,
+      "total_commits": 60,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-02",
+      "tracer_commits": 0,
+      "repo_commits": 18,
+      "total_commits": 18,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-03",
+      "tracer_commits": 0,
+      "repo_commits": 7,
+      "total_commits": 7,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-04",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-05",
+      "tracer_commits": 0,
+      "repo_commits": 3,
+      "total_commits": 3,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-06",
+      "tracer_commits": 0,
+      "repo_commits": 3,
+      "total_commits": 3,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-10",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-11",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "hand"
+    },
+    {
+      "ym": "2019-12",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-01",
+      "tracer_commits": 0,
+      "repo_commits": 19,
+      "total_commits": 19,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-02",
+      "tracer_commits": 0,
+      "repo_commits": 36,
+      "total_commits": 36,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-03",
+      "tracer_commits": 0,
+      "repo_commits": 37,
+      "total_commits": 37,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-04",
+      "tracer_commits": 0,
+      "repo_commits": 27,
+      "total_commits": 27,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-05",
+      "tracer_commits": 0,
+      "repo_commits": 19,
+      "total_commits": 19,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-06",
+      "tracer_commits": 0,
+      "repo_commits": 15,
+      "total_commits": 15,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-10",
+      "tracer_commits": 0,
+      "repo_commits": 2,
+      "total_commits": 2,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-11",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "hand"
+    },
+    {
+      "ym": "2020-12",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "hand"
+    },
+    {
+      "ym": "2021-01",
+      "tracer_commits": 0,
+      "repo_commits": 36,
+      "total_commits": 36,
+      "era": "hand"
+    },
+    {
+      "ym": "2021-02",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-03",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-04",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-05",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-06",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-10",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-11",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2021-12",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-01",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-02",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-03",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-04",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-05",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-06",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-10",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-11",
+      "tracer_commits": 0,
+      "repo_commits": 4,
+      "total_commits": 4,
+      "era": "copilot"
+    },
+    {
+      "ym": "2022-12",
+      "tracer_commits": 0,
+      "repo_commits": 74,
+      "total_commits": 74,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-01",
+      "tracer_commits": 0,
+      "repo_commits": 61,
+      "total_commits": 61,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-02",
+      "tracer_commits": 0,
+      "repo_commits": 21,
+      "total_commits": 21,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-03",
+      "tracer_commits": 0,
+      "repo_commits": 17,
+      "total_commits": 17,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-04",
+      "tracer_commits": 0,
+      "repo_commits": 2,
+      "total_commits": 2,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-05",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-06",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-08",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-09",
+      "tracer_commits": 0,
+      "repo_commits": 7,
+      "total_commits": 7,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-10",
+      "tracer_commits": 0,
+      "repo_commits": 22,
+      "total_commits": 22,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-11",
+      "tracer_commits": 0,
+      "repo_commits": 4,
+      "total_commits": 4,
+      "era": "copilot"
+    },
+    {
+      "ym": "2023-12",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-01",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-02",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-03",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-04",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-05",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-06",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-09",
+      "tracer_commits": 0,
+      "repo_commits": 6,
+      "total_commits": 6,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-10",
+      "tracer_commits": 0,
+      "repo_commits": 14,
+      "total_commits": 14,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-11",
+      "tracer_commits": 0,
+      "repo_commits": 40,
+      "total_commits": 40,
+      "era": "copilot"
+    },
+    {
+      "ym": "2024-12",
+      "tracer_commits": 0,
+      "repo_commits": 3,
+      "total_commits": 3,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-01",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-02",
+      "tracer_commits": 0,
+      "repo_commits": 3,
+      "total_commits": 3,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-03",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-04",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-05",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-06",
+      "tracer_commits": 0,
+      "repo_commits": 2,
+      "total_commits": 2,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-10",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-11",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2025-12",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "copilot"
+    },
+    {
+      "ym": "2026-01",
+      "tracer_commits": 0,
+      "repo_commits": 73,
+      "total_commits": 73,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-02",
+      "tracer_commits": 0,
+      "repo_commits": 56,
+      "total_commits": 56,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-03",
+      "tracer_commits": 0,
+      "repo_commits": 75,
+      "total_commits": 75,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-04",
+      "tracer_commits": 0,
+      "repo_commits": 14,
+      "total_commits": 14,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-05",
+      "tracer_commits": 0,
+      "repo_commits": 1,
+      "total_commits": 1,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-06",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "codex"
+    },
+    {
+      "ym": "2026-07",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "carbon"
+    },
+    {
+      "ym": "2026-08",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "carbon"
+    },
+    {
+      "ym": "2026-09",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "carbon"
+    },
+    {
+      "ym": "2026-10",
+      "tracer_commits": 0,
+      "repo_commits": 0,
+      "total_commits": 0,
+      "era": "carbon"
+    },
+    {
+      "ym": "2026-11",
+      "tracer_commits": 0,
+      "repo_commits": 130,
+      "total_commits": 130,
+      "era": "carbon"
+    },
+    {
+      "ym": "2026-12",
+      "tracer_commits": 0,
+      "repo_commits": 1283,
+      "total_commits": 1283,
+      "era": "carbon"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-tracer-genesis",
+      "era": "hand",
+      "date": "2018-05",
+      "badge": "tracer@cb60518",
+      "short_title": "Genesis Inside tpn/tracer",
+      "commits": 122,
+      "ins": 17537,
+      "dels": 0,
+      "files": 57,
+      "loc": 16522,
+      "url": "https://github.com/tpn/tracer/commit/cb60518"
+    },
+    {
+      "id": "ms-standalone-v01",
+      "era": "hand",
+      "date": "2018-08",
+      "badge": "v0.1 \u2013 v0.2",
+      "short_title": "Standalone Repo & NT Runtime",
+      "commits": 30,
+      "ins": 26100,
+      "dels": 520,
+      "files": 91,
+      "loc": 25496,
+      "url": "https://github.com/tpn/perfecthash/commit/20529536"
+    },
+    {
+      "id": "ms-cph-codegen",
+      "era": "hand",
+      "date": "2018-09 \u2192 10",
+      "badge": "v0.3 \u2013 v0.12",
+      "short_title": "Compiled C Tables & MSBuild",
+      "commits": 194,
+      "ins": 34200,
+      "dels": 4800,
+      "files": 197,
+      "loc": 54922,
+      "url": "https://github.com/tpn/perfecthash/commit/019f7e2d"
+    },
+    {
+      "id": "ms-find-best-graph",
+      "era": "hand",
+      "date": "2018-10",
+      "badge": "v0.13 \u2013 v0.16",
+      "short_title": "AVX2 Coverage & FindBestGraph",
+      "commits": 75,
+      "ins": 8420,
+      "dels": 2190,
+      "files": 212,
+      "loc": 61400,
+      "url": "https://github.com/tpn/perfecthash/commit/5fd0cb78"
+    },
+    {
+      "id": "ms-bulk-create-csv",
+      "era": "hand",
+      "date": "2018-11 \u2192 12",
+      "badge": "v0.17 \u2013 v0.27",
+      "short_title": "BulkCreate, CSV & --NoFileIo",
+      "commits": 164,
+      "ins": 19600,
+      "dels": 5400,
+      "files": 242,
+      "loc": 72226,
+      "url": "https://github.com/tpn/perfecthash/commit/8ba42d34"
+    },
+    {
+      "id": "ms-downsize-64bit",
+      "era": "hand",
+      "date": "2019-01 \u2192 05",
+      "badge": "v0.28 \u2013 v0.32",
+      "short_title": "64-Bit PEXT & Portable CPH",
+      "commits": 88,
+      "ins": 15800,
+      "dels": 2900,
+      "files": 282,
+      "loc": 85124,
+      "url": "https://github.com/tpn/perfecthash/commit/7e31aed9"
+    },
+    {
+      "id": "ms-hashall-etw",
+      "era": "hand",
+      "date": "2020-01 \u2192 06",
+      "badge": "v0.33 \u2013 v0.50",
+      "short_title": "HashAllKeysFirst & ETW/PMC",
+      "commits": 155,
+      "ins": 31400,
+      "dels": 9800,
+      "files": 327,
+      "loc": 106741,
+      "url": "https://github.com/tpn/perfecthash/commit/23699538"
+    },
+    {
+      "id": "ms-philox-linreg",
+      "era": "hand",
+      "date": "2021-01",
+      "badge": "v0.51 \u2013 v0.55",
+      "short_title": "Philox, GraphAssign2 & LinReg",
+      "commits": 36,
+      "ins": 8789,
+      "dels": 741,
+      "files": 343,
+      "loc": 114811,
+      "url": "https://github.com/tpn/perfecthash/pull/33"
+    },
+    {
+      "id": "ms-avx512-assigned16",
+      "era": "copilot",
+      "date": "2022-11 \u2192 23-01",
+      "badge": "v0.56 \u2013 v0.60",
+      "short_title": "AVX-512, PGO & Assigned16",
+      "commits": 104,
+      "ins": 14900,
+      "dels": 1850,
+      "files": 368,
+      "loc": 136200,
+      "url": "https://github.com/tpn/perfecthash/pull/43"
+    },
+    {
+      "id": "ms-copilot-linux",
+      "era": "copilot",
+      "date": "2023-01 \u2192 02",
+      "badge": "PR #52 & #53 (v0.61)",
+      "short_title": "9-Day Vim + Copilot Linux Port",
+      "commits": 56,
+      "ins": 14695,
+      "dels": 4355,
+      "files": 82,
+      "loc": 151252,
+      "url": "https://github.com/tpn/perfecthash/pull/53"
+    },
+    {
+      "id": "ms-first-cuda-mulshrolate",
+      "era": "copilot",
+      "date": "2023-03 \u2192 25-06",
+      "badge": "v0.62 \u00b7 PRs #55\u2013#64",
+      "short_title": "First CUDA Chm02 & MulshrolateRX",
+      "commits": 124,
+      "ins": 39980,
+      "dels": 2020,
+      "files": 452,
+      "loc": 176475,
+      "url": "https://github.com/tpn/perfecthash/pull/55"
+    },
+    {
+      "id": "ms-codex-crossplatform",
+      "era": "codex",
+      "date": "2026-01",
+      "badge": "Codex Bring-Up",
+      "short_title": "ARM64, macOS & Multi-Lang Codegen",
+      "commits": 32,
+      "ins": 14800,
+      "dels": 3100,
+      "files": 510,
+      "loc": 188200,
+      "url": "https://github.com/tpn/perfecthash/commit/432476f0"
+    },
+    {
+      "id": "ms-online-rawdog-jit",
+      "era": "codex",
+      "date": "2026-01 \u2192 02",
+      "badge": "online-dev \u00b7 PR #70",
+      "short_title": "ChmOnline01 + RawDog & LLVM JIT",
+      "commits": 93,
+      "ins": 66400,
+      "dels": 420,
+      "files": 748,
+      "loc": 238841,
+      "url": "https://github.com/tpn/perfecthash/pull/70"
+    },
+    {
+      "id": "ms-semver-conda-pypi",
+      "era": "codex",
+      "date": "2026-02 \u2192 03",
+      "badge": "v0.70.0 \u2013 v0.74.0",
+      "short_title": "Automated CI, Conda & PyPI Wheels",
+      "commits": 37,
+      "ins": 8950,
+      "dels": 1240,
+      "files": 836,
+      "loc": 247388,
+      "url": "https://github.com/tpn/perfecthash/pull/74"
+    },
+    {
+      "id": "ms-chm02-oracle-roborev",
+      "era": "codex",
+      "date": "2026-03 \u2192 04",
+      "badge": "PRs #80, #83, #84",
+      "short_title": "Verified CUDA Chm02 & roborev",
+      "commits": 49,
+      "ins": 7980,
+      "dels": 13020,
+      "files": 835,
+      "loc": 238455,
+      "url": "https://github.com/tpn/perfecthash/pull/84"
+    },
+    {
+      "id": "ms-win-arm64-llvm-abi",
+      "era": "carbon",
+      "date": "2026-11",
+      "badge": "PRs #89 \u2013 #105",
+      "short_title": "Win ARM64 NEON JIT & CUDA 13",
+      "commits": 130,
+      "ins": 11200,
+      "dels": 5360,
+      "files": 919,
+      "loc": 244293,
+      "url": "https://github.com/tpn/perfecthash/pull/90"
+    },
+    {
+      "id": "ms-sota-core-wave",
+      "era": "carbon",
+      "date": "2026-12-10 \u2192 15",
+      "badge": "PRs #108 \u2013 #162",
+      "short_title": "GraphImpl3, FastRange & 2.6 bpk Pilot",
+      "commits": 395,
+      "ins": 54800,
+      "dels": 11400,
+      "files": 962,
+      "loc": 287600,
+      "url": "https://github.com/tpn/perfecthash/pull/112"
+    },
+    {
+      "id": "ms-strings-domains",
+      "era": "carbon",
+      "date": "2026-12-16 \u2192 21",
+      "badge": "PRs #173 \u2013 #201",
+      "short_title": "PhString/PhPrefix & 8 Domain Stacks",
+      "commits": 329,
+      "ins": 56400,
+      "dels": 16560,
+      "files": 1010,
+      "loc": 327442,
+      "url": "https://github.com/tpn/perfecthash/pull/180"
+    },
+    {
+      "id": "ms-asymmetric-verilog-cull",
+      "era": "carbon",
+      "date": "2026-12-21 \u2192 24",
+      "badge": "PRs #202 \u2013 #258",
+      "short_title": "Asymmetric CHM, Verilog LUT6 & Cull",
+      "commits": 352,
+      "ins": 89100,
+      "dels": 37400,
+      "files": 1198,
+      "loc": 368900,
+      "url": "https://github.com/tpn/perfecthash/pull/230"
+    },
+    {
+      "id": "ms-nvcomp-wasm-holoscan",
+      "era": "carbon",
+      "date": "2026-12-25 \u2192 26",
+      "badge": "PRs #264 \u2013 #293",
+      "short_title": "nvCOMP, WASM Lab, Advisor & Holoscan",
+      "commits": 215,
+      "ins": 55093,
+      "dels": 6100,
+      "files": 1303,
+      "loc": 398653,
+      "url": "https://github.com/tpn/perfecthash/pull/270"
+    }
+  ],
+  "tags": [
+    {
+      "index": 1,
+      "tag": "v0.1",
+      "date": "2018-08-11",
+      "commit": "8e3c8dd1",
+      "commits": 27,
+      "era": "hand",
+      "summary": "Standalone extraction from tpn/tracer; rename PerfectHashTable to PerfectHash; NT-style Rtl and COM-like Vtbl core."
+    },
+    {
+      "index": 2,
+      "tag": "v0.2",
+      "date": "2018-08-11",
+      "commit": "065475e1",
+      "commits": 3,
+      "era": "hand",
+      "summary": "Large-page (2 MiB) memory awareness for key and table allocations; public GetBitmap() key statistics."
+    },
+    {
+      "index": 3,
+      "tag": "v0.3",
+      "date": "2018-09-21",
+      "commit": "8ad293e8",
+      "commits": 54,
+      "era": "hand",
+      "summary": "Separate Graph module; HRESULT error model; initial Compiled Perfect Hash (CPH) C header scaffolding."
+    },
+    {
+      "index": 4,
+      "tag": "v0.4",
+      "date": "2018-09-29",
+      "commit": "6bdd86b4",
+      "commits": 17,
+      "era": "hand",
+      "summary": "Global component registration and file-work threadpool clamping for deterministic debugging."
+    },
+    {
+      "index": 5,
+      "tag": "v0.5",
+      "date": "2018-10-02",
+      "commit": "49941af4",
+      "commits": 25,
+      "era": "hand",
+      "summary": "Rename Chm_01 to Chm01; seed persistence fixes; Intel IACA throughput markers for assembly routines."
+    },
+    {
+      "index": 6,
+      "tag": "v0.6",
+      "date": "2018-10-03",
+      "commit": "2d293f85",
+      "commits": 9,
+      "era": "hand",
+      "summary": "Complete standalone C source and header emission (.c/.h) with NTFS alternate data stream handling."
+    },
+    {
+      "index": 7,
+      "tag": "v0.7",
+      "date": "2018-10-04",
+      "commit": "1e2b6ef2",
+      "commits": 20,
+      "era": "hand",
+      "summary": "Path component normalization and table/base identifier extraction."
+    },
+    {
+      "index": 8,
+      "tag": "v0.8",
+      "date": "2018-10-09",
+      "commit": "64693704",
+      "commits": 25,
+      "era": "hand",
+      "summary": "X-macro VERB_FILE_WORK_TABLE pipeline, GUARDED_LIST synchronization, and PERFECT_HASH_DIRECTORY component."
+    },
+    {
+      "index": 9,
+      "tag": "v0.9",
+      "date": "2018-10-09",
+      "commit": "b3c62e95",
+      "commits": 6,
+      "era": "hand",
+      "summary": "Custom DACL security descriptors for kernel events and initial .vcxproj project file generation."
+    },
+    {
+      "index": 10,
+      "tag": "v0.10",
+      "date": "2018-10-15",
+      "commit": "562333e0",
+      "commits": 23,
+      "era": "hand",
+      "summary": "Context-scoped output files, generated TestExe/BenchmarkIndex targets, and 2-seed Jenkins hash support."
+    },
+    {
+      "index": 11,
+      "tag": "v0.11",
+      "date": "2018-10-16",
+      "commit": "9abd8196",
+      "commits": 11,
+      "era": "hand",
+      "summary": "Emit real C lookup routines instead of preprocessor-only macro bodies; invert large-page default to opt-in."
+    },
+    {
+      "index": 12,
+      "tag": "v0.12",
+      "date": "2018-10-17",
+      "commit": "019f7e2d",
+      "commits": 4,
+      "era": "hand",
+      "summary": "End-to-end automated compilation of generated Visual Studio solutions via MSBuild."
+    },
+    {
+      "index": 13,
+      "tag": "v0.13",
+      "date": "2018-10-24",
+      "commit": "0aafb1de",
+      "commits": 34,
+      "era": "hand",
+      "summary": "Add Crc32, Djb, DjbXor, and Fnv hashes; isolate per-graph heap allocators for contention-free parallel solving."
+    },
+    {
+      "index": 14,
+      "tag": "v0.14",
+      "date": "2018-10-26",
+      "commit": "f2a122a2",
+      "commits": 18,
+      "era": "hand",
+      "summary": "AppVeyor Windows CI, cache-aligned allocator support, and AVX2 assigned-array memory coverage calculation."
+    },
+    {
+      "index": 15,
+      "tag": "v0.15",
+      "date": "2018-10-31",
+      "commit": "a573d65a",
+      "commits": 9,
+      "era": "hand",
+      "summary": "Launch multi-threaded FindBestGraph solving mode; raise key ceiling to 10 million keys."
+    },
+    {
+      "index": 16,
+      "tag": "v0.16",
+      "date": "2018-11-01",
+      "commit": "a7304a65",
+      "commits": 14,
+      "era": "hand",
+      "summary": "Decouple COM/Vtbl wrapper from core graph solver; add Crc32Not hash and callstack DGML diagrams."
+    },
+    {
+      "index": 17,
+      "tag": "v0.17",
+      "date": "2018-11-09",
+      "commit": "7eaf0de9",
+      "commits": 35,
+      "era": "hand",
+      "summary": "Introduce PerfectHashBulkCreateExe for directory-wide corpus sweeps and CLI flag parsing."
+    },
+    {
+      "index": 18,
+      "tag": "v0.18",
+      "date": "2018-11-10",
+      "commit": "c334ef19",
+      "commits": 8,
+      "era": "hand",
+      "summary": "Structured CSV telemetry output for bulk-create runs across key corpora."
+    },
+    {
+      "index": 19,
+      "tag": "v0.19",
+      "date": "2018-11-20",
+      "commit": "1ea3ea60",
+      "commits": 9,
+      "era": "hand",
+      "summary": "Persist previously-winning table sizes alongside .keys files; enforce Win32 \\\\?\\ extended-length paths."
+    },
+    {
+      "index": 20,
+      "tag": "v0.21",
+      "date": "2018-11-20",
+      "commit": "39882f0b",
+      "commits": 3,
+      "era": "hand",
+      "summary": "Streamline generated output directory naming by omitting resize counts and element totals by default."
+    },
+    {
+      "index": 21,
+      "tag": "v0.22",
+      "date": "2018-11-21",
+      "commit": "baeebcc7",
+      "commits": 20,
+      "era": "hand",
+      "summary": "Add --TestAfterCreate and --Compile to BulkCreate; fix main-thread early-exit race conditions."
+    },
+    {
+      "index": 22,
+      "tag": "v0.23",
+      "date": "2018-11-22",
+      "commit": "6cd8882e",
+      "commits": 8,
+      "era": "hand",
+      "summary": "Dedicated PerfectHashCreateExe CLI with unified single-table and bulk CSV schema."
+    },
+    {
+      "index": 23,
+      "tag": "v0.24",
+      "date": "2018-11-24",
+      "commit": "fb82e1b6",
+      "commits": 25,
+      "era": "hand",
+      "summary": "Add --NoFileIo, --Silent, and --Paranoid modes; subset cache-line coverage scoring; skip empty edges in assignment."
+    },
+    {
+      "index": 24,
+      "tag": "v0.25",
+      "date": "2018-11-24",
+      "commit": "f3d90eb7",
+      "commits": 11,
+      "era": "hand",
+      "summary": "Graceful Ctrl-C console rundown; record winning attempt number in memory-coverage CSV rows."
+    },
+    {
+      "index": 25,
+      "tag": "v0.26",
+      "date": "2018-11-25",
+      "commit": "7294ac8a",
+      "commits": 6,
+      "era": "hand",
+      "summary": "Fix graph-lock handoff races during concurrent FindBestGraph solving."
+    },
+    {
+      "index": 26,
+      "tag": "v0.27",
+      "date": "2018-12-27",
+      "commit": "029745d5",
+      "commits": 39,
+      "era": "hand",
+      "summary": "X-macro enum/name/ID reflection tables, JenkinsMod hash, TSX experiments, and post-test microbenchmarking."
+    },
+    {
+      "index": 27,
+      "tag": "v0.28",
+      "date": "2019-01-07",
+      "commit": "b908bf9a",
+      "commits": 24,
+      "era": "hand",
+      "summary": "User-supplied seed overrides, seed byte-masks, Crc32RotateX/XY/WXYZ hashes, Natvis debug views, and VERSIONINFO."
+    },
+    {
+      "index": 28,
+      "tag": "v0.29",
+      "date": "2019-01-21",
+      "commit": "edf20126",
+      "commits": 20,
+      "era": "hand",
+      "summary": "64-bit key ingestion and implicit 64-to-32-bit BMI2 PEXT key downsizing (DOWNSIZE_KEY)."
+    },
+    {
+      "index": 29,
+      "tag": "v0.30",
+      "date": "2019-02-18",
+      "commit": "5e73d916",
+      "commits": 29,
+      "era": "hand",
+      "summary": "Typed CPHKEY/CPHDKEY/CPHINDEX/CPHVALUE codegen, --IndexOnly tables, --ValueSizeInBytes, and up to 8 hash seeds."
+    },
+    {
+      "index": 30,
+      "tag": "v0.31",
+      "date": "2019-02-28",
+      "commit": "a1fc8818",
+      "commits": 5,
+      "era": "hand",
+      "summary": "First cross-platform CPH target: generated compiled C tables build and run cleanly on Linux GCC (issue #24)."
+    },
+    {
+      "index": 31,
+      "tag": "v0.32",
+      "date": "2019-05-28",
+      "commit": "7df6fcd1",
+      "commits": 10,
+      "era": "hand",
+      "summary": "Clang and macOS support for compiled tables, non-AVX2 CPU fallback, zero-key detection, and early CUDA stubs."
+    },
+    {
+      "index": 32,
+      "tag": "v0.33",
+      "date": "2020-01-22",
+      "commit": "930a6f44",
+      "commits": 14,
+      "era": "hand",
+      "summary": "Visual Studio 2019 (v142) toolset upgrade; track top-32 best graphs and CSV schema header hashes."
+    },
+    {
+      "index": 33,
+      "tag": "v0.34",
+      "date": "2020-01-24",
+      "commit": "e314c5d1",
+      "commits": 3,
+      "era": "hand",
+      "summary": "Reset BestGraphInfo timers cleanly across multi-table context reuse."
+    },
+    {
+      "index": 34,
+      "tag": "v0.35",
+      "date": "2020-01-24",
+      "commit": "12d5f542",
+      "commits": 7,
+      "era": "hand",
+      "summary": "Track equal-best graph ties and stamp library version into every CSV row."
+    },
+    {
+      "index": 35,
+      "tag": "v0.36",
+      "date": "2020-02-11",
+      "commit": "5513404b",
+      "commits": 3,
+      "era": "hand",
+      "summary": "Accurate FailedAttempts accounting across aborted and cyclic graph attempts."
+    },
+    {
+      "index": 36,
+      "tag": "v0.37",
+      "date": "2020-02-11",
+      "commit": "9a69e049",
+      "commits": 2,
+      "era": "hand",
+      "summary": "Add RotateMultiplyXorRotate2 hash function."
+    },
+    {
+      "index": 37,
+      "tag": "v0.38",
+      "date": "2020-02-11",
+      "commit": "67d4ebf1",
+      "commits": 2,
+      "era": "hand",
+      "summary": "Embed memory-coverage metrics inside BestGraphInfo records."
+    },
+    {
+      "index": 38,
+      "tag": "v0.39",
+      "date": "2020-02-17",
+      "commit": "c932aa51",
+      "commits": 10,
+      "era": "hand",
+      "summary": "Add MultiplyRotateR/LR and MultiplyShiftL/LR hashes; raise maximum key count to 2 billion."
+    },
+    {
+      "index": 39,
+      "tag": "v0.40",
+      "date": "2020-02-19",
+      "commit": "b285c0bf",
+      "commits": 6,
+      "era": "hand",
+      "summary": "Add Multiply and MultiplyXor hashes; fix Assigned element width selection."
+    },
+    {
+      "index": 40,
+      "tag": "v0.41",
+      "date": "2020-02-19",
+      "commit": "ea292d6b",
+      "commits": 3,
+      "era": "hand",
+      "summary": "Record host computer name, CPU brand string, and winning seeds in CSV benchmark telemetry."
+    },
+    {
+      "index": 41,
+      "tag": "v0.42",
+      "date": "2020-02-21",
+      "commit": "cf45c788",
+      "commits": 7,
+      "era": "hand",
+      "summary": "Raise solve-attempt threshold to 1B/MAX_ULONG; record large-page status in bulk CSV output."
+    },
+    {
+      "index": 42,
+      "tag": "v0.43",
+      "date": "2020-03-24",
+      "commit": "83c314ae",
+      "commits": 26,
+      "era": "hand",
+      "summary": "Add --InitialNumberOfTableResizes, prime modulus helpers, PGI scripts, and research notebook hooks."
+    },
+    {
+      "index": 43,
+      "tag": "v0.44",
+      "date": "2020-03-24",
+      "commit": "1fec4e57",
+      "commits": 5,
+      "era": "hand",
+      "summary": "Expand experimental multiply-rotate-xor hash routines and conditional invariant checks."
+    },
+    {
+      "index": 44,
+      "tag": "v0.45",
+      "date": "2020-03-25",
+      "commit": "7b9087ad",
+      "commits": 6,
+      "era": "hand",
+      "summary": "Refine seed-mask constraints and add two additional experimental hash variants."
+    },
+    {
+      "index": 45,
+      "tag": "v0.46",
+      "date": "2020-04-17",
+      "commit": "734b2f61",
+      "commits": 13,
+      "era": "hand",
+      "summary": "Configurable seed-mask byte counts and duplicate-hash elimination in table generation."
+    },
+    {
+      "index": 46,
+      "tag": "v0.47",
+      "date": "2020-04-17",
+      "commit": "873a24c0",
+      "commits": 2,
+      "era": "hand",
+      "summary": "SAL static-analysis annotation cleanups."
+    },
+    {
+      "index": 47,
+      "tag": "v0.48",
+      "date": "2020-04-27",
+      "commit": "23699538",
+      "commits": 16,
+      "era": "hand",
+      "summary": "Introduce --HashAllKeysFirst, separating vectorizable batch key hashing from graph edge insertion."
+    },
+    {
+      "index": 48,
+      "tag": "v0.49",
+      "date": "2020-05-27",
+      "commit": "c5105b1f",
+      "commits": 14,
+      "era": "hand",
+      "summary": "Windows ETW provider, context-switch & hardware PMC cache-miss events, and xperf post-processing."
+    },
+    {
+      "index": 49,
+      "tag": "v0.50",
+      "date": "2020-05-28",
+      "commit": "cf513d8d",
+      "commits": 6,
+      "era": "hand",
+      "summary": "Inline index masking in recursive traversal, expose assignment-collision predicates, and assembly memset for PGO."
+    },
+    {
+      "index": 50,
+      "tag": "v0.51",
+      "date": "2021-01-06",
+      "commit": "6a178618",
+      "commits": 22,
+      "era": "hand",
+      "summary": "Pluggable PRNG subsystem featuring counter-based Philox 4x32-10 alongside system RNG (PR #30)."
+    },
+    {
+      "index": 51,
+      "tag": "v0.52",
+      "date": "2021-01-08",
+      "commit": "96b44faa",
+      "commits": 10,
+      "era": "hand",
+      "summary": "NetBSD nbperf-inspired non-recursive GraphAssign2() and Philox zero-word guards (PR #32)."
+    },
+    {
+      "index": 52,
+      "tag": "v0.53",
+      "date": "2021-01-13",
+      "commit": "01af6879",
+      "commits": 7,
+      "era": "hand",
+      "summary": "ETW assignment start/stop instrumentation and command-line provenance capture."
+    },
+    {
+      "index": 53,
+      "tag": "v0.54",
+      "date": "2021-01-18",
+      "commit": "19c9c07a",
+      "commits": 11,
+      "era": "hand",
+      "summary": "Embed CPython dtoa.c and linear-regression (slope/intercept/R^2) cache-locality coverage predicates (PR #33)."
+    },
+    {
+      "index": 54,
+      "tag": "v0.55",
+      "date": "2021-01-22",
+      "commit": "895be9e7",
+      "commits": 2,
+      "era": "hand",
+      "summary": "Introduce the third CPU graph backend (GraphImpl3) laying the groundwork for packed-vertex solving."
+    },
+    {
+      "index": 55,
+      "tag": "v0.56",
+      "date": "2022-12-01",
+      "commit": "d043981e",
+      "commits": 16,
+      "era": "copilot",
+      "summary": "Upgrade to Visual Studio 2022 (v143), Bokeh 3.x analysis tooling, Multiply643/644ShiftR, and UpdateCopyright."
+    },
+    {
+      "index": 56,
+      "tag": "v0.57",
+      "date": "2022-12-07",
+      "commit": "a10b8c59",
+      "commits": 18,
+      "era": "copilot",
+      "summary": "Vectorized AVX2 and AVX-512 MultiplyShiftR key hashing (PR #39), CPUID capture, and --MaxSolveTimeoutInSeconds."
+    },
+    {
+      "index": 57,
+      "tag": "v0.58",
+      "date": "2022-12-28",
+      "commit": "a5f46c47",
+      "commits": 43,
+      "era": "copilot",
+      "summary": "Automated MSVC PGO build pipeline, live solving console telemetry, and --AutoResizeWhenKeysToEdgesRatioExceeds."
+    },
+    {
+      "index": 58,
+      "tag": "v0.59",
+      "date": "2023-01-03",
+      "commit": "672771eb",
+      "commits": 10,
+      "era": "copilot",
+      "summary": "MSVC /Gh _penter function-call hooking instrumentation (PR #42) and Apple Silicon CPH header support."
+    },
+    {
+      "index": 59,
+      "tag": "v0.60",
+      "date": "2023-01-18",
+      "commit": "8c637627",
+      "commits": 17,
+      "era": "copilot",
+      "summary": "Assigned16 16-bit USHORT table data cutting memory footprint in half for <=32K-vertex tables (PR #43)."
+    },
+    {
+      "index": 60,
+      "tag": "v0.61",
+      "date": "2023-03-02",
+      "commit": "cd35b45e",
+      "commits": 56,
+      "era": "copilot",
+      "summary": "MultiplyShiftRX + AVX-512 (PR #49), CMake build (PR #52), and 9-day Vim + Copilot Linux port (PR #53)."
+    },
+    {
+      "index": 61,
+      "tag": "v0.62",
+      "date": "2024-11-11",
+      "commit": "1f616bc2",
+      "commits": 84,
+      "era": "copilot",
+      "summary": "First working CUDA Chm02 GPU solver (PR #55), BS::thread_pool on POSIX, and cross-platform PGO stabilization."
+    },
+    {
+      "index": 62,
+      "tag": "v0.70.0",
+      "date": "2026-02-27",
+      "commit": "e5d40e43",
+      "commits": 149,
+      "era": "codex",
+      "summary": "Codex Q1 wave: ChmOnline01 + RawDog & LLVM JIT, Linux ARM64 & macOS, C++/Rust/Python codegen, SQLite JIT, and automated multi-OS CI."
+    },
+    {
+      "index": 63,
+      "tag": "v0.70.1",
+      "date": "2026-02-27",
+      "commit": "e3e3f6a2",
+      "commits": 1,
+      "era": "codex",
+      "summary": "Configure MSVC developer toolchain environment in automated Windows GitHub Actions release runner."
+    },
+    {
+      "index": 64,
+      "tag": "v0.70.2",
+      "date": "2026-02-27",
+      "commit": "3a54510b",
+      "commits": 1,
+      "era": "codex",
+      "summary": "Decouple Windows release packaging archive step from flaky CTest runner timeout."
+    },
+    {
+      "index": 65,
+      "tag": "v0.70.3",
+      "date": "2026-02-27",
+      "commit": "6e57a68f",
+      "commits": 1,
+      "era": "codex",
+      "summary": "Migrate Intel macOS release packaging job to macos-15-intel runner."
+    },
+    {
+      "index": 66,
+      "tag": "v0.70.4",
+      "date": "2026-02-27",
+      "commit": "6e57a68f",
+      "commits": 0,
+      "era": "codex",
+      "summary": "Release workflow tag synchronization on macos-15-intel."
+    },
+    {
+      "index": 67,
+      "tag": "v0.70.5",
+      "date": "2026-02-27",
+      "commit": "885ad605",
+      "commits": 3,
+      "era": "codex",
+      "summary": "Add NASM to Conda build dependencies and eliminate FetchContent slim-profile target races."
+    },
+    {
+      "index": 68,
+      "tag": "v0.70.6",
+      "date": "2026-02-27",
+      "commit": "0df2a018",
+      "commits": 1,
+      "era": "codex",
+      "summary": "Finalize Windows release ZIP layout and release engineering audit ledgers."
+    },
+    {
+      "index": 69,
+      "tag": "v0.70.7",
+      "date": "2026-02-27",
+      "commit": "4dd53cec",
+      "commits": 3,
+      "era": "codex",
+      "summary": "Validate CMake FetchContent consumer builds across Full, Slim, and Online-JIT profiles."
+    },
+    {
+      "index": 70,
+      "tag": "v0.71.0",
+      "date": "2026-02-28",
+      "commit": "5a15ccf6",
+      "commits": 10,
+      "era": "codex",
+      "summary": "Fix Assigned16 32,768-key boundary overflow, expose OnlineJit Index32x4/x8/x16 batch APIs, and curate online hash set."
+    },
+    {
+      "index": 71,
+      "tag": "v0.72.0",
+      "date": "2026-03-07",
+      "commit": "cf1d6c5e",
+      "commits": 3,
+      "era": "codex",
+      "summary": "Clean public include/PerfectHash/ header layout, harden Conda recipe, and codify SemVer release policy."
+    },
+    {
+      "index": 72,
+      "tag": "v0.72.1",
+      "date": "2026-03-07",
+      "commit": "bce16e55",
+      "commits": 1,
+      "era": "codex",
+      "summary": "Resolve build-environment NASM discovery during tag-driven Conda builds."
+    },
+    {
+      "index": 73,
+      "tag": "v0.72.2",
+      "date": "2026-03-08",
+      "commit": "786c974b",
+      "commits": 2,
+      "era": "codex",
+      "summary": "Stabilize cross-platform Conda NASM path lookup and normalize 0.72.x release notes."
+    },
+    {
+      "index": 74,
+      "tag": "v0.73.0",
+      "date": "2026-03-13",
+      "commit": "ceae34a0",
+      "commits": 9,
+      "era": "codex",
+      "summary": "Ship modern bundled Python package, CLI, and native CFFI/ctypes runtime bindings (PR #74) plus Conda Python output."
+    },
+    {
+      "index": 75,
+      "tag": "v0.74.0",
+      "date": "2026-03-13",
+      "commit": "186aa3f0",
+      "commits": 2,
+      "era": "codex",
+      "summary": "Enable OIDC Trusted Publishing to PyPI and unified wheel bundling across Linux, macOS, and Windows."
+    }
+  ],
+  "pr_waves": [
+    {
+      "range": "PRs #80, #83\u2013#84",
+      "date": "2026-03 \u2192 04",
+      "era": "codex",
+      "area": "Online 64-bit & CUDA",
+      "summary": "64-bit Online JIT wrappers, CPU-oracle-verified mainline CUDA Chm02 solving, online CUDA lookup & GPU benchmark harness."
+    },
+    {
+      "range": "PRs #89\u2013#95, #102\u2013#105",
+      "date": "2026-11-17 \u2192 12-10",
+      "era": "carbon",
+      "area": "Win ARM64 & RawDog",
+      "summary": "Native Windows ARM64 builds & NEON RawDog JIT, Windows CUDA 13 full build, LLVM plugin table ABI, Mulshrolate4RX x86/NEON x8 emitters."
+    },
+    {
+      "range": "PRs #108\u2013#112",
+      "date": "2026-12-11",
+      "era": "carbon",
+      "area": "SOTA Core Stack",
+      "summary": "GraphImpl3 packed 32-bit chain-peeling + full SIMD HashKeys (#108), parallel GPU Chm02 frontier peeling (#109), loop-in-JIT RawDog Index32Batch (#110), Bipartite Lemire FastRange (#111), and 2.6 bits/key sharded CompactPilot + 2-stage prefetch (#112)."
+    },
+    {
+      "range": "PRs #129\u2013#140",
+      "date": "2026-12-11 \u2192 13",
+      "era": "carbon",
+      "area": "SVE2 & NVRTC Runtime",
+      "summary": "Windows >64-core processor groups (#129), cross-crate inline Rust codegen (#130), native FastRange Chm02 peeling (#133), 888 Gkeys/s CTA __shared__ & L2-resident CUDA CompactPilot (#135, #136, #139), GPU sector predicates (#137), ARMv9 SVE2 BEXT downsizing (#138, #140)."
+    },
+    {
+      "range": "PRs #141\u2013#162",
+      "date": "2026-12-13 \u2192 15",
+      "era": "carbon",
+      "area": "Hash Algebra & CUB Chm02",
+      "summary": "Cull weak legacy hashes (#141), enforce odd multipliers & normalized rotations (#142), add XorShiftMultiplyRX & MultiplyXorShiftMultiplyRX (#143), CUB Chm02 kernels (#147), CUDA CompactPilot builder (#149), deterministic multi-GPU attempt sharding (#152\u2013#162)."
+    },
+    {
+      "range": "PRs #173\u2013#191",
+      "date": "2026-12-16 \u2192 17",
+      "era": "carbon",
+      "area": "PhString/PhPrefix & Domains",
+      "summary": "Discriminative 64/128-bit byte downsizing (#174), PhString & PhPrefix exact + longest-prefix tables with root bitmap filter (#180, #185), WordPiece/LLM tokenizers (#181, #189), LLM inference kernels (#175), HFT symbol routing & Verilog (#176, #191), genomics k-mers (#177, #190), columnar/ELF (#178), eBPF/XDP IPv6 (#179), game-engine ECS/voxels (#173)."
+    },
+    {
+      "range": "PRs #192\u2013#201",
+      "date": "2026-12-18 \u2192 21",
+      "era": "carbon",
+      "area": "AOT Specialization & JOSS",
+      "summary": "Cache-skew FindBestGraph scoring (#192), speed-of-light ARM64 NEON HashKeys/FastRange (#193, #197), checked lookup primitives (#194), RawDog AOT bytecode & CUDA shape specialization (#195, #196), explicit CMake CPU targeting (#198), citation & JOSS readiness (#200, #201)."
+    },
+    {
+      "range": "PRs #202\u2013#229",
+      "date": "2026-12-21 \u2192 22",
+      "era": "carbon",
+      "area": "Advisor, PTX JIT & Cleanup",
+      "summary": "Quarto User Guide & interactive Configuration Advisor (#202), SVE2 tag8 checked rings (#203), obliterate modulus masking (#205), C++ templated CompactPilot solver (#206), Python batch API & portable wheels (#207), Linux kernel verifier-clean XDP + RCU swap (#208), promote PhString/PhPrefix/PhDict (#211), Rust crates.io workspace (#214), RawDog PTX JIT emitter (#225), remove WDK/Win32 header copies (#210, #227, #229)."
+    },
+    {
+      "range": "PRs #230\u2013#258",
+      "date": "2026-12-23 \u2192 24",
+      "era": "carbon",
+      "area": "Asymmetric CHM & Verilog RTL",
+      "summary": "Asymmetric Bipartite CHM (V1 < V2) across core, RawDog/Online JIT, AOT, and SystemVerilog (#230, #233, #236, #238, #249), fused RawDog PTX GPU star-joins (#232), TLB/page-concentration & GPU shortlist FindBestGraph overhaul (#212, #235, #237, #244, #254, #257), SystemVerilog TableGen + 1-cycle LUT6 indexer + dual-bank FPGA BRAM (#213, #243, #253, #256), CUDA GF(2) static retrieval (#246), obliterate dynamic table resizing (#251, #252)."
+    },
+    {
+      "range": "PRs #264\u2013#293",
+      "date": "2026-12-25 \u2192 26",
+      "era": "carbon",
+      "area": "nvCOMP, WASM & Holoscan",
+      "summary": "CUDA hardware decompression & nvCOMP containers (#264, #269), direct-64 multi-arch GPU runtime (#267, #273), browser WebAssembly mobile/desktop benchmark suite (#270\u2013#278, #282), hybrid ordered FindBestGraph probes (#280), online large-page/THP tables & dual-bank prefetch (#286, #287), AMD 3D V-Cache asymmetric CCD steering (#288), GPU HFT / Holoscan SBE market-data ingest (#289\u2013#293)."
+    }
+  ]
+}
