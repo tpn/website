@@ -4,7 +4,7 @@ subtitle: "Eight years from a detour inside tpn/tracer to Copilot, Codex, and Ca
 author: "Trent Nelson"
 date: 2026-12-26
 categories: [PerfectHash, C, SIMD, JIT, CUDA, AI]
-description: "Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon."
+description: "Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon."
 image: timeline-preview.png
 image-alt: "Monthly commit timeline of PerfectHash from May 2018 in tpn/tracer through December 2026 across four authoring eras."
 resources:
@@ -73,11 +73,11 @@ Finally, November and December 2026 brought `1,420+` commits with Carbon (`130` 
   <div class="ph-rail-header">
     <div class="ph-rail-title-row">
       <span class="ph-rail-title">Progression Timeline</span>
-      <span class="ph-rail-progress-txt" id="ph-rail-progress">1 / 23</span>
+      <span class="ph-rail-progress-txt" id="ph-rail-progress">1 / 24</span>
       <button type="button" class="ph-rail-mobile-toggle" id="ph-rail-mobile-toggle">2018-05 · Genesis ▾</button>
     </div>
     <div class="ph-rail-filters" role="tablist" aria-label="Filter timeline by authoring era">
-      <button type="button" class="ph-rail-filter active" data-filter-era="all">All (23)</button>
+      <button type="button" class="ph-rail-filter active" data-filter-era="all">All (24)</button>
       <button type="button" class="ph-rail-filter" data-filter-era="hand">I · Manual</button>
       <button type="button" class="ph-rail-filter" data-filter-era="copilot">II · Copilot</button>
       <button type="button" class="ph-rail-filter" data-filter-era="codex">III · Codex</button>
@@ -227,13 +227,48 @@ February and March 2019 also planted the first cross-platform flag. While the ge
 :::
 
 ::: {.ph-ms #ms-hashall-etw data-era="hand"}
-### The 2020 Multiplicative Hash Zoo, `--HashAllKeysFirst`, and ETW / PMC Tracing (`v0.33` – `v0.50`)
+### The 2020 Multiplicative Hash Zoo and `MultiplyShiftR` (`v0.33` – `v0.41`)
 
 In February and March 2020 (`v0.37` through `v0.45`), I ran an exhaustive experiment to find out how few instructions a seeded-offset multiplicative hash actually needed before `TableResize` came creeping back. Across [`9a69e049`](https://github.com/tpn/perfecthash/commit/9a69e049), [`13569cfd`](https://github.com/tpn/perfecthash/commit/13569cfd), [`3edb7abd`](https://github.com/tpn/perfecthash/commit/3edb7abd), [`08fbeab9`](https://github.com/tpn/perfecthash/commit/08fbeab9), [`1fec4e57`](https://github.com/tpn/perfecthash/commit/1fec4e57), and [`7b9087ad`](https://github.com/tpn/perfecthash/commit/7b9087ad), I added fourteen permutations: `RotateMultiplyXorRotate2`, `Dummy`, `MultiplyRotateR`, `MultiplyRotateLR`, `MultiplyShiftR`, `MultiplyShiftLR`, unshifted `Multiply` and `MultiplyXor`, `MultiplyRotateRMultiply`, `MultiplyRotateR2`, `MultiplyShiftRMultiply`, `MultiplyShiftR2`, `RotateRMultiply`, and `RotateRMultiplyRotateR`.
 
-Testing those fourteen variants across `sys32` taught clear lessons. Unshifted `Multiply` and `MultiplyXor` (and left-shifted `MultiplyShiftLR`) failed immediately under `& VertexMask` because `32 × 32 -> 32` multiplication only propagates carries upward toward bit 31, leaving low masked bits starved of high-bit key entropy. Double-multiply variants like `MultiplyShiftRMultiply` lost upper-bit weight in their intermediate shift and solved orders of magnitude slower. Out of the entire 2020 zoo, `MultiplyShiftR` (`(Key * Seed1) >> Seed3.Byte1` and `(Key * Seed2) >> Seed3.Byte2`, followed by `& VertexMask`) emerged as the clean, minimal workhorse: one multiply, one seeded immediate right-shift, and one `AND` per vertex.
+Testing those fourteen variants across `sys32` taught clear lessons. Unshifted `Multiply` and `MultiplyXor` (and left-shifted `MultiplyShiftLR`) failed immediately under `& VertexMask` because `32 × 32 -> 32` multiplication only propagates carries upward toward bit 31, leaving low masked bits starved of high-bit key entropy. Double-multiply variants like `MultiplyShiftRMultiply` lost upper-bit weight in their intermediate shift and solved orders of magnitude slower.
 
-The rest of spring 2020 scaled the solver around that winner. Tags `v0.39` through `v0.43` raised the key limit to 2 billion ([`3b956514`](https://github.com/tpn/perfecthash/commit/3b956514)) and split failed attempts into vertex-collision versus cyclic-graph counters ([`fe2ee0f4`](https://github.com/tpn/perfecthash/commit/fe2ee0f4)). Tag `v0.48` ([`23699538`](https://github.com/tpn/perfecthash/commit/23699538)) introduced `--HashAllKeysFirst`, hoisting key hashing out of the sequential graph-insertion loop into a contiguous vectorizable pass. Tags `v0.49` and `v0.50` ([`b2f91503`](https://github.com/tpn/perfecthash/commit/b2f91503) and [`c5105b1f`](https://github.com/tpn/perfecthash/commit/c5105b1f)) integrated a Windows Event Tracing (ETW) provider and hardware PMC cache-miss hooks with `xperf` post-processing.
+Out of the entire 2020 zoo, `MultiplyShiftR` (`(Key * Seed1) >> Seed3.Byte1` and `(Key * Seed2) >> Seed3.Byte2`, followed by `& VertexMask`) emerged as the fastest runtime lookup: one multiply, one seeded immediate right-shift, and one `AND` per vertex (`4.49` TSC cycles on Zen 4, versus `18.98` cycles for `Jenkins`). That lookup speed came with a steep solve-probability tax on large structured PE export sets. At zero table resizes on `sys32` tables above 25,000 keys, `Jenkins` solved roughly `1 in 2.05` attempts (`SolutionsFoundRatio = 0.489`) and `RotateMultiplyXorRotate2` solved `1 in 2.9` (`0.347`), whereas `MultiplyShiftR` plunged to a median of `1 in 1,814` attempts (`0.000551`, and `1 in 116,546` on the worst `sys32` export tables), forcing worker threads to burn orders of magnitude more solver cycles to find a fast lookup table.
+:::
+
+::: {.ph-ms #ms-wpa-dispatcher-cliff data-era="hand"}
+### Burning 19 Cores in the Kernel Dispatcher: The WPA `WaitForMultipleObjects` Discovery, `--HashAllKeysFirst`, and ETW (`69f69dc4`, `v0.42` – `v0.50`)
+
+Pushing `FindBestGraph` across millions of `MultiplyShiftR` and `ShiftMultiplyXorShift2` attempts in February 2020 exposed an embarrassing performance bug that had been hiding in the solver loop since May 2018. Back when I first stood up multi-threaded solving inside `tpn/tracer` ([`e66fbaa`](https://github.com/tpn/tracer/commit/e66fbaa) and [`a96a739`](https://github.com/tpn/tracer/commit/a96a739)), I dropped two termination checks into `Chm_01.c` without thinking twice. Inside `GraphSolve`, an iteration counter polled for early exit every 1,024 keys (`const ULONG CheckForTerminationAfterIterations = 1024;`). Worse, at the top of every single graph attempt, `while (ShouldWeContinueTryingToSolveGraphChm01(Graph->Context))` polled five Win32 kernel event handles with a zero timeout, right underneath a comment I had written to myself twenty-one months earlier and promptly forgotten:
+
+```c
+//
+// N.B. We should probably switch this to simply use volatile field of the
+//      context structure to indicate whether or not the context is active.
+//      WaitForMultipleObjects() on four events seems a bit... excessive.
+//
+
+Events[0] = Context->SucceededEvent;
+Events[1] = Context->CompletedEvent;
+Events[2] = Context->ShutdownEvent;
+Events[3] = Context->FailedEvent;
+Events[4] = Context->LowMemoryEvent;
+
+WaitResult = WaitForMultipleObjects(ARRAYSIZE(Events), Events, FALSE, 0);
+```
+
+On a 100,000-key synthetic table, polling once per attempt barely registered. On `sys32`, where most PE export tables have only 30 to 500 keys, thirty worker threads finished an attempt every few hundred loop iterations and immediately dove into `nt!NtWaitForMultipleObjects`, hammering the Windows kernel dispatcher and `KEVENT` object headers in lockstep. On Tuesday, February 18, 2020 ([`a98b6a33`](https://github.com/tpn/perfecthash/commit/a98b6a33)), I tried bumping `CheckForTerminationAfterIterations` from `1024` to `16384`, which barely moved wall-clock runtimes. Look at the raw `timemem.exe` console logs still preserved in `perfecthash-research/2020-02-19/` from Thursday night, February 20 (`v0.41`, 30 worker threads on `zoom` and `tn11`):
+
+```text
+c:\src>timemem PerfectHashBulkCreate.exe c:\src\perfecthash-keys\sys32 d:\ph\sys32 Chm01 ShiftMultiplyXorShift2 And 30 ... --FindBestGraph --BestCoverageAttempts=1000000
+Elapsed time   : 15767.80
+Kernel time    : 306833.33 (1945.9%)
+User time      : 165778.25 (1051.4%)
+```
+
+Nineteen and a half CPU cores (`1,945.9%`, nearly two-thirds of the entire 32-thread machine, or 85.2 CPU-hours in a single 4.4-hour batch!) were sitting inside the Windows kernel! Opening a Windows Performance Analyzer (WPA) trace on Friday, February 21 immediately lit up `NtWaitForMultipleObjects` at the top of the CPU flame graph. At `13:37:09 -0800` that afternoon, commit [`69f69dc4`](https://github.com/tpn/perfecthash/commit/69f69dc4) deleted `ShouldWeContinueTryingToSolveGraphChm01` and the inner-loop `CheckForTerminationAfterIterations` counter altogether, replacing both with a user-mode `Context->State.StopSolving` check (`GraphShouldWeContinueTryingToSolve`). Two days later on the exact same `tn11` workstation (`2020-02-19/tn11.jenkins/console.txt`), `Kernel time` across a 6.4-hour `sys32` sweep dropped from `242,536.67 s (1,796.4%)` to `169.06 s (0.7%)`, a `1,435×` reduction in kernel CPU time. Replaying the official `v0.41-PGO` (February 19) and `v0.42-PGO` (February 21) release binaries head-to-head today on `tornado` (Ryzen 9 7950X3D) across 200 small `sys32` tables (`--BestCoverageAttempts=10000`) reproduces the exact same pathology: kernel CPU drops `12.3×` (`6.52 s` to `0.53 s`) and total CPU time drops `7.1×` from that single commit.
+
+With kernel dispatcher contention out of the way, tags `v0.42` through `v0.50` scaled the user-mode solver: raising the pre-resize attempt limit to one billion ([`ef3a75b6`](https://github.com/tpn/perfecthash/commit/ef3a75b6)), splitting failed attempts into vertex-collision versus cyclic-graph counters ([`fe2ee0f4`](https://github.com/tpn/perfecthash/commit/fe2ee0f4)), hoisting key hashing into a contiguous vectorizable pass via `--HashAllKeysFirst` (`v0.48`, [`23699538`](https://github.com/tpn/perfecthash/commit/23699538)), and integrating a custom Windows ETW provider and hardware PMC cache-miss hooks (`v0.49`–`v0.50`, [`c5105b1f`](https://github.com/tpn/perfecthash/commit/c5105b1f)).
 :::
 
 ::: {.ph-ms #ms-philox-linreg data-era="hand"}
@@ -383,7 +418,7 @@ Vertex1 = ((DownsizedKey ^ (DownsizedKey >> SEED3_BYTE2)) * SEED1) >> SEED3_BYTE
 Vertex2 = ((DownsizedKey ^ (DownsizedKey >> SEED3_BYTE3)) * SEED2) >> SEED3_BYTE1;
 ```
 
-Pairing `XorShiftMultiplyRX` (3 seeds, 1 mul/leg) and Murmur3/SplitMix32-style `MultiplyXorShiftMultiplyRX` (5 seeds, `mul -> seeded xorshift -> mul` per leg) with CUB-accelerated CUDA `Chm02` kernels and multi-GPU attempt sharding ([`PRs #147`–`#162`](https://github.com/tpn/perfecthash/pull/147)) eliminated solve stalls even on heavily clustered upper-bit key sets under `FastRange`.
+Pairing `XorShiftMultiplyRX` (3 seeds, 1 mul/leg) and Murmur3/SplitMix32-style `MultiplyXorShiftMultiplyRX` (5 seeds, `mul -> seeded xorshift -> mul` per leg) with CUB-accelerated CUDA `Chm02` kernels and multi-GPU attempt sharding ([`PRs #147`–`#162`](https://github.com/tpn/perfecthash/pull/147)) eliminated solve stalls even on heavily clustered upper-bit key sets under `FastRange`: on `HologramWorld_31016`, `MultiplyShiftR`'s `200,385` attempts dropped to `12` attempts under `XorShiftMultiplyRX` and `2` attempts under `MultiplyXorShiftMultiplyRX`.
 :::
 
 ::: {.ph-ms #ms-strings-domains data-era="carbon"}
@@ -412,6 +447,78 @@ On the CPU memory-hierarchy front, [`PRs #280` through `#288`](https://github.co
 
 ::::
 ::::
+
+## Eight Years in Numbers: Tracking `sys32` `BulkCreate`, Solve Probability & Lookup Latency {#performance-progression}
+
+Because I started attaching PGO-compiled Windows x64 binaries to GitHub Releases in January 2020 (`v0.34-PGO` through `v0.74.0`) and left years of `ph.out*` directories, `.csv` summaries, and `.parquet` sweeps sitting on `cougar`, `leopard`, `dgx`, `tornado`, and `nv1`, we do not have to guess how much faster PerfectHash actually got. We can both replay six years of historical Windows binaries back-to-back on fixed hardware and cross-check them against the archived runs recorded when each version was current.
+
+```{=html}
+<div class="ph-perf-box" id="ph-perf-box">
+  <div class="ph-perf-head">
+    <div class="ph-perf-title">EMPIRICAL PERFORMANCE &amp; HASH PROBABILITY EXPLORER (2018 – 2026)</div>
+    <div class="ph-perf-tabs" role="tablist" aria-label="Performance telemetry view">
+      <button type="button" class="ph-chip-btn active" data-perf-tab="sys32">sys32 BulkCreate (90.5×)</button>
+      <button type="button" class="ph-chip-btn" data-perf-tab="prob">Solve Probability vs. Lookup</button>
+      <button type="button" class="ph-chip-btn" data-perf-tab="latency">Lowest Lookup Latency (0.54 ns)</button>
+    </div>
+  </div>
+  <div class="ph-perf-subtitle" id="ph-perf-subtitle"></div>
+  <div class="ph-perf-kpis" id="ph-perf-kpis"></div>
+  <div class="ph-perf-rows" id="ph-perf-body"></div>
+  <div class="ph-perf-readout" id="ph-perf-readout"></div>
+</div>
+```
+
+### Apples-to-Apples `sys32` `BulkCreate` Replay (`v0.34-PGO` to `2026 HEAD`)
+
+Running ten historical Windows x64 builds under `timemem.exe` on `tornado` (AMD Ryzen 9 7950X3D, 16 cores / 32 threads, DDR5-6000, `--NoFileIo --Silent` across all `13,637` PE export key files in `perfecthash-keys/sys32`) turned up an immediate surprise in the earliest binary. On paper, `v0.34-PGO` from January 2020 (`RotateMultiplyXorRotate`) finished in `21.52 s` wall time and only `12.68 CPU-s` of user-mode compute. Inspecting its emitted CSV revealed why: from 2018 all the way through `v0.41`, `GRAPH_SOLVING_ATTEMPTS_THRESHOLD` in `PerfectHashTableCreate.c` was hard-coded to `18`! Whenever a worker thread failed 18 seed draws in a row, `v0.34-PGO` silently triggered `TableResize`, firing `1,400` resize events across `1,356` `sys32` tables and bloating their vertex arrays `2×` to `16×`.
+
+Tag `v0.42-PGO` (February 21, 2020, built ten hours after [`69f69dc4`](https://github.com/tpn/perfecthash/commit/69f69dc4) removed `WaitForMultipleObjects` and [`ef3a75b6`](https://github.com/tpn/perfecthash/commit/ef3a75b6) raised the pre-resize threshold to `1,000,000,000`) established the first honest zero-resize baseline across `sys32`: `34.04 s` wall clock, `436.23 CPU-s` of user-mode solver work, and `744,723` total attempts with `0` resizes. From that baseline on identical Zen 4 silicon, every major solver milestone registers cleanly in user CPU time: `--HashAllKeysFirst` in `v0.48-PGO` dropped solver compute to `340.66 CPU-s`; `GraphAssign2` and flat vertex-pair arrays in `v0.55-PGO` cut it in half to `171.03 CPU-s` (`22.12 s` wall); AVX-512 `HashKeys` and 16-bit `Assigned16` tables in `v0.60-PGO` halved it again to `82.08 CPU-s` (`18.46 s` wall); and maskless `MultiplyShiftRX` in `v0.62-PGO` trimmed it to `71.07 CPU-s` (`270,048` attempts).
+
+Jumping to December 2026 `HEAD` shows what happens when microarchitectural graph peeling and seed algebra improve together. Keeping the exact same 2020 `MultiplyShiftR` hash, packed 32-bit `(Degree << 24) | Edges` single-pass chain peeling (`GraphImpl3`, `PR #108`) cuts wall-clock time more than `3.3×` down to `10.06 s`. Switching to odd-seed `MultiplyShiftRX` (`PR #142`) drops user CPU to `38.79 CPU-s` (`8.20 s` wall, `165,198` attempts). Switching to `XorShiftMultiplyRX --Bipartite --FastRange` (`PRs #111` and `#143`) collapses total user-mode solver CPU across all `13,637` `System32` tables from `436.23 CPU-s` down to `4.82 CPU-s` (`90.5×` less solver CPU, `56,665` total attempts, or `4.15` attempts per table!). Spread across 32 threads, pure graph solving for the entire Windows `System32` export corpus now takes `0.15` seconds of compute; nearly six of the `6.94` wall-clock seconds are spent inside Windows `NtCreateFile` and `NtCreateSection` opening 13,637 separate `.keys` files on NTFS.
+
+### Solve Probability (`SolutionsFoundRatio`) vs. Lookup Speed
+
+For six years I lived with a painful tension between how fast a hash function solved large graphs and how fast the compiled table ran at lookup time. Mining the 322,307-row `PerfectHashBulkCreateBest_C4A9612D.parquet` and 223,652-row `results-sfr.parquet` archives generated on `cougar` in January–March 2020 alongside a fresh 24-table `set1` stress run on `tornado` (`HologramWorld_31016` up to 283,263-key `msedge_283263`, 12-second per-table timeout) quantifies that tradeoff across every generation of hashes:
+
+| Hash Function | Era | `sys32 >= 25K` Zero-Resize `SFR` (`1 / Pred`) | `HologramWorld` (`31,016` keys) | `msedge` (`283,263` keys) | 24-Table `set1` User CPU | `tornado` Lookup (`TSC` / `ns`) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| `Crc32RotateX / XY` | 2019 (`v0.28`) | `0.000000` (`0%` without resize) | Unsolved @ `2N` | Unsolved @ `2N` | Requires `TableResize` | `~19.5 cyc` / `4.64 ns` |
+| `Crc32RotateWXYZ` | 2019 (`v0.28`) | `0.000156` (`1 / 6,412`, min `1 / 785K`) | Resizes / stalls | Unsolved @ `2N` | Retired (`PR #141`) | `~20.8 cyc` / `4.95 ns` |
+| `Jenkins` | 2018 (`v0.1`) | `0.488618` (`1 / 2.05`, ideal limit) | `3` attempts | `15` attempts | `0.98 CPU-s` (`24/24`, `146` att) | `18.98 cyc` / `4.52 ns` |
+| `RotateMultiplyXorRotate2` | 2020 (`v0.37`) | `0.347370` (`1 / 2.88`, min `1 / 16`) | `~14` attempts | `~22` attempts | `0.91 CPU-s` (`24/24`, `336` att) | `6.13 cyc` / `1.46 ns` |
+| `ShiftMultiplyXorShift2` | 2019 (`v0.30`) | `0.018552` (`1 / 54`, min `1 / 113`) | `~106` attempts | Solved | Retired (`PR #141`) | `~6.80 cyc` / `1.62 ns` |
+| `MultiplyShiftR` | 2020 (`v0.39`) | `0.000551` (`1 / 1,814`, min `1 / 117K`) | `200,385` attempts | Timeout (`>12 s`) | `229.25 CPU-s` (`23/24`) | `4.49 cyc` / `1.07 ns` |
+| `Mulshrolate2RX` | 2024 (`v0.62`) | Maskless `rotr32` + `RX` shift | `22,525` attempts | Timeout (`>12 s`) | `179.75 CPU-s` (`23/24`) | `4.58 cyc` / `1.09 ns` |
+| `Mulshrolate4RX` | 2024 + Odd Seeds | 2 odd multiplies + `rotr32` / leg | `116` attempts | `270` attempts | `5.80 CPU-s` (`24/24`, `587` att) | `5.17 cyc` / `1.23 ns` |
+| `XorShiftMultiplyRX` | Dec 2026 (`#143`) | Pre-xorshift + 1 odd multiply / leg | `12` attempts | `13` attempts | `0.80 CPU-s` (`24/24`, `134` att) | `~4.45 cyc` / `1.06 ns` |
+| `MultiplyXorShiftMultiplyRX` | Dec 2026 (`#143`) | SplitMix32 `mul -> xorshift -> mul` | `2` attempts | `6` attempts | `0.55 CPU-s` (`24/24`, `92` att) | `~4.95 cyc` / `1.18 ns` |
+
+Look at the gap between `Jenkins` and `MultiplyShiftR` on `HologramWorld_31016` and `msedge_283263`. Because `Jenkins` mixes all 32 key bits thoroughly in both directions, its empirical `SolutionsFoundRatio` at zero resizes (`0.489` across `N >= 25,000`) sits right on the theoretical random-hypergraph acyclicity limit $\sqrt{1 - (2N/V)^2}$, solving `HologramWorld_31016` in `3` attempts and 283K-key `msedge_283263` in `15` attempts (`146` total attempts across all 24 `set1` files). Paying `18.98` TSC cycles (`4.52 ns`) on every single runtime lookup, however, made `Jenkins` more than four times slower than a one-multiply hash. Conversely, `MultiplyShiftR` achieved a `4.49`-cycle scalar lookup by stripping each vertex down to `(Key * Seed) >> Shift`, which meant upper key bits could never influence lower product bits before the shift and half of all random seeds were non-invertible even numbers. On structured PE export RVAs, `MultiplyShiftR` needed `200,385` attempts to solve `HologramWorld_31016` (`66,795×` more attempts than `Jenkins`!) and failed to solve `msedge_283263` inside 12 seconds across 32 Zen 4 threads (`229.25 CPU-s`, over a trillion clock cycles).
+
+December 2026's odd-seed bijection rule (`PR #142`) and `XorShiftMultiplyRX` / `MultiplyXorShiftMultiplyRX` (`PR #143`) closed that trade-off completely. Folding upper bits downward with a seeded `k ^ (k >> s)` before a guaranteed-invertible odd multiply solved all 24 `set1` tables in `134` total attempts (`0.80 CPU-s`) under `XorShiftMultiplyRX` and `92` total attempts (`0.55 CPU-s`, `417×` less solver CPU than `MultiplyShiftR` and fewer attempts than `Jenkins`!) under `MultiplyXorShiftMultiplyRX`, while preserving `MultiplyShiftRX`-class sub-nanosecond lookup speed.
+
+### Lowest Observed Lookup Latency (`2018` to `2026`)
+
+Tracking the fastest compiled lookup routine from 2018 through 2026 shows three distinct step-changes. In the November 2024 cross-host `BenchmarkIndex.csv` sweep (`1,000` back-to-back calls to `INDEX_ROUTINE(Key)` timed with `__rdtsc` across `HologramWorld_31016`, `ipv4_169_65536`, `ntdll_2025`, and `random_15000`), compiled `Jenkins` tables clocked `31.73` to `32.00` TSC cycles per lookup (`8.35 ns/key`) on `cougar` (Ryzen 9 3900X) and `18.98` TSC cycles (`4.52 ns/key`, `221 Mkeys/s`) on `tornado` (Ryzen 9 7950X3D). Moving to seeded immediate rotations in `RotateMultiplyXorRotate2` (`2019`–`2020`) cut scalar lookup latency more than `3×` to `8.13` TSC cycles on `cougar` and `6.13` TSC cycles (`1.46 ns/key`) on `tornado`. Stripping the hash down to `MultiplyShiftR` (`2020`) and maskless `MultiplyShiftRX` with 16-bit `Assigned16` table data (`2023`) pushed scalar C function-call lookups to `7.07` TSC cycles (`1.86 ns/key`) on `cougar`, `4.37` TSC cycles (`1.04 ns/key`, `962 Mkeys/s`) on `tornado`, and `1.17 ns/key` on Apple M1 (`air`).
+
+Breaking below one nanosecond per key in 2026 required eliminating per-key C ABI call overhead and `Table->Data` pointer indirection. Emitting an entire pointer-batch loop (`Index32Batch`) inside `RawDog` JIT memory with 64-bit `Assigned` base addresses and `SEED3_BYTE1..4` shift distances patched directly into AVX-512 and ARMv9 NEON instruction immediates (`PR #110`, compiled in `12–40 µs` without `libLLVM`) drove single-core throughput to `1.29–1.37 Gkeys/s` (`0.731–0.775 ns/key`) on Zen 4 (`nv4` / `nv1`) and `1.67 Gkeys/s` (`0.598 ns/key`) on Cortex-X925 (`spark` / `fuse`). Static C++20 `_CppHeaderOnly.hpp` tables (`Bipartite` + Lemire `FastRange`) pushed single-core lookups further to `1.70 Gkeys/s` (`0.589 ns/key`) on Cortex-X925 and `1.85 Gkeys/s` (`0.541 ns/key`) on Apple M1, an `8.4×` latency drop from `Jenkins` on modern silicon (`15.5×` against 2018-era Zen 2). On GPUs, moving `Assigned16` tables into CTA `__shared__` memory via NVRTC/RawDog PTX reached `888 Gkeys/s` (`0.0011 ns/key` amortized), while `2.6 bits/key` `CompactPilot` tables sustained `203.1 Gkeys/s` across 24 million keys resident inside GPU L2 cache.
+
+### Homelab `ph.out*` Archaeology Across `cougar`, `leopard`, `dgx`, `tornado` & `nv1`
+
+Hunting across old workstation drives turned up intact `ph.out*` and `perfecthash-research` directories spanning May 2018 to late 2024 (including ten drives on `cougar` still mounted over SMB from `dgx`, alongside local archives on `leopard`, `tornado`, and `nv1`). Together they preserve contemporaneous hardware timings for every major rewrite before 2026:
+
+| Date | Host & Silicon | Recovered Homelab Path | Version & Workload | Preserved Contemporary Result |
+| --- | --- | --- | --- | --- |
+| `2018-05-27` | `cougar` (`S:\src`) | `cougar/S/src/cmph-2.0-2018-05-27` | `CMPH 2.0` reference tree | Unpacked 3 days after `tracer@cb60518` to benchmark initial CHM prototypes. |
+| `2020-02-21` | `zoom` & `tn11` (32T Win10) | `perfecthash-research/2020-02-19/*/console.txt` | `v0.41` `sys32` `--FindBestGraph` | Pre-`69f69dc4` `WaitForMultipleObjects` bug: `1,945.9%` (`zoom`) & `1,796.4%` (`tn11`) Kernel CPU. |
+| `2020-02-23` | `tn11` (32T Win10) | `2020-02-19/tn11.jenkins/console.txt` | `v0.42+` `sys32` `--FindBestGraph` | 48h after `69f69dc4` WPA fix: Kernel CPU collapsed to `0.7%` (`169.06 s`), User CPU `3,095.7%`. |
+| `2020-03-25` | `cougar` (Ryzen 9 3900X, 12C/24T) | `2020-03-25/cougar/sys32/*.parquet` | `v0.44`–`v0.45` `322,307`-row `SFR` sweep | Convicted `Crc32RotateX/XY` (`0%` @ `>=25K`, `0` resizes) and quantified `MultiplyShiftR`'s `1/1,814` tail. |
+| `2020-05-27` | `tn10` & `WL-8RMX6S2` | `leopard:~/src/perfecthash-research-dgx/2020-05-*` | `v0.49`–`v0.50` ETW + PMC traces | `1,586,135` attempts (`359.1 s`) on `HologramWorld_30027` and `2.64B` `FindBestGraph` attempts on `edgehtml_43852`. |
+| `2021-06-25` | `WL-3J0QM83` (Xeon W-2275, 14C/28T) | `leopard:.../2021-06-25.GraphImpl{1,2}.sys32` | `v0.56` `5,083` `sys32` tables (`MSR`) | `GraphImpl1` (`84.46 s` solve, `92.7 s` wall) vs `GraphImpl2` (`23.86 s` solve, `29.6 s` wall): `3.54×` faster solve. |
+| `2022-11-22` | `cougar` (Zen 2, 24 threads) | `cougar/D/src/perfecthash-keys.out.GI{1,2,3}` | `v0.55` `9,555` tables + full C emission | `GraphImpl1` (`35.19 s` solve) vs `GraphImpl3` (`15.49 s` solve, `848,644` attempts): `2.27×` faster pure solve. |
+| `2024-09-25` | `cougar` (12-core Zen 2) | `cougar/C/Temp/ph.out.sys32.2024.09.25` | `v0.61` `13,637` `sys32` tables | Solved & wrote all `13,637` tables in `23.4 s` wall clock (`1.352 s` cumulative `SolveMicroseconds`). |
+| `2024-11-19` | `cougar`, `tornado`, `leopard`, `dgx`, `air` | `perfecthash-research/2024-11-19/*/Benchmark*.csv` | `v0.62-PGO` 12-hash compiled `CPH` sweep | `MultiplyShiftRX` hit `4.37` TSC cyc (`tornado`), `7.07` TSC cyc (`cougar`), and `1.17 ns` (`air`), `4.3×–4.5×` faster than `Jenkins`. |
 
 ## Complete Release, Hash-Function & Pull-Request Archive (`2018 – 2026`) {#release-archive}
 

@@ -12,7 +12,7 @@
 
 ## Posts
 
-- [The History of PerfectHash](https://trent.me/posts/history-of-perfecthash/): Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon.
+- [The History of PerfectHash](https://trent.me/posts/history-of-perfecthash/): Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon.
 - [How much of a phone lookup is the prefix?](https://trent.me/posts/libphonenumber-perfecthash/): PhPrefix cut the cost of a shuffled map lookup by about two thirds. What survives when we parse the number and ask for a place name?
 - [How often does WordPiece need a prefix search?](https://trent.me/posts/wordpiece-perfecthash/): I swapped the search inside two releases of Hugging Face’s Rust tokenizer, timed 11,873 complete questions and counted how often the tokenizer reached the index.
 - [What a ray reads on its way through empty space](https://trent.me/posts/game-engine/): How a 16 MiB occupancy mask changes the cost of 4 million voxel queries, plus the cost of checked 128-bit shader masks and ECS transitions.

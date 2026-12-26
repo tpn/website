@@ -753,6 +753,197 @@ a.ph-ms-pill:hover {
 }
 
 /* ==========================================================================
+   Interactive 3-Tab Performance, Solve Probability & Lookup Latency Explorer
+   ========================================================================== */
+
+.ph-perf-box {
+  background: var(--tpn-surface);
+  border: 1px solid var(--tpn-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem 1.15rem 1.35rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.ph-perf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.ph-perf-title {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ph-perf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ph-perf-subtitle {
+  font-size: 0.92rem;
+  color: var(--tpn-text-muted);
+  margin-bottom: 0.95rem;
+  line-height: 1.5;
+}
+
+.ph-perf-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.05rem;
+}
+
+@media (max-width: 900px) {
+  .ph-perf-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ph-perf-kpi {
+  background: var(--tpn-surface-2);
+  border: 1px solid var(--tpn-border);
+  border-radius: 10px;
+  padding: 0.68rem 0.85rem;
+}
+
+.ph-perf-kpi-lbl {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.7rem;
+  color: var(--tpn-text-muted);
+  text-transform: uppercase;
+}
+
+.ph-perf-kpi-val {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  margin: 0.15rem 0;
+}
+
+.ph-perf-kpi-sub {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.71rem;
+  color: var(--tpn-accent);
+}
+
+.ph-perf-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.ph-perf-row {
+  display: grid;
+  grid-template-columns: 298px minmax(0, 1fr) 210px;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: var(--tpn-bg);
+  transition: border-color 0.13s ease, background 0.13s ease;
+}
+
+.ph-perf-row:hover {
+  border-color: var(--era-fg);
+  background: var(--tpn-surface-2);
+}
+
+@media (max-width: 820px) {
+  .ph-perf-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+.ph-perf-row-lbl {
+  min-width: 0;
+}
+
+.ph-perf-row-name {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tpn-text-heading);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ph-perf-row-sub {
+  font-size: 0.75rem;
+  color: var(--tpn-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-perf-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.ph-perf-track {
+  width: 100%;
+  height: 11px;
+  background: var(--tpn-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ph-perf-fill {
+  height: 100%;
+  background: var(--era-fg);
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.ph-perf-fill.is-secondary {
+  background: var(--tpn-text-muted);
+  opacity: 0.58;
+}
+
+.ph-perf-track.is-thin {
+  height: 6px;
+}
+
+.ph-perf-row-val {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.78rem;
+  text-align: right;
+  color: var(--tpn-text-heading);
+  line-height: 1.35;
+}
+
+.ph-perf-row-val span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--era-fg);
+}
+
+.ph-perf-readout {
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.77rem;
+  color: var(--tpn-text-muted);
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--tpn-border);
+  min-height: 1.4em;
+}
+
+/* ==========================================================================
    Responsive Collapse (<1080px): Sticky Top Timeline Drawer + Inline LHS Spine
    ========================================================================== */
 

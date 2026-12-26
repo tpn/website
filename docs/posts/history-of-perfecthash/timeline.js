@@ -379,6 +379,168 @@
     return { filterEra, setActive };
   }
 
+  function renderPerfExplorer(data) {
+    const mount = document.getElementById("ph-perf-body");
+    const subEl = document.getElementById("ph-perf-subtitle");
+    const kpiEl = document.getElementById("ph-perf-kpis");
+    const readout = document.getElementById("ph-perf-readout");
+    if (!mount || !data.perf) return;
+
+    let tab = "sys32";
+
+    function draw() {
+      if (tab === "sys32") {
+        const rows = data.perf.sys32_sweep;
+        const maxCpu = Math.max(...rows.map((r) => r.user_cpu_s));
+        const maxWall = Math.max(...rows.map((r) => r.wall_s));
+        if (subEl) {
+          subEl.textContent = "Controlled 2026 replay across historical Windows binaries on identical hardware (tornado: AMD Ryzen 9 7950X3D 16C/32T, DDR5-6000, all 13,637 Windows System32 PE export tables, --NoFileIo). Colored bar = total solver User CPU-seconds across 32 threads; thin gray bar = end-to-end wall-clock seconds (including NTFS mmap of 13,637 .keys files).";
+        }
+        if (kpiEl) {
+          kpiEl.innerHTML = `
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">Zero-Resize CPU Drop</div><div class="ph-perf-kpi-val">90.5×</div><div class="ph-perf-kpi-sub">436.2s (v0.42) → 4.82s (2026)</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">Wall-Clock Drop</div><div class="ph-perf-kpi-val">4.9×</div><div class="ph-perf-kpi-sub">34.04s → 6.94s (~6s NTFS floor)</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">Attempts Across 13,637</div><div class="ph-perf-kpi-val">13.1× fewer</div><div class="ph-perf-kpi-sub">744,723 → 56,665 (4.15/table)</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">WPA Fix (69f69dc4)</div><div class="ph-perf-kpi-val">1,435×</div><div class="ph-perf-kpi-sub">1,796% → 0.7% kernel CPU (tn11)</div></div>
+          `;
+        }
+        mount.innerHTML = rows.map((r, idx) => {
+          const cpuPct = Math.max(1.5, (r.user_cpu_s / maxCpu) * 100);
+          const wallPct = Math.max(1.5, (r.wall_s / maxWall) * 100);
+          return `
+            <div class="ph-perf-row" data-era="${r.era}" data-idx="${idx}">
+              <div class="ph-perf-row-lbl">
+                <div class="ph-perf-row-name"><span class="ph-era-dot"></span>${r.label}</div>
+                <div class="ph-perf-row-sub" title="${r.sub}">${r.sub}</div>
+              </div>
+              <div class="ph-perf-bar-wrap">
+                <div class="ph-perf-track" title="User CPU: ${r.user_cpu_s.toFixed(2)}s"><div class="ph-perf-fill" style="width:${cpuPct.toFixed(1)}%"></div></div>
+                <div class="ph-perf-track is-thin" title="Wall clock: ${r.wall_s.toFixed(2)}s"><div class="ph-perf-fill is-secondary" style="width:${wallPct.toFixed(1)}%"></div></div>
+              </div>
+              <div class="ph-perf-row-val">
+                <strong>${r.user_cpu_s.toFixed(2)} CPU-s</strong> · ${r.wall_s.toFixed(2)}s
+                <span>${r.speedup_cpu} · ${fmtNum(r.attempts)} att</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        if (readout) {
+          readout.textContent = "Hover any release row for architectural notes. Note v0.34-PGO only finished quickly because its 18-attempt threshold silently doubled 1,356 tables via TableResize.";
+        }
+        mount.querySelectorAll(".ph-perf-row").forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            const r = rows[Number(el.dataset.idx)];
+            if (readout && r) {
+              readout.innerHTML = `<strong>${r.label}</strong>: ${r.note} (Resizes: <strong>${fmtNum(r.resizes)}</strong> · Attempts: <strong>${fmtNum(r.attempts)}</strong>)`;
+            }
+          });
+        });
+      } else if (tab === "prob") {
+        const rows = data.perf.hash_tradeoff;
+        const maxLog = Math.log10(1000000);
+        const maxCyc = 22.0;
+        if (subEl) {
+          subEl.textContent = "Zero-resize solve effort vs. scalar lookup speed across 11 hash families, combining the 322,307-row March 2020 cougar Parquet archive (N >= 25,000 keys) with a live 24-table hard corpus replay (set1: HologramWorld_31016 through msedge_283263) on tornado. Colored bar = log10 expected attempts at 0 resizes (shorter is better); thin gray bar = scalar lookup TSC cycles (shorter is faster).";
+        }
+        if (kpiEl) {
+          kpiEl.innerHTML = `
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">HologramWorld_31016</div><div class="ph-perf-kpi-val">200,385 → 2</div><div class="ph-perf-kpi-sub">MultiplyShiftR vs MulXorShiftMulRX</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">msedge_283263 (283K)</div><div class="ph-perf-kpi-val">Timeout → 6 att</div><div class="ph-perf-kpi-sub">MSR (>12s) vs MulXorShiftMulRX</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">24-Table set1 CPU</div><div class="ph-perf-kpi-val">417× less CPU</div><div class="ph-perf-kpi-sub">229.3s (MSR) → 0.55s (MXSMRX)</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">Jenkins Lookup Tax</div><div class="ph-perf-kpi-val">4.3× slower</div><div class="ph-perf-kpi-sub">18.98 vs 4.37–4.45 TSC cycles</div></div>
+          `;
+        }
+        mount.innerHTML = rows.map((r, idx) => {
+          const attPct = Math.max(3.5, (Math.log10(Math.max(1.5, r.pred_25k)) / maxLog) * 100);
+          const cycPct = Math.max(3.5, (r.tsc_cycles / maxCyc) * 100);
+          return `
+            <div class="ph-perf-row" data-era="${r.era}" data-idx="${idx}">
+              <div class="ph-perf-row-lbl">
+                <div class="ph-perf-row-name"><span class="ph-era-dot"></span>${r.hash}</div>
+                <div class="ph-perf-row-sub" title="${r.pred_label} · set1: ${r.set1_cpu_s}">${r.pred_label} · set1: ${r.set1_cpu_s}</div>
+              </div>
+              <div class="ph-perf-bar-wrap">
+                <div class="ph-perf-track" title="Expected attempts (log10 scale): ${r.pred_label}"><div class="ph-perf-fill" style="width:${attPct.toFixed(1)}%"></div></div>
+                <div class="ph-perf-track is-thin" title="Scalar lookup: ${r.tsc_cycles} TSC cycles (${r.ns_tornado} ns)"><div class="ph-perf-fill is-secondary" style="width:${cycPct.toFixed(1)}%"></div></div>
+              </div>
+              <div class="ph-perf-row-val">
+                <strong>${r.hw_attempts}</strong>
+                <span>${r.tsc_cycles.toFixed(2)} TSC cyc (${r.ns_tornado.toFixed(2)} ns)</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        if (readout) {
+          readout.textContent = "Hover any hash family for its algebraic solve-probability vs. lookup-latency diagnosis.";
+        }
+        mount.querySelectorAll(".ph-perf-row").forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            const r = rows[Number(el.dataset.idx)];
+            if (readout && r) {
+              readout.innerHTML = `<strong>${r.hash}</strong>: ${r.note}`;
+            }
+          });
+        });
+      } else {
+        const rows = data.perf.lookup_latency;
+        const maxNs = Math.max(...rows.map((r) => r.ns));
+        const maxMk = Math.max(...rows.map((r) => r.mkeys_s));
+        if (subEl) {
+          subEl.textContent = "Lowest observed single-core CPU lookup latency across L1/L2-resident 31,016-key tables (HologramWorld_31016): from 2018 compiled Jenkins C routines through seeded immediate rotates, MultiplyShiftR, maskless MultiplyShiftRX + Assigned16, and 2026 RawDog Loop-in-JIT / AOT C++20. Colored bar = latency in ns/key (shorter is faster); thin gray bar = single-core throughput (Mkeys/s).";
+        }
+        if (kpiEl) {
+          kpiEl.innerHTML = `
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">1-Core CPU Latency</div><div class="ph-perf-kpi-val">4.52 → 0.541 ns</div><div class="ph-perf-kpi-sub">8.4× drop (15.5× vs 2018 Zen 2!)</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">1-Core Throughput</div><div class="ph-perf-kpi-val">1.85 Gkeys/s</div><div class="ph-perf-kpi-sub">Apple M1 AOT · 1.70G Cortex-X925</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">RawDog JIT Compile</div><div class="ph-perf-kpi-val">12–40 µs</div><div class="ph-perf-kpi-sub">83–91× faster than LLVM OrcJIT</div></div>
+            <div class="ph-perf-kpi"><div class="ph-perf-kpi-lbl">GPU CTA __shared__</div><div class="ph-perf-kpi-val">888 Gkeys/s</div><div class="ph-perf-kpi-sub">203.1 Gkeys/s @ 24M L2 Pilot</div></div>
+          `;
+        }
+        mount.innerHTML = rows.map((r, idx) => {
+          const nsPct = Math.max(3.0, (r.ns / maxNs) * 100);
+          const mkPct = Math.max(3.0, (r.mkeys_s / maxMk) * 100);
+          return `
+            <div class="ph-perf-row" data-era="${r.era}" data-idx="${idx}">
+              <div class="ph-perf-row-lbl">
+                <div class="ph-perf-row-name"><span class="ph-era-dot"></span>${r.stage}</div>
+                <div class="ph-perf-row-sub" title="${r.sub}">${r.sub}</div>
+              </div>
+              <div class="ph-perf-bar-wrap">
+                <div class="ph-perf-track" title="${r.ns} ns/key"><div class="ph-perf-fill" style="width:${nsPct.toFixed(1)}%"></div></div>
+                <div class="ph-perf-track is-thin" title="${fmtNum(r.mkeys_s)} Mkeys/s"><div class="ph-perf-fill is-secondary" style="width:${mkPct.toFixed(1)}%"></div></div>
+              </div>
+              <div class="ph-perf-row-val">
+                <strong>${r.ns.toFixed(3)} ns/key</strong>
+                <span>${fmtNum(r.mkeys_s)} Mkeys/s</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        if (readout) {
+          readout.textContent = "Hover any lookup tier for cycle counts and cross-architecture details.";
+        }
+        mount.querySelectorAll(".ph-perf-row").forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            const r = rows[Number(el.dataset.idx)];
+            if (readout && r) {
+              readout.innerHTML = `<strong>${r.stage}</strong>: ${r.cycles_note} — ${r.sub}`;
+            }
+          });
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-perf-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tab = btn.dataset.perfTab;
+        document.querySelectorAll("[data-perf-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        draw();
+      });
+    });
+
+    draw();
+  }
+
   function renderReleaseExplorer(data) {
     const tbody = document.getElementById("ph-ledger-tbody");
     const thead = document.getElementById("ph-ledger-thead");
@@ -535,6 +697,7 @@
     renderEraCards(data, (era) => {
       if (lhs) lhs.filterEra(era);
     });
+    renderPerfExplorer(data);
     renderReleaseExplorer(data);
 
     if (initialTarget && document.fonts?.ready) {

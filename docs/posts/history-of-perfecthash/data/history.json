@@ -895,15 +895,28 @@
     {
       "id": "ms-hashall-etw",
       "era": "hand",
-      "date": "2020-01 \u2192 06",
-      "badge": "v0.33 \u2013 v0.50",
-      "short_title": "2020 Hash Zoo, HashAll & ETW",
-      "commits": 155,
-      "ins": 31400,
-      "dels": 9800,
+      "date": "2020-01 \u2192 02",
+      "badge": "v0.33 \u2013 v0.41",
+      "short_title": "2020 Hash Zoo & MultiplyShiftR",
+      "commits": 78,
+      "ins": 16200,
+      "dels": 4700,
+      "files": 309,
+      "loc": 97400,
+      "url": "https://github.com/tpn/perfecthash/commit/3edb7abd"
+    },
+    {
+      "id": "ms-wpa-dispatcher-cliff",
+      "era": "hand",
+      "date": "2020-02 \u2192 06",
+      "badge": "69f69dc4 \u00b7 v0.42\u2013v0.50",
+      "short_title": "WPA WaitFor Cliff, HashAll & ETW",
+      "commits": 77,
+      "ins": 15200,
+      "dels": 5100,
       "files": 327,
       "loc": 106741,
-      "url": "https://github.com/tpn/perfecthash/commit/3edb7abd"
+      "url": "https://github.com/tpn/perfecthash/commit/69f69dc4"
     },
     {
       "id": "ms-philox-linreg",
@@ -1456,7 +1469,7 @@
       "commit": "cf45c788",
       "commits": 7,
       "era": "hand",
-      "summary": "Raise solve-attempt threshold before TableResize to 1B/MAX_ULONG; record large-page status in bulk CSV."
+      "summary": "Remove WaitForMultipleObjects from solver hot path after WPA trace (69f69dc4); raise TableResize attempt threshold to 1B."
     },
     {
       "index": 42,
@@ -2258,5 +2271,300 @@
       "status": "Active (Curated)",
       "notes": "Full SplitMix32/Murmur3-style mul -> seeded xorshift -> mul >> rx per leg; strongest symmetric avalanche across clustered FastRange builds."
     }
-  ]
+  ],
+  "perf": {
+    "sys32_sweep": [
+      {
+        "label": "v0.34-PGO (Jan 2020)",
+        "sub": "RotateMultiplyXorRotate \u00b7 18-attempt TableResize cheat (1,400 resizes!)",
+        "era": "hand",
+        "user_cpu_s": 12.68,
+        "wall_s": 21.52,
+        "attempts": 167862,
+        "resizes": 1400,
+        "speedup_cpu": "Bloated 2\u00d7\u201316\u00d7",
+        "note": "Fast only because GRAPH_SOLVING_ATTEMPTS_THRESHOLD=18 doubled 1,356 tables instead of solving at 2N."
+      },
+      {
+        "label": "v0.42-PGO (Feb 2020)",
+        "sub": "MultiplyShiftR \u00b7 GraphImpl1 \u00b7 post-69f69dc4 WPA fix \u00b7 0 resizes",
+        "era": "hand",
+        "user_cpu_s": 436.23,
+        "wall_s": 34.04,
+        "attempts": 744723,
+        "resizes": 0,
+        "speedup_cpu": "1.0\u00d7 baseline",
+        "note": "First true zero-resize sys32 baseline after raising resize threshold to 1B and removing WaitForMultipleObjects."
+      },
+      {
+        "label": "v0.48-PGO (Apr 2020)",
+        "sub": "MultiplyShiftR \u00b7 --HashAllKeysFirst batch hashing \u00b7 0 resizes",
+        "era": "hand",
+        "user_cpu_s": 340.66,
+        "wall_s": 28.37,
+        "attempts": 775848,
+        "resizes": 0,
+        "speedup_cpu": "1.28\u00d7 CPU",
+        "note": "Hoisting key hashing into a contiguous pass ahead of graph edge insertion cut solver CPU by 22%."
+      },
+      {
+        "label": "v0.55-PGO (Jan 2021)",
+        "sub": "MultiplyShiftR \u00b7 GraphImpl3 flat vertex-pair arrays \u00b7 0 resizes",
+        "era": "hand",
+        "user_cpu_s": 171.03,
+        "wall_s": 22.12,
+        "attempts": 485200,
+        "resizes": 0,
+        "speedup_cpu": "2.55\u00d7 CPU",
+        "note": "NetBSD nbperf-inspired GraphAssign2 + GraphImpl3 halved solver CPU time over GraphImpl1/2 (359.1s in v0.52)."
+      },
+      {
+        "label": "v0.60-PGO (Jan 2023)",
+        "sub": "MultiplyShiftR \u00b7 AVX-512 HashKeys + Assigned16 \u00b7 0 resizes",
+        "era": "copilot",
+        "user_cpu_s": 82.08,
+        "wall_s": 18.46,
+        "attempts": 350876,
+        "resizes": 0,
+        "speedup_cpu": "5.31\u00d7 CPU",
+        "note": "16-wide AVX-512 vertex hashing and 16-bit USHORT Assigned16 tables halved solver CPU a second time."
+      },
+      {
+        "label": "v0.62-PGO (Nov 2024)",
+        "sub": "MultiplyShiftRX \u00b7 maskless RX shift + AVX-512 PGO \u00b7 all 13,637 tables",
+        "era": "copilot",
+        "user_cpu_s": 71.07,
+        "wall_s": 20.38,
+        "attempts": 270048,
+        "resizes": 0,
+        "speedup_cpu": "6.14\u00d7 CPU",
+        "note": "Pinning Seed3.Byte1 = 32 - log2(V) cut total attempts to 270K and solved all 13,637 sys32 files."
+      },
+      {
+        "label": "v0.74.0 (Mar 2026)",
+        "sub": "MultiplyShiftRX \u00b7 Codex cross-platform CMake MSVC build (non-PGO)",
+        "era": "codex",
+        "user_cpu_s": 93.98,
+        "wall_s": 21.48,
+        "attempts": 276396,
+        "resizes": 0,
+        "speedup_cpu": "4.64\u00d7 CPU",
+        "note": "Automated GitHub Actions Windows release binary (standard /O2 without manual PGO training)."
+      },
+      {
+        "label": "2026 HEAD \u00b7 MSR",
+        "sub": "MultiplyShiftR \u00b7 packed 32-bit GraphImpl3 + odd-seed bijections",
+        "era": "carbon",
+        "user_cpu_s": 96.86,
+        "wall_s": 10.06,
+        "attempts": 387274,
+        "resizes": 0,
+        "speedup_cpu": "4.50\u00d7 CPU \u00b7 3.4\u00d7 wall",
+        "note": "Same 2020 MultiplyShiftR hash, 3.38\u00d7 faster wall clock from packed (Degree<<24)|Edges chain peeling."
+      },
+      {
+        "label": "2026 HEAD \u00b7 MSRX",
+        "sub": "MultiplyShiftRX \u00b7 packed GraphImpl3 + odd-seed bijections",
+        "era": "carbon",
+        "user_cpu_s": 38.79,
+        "wall_s": 8.2,
+        "attempts": 165198,
+        "resizes": 0,
+        "speedup_cpu": "11.2\u00d7 CPU \u00b7 4.2\u00d7 wall",
+        "note": "Forcing odd multipliers (PR #142) cut total sys32 attempts from 270K down to 165K."
+      },
+      {
+        "label": "2026 HEAD \u00b7 XSMRX",
+        "sub": "XorShiftMultiplyRX \u00b7 --Bipartite --FastRange \u00b7 0 resizes",
+        "era": "carbon",
+        "user_cpu_s": 4.82,
+        "wall_s": 6.94,
+        "attempts": 56665,
+        "resizes": 0,
+        "speedup_cpu": "90.5\u00d7 CPU \u00b7 4.9\u00d7 wall",
+        "note": "4.15 attempts/table across 13,637 tables! Only 4.82 CPU-s (0.15s of 32T solve); ~6s wall is NTFS file mmap."
+      }
+    ],
+    "hash_tradeoff": [
+      {
+        "hash": "Crc32RotateX / XY (2019)",
+        "era": "hand",
+        "pred_25k": 1000000,
+        "pred_label": "\u221e (0% @ 0 resize)",
+        "hw_attempts": "Unsolved @ 2N",
+        "set1_cpu_s": "Requires Resize",
+        "tsc_cycles": 19.5,
+        "ns_tornado": 4.64,
+        "note": "GF(2)-linear CRC32 found zero zero-resize solutions on sys32 tables >= 25K keys."
+      },
+      {
+        "hash": "Crc32RotateWXYZ (2019)",
+        "era": "hand",
+        "pred_25k": 6412,
+        "pred_label": "1 in 6,412 (worst 1/785K)",
+        "hw_attempts": "Stalls / Resizes",
+        "set1_cpu_s": "Disabled (#141)",
+        "tsc_cycles": 20.8,
+        "ns_tornado": 4.95,
+        "note": "4 random rotations around CRC32 still collapsed to 1-in-784,793 on structured PE RVAs."
+      },
+      {
+        "hash": "MultiplyRotateRMultiply (2020)",
+        "era": "hand",
+        "pred_25k": 7311,
+        "pred_label": "1 in 7,311 (worst 1/374K)",
+        "hw_attempts": "High tail",
+        "set1_cpu_s": "4,735s (2020 archive)",
+        "tsc_cycles": 5.4,
+        "ns_tornado": 1.29,
+        "note": "Even multipliers and unshifted post-multiply bit loss caused severe multi-hundred-thousand attempt tails."
+      },
+      {
+        "hash": "MultiplyShiftR (2020)",
+        "era": "hand",
+        "pred_25k": 1814,
+        "pred_label": "1 in 1,814 (worst 1/117K)",
+        "hw_attempts": "200,385 att",
+        "set1_cpu_s": "229.3 CPU-s (23/24)",
+        "tsc_cycles": 4.49,
+        "ns_tornado": 1.07,
+        "note": "Fast 4.49-cycle lookup, but 200,385 attempts on HologramWorld_31016 and timed out (>12s) on msedge_283263."
+      },
+      {
+        "hash": "Mulshrolate2RX (2024)",
+        "era": "copilot",
+        "pred_25k": 420,
+        "pred_label": "22,525 on HologramWorld",
+        "hw_attempts": "22,525 att",
+        "set1_cpu_s": "179.8 CPU-s (23/24)",
+        "tsc_cycles": 4.58,
+        "ns_tornado": 1.09,
+        "note": "Post-multiply rotr32 cut HologramWorld attempts 8.9\u00d7 vs MSR, yet still timed out on msedge_283263."
+      },
+      {
+        "hash": "ShiftMultiplyXorShift2 (2019)",
+        "era": "hand",
+        "pred_25k": 54,
+        "pred_label": "1 in 54 (worst 1/113)",
+        "hw_attempts": "~106 att",
+        "set1_cpu_s": "Retired (#141)",
+        "tsc_cycles": 6.8,
+        "ns_tornado": 1.62,
+        "note": "6-seed cascade eliminated 100K-attempt tails in 2019 at the cost of extra lookup instructions."
+      },
+      {
+        "hash": "Mulshrolate4RX (2024 + Odd Seeds)",
+        "era": "copilot",
+        "pred_25k": 18,
+        "pred_label": "116 on HologramWorld",
+        "hw_attempts": "116 att",
+        "set1_cpu_s": "5.80 CPU-s (24/24)",
+        "tsc_cycles": 5.17,
+        "ns_tornado": 1.23,
+        "note": "Two odd multiplies + rotr32 per leg solved all 24 set1 tables (msedge_283263 in 270 attempts)."
+      },
+      {
+        "hash": "RotateMultiplyXorRotate2 (2020)",
+        "era": "hand",
+        "pred_25k": 3,
+        "pred_label": "1 in 2.9 (worst 1/16)",
+        "hw_attempts": "~14 att",
+        "set1_cpu_s": "0.91 CPU-s (24/24)",
+        "tsc_cycles": 6.13,
+        "ns_tornado": 1.46,
+        "note": "Solved all 24 set1 tables in 336 total attempts, though 6-seed lookup ran 40% slower than RX."
+      },
+      {
+        "hash": "Jenkins (2018)",
+        "era": "hand",
+        "pred_25k": 2.05,
+        "pred_label": "1 in 2.05 (ideal limit!)",
+        "hw_attempts": "3 att",
+        "set1_cpu_s": "0.98 CPU-s (24/24)",
+        "tsc_cycles": 18.98,
+        "ns_tornado": 4.52,
+        "note": "Solved HologramWorld in 3 attempts and msedge_283263 in 15, but 18.98-cycle lookup is 4.3\u00d7 slower!"
+      },
+      {
+        "hash": "XorShiftMultiplyRX (Dec 2026)",
+        "era": "carbon",
+        "pred_25k": 2.4,
+        "pred_label": "12 on Hologram \u00b7 13 msedge",
+        "hw_attempts": "12 att",
+        "set1_cpu_s": "0.80 CPU-s (24/24)",
+        "tsc_cycles": 4.45,
+        "ns_tornado": 1.06,
+        "note": "Pre-xorshift + 1 odd multiply beat Jenkins on total set1 attempts (134 vs 146) at RX lookup speed!"
+      },
+      {
+        "hash": "MultiplyXorShiftMultiplyRX (2026)",
+        "era": "carbon",
+        "pred_25k": 2.05,
+        "pred_label": "2 on Hologram \u00b7 6 msedge",
+        "hw_attempts": "2 att",
+        "set1_cpu_s": "0.55 CPU-s (24/24)",
+        "tsc_cycles": 4.95,
+        "ns_tornado": 1.18,
+        "note": "92 total attempts across all 24 set1 tables (3.8/table): 417\u00d7 less solver CPU than MultiplyShiftR."
+      }
+    ],
+    "lookup_latency": [
+      {
+        "stage": "2018 \u00b7 Jenkins (Compiled C)",
+        "sub": "19-op Bob Jenkins mix \u00b7 32-bit Assigned array (tornado Zen 4 / cougar Zen 2: 8.39 ns)",
+        "era": "hand",
+        "ns": 4.52,
+        "mkeys_s": 221,
+        "cycles_note": "18.98 TSC cyc (Zen 4) \u00b7 31.9 TSC cyc (Zen 2)"
+      },
+      {
+        "stage": "2019 \u00b7 RotateMultiplyXorRotate2",
+        "sub": "Seeded immediate ror + 32-bit imul (v0.30 / v0.37 BenchmarkIndex, tornado Zen 4)",
+        "era": "hand",
+        "ns": 1.46,
+        "mkeys_s": 685,
+        "cycles_note": "6.13 TSC cyc (Zen 4) \u00b7 8.13 TSC cyc (Zen 2)"
+      },
+      {
+        "stage": "2020 \u00b7 MultiplyShiftR (CPH)",
+        "sub": "1 imul + 1 immediate shr + 1 and per vertex (v0.39 BenchmarkIndex, tornado Zen 4)",
+        "era": "hand",
+        "ns": 1.07,
+        "mkeys_s": 935,
+        "cycles_note": "4.49 TSC cyc (Zen 4) \u00b7 7.07 TSC cyc (Zen 2)"
+      },
+      {
+        "stage": "2023 \u00b7 MultiplyShiftRX + Assigned16",
+        "sub": "Maskless RX shift + 16-bit USHORT table halving L1/L2 footprint (v0.61, tornado Zen 4)",
+        "era": "copilot",
+        "ns": 1.04,
+        "mkeys_s": 962,
+        "cycles_note": "4.37 TSC cyc (Zen 4) \u00b7 1.17 ns on Apple M1"
+      },
+      {
+        "stage": "2026 \u00b7 RawDog Loop-in-JIT (x86-64)",
+        "sub": "Inline 64-bit Assigned immediate + AVX-512 x16 batch loop, 34 \u00b5s JIT compile (nv4 Zen 4)",
+        "era": "carbon",
+        "ns": 0.731,
+        "mkeys_s": 1368,
+        "cycles_note": "1.37 Gkeys/s 1-core (nv4) \u00b7 1.29 Gkeys/s (nv1)"
+      },
+      {
+        "stage": "2026 \u00b7 RawDog Loop-in-JIT (ARMv9)",
+        "sub": "NEON batch loop emitted in 40 \u00b5s without libLLVM (fuse / spark Cortex-X925)",
+        "era": "carbon",
+        "ns": 0.598,
+        "mkeys_s": 1673,
+        "cycles_note": "1.67 Gkeys/s 1-core \u00b7 83\u00d7 faster compile than LLVM"
+      },
+      {
+        "stage": "2026 \u00b7 AOT C++20 Header-Only",
+        "sub": "Bipartite + Lemire FastRange constexpr inline table (air Apple M1 / fuse X925: 0.589 ns)",
+        "era": "carbon",
+        "ns": 0.541,
+        "mkeys_s": 1847,
+        "cycles_note": "1.85 Gkeys/s 1-core (8.4\u00d7 faster than 2018 Jenkins!)"
+      }
+    ]
+  }
 }

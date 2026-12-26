@@ -8,7 +8,7 @@
 
 <meta name="author" content="Trent Nelson">
 <meta name="dcterms.date" content="2026-12-26">
-<meta name="description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon.">
+<meta name="description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon.">
 
 <title>The History of PerfectHash – trent.me</title>
 <style>
@@ -150,14 +150,14 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="timeline.css">
 <meta property="og:title" content="The History of PerfectHash – trent.me">
-<meta property="og:description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon.">
+<meta property="og:description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon.">
 <meta property="og:image" content="https://trent.me/posts/history-of-perfecthash/timeline-preview.png">
 <meta property="og:site_name" content="trent.me">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:alt" content="Monthly commit timeline of PerfectHash from May 2018 in tpn/tracer through December 2026 across four authoring eras.">
 <meta name="twitter:title" content="The History of PerfectHash – trent.me">
-<meta name="twitter:description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon.">
+<meta name="twitter:description" content="Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon.">
 <meta name="twitter:image" content="https://trent.me/posts/history-of-perfecthash/timeline-preview.png">
 <meta name="twitter:image:alt" content="Monthly commit timeline of PerfectHash from May 2018 in tpn/tracer through December 2026 across four authoring eras.">
 <meta name="twitter:card" content="summary_large_image">
@@ -392,7 +392,7 @@ window.Quarto = {
             <p class="subtitle lead">Eight years from a detour inside tpn/tracer to Copilot, Codex, and Carbon</p>
                   <div>
         <div class="description">
-          Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake and TableResize bandaid to seeded shift/rotate offsets, a nine-day Linux port with Vim and Copilot, RawDog JIT with Codex, and the late-2026 sprint with Carbon.
+          Tracing 2,785+ commits, 75 tagged releases, 42 hash functions, and nearly 300 pull requests across eight years of PerfectHash: from the early CRC32 mistake, TableResize bandaid, and a 19-core WaitForMultipleObjects kernel cliff caught in WPA to seeded shift/rotate offsets, a 90.5× sys32 BulkCreate speedup, 0.54 ns/key lookups, Copilot, Codex, and Carbon.
         </div>
       </div>
                           <div class="quarto-categories">
@@ -472,11 +472,11 @@ window.Quarto = {
   <div class="ph-rail-header">
     <div class="ph-rail-title-row">
       <span class="ph-rail-title">Progression Timeline</span>
-      <span class="ph-rail-progress-txt" id="ph-rail-progress">1 / 23</span>
+      <span class="ph-rail-progress-txt" id="ph-rail-progress">1 / 24</span>
       <button type="button" class="ph-rail-mobile-toggle" id="ph-rail-mobile-toggle">2018-05 · Genesis ▾</button>
     </div>
     <div class="ph-rail-filters" role="tablist" aria-label="Filter timeline by authoring era">
-      <button type="button" class="ph-rail-filter active" data-filter-era="all">All (23)</button>
+      <button type="button" class="ph-rail-filter active" data-filter-era="all">All (24)</button>
       <button type="button" class="ph-rail-filter" data-filter-era="hand">I · Manual</button>
       <button type="button" class="ph-rail-filter" data-filter-era="copilot">II · Copilot</button>
       <button type="button" class="ph-rail-filter" data-filter-era="codex">III · Codex</button>
@@ -590,11 +590,37 @@ window.Quarto = {
 </section>
 </div>
 <div id="ms-hashall-etw" class="ph-ms" data-era="hand">
-<section id="the-2020-multiplicative-hash-zoo---hashallkeysfirst-and-etw-pmc-tracing-v0.33-v0.50" class="level3">
-<h3 class="anchored" data-anchor-id="the-2020-multiplicative-hash-zoo---hashallkeysfirst-and-etw-pmc-tracing-v0.33-v0.50">The 2020 Multiplicative Hash Zoo, <code>--HashAllKeysFirst</code>, and ETW / PMC Tracing (<code>v0.33</code> – <code>v0.50</code>)</h3>
+<section id="the-2020-multiplicative-hash-zoo-and-multiplyshiftr-v0.33-v0.41" class="level3">
+<h3 class="anchored" data-anchor-id="the-2020-multiplicative-hash-zoo-and-multiplyshiftr-v0.33-v0.41">The 2020 Multiplicative Hash Zoo and <code>MultiplyShiftR</code> (<code>v0.33</code> – <code>v0.41</code>)</h3>
 <p>In February and March 2020 (<code>v0.37</code> through <code>v0.45</code>), I ran an exhaustive experiment to find out how few instructions a seeded-offset multiplicative hash actually needed before <code>TableResize</code> came creeping back. Across <a href="https://github.com/tpn/perfecthash/commit/9a69e049"><code>9a69e049</code></a>, <a href="https://github.com/tpn/perfecthash/commit/13569cfd"><code>13569cfd</code></a>, <a href="https://github.com/tpn/perfecthash/commit/3edb7abd"><code>3edb7abd</code></a>, <a href="https://github.com/tpn/perfecthash/commit/08fbeab9"><code>08fbeab9</code></a>, <a href="https://github.com/tpn/perfecthash/commit/1fec4e57"><code>1fec4e57</code></a>, and <a href="https://github.com/tpn/perfecthash/commit/7b9087ad"><code>7b9087ad</code></a>, I added fourteen permutations: <code>RotateMultiplyXorRotate2</code>, <code>Dummy</code>, <code>MultiplyRotateR</code>, <code>MultiplyRotateLR</code>, <code>MultiplyShiftR</code>, <code>MultiplyShiftLR</code>, unshifted <code>Multiply</code> and <code>MultiplyXor</code>, <code>MultiplyRotateRMultiply</code>, <code>MultiplyRotateR2</code>, <code>MultiplyShiftRMultiply</code>, <code>MultiplyShiftR2</code>, <code>RotateRMultiply</code>, and <code>RotateRMultiplyRotateR</code>.</p>
-<p>Testing those fourteen variants across <code>sys32</code> taught clear lessons. Unshifted <code>Multiply</code> and <code>MultiplyXor</code> (and left-shifted <code>MultiplyShiftLR</code>) failed immediately under <code>&amp; VertexMask</code> because <code>32 × 32 -&gt; 32</code> multiplication only propagates carries upward toward bit 31, leaving low masked bits starved of high-bit key entropy. Double-multiply variants like <code>MultiplyShiftRMultiply</code> lost upper-bit weight in their intermediate shift and solved orders of magnitude slower. Out of the entire 2020 zoo, <code>MultiplyShiftR</code> (<code>(Key * Seed1) &gt;&gt; Seed3.Byte1</code> and <code>(Key * Seed2) &gt;&gt; Seed3.Byte2</code>, followed by <code>&amp; VertexMask</code>) emerged as the clean, minimal workhorse: one multiply, one seeded immediate right-shift, and one <code>AND</code> per vertex.</p>
-<p>The rest of spring 2020 scaled the solver around that winner. Tags <code>v0.39</code> through <code>v0.43</code> raised the key limit to 2 billion (<a href="https://github.com/tpn/perfecthash/commit/3b956514"><code>3b956514</code></a>) and split failed attempts into vertex-collision versus cyclic-graph counters (<a href="https://github.com/tpn/perfecthash/commit/fe2ee0f4"><code>fe2ee0f4</code></a>). Tag <code>v0.48</code> (<a href="https://github.com/tpn/perfecthash/commit/23699538"><code>23699538</code></a>) introduced <code>--HashAllKeysFirst</code>, hoisting key hashing out of the sequential graph-insertion loop into a contiguous vectorizable pass. Tags <code>v0.49</code> and <code>v0.50</code> (<a href="https://github.com/tpn/perfecthash/commit/b2f91503"><code>b2f91503</code></a> and <a href="https://github.com/tpn/perfecthash/commit/c5105b1f"><code>c5105b1f</code></a>) integrated a Windows Event Tracing (ETW) provider and hardware PMC cache-miss hooks with <code>xperf</code> post-processing.</p>
+<p>Testing those fourteen variants across <code>sys32</code> taught clear lessons. Unshifted <code>Multiply</code> and <code>MultiplyXor</code> (and left-shifted <code>MultiplyShiftLR</code>) failed immediately under <code>&amp; VertexMask</code> because <code>32 × 32 -&gt; 32</code> multiplication only propagates carries upward toward bit 31, leaving low masked bits starved of high-bit key entropy. Double-multiply variants like <code>MultiplyShiftRMultiply</code> lost upper-bit weight in their intermediate shift and solved orders of magnitude slower.</p>
+<p>Out of the entire 2020 zoo, <code>MultiplyShiftR</code> (<code>(Key * Seed1) &gt;&gt; Seed3.Byte1</code> and <code>(Key * Seed2) &gt;&gt; Seed3.Byte2</code>, followed by <code>&amp; VertexMask</code>) emerged as the fastest runtime lookup: one multiply, one seeded immediate right-shift, and one <code>AND</code> per vertex (<code>4.49</code> TSC cycles on Zen 4, versus <code>18.98</code> cycles for <code>Jenkins</code>). That lookup speed came with a steep solve-probability tax on large structured PE export sets. At zero table resizes on <code>sys32</code> tables above 25,000 keys, <code>Jenkins</code> solved roughly <code>1 in 2.05</code> attempts (<code>SolutionsFoundRatio = 0.489</code>) and <code>RotateMultiplyXorRotate2</code> solved <code>1 in 2.9</code> (<code>0.347</code>), whereas <code>MultiplyShiftR</code> plunged to a median of <code>1 in 1,814</code> attempts (<code>0.000551</code>, and <code>1 in 116,546</code> on the worst <code>sys32</code> export tables), forcing worker threads to burn orders of magnitude more solver cycles to find a fast lookup table.</p>
+</section>
+</div>
+<div id="ms-wpa-dispatcher-cliff" class="ph-ms" data-era="hand">
+<section id="burning-19-cores-in-the-kernel-dispatcher-the-wpa-waitformultipleobjects-discovery---hashallkeysfirst-and-etw-69f69dc4-v0.42-v0.50" class="level3">
+<h3 class="anchored" data-anchor-id="burning-19-cores-in-the-kernel-dispatcher-the-wpa-waitformultipleobjects-discovery---hashallkeysfirst-and-etw-69f69dc4-v0.42-v0.50">Burning 19 Cores in the Kernel Dispatcher: The WPA <code>WaitForMultipleObjects</code> Discovery, <code>--HashAllKeysFirst</code>, and ETW (<code>69f69dc4</code>, <code>v0.42</code> – <code>v0.50</code>)</h3>
+<p>Pushing <code>FindBestGraph</code> across millions of <code>MultiplyShiftR</code> and <code>ShiftMultiplyXorShift2</code> attempts in February 2020 exposed an embarrassing performance bug that had been hiding in the solver loop since May 2018. Back when I first stood up multi-threaded solving inside <code>tpn/tracer</code> (<a href="https://github.com/tpn/tracer/commit/e66fbaa"><code>e66fbaa</code></a> and <a href="https://github.com/tpn/tracer/commit/a96a739"><code>a96a739</code></a>), I dropped two termination checks into <code>Chm_01.c</code> without thinking twice. Inside <code>GraphSolve</code>, an iteration counter polled for early exit every 1,024 keys (<code>const ULONG CheckForTerminationAfterIterations = 1024;</code>). Worse, at the top of every single graph attempt, <code>while (ShouldWeContinueTryingToSolveGraphChm01(Graph-&gt;Context))</code> polled five Win32 kernel event handles with a zero timeout, right underneath a comment I had written to myself twenty-one months earlier and promptly forgotten:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">// N.B. We should probably switch this to simply use volatile field of the</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">//      context structure to indicate whether or not the context is active.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">//      WaitForMultipleObjects() on four events seems a bit... excessive.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>Events<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> Context<span class="op">-&gt;</span>SucceededEvent<span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>Events<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> Context<span class="op">-&gt;</span>CompletedEvent<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>Events<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> Context<span class="op">-&gt;</span>ShutdownEvent<span class="op">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>Events<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> Context<span class="op">-&gt;</span>FailedEvent<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>Events<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> Context<span class="op">-&gt;</span>LowMemoryEvent<span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>WaitResult <span class="op">=</span> WaitForMultipleObjects<span class="op">(</span><span class="at">ARRAYSIZE</span><span class="op">(</span>Events<span class="op">),</span> Events<span class="op">,</span> <span class="dt">FALSE</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On a 100,000-key synthetic table, polling once per attempt barely registered. On <code>sys32</code>, where most PE export tables have only 30 to 500 keys, thirty worker threads finished an attempt every few hundred loop iterations and immediately dove into <code>nt!NtWaitForMultipleObjects</code>, hammering the Windows kernel dispatcher and <code>KEVENT</code> object headers in lockstep. On Tuesday, February 18, 2020 (<a href="https://github.com/tpn/perfecthash/commit/a98b6a33"><code>a98b6a33</code></a>), I tried bumping <code>CheckForTerminationAfterIterations</code> from <code>1024</code> to <code>16384</code>, which barely moved wall-clock runtimes. Look at the raw <code>timemem.exe</code> console logs still preserved in <code>perfecthash-research/2020-02-19/</code> from Thursday night, February 20 (<code>v0.41</code>, 30 worker threads on <code>zoom</code> and <code>tn11</code>):</p>
+<pre class="text"><code>c:\src&gt;timemem PerfectHashBulkCreate.exe c:\src\perfecthash-keys\sys32 d:\ph\sys32 Chm01 ShiftMultiplyXorShift2 And 30 ... --FindBestGraph --BestCoverageAttempts=1000000
+Elapsed time   : 15767.80
+Kernel time    : 306833.33 (1945.9%)
+User time      : 165778.25 (1051.4%)</code></pre>
+<p>Nineteen and a half CPU cores (<code>1,945.9%</code>, nearly two-thirds of the entire 32-thread machine, or 85.2 CPU-hours in a single 4.4-hour batch!) were sitting inside the Windows kernel! Opening a Windows Performance Analyzer (WPA) trace on Friday, February 21 immediately lit up <code>NtWaitForMultipleObjects</code> at the top of the CPU flame graph. At <code>13:37:09 -0800</code> that afternoon, commit <a href="https://github.com/tpn/perfecthash/commit/69f69dc4"><code>69f69dc4</code></a> deleted <code>ShouldWeContinueTryingToSolveGraphChm01</code> and the inner-loop <code>CheckForTerminationAfterIterations</code> counter altogether, replacing both with a user-mode <code>Context-&gt;State.StopSolving</code> check (<code>GraphShouldWeContinueTryingToSolve</code>). Two days later on the exact same <code>tn11</code> workstation (<code>2020-02-19/tn11.jenkins/console.txt</code>), <code>Kernel time</code> across a 6.4-hour <code>sys32</code> sweep dropped from <code>242,536.67 s (1,796.4%)</code> to <code>169.06 s (0.7%)</code>, a <code>1,435×</code> reduction in kernel CPU time. Replaying the official <code>v0.41-PGO</code> (February 19) and <code>v0.42-PGO</code> (February 21) release binaries head-to-head today on <code>tornado</code> (Ryzen 9 7950X3D) across 200 small <code>sys32</code> tables (<code>--BestCoverageAttempts=10000</code>) reproduces the exact same pathology: kernel CPU drops <code>12.3×</code> (<code>6.52 s</code> to <code>0.53 s</code>) and total CPU time drops <code>7.1×</code> from that single commit.</p>
+<p>With kernel dispatcher contention out of the way, tags <code>v0.42</code> through <code>v0.50</code> scaled the user-mode solver: raising the pre-resize attempt limit to one billion (<a href="https://github.com/tpn/perfecthash/commit/ef3a75b6"><code>ef3a75b6</code></a>), splitting failed attempts into vertex-collision versus cyclic-graph counters (<a href="https://github.com/tpn/perfecthash/commit/fe2ee0f4"><code>fe2ee0f4</code></a>), hoisting key hashing into a contiguous vectorizable pass via <code>--HashAllKeysFirst</code> (<code>v0.48</code>, <a href="https://github.com/tpn/perfecthash/commit/23699538"><code>23699538</code></a>), and integrating a custom Windows ETW provider and hardware PMC cache-miss hooks (<code>v0.49</code>–<code>v0.50</code>, <a href="https://github.com/tpn/perfecthash/commit/c5105b1f"><code>c5105b1f</code></a>).</p>
 </section>
 </div>
 <div id="ms-philox-linreg" class="ph-ms" data-era="hand">
@@ -623,21 +649,21 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="nine-days-in-winter-20222023-the-linux-port-via-vim-copilot-pr-52-pr-53-v0.61">Nine Days in Winter 2022/2023: The Linux Port via Vim + Copilot (<code>PR #52</code> &amp; <code>PR #53</code>, <code>v0.61</code>)</h3>
 <p>For four and a half years, PerfectHash the generator only ran on Windows. Every module spoke Win32 and NT internals: <code>UNICODE_STRING</code> wide paths, <code>HRESULT</code> and <code>.mc</code> resources, <code>SRWLOCK</code>, <code>INIT_ONCE</code>, <code>VirtualAlloc</code>, <code>CreateFileMappingW</code>, Win32 <code>PTP_POOL</code> threadpool callbacks, <code>RTL_BITMAP</code>, and thousands of SAL macros. Translating all of that to POSIX by hand was pure drudgery, so I kept putting it off.</p>
 <p>On January 30, 2023, I merged initial CMake scaffolding (<a href="https://github.com/tpn/perfecthash/pull/52"><code>PR #52</code></a>, <code>2e31d1fe</code>). The next afternoon (<a href="https://github.com/tpn/perfecthash/commit/be5ad270"><code>be5ad270</code></a>), I opened <code>vim</code> with Copilot enabled and started <code>linux-dev</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*++</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">Module Name:</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">    PerfectHashCompat.h</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">Abstract:</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Non-Windows friendly include for the perfect hash library.</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">--*/</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Standard UNIX-ey headers.</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;wchar.h&gt;</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;pthread.h&gt;</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cpuid.h&gt;</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;x86intrin.h&gt;</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;no_sal2.h&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*++</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">Module Name:</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">    PerfectHashCompat.h</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">Abstract:</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Non-Windows friendly include for the perfect hash library.</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">--*/</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Standard UNIX-ey headers.</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">//</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;wchar.h&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;pthread.h&gt;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cpuid.h&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;x86intrin.h&gt;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;no_sal2.h&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Copilot turned out to be great at mechanical Win32-to-POSIX translation once given the first couple of Cutler-style functions in a file. Write one <code>SRWLOCK</code>-to-<code>pthread_mutex_t</code> wrapper or one <code>CreateFileMappingW</code>-to-<code>mmap</code> shim, and Copilot would draft the next five signatures and error translations in matching PascalCase style as fast as I could review and tab through them.</p>
 <p>By February 3 (<a href="https://github.com/tpn/perfecthash/commit/28e144c4"><code>28e144c4</code></a>), all 95 unresolved symbols linked on Linux under both GCC and Clang. By February 8, both <code>PerfectHashCreateExe</code> (<a href="https://github.com/tpn/perfecthash/commit/c4dd6a05"><code>c4dd6a05</code></a>) and <code>PerfectHashBulkCreateExe</code> (<a href="https://github.com/tpn/perfecthash/commit/6b118ae2"><code>6b118ae2</code></a>) solved and verified tables end-to-end on Linux. <a href="https://github.com/tpn/perfecthash/pull/53"><code>PR #53</code></a> (<code>6d29aaaf</code>) landed that night: 82 files changed, 13,468 insertions, and 3,922 deletions in nine calendar days, including 3,016 lines in <code>PerfectHashCompat.h</code>, 2,842 lines in <code>PerfectHashCompat.c</code>, 1,624 lines in <code>Chm01Compat.c</code>, 980 lines in <code>bitmap.c</code>, and a <code>pthread</code> worker pool.</p>
 </section>
@@ -712,11 +738,11 @@ window.Quarto = {
 <p><a href="https://github.com/tpn/perfecthash/pull/141"><code>PR #141</code></a> (<code>dc64326a</code>) deleted 36 hash functions in one sweep (<code>-21,000+</code> lines of C templates, headers, and enum plumbing), bumping the <code>.pht1</code> on-disk magic to <code>PHT2</code>. Out went all 34 legacy and disabled routines (<code>Crc32Rotate15</code>, <code>Crc32</code>, <code>Crc32Not</code>, <code>Crc32RotateXor</code>, <code>Crc32RotateX/XY/WXYZ</code>, <code>Jenkins</code>, <code>JenkinsMod</code>, <code>Djb</code>, <code>DjbXor</code>, <code>Fnv</code>, <code>RotateXor</code>, <code>AddSubXor</code>, <code>Xor</code>, <code>Dummy</code>, <code>Scratch</code>, and seventeen superseded 2019–2022 multiply/shift/rotate permutations). We also retired <code>Mulshrolate1RX</code> and <code>Mulshrolate3RX</code>: both suffered from leg-mixing asymmetry where vertex 1 received an extra rotation or second multiply that vertex 2 lacked, leaving one half of the bipartite graph systematically more collision-prone.</p>
 <p><a href="https://github.com/tpn/perfecthash/pull/142"><code>PR #142</code></a> (<code>4e13a833</code>) fixed an algebraic blind spot that had been hiding in plain sight since 2019: half of all random 32-bit integers are even, and multiplying by an even seed in <span class="math inline">\(\mathbb{Z}/2^{32}\mathbb{Z}\)</span> is non-invertible, annihilating <code>ctz(Seed)</code> bits of entropy before the shift even happens! Defaulting multiplicative seeds (<code>Seed1</code>, <code>Seed2</code>, <code>Seed4</code>, <code>Seed5</code>) to odd integers (<code>|= 1u</code>) guarantees full 32-bit bijections on every multiply, while normalizing seeded rotate and shift bytes in <code>Seed3</code> into <code>[1, 31]</code> eliminates degenerate <code>0</code>-bit no-op draws (with a singly-even escape hatch on classic non-bipartite graphs for the <code>0x80000000 * odd == 0x80000000</code> fixed point).</p>
 <p><a href="https://github.com/tpn/perfecthash/pull/143"><code>PR #143</code></a> (<code>d03cca56</code>) completed today’s curated 6-hash roster (<code>MultiplyShiftR</code>, <code>MultiplyShiftRX</code>, <code>Mulshrolate2RX</code>, <code>Mulshrolate4RX</code>, <code>XorShiftMultiplyRX</code>, and <code>MultiplyXorShiftMultiplyRX</code>). On AVX2 and ARM64 NEON, variable per-lane 32-bit rotations (<code>rotr32</code>) cost two shifts plus a bitwise OR, whereas a seeded logical right-shift plus XOR (<code>k ^ (k &gt;&gt; s)</code>) injects high-to-low bit avalanche <em>before</em> an odd multiply in two simple vector instructions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// XorShiftMultiplyRX: Seed3.Byte2 and Byte3 drive per-leg downward xorshifts;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Seed3.Byte1 drives the maskless RX final shift (or FastRange32 scales the 32-bit product).</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Vertex1 <span class="op">=</span> <span class="op">((</span>DownsizedKey <span class="op">^</span> <span class="op">(</span>DownsizedKey <span class="op">&gt;&gt;</span> SEED3_BYTE2<span class="op">))</span> <span class="op">*</span> SEED1<span class="op">)</span> <span class="op">&gt;&gt;</span> SEED3_BYTE1<span class="op">;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>Vertex2 <span class="op">=</span> <span class="op">((</span>DownsizedKey <span class="op">^</span> <span class="op">(</span>DownsizedKey <span class="op">&gt;&gt;</span> SEED3_BYTE3<span class="op">))</span> <span class="op">*</span> SEED2<span class="op">)</span> <span class="op">&gt;&gt;</span> SEED3_BYTE1<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Pairing <code>XorShiftMultiplyRX</code> (3 seeds, 1 mul/leg) and Murmur3/SplitMix32-style <code>MultiplyXorShiftMultiplyRX</code> (5 seeds, <code>mul -&gt; seeded xorshift -&gt; mul</code> per leg) with CUB-accelerated CUDA <code>Chm02</code> kernels and multi-GPU attempt sharding (<a href="https://github.com/tpn/perfecthash/pull/147"><code>PRs #147</code>–<code>#162</code></a>) eliminated solve stalls even on heavily clustered upper-bit key sets under <code>FastRange</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">// XorShiftMultiplyRX: Seed3.Byte2 and Byte3 drive per-leg downward xorshifts;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Seed3.Byte1 drives the maskless RX final shift (or FastRange32 scales the 32-bit product).</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Vertex1 <span class="op">=</span> <span class="op">((</span>DownsizedKey <span class="op">^</span> <span class="op">(</span>DownsizedKey <span class="op">&gt;&gt;</span> SEED3_BYTE2<span class="op">))</span> <span class="op">*</span> SEED1<span class="op">)</span> <span class="op">&gt;&gt;</span> SEED3_BYTE1<span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>Vertex2 <span class="op">=</span> <span class="op">((</span>DownsizedKey <span class="op">^</span> <span class="op">(</span>DownsizedKey <span class="op">&gt;&gt;</span> SEED3_BYTE3<span class="op">))</span> <span class="op">*</span> SEED2<span class="op">)</span> <span class="op">&gt;&gt;</span> SEED3_BYTE1<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pairing <code>XorShiftMultiplyRX</code> (3 seeds, 1 mul/leg) and Murmur3/SplitMix32-style <code>MultiplyXorShiftMultiplyRX</code> (5 seeds, <code>mul -&gt; seeded xorshift -&gt; mul</code> per leg) with CUB-accelerated CUDA <code>Chm02</code> kernels and multi-GPU attempt sharding (<a href="https://github.com/tpn/perfecthash/pull/147"><code>PRs #147</code>–<code>#162</code></a>) eliminated solve stalls even on heavily clustered upper-bit key sets under <code>FastRange</code>: on <code>HologramWorld_31016</code>, <code>MultiplyShiftR</code>’s <code>200,385</code> attempts dropped to <code>12</code> attempts under <code>XorShiftMultiplyRX</code> and <code>2</code> attempts under <code>MultiplyXorShiftMultiplyRX</code>.</p>
 </section>
 </div>
 <div id="ms-strings-domains" class="ph-ms" data-era="carbon">
@@ -742,6 +768,242 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<section id="performance-progression" class="level2">
+<h2 class="anchored" data-anchor-id="performance-progression">Eight Years in Numbers: Tracking <code>sys32</code> <code>BulkCreate</code>, Solve Probability &amp; Lookup Latency</h2>
+<p>Because I started attaching PGO-compiled Windows x64 binaries to GitHub Releases in January 2020 (<code>v0.34-PGO</code> through <code>v0.74.0</code>) and left years of <code>ph.out*</code> directories, <code>.csv</code> summaries, and <code>.parquet</code> sweeps sitting on <code>cougar</code>, <code>leopard</code>, <code>dgx</code>, <code>tornado</code>, and <code>nv1</code>, we do not have to guess how much faster PerfectHash actually got. We can both replay six years of historical Windows binaries back-to-back on fixed hardware and cross-check them against the archived runs recorded when each version was current.</p>
+<div class="ph-perf-box" id="ph-perf-box">
+  <div class="ph-perf-head">
+    <div class="ph-perf-title">EMPIRICAL PERFORMANCE &amp; HASH PROBABILITY EXPLORER (2018 – 2026)</div>
+    <div class="ph-perf-tabs" role="tablist" aria-label="Performance telemetry view">
+      <button type="button" class="ph-chip-btn active" data-perf-tab="sys32">sys32 BulkCreate (90.5×)</button>
+      <button type="button" class="ph-chip-btn" data-perf-tab="prob">Solve Probability vs. Lookup</button>
+      <button type="button" class="ph-chip-btn" data-perf-tab="latency">Lowest Lookup Latency (0.54 ns)</button>
+    </div>
+  </div>
+  <div class="ph-perf-subtitle" id="ph-perf-subtitle"></div>
+  <div class="ph-perf-kpis" id="ph-perf-kpis"></div>
+  <div class="ph-perf-rows" id="ph-perf-body"></div>
+  <div class="ph-perf-readout" id="ph-perf-readout"></div>
+</div>
+<section id="apples-to-apples-sys32-bulkcreate-replay-v0.34-pgo-to-2026-head" class="level3">
+<h3 class="anchored" data-anchor-id="apples-to-apples-sys32-bulkcreate-replay-v0.34-pgo-to-2026-head">Apples-to-Apples <code>sys32</code> <code>BulkCreate</code> Replay (<code>v0.34-PGO</code> to <code>2026 HEAD</code>)</h3>
+<p>Running ten historical Windows x64 builds under <code>timemem.exe</code> on <code>tornado</code> (AMD Ryzen 9 7950X3D, 16 cores / 32 threads, DDR5-6000, <code>--NoFileIo --Silent</code> across all <code>13,637</code> PE export key files in <code>perfecthash-keys/sys32</code>) turned up an immediate surprise in the earliest binary. On paper, <code>v0.34-PGO</code> from January 2020 (<code>RotateMultiplyXorRotate</code>) finished in <code>21.52 s</code> wall time and only <code>12.68 CPU-s</code> of user-mode compute. Inspecting its emitted CSV revealed why: from 2018 all the way through <code>v0.41</code>, <code>GRAPH_SOLVING_ATTEMPTS_THRESHOLD</code> in <code>PerfectHashTableCreate.c</code> was hard-coded to <code>18</code>! Whenever a worker thread failed 18 seed draws in a row, <code>v0.34-PGO</code> silently triggered <code>TableResize</code>, firing <code>1,400</code> resize events across <code>1,356</code> <code>sys32</code> tables and bloating their vertex arrays <code>2×</code> to <code>16×</code>.</p>
+<p>Tag <code>v0.42-PGO</code> (February 21, 2020, built ten hours after <a href="https://github.com/tpn/perfecthash/commit/69f69dc4"><code>69f69dc4</code></a> removed <code>WaitForMultipleObjects</code> and <a href="https://github.com/tpn/perfecthash/commit/ef3a75b6"><code>ef3a75b6</code></a> raised the pre-resize threshold to <code>1,000,000,000</code>) established the first honest zero-resize baseline across <code>sys32</code>: <code>34.04 s</code> wall clock, <code>436.23 CPU-s</code> of user-mode solver work, and <code>744,723</code> total attempts with <code>0</code> resizes. From that baseline on identical Zen 4 silicon, every major solver milestone registers cleanly in user CPU time: <code>--HashAllKeysFirst</code> in <code>v0.48-PGO</code> dropped solver compute to <code>340.66 CPU-s</code>; <code>GraphAssign2</code> and flat vertex-pair arrays in <code>v0.55-PGO</code> cut it in half to <code>171.03 CPU-s</code> (<code>22.12 s</code> wall); AVX-512 <code>HashKeys</code> and 16-bit <code>Assigned16</code> tables in <code>v0.60-PGO</code> halved it again to <code>82.08 CPU-s</code> (<code>18.46 s</code> wall); and maskless <code>MultiplyShiftRX</code> in <code>v0.62-PGO</code> trimmed it to <code>71.07 CPU-s</code> (<code>270,048</code> attempts).</p>
+<p>Jumping to December 2026 <code>HEAD</code> shows what happens when microarchitectural graph peeling and seed algebra improve together. Keeping the exact same 2020 <code>MultiplyShiftR</code> hash, packed 32-bit <code>(Degree &lt;&lt; 24) | Edges</code> single-pass chain peeling (<code>GraphImpl3</code>, <code>PR #108</code>) cuts wall-clock time more than <code>3.3×</code> down to <code>10.06 s</code>. Switching to odd-seed <code>MultiplyShiftRX</code> (<code>PR #142</code>) drops user CPU to <code>38.79 CPU-s</code> (<code>8.20 s</code> wall, <code>165,198</code> attempts). Switching to <code>XorShiftMultiplyRX --Bipartite --FastRange</code> (<code>PRs #111</code> and <code>#143</code>) collapses total user-mode solver CPU across all <code>13,637</code> <code>System32</code> tables from <code>436.23 CPU-s</code> down to <code>4.82 CPU-s</code> (<code>90.5×</code> less solver CPU, <code>56,665</code> total attempts, or <code>4.15</code> attempts per table!). Spread across 32 threads, pure graph solving for the entire Windows <code>System32</code> export corpus now takes <code>0.15</code> seconds of compute; nearly six of the <code>6.94</code> wall-clock seconds are spent inside Windows <code>NtCreateFile</code> and <code>NtCreateSection</code> opening 13,637 separate <code>.keys</code> files on NTFS.</p>
+</section>
+<section id="solve-probability-solutionsfoundratio-vs.-lookup-speed" class="level3">
+<h3 class="anchored" data-anchor-id="solve-probability-solutionsfoundratio-vs.-lookup-speed">Solve Probability (<code>SolutionsFoundRatio</code>) vs.&nbsp;Lookup Speed</h3>
+<p>For six years I lived with a painful tension between how fast a hash function solved large graphs and how fast the compiled table ran at lookup time. Mining the 322,307-row <code>PerfectHashBulkCreateBest_C4A9612D.parquet</code> and 223,652-row <code>results-sfr.parquet</code> archives generated on <code>cougar</code> in January–March 2020 alongside a fresh 24-table <code>set1</code> stress run on <code>tornado</code> (<code>HologramWorld_31016</code> up to 283,263-key <code>msedge_283263</code>, 12-second per-table timeout) quantifies that tradeoff across every generation of hashes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hash Function</th>
+<th>Era</th>
+<th><code>sys32 &gt;= 25K</code> Zero-Resize <code>SFR</code> (<code>1 / Pred</code>)</th>
+<th style="text-align: right;"><code>HologramWorld</code> (<code>31,016</code> keys)</th>
+<th style="text-align: right;"><code>msedge</code> (<code>283,263</code> keys)</th>
+<th style="text-align: right;">24-Table <code>set1</code> User CPU</th>
+<th style="text-align: right;"><code>tornado</code> Lookup (<code>TSC</code> / <code>ns</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Crc32RotateX / XY</code></td>
+<td>2019 (<code>v0.28</code>)</td>
+<td><code>0.000000</code> (<code>0%</code> without resize)</td>
+<td style="text-align: right;">Unsolved @ <code>2N</code></td>
+<td style="text-align: right;">Unsolved @ <code>2N</code></td>
+<td style="text-align: right;">Requires <code>TableResize</code></td>
+<td style="text-align: right;"><code>~19.5 cyc</code> / <code>4.64 ns</code></td>
+</tr>
+<tr class="even">
+<td><code>Crc32RotateWXYZ</code></td>
+<td>2019 (<code>v0.28</code>)</td>
+<td><code>0.000156</code> (<code>1 / 6,412</code>, min <code>1 / 785K</code>)</td>
+<td style="text-align: right;">Resizes / stalls</td>
+<td style="text-align: right;">Unsolved @ <code>2N</code></td>
+<td style="text-align: right;">Retired (<code>PR #141</code>)</td>
+<td style="text-align: right;"><code>~20.8 cyc</code> / <code>4.95 ns</code></td>
+</tr>
+<tr class="odd">
+<td><code>Jenkins</code></td>
+<td>2018 (<code>v0.1</code>)</td>
+<td><code>0.488618</code> (<code>1 / 2.05</code>, ideal limit)</td>
+<td style="text-align: right;"><code>3</code> attempts</td>
+<td style="text-align: right;"><code>15</code> attempts</td>
+<td style="text-align: right;"><code>0.98 CPU-s</code> (<code>24/24</code>, <code>146</code> att)</td>
+<td style="text-align: right;"><code>18.98 cyc</code> / <code>4.52 ns</code></td>
+</tr>
+<tr class="even">
+<td><code>RotateMultiplyXorRotate2</code></td>
+<td>2020 (<code>v0.37</code>)</td>
+<td><code>0.347370</code> (<code>1 / 2.88</code>, min <code>1 / 16</code>)</td>
+<td style="text-align: right;"><code>~14</code> attempts</td>
+<td style="text-align: right;"><code>~22</code> attempts</td>
+<td style="text-align: right;"><code>0.91 CPU-s</code> (<code>24/24</code>, <code>336</code> att)</td>
+<td style="text-align: right;"><code>6.13 cyc</code> / <code>1.46 ns</code></td>
+</tr>
+<tr class="odd">
+<td><code>ShiftMultiplyXorShift2</code></td>
+<td>2019 (<code>v0.30</code>)</td>
+<td><code>0.018552</code> (<code>1 / 54</code>, min <code>1 / 113</code>)</td>
+<td style="text-align: right;"><code>~106</code> attempts</td>
+<td style="text-align: right;">Solved</td>
+<td style="text-align: right;">Retired (<code>PR #141</code>)</td>
+<td style="text-align: right;"><code>~6.80 cyc</code> / <code>1.62 ns</code></td>
+</tr>
+<tr class="even">
+<td><code>MultiplyShiftR</code></td>
+<td>2020 (<code>v0.39</code>)</td>
+<td><code>0.000551</code> (<code>1 / 1,814</code>, min <code>1 / 117K</code>)</td>
+<td style="text-align: right;"><code>200,385</code> attempts</td>
+<td style="text-align: right;">Timeout (<code>&gt;12 s</code>)</td>
+<td style="text-align: right;"><code>229.25 CPU-s</code> (<code>23/24</code>)</td>
+<td style="text-align: right;"><code>4.49 cyc</code> / <code>1.07 ns</code></td>
+</tr>
+<tr class="odd">
+<td><code>Mulshrolate2RX</code></td>
+<td>2024 (<code>v0.62</code>)</td>
+<td>Maskless <code>rotr32</code> + <code>RX</code> shift</td>
+<td style="text-align: right;"><code>22,525</code> attempts</td>
+<td style="text-align: right;">Timeout (<code>&gt;12 s</code>)</td>
+<td style="text-align: right;"><code>179.75 CPU-s</code> (<code>23/24</code>)</td>
+<td style="text-align: right;"><code>4.58 cyc</code> / <code>1.09 ns</code></td>
+</tr>
+<tr class="even">
+<td><code>Mulshrolate4RX</code></td>
+<td>2024 + Odd Seeds</td>
+<td>2 odd multiplies + <code>rotr32</code> / leg</td>
+<td style="text-align: right;"><code>116</code> attempts</td>
+<td style="text-align: right;"><code>270</code> attempts</td>
+<td style="text-align: right;"><code>5.80 CPU-s</code> (<code>24/24</code>, <code>587</code> att)</td>
+<td style="text-align: right;"><code>5.17 cyc</code> / <code>1.23 ns</code></td>
+</tr>
+<tr class="odd">
+<td><code>XorShiftMultiplyRX</code></td>
+<td>Dec 2026 (<code>#143</code>)</td>
+<td>Pre-xorshift + 1 odd multiply / leg</td>
+<td style="text-align: right;"><code>12</code> attempts</td>
+<td style="text-align: right;"><code>13</code> attempts</td>
+<td style="text-align: right;"><code>0.80 CPU-s</code> (<code>24/24</code>, <code>134</code> att)</td>
+<td style="text-align: right;"><code>~4.45 cyc</code> / <code>1.06 ns</code></td>
+</tr>
+<tr class="even">
+<td><code>MultiplyXorShiftMultiplyRX</code></td>
+<td>Dec 2026 (<code>#143</code>)</td>
+<td>SplitMix32 <code>mul -&gt; xorshift -&gt; mul</code></td>
+<td style="text-align: right;"><code>2</code> attempts</td>
+<td style="text-align: right;"><code>6</code> attempts</td>
+<td style="text-align: right;"><code>0.55 CPU-s</code> (<code>24/24</code>, <code>92</code> att)</td>
+<td style="text-align: right;"><code>~4.95 cyc</code> / <code>1.18 ns</code></td>
+</tr>
+</tbody>
+</table>
+<p>Look at the gap between <code>Jenkins</code> and <code>MultiplyShiftR</code> on <code>HologramWorld_31016</code> and <code>msedge_283263</code>. Because <code>Jenkins</code> mixes all 32 key bits thoroughly in both directions, its empirical <code>SolutionsFoundRatio</code> at zero resizes (<code>0.489</code> across <code>N &gt;= 25,000</code>) sits right on the theoretical random-hypergraph acyclicity limit <span class="math inline">\(\sqrt{1 - (2N/V)^2}\)</span>, solving <code>HologramWorld_31016</code> in <code>3</code> attempts and 283K-key <code>msedge_283263</code> in <code>15</code> attempts (<code>146</code> total attempts across all 24 <code>set1</code> files). Paying <code>18.98</code> TSC cycles (<code>4.52 ns</code>) on every single runtime lookup, however, made <code>Jenkins</code> more than four times slower than a one-multiply hash. Conversely, <code>MultiplyShiftR</code> achieved a <code>4.49</code>-cycle scalar lookup by stripping each vertex down to <code>(Key * Seed) &gt;&gt; Shift</code>, which meant upper key bits could never influence lower product bits before the shift and half of all random seeds were non-invertible even numbers. On structured PE export RVAs, <code>MultiplyShiftR</code> needed <code>200,385</code> attempts to solve <code>HologramWorld_31016</code> (<code>66,795×</code> more attempts than <code>Jenkins</code>!) and failed to solve <code>msedge_283263</code> inside 12 seconds across 32 Zen 4 threads (<code>229.25 CPU-s</code>, over a trillion clock cycles).</p>
+<p>December 2026’s odd-seed bijection rule (<code>PR #142</code>) and <code>XorShiftMultiplyRX</code> / <code>MultiplyXorShiftMultiplyRX</code> (<code>PR #143</code>) closed that trade-off completely. Folding upper bits downward with a seeded <code>k ^ (k &gt;&gt; s)</code> before a guaranteed-invertible odd multiply solved all 24 <code>set1</code> tables in <code>134</code> total attempts (<code>0.80 CPU-s</code>) under <code>XorShiftMultiplyRX</code> and <code>92</code> total attempts (<code>0.55 CPU-s</code>, <code>417×</code> less solver CPU than <code>MultiplyShiftR</code> and fewer attempts than <code>Jenkins</code>!) under <code>MultiplyXorShiftMultiplyRX</code>, while preserving <code>MultiplyShiftRX</code>-class sub-nanosecond lookup speed.</p>
+</section>
+<section id="lowest-observed-lookup-latency-2018-to-2026" class="level3">
+<h3 class="anchored" data-anchor-id="lowest-observed-lookup-latency-2018-to-2026">Lowest Observed Lookup Latency (<code>2018</code> to <code>2026</code>)</h3>
+<p>Tracking the fastest compiled lookup routine from 2018 through 2026 shows three distinct step-changes. In the November 2024 cross-host <code>BenchmarkIndex.csv</code> sweep (<code>1,000</code> back-to-back calls to <code>INDEX_ROUTINE(Key)</code> timed with <code>__rdtsc</code> across <code>HologramWorld_31016</code>, <code>ipv4_169_65536</code>, <code>ntdll_2025</code>, and <code>random_15000</code>), compiled <code>Jenkins</code> tables clocked <code>31.73</code> to <code>32.00</code> TSC cycles per lookup (<code>8.35 ns/key</code>) on <code>cougar</code> (Ryzen 9 3900X) and <code>18.98</code> TSC cycles (<code>4.52 ns/key</code>, <code>221 Mkeys/s</code>) on <code>tornado</code> (Ryzen 9 7950X3D). Moving to seeded immediate rotations in <code>RotateMultiplyXorRotate2</code> (<code>2019</code>–<code>2020</code>) cut scalar lookup latency more than <code>3×</code> to <code>8.13</code> TSC cycles on <code>cougar</code> and <code>6.13</code> TSC cycles (<code>1.46 ns/key</code>) on <code>tornado</code>. Stripping the hash down to <code>MultiplyShiftR</code> (<code>2020</code>) and maskless <code>MultiplyShiftRX</code> with 16-bit <code>Assigned16</code> table data (<code>2023</code>) pushed scalar C function-call lookups to <code>7.07</code> TSC cycles (<code>1.86 ns/key</code>) on <code>cougar</code>, <code>4.37</code> TSC cycles (<code>1.04 ns/key</code>, <code>962 Mkeys/s</code>) on <code>tornado</code>, and <code>1.17 ns/key</code> on Apple M1 (<code>air</code>).</p>
+<p>Breaking below one nanosecond per key in 2026 required eliminating per-key C ABI call overhead and <code>Table-&gt;Data</code> pointer indirection. Emitting an entire pointer-batch loop (<code>Index32Batch</code>) inside <code>RawDog</code> JIT memory with 64-bit <code>Assigned</code> base addresses and <code>SEED3_BYTE1..4</code> shift distances patched directly into AVX-512 and ARMv9 NEON instruction immediates (<code>PR #110</code>, compiled in <code>12–40 µs</code> without <code>libLLVM</code>) drove single-core throughput to <code>1.29–1.37 Gkeys/s</code> (<code>0.731–0.775 ns/key</code>) on Zen 4 (<code>nv4</code> / <code>nv1</code>) and <code>1.67 Gkeys/s</code> (<code>0.598 ns/key</code>) on Cortex-X925 (<code>spark</code> / <code>fuse</code>). Static C++20 <code>_CppHeaderOnly.hpp</code> tables (<code>Bipartite</code> + Lemire <code>FastRange</code>) pushed single-core lookups further to <code>1.70 Gkeys/s</code> (<code>0.589 ns/key</code>) on Cortex-X925 and <code>1.85 Gkeys/s</code> (<code>0.541 ns/key</code>) on Apple M1, an <code>8.4×</code> latency drop from <code>Jenkins</code> on modern silicon (<code>15.5×</code> against 2018-era Zen 2). On GPUs, moving <code>Assigned16</code> tables into CTA <code>__shared__</code> memory via NVRTC/RawDog PTX reached <code>888 Gkeys/s</code> (<code>0.0011 ns/key</code> amortized), while <code>2.6 bits/key</code> <code>CompactPilot</code> tables sustained <code>203.1 Gkeys/s</code> across 24 million keys resident inside GPU L2 cache.</p>
+</section>
+<section id="homelab-ph.out-archaeology-across-cougar-leopard-dgx-tornado-nv1" class="level3">
+<h3 class="anchored" data-anchor-id="homelab-ph.out-archaeology-across-cougar-leopard-dgx-tornado-nv1">Homelab <code>ph.out*</code> Archaeology Across <code>cougar</code>, <code>leopard</code>, <code>dgx</code>, <code>tornado</code> &amp; <code>nv1</code></h3>
+<p>Hunting across old workstation drives turned up intact <code>ph.out*</code> and <code>perfecthash-research</code> directories spanning May 2018 to late 2024 (including ten drives on <code>cougar</code> still mounted over SMB from <code>dgx</code>, alongside local archives on <code>leopard</code>, <code>tornado</code>, and <code>nv1</code>). Together they preserve contemporaneous hardware timings for every major rewrite before 2026:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Host &amp; Silicon</th>
+<th>Recovered Homelab Path</th>
+<th>Version &amp; Workload</th>
+<th>Preserved Contemporary Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>2018-05-27</code></td>
+<td><code>cougar</code> (<code>S:\src</code>)</td>
+<td><code>cougar/S/src/cmph-2.0-2018-05-27</code></td>
+<td><code>CMPH 2.0</code> reference tree</td>
+<td>Unpacked 3 days after <code>tracer@cb60518</code> to benchmark initial CHM prototypes.</td>
+</tr>
+<tr class="even">
+<td><code>2020-02-21</code></td>
+<td><code>zoom</code> &amp; <code>tn11</code> (32T Win10)</td>
+<td><code>perfecthash-research/2020-02-19/*/console.txt</code></td>
+<td><code>v0.41</code> <code>sys32</code> <code>--FindBestGraph</code></td>
+<td>Pre-<code>69f69dc4</code> <code>WaitForMultipleObjects</code> bug: <code>1,945.9%</code> (<code>zoom</code>) &amp; <code>1,796.4%</code> (<code>tn11</code>) Kernel CPU.</td>
+</tr>
+<tr class="odd">
+<td><code>2020-02-23</code></td>
+<td><code>tn11</code> (32T Win10)</td>
+<td><code>2020-02-19/tn11.jenkins/console.txt</code></td>
+<td><code>v0.42+</code> <code>sys32</code> <code>--FindBestGraph</code></td>
+<td>48h after <code>69f69dc4</code> WPA fix: Kernel CPU collapsed to <code>0.7%</code> (<code>169.06 s</code>), User CPU <code>3,095.7%</code>.</td>
+</tr>
+<tr class="even">
+<td><code>2020-03-25</code></td>
+<td><code>cougar</code> (Ryzen 9 3900X, 12C/24T)</td>
+<td><code>2020-03-25/cougar/sys32/*.parquet</code></td>
+<td><code>v0.44</code>–<code>v0.45</code> <code>322,307</code>-row <code>SFR</code> sweep</td>
+<td>Convicted <code>Crc32RotateX/XY</code> (<code>0%</code> @ <code>&gt;=25K</code>, <code>0</code> resizes) and quantified <code>MultiplyShiftR</code>’s <code>1/1,814</code> tail.</td>
+</tr>
+<tr class="odd">
+<td><code>2020-05-27</code></td>
+<td><code>tn10</code> &amp; <code>WL-8RMX6S2</code></td>
+<td><code>leopard:~/src/perfecthash-research-dgx/2020-05-*</code></td>
+<td><code>v0.49</code>–<code>v0.50</code> ETW + PMC traces</td>
+<td><code>1,586,135</code> attempts (<code>359.1 s</code>) on <code>HologramWorld_30027</code> and <code>2.64B</code> <code>FindBestGraph</code> attempts on <code>edgehtml_43852</code>.</td>
+</tr>
+<tr class="even">
+<td><code>2021-06-25</code></td>
+<td><code>WL-3J0QM83</code> (Xeon W-2275, 14C/28T)</td>
+<td><code>leopard:.../2021-06-25.GraphImpl{1,2}.sys32</code></td>
+<td><code>v0.56</code> <code>5,083</code> <code>sys32</code> tables (<code>MSR</code>)</td>
+<td><code>GraphImpl1</code> (<code>84.46 s</code> solve, <code>92.7 s</code> wall) vs <code>GraphImpl2</code> (<code>23.86 s</code> solve, <code>29.6 s</code> wall): <code>3.54×</code> faster solve.</td>
+</tr>
+<tr class="odd">
+<td><code>2022-11-22</code></td>
+<td><code>cougar</code> (Zen 2, 24 threads)</td>
+<td><code>cougar/D/src/perfecthash-keys.out.GI{1,2,3}</code></td>
+<td><code>v0.55</code> <code>9,555</code> tables + full C emission</td>
+<td><code>GraphImpl1</code> (<code>35.19 s</code> solve) vs <code>GraphImpl3</code> (<code>15.49 s</code> solve, <code>848,644</code> attempts): <code>2.27×</code> faster pure solve.</td>
+</tr>
+<tr class="even">
+<td><code>2024-09-25</code></td>
+<td><code>cougar</code> (12-core Zen 2)</td>
+<td><code>cougar/C/Temp/ph.out.sys32.2024.09.25</code></td>
+<td><code>v0.61</code> <code>13,637</code> <code>sys32</code> tables</td>
+<td>Solved &amp; wrote all <code>13,637</code> tables in <code>23.4 s</code> wall clock (<code>1.352 s</code> cumulative <code>SolveMicroseconds</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>2024-11-19</code></td>
+<td><code>cougar</code>, <code>tornado</code>, <code>leopard</code>, <code>dgx</code>, <code>air</code></td>
+<td><code>perfecthash-research/2024-11-19/*/Benchmark*.csv</code></td>
+<td><code>v0.62-PGO</code> 12-hash compiled <code>CPH</code> sweep</td>
+<td><code>MultiplyShiftRX</code> hit <code>4.37</code> TSC cyc (<code>tornado</code>), <code>7.07</code> TSC cyc (<code>cougar</code>), and <code>1.17 ns</code> (<code>air</code>), <code>4.3×–4.5×</code> faster than <code>Jenkins</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="release-archive" class="level2">
 <h2 class="anchored" data-anchor-id="release-archive">Complete Release, Hash-Function &amp; Pull-Request Archive (<code>2018 – 2026</code>)</h2>
 <p>Every tagged release from <code>v0.1</code> (August 11, 2018) through <code>v0.74.0</code> (March 13, 2026), all 42 historical hash functions (the 6 active curated hashes and the 36 legacy or asymmetric routines retired in <code>PR #141</code>), and the ten post-<code>v0.74.0</code> agentic pull-request waves (<code>PRs #80</code> through <code>#293</code>) are indexed below directly from git metadata. Switch tabs, filter by era, or search by hash name, seed-offset mask (<code>0x1f1f</code>), version, subsystem, or commit SHA.</p>
