@@ -422,6 +422,42 @@
             <td>${r.summary}</td>
           </tr>
         `).join("");
+      } else if (mode === "hashes") {
+        thead.innerHTML = `<tr>
+          <th>Hash Function</th>
+          <th>Added</th>
+          <th>Seeds &amp; Seeded Offsets</th>
+          <th>Status</th>
+          <th>Algebra &amp; Post-Mortem</th>
+        </tr>`;
+        const rows = (data.hashes || []).filter((r) => {
+          if (era !== "all" && r.era !== era) return false;
+          if (!q) return true;
+          return (
+            r.name.toLowerCase().includes(q) ||
+            r.added.toLowerCase().includes(q) ||
+            r.ref.toLowerCase().includes(q) ||
+            r.offsets.toLowerCase().includes(q) ||
+            r.status.toLowerCase().includes(q) ||
+            r.notes.toLowerCase().includes(q)
+          );
+        });
+        const activeCnt = (data.hashes || []).filter((h) => h.status.startsWith("Active")).length;
+        const retiredCnt = (data.hashes || []).length - activeCnt;
+        if (countEl) countEl.textContent = `Showing ${rows.length} of ${(data.hashes || []).length} historical hash functions (${activeCnt} active curated · ${retiredCnt} retired in PR #141).`;
+        tbody.innerHTML = rows.map((r) => {
+          const isAct = r.status.startsWith("Active");
+          const cls = isAct ? "is-active" : "is-retired";
+          return `
+            <tr data-era="${r.era}">
+              <td class="mono"><strong>${r.name}</strong></td>
+              <td class="mono">${r.added}<br><span style="color:var(--tpn-text-muted);font-size:0.74rem">${r.ref}</span></td>
+              <td class="mono">${r.seeds} seeds<br><span style="color:var(--era-fg);font-size:0.75rem">${r.offsets}</span></td>
+              <td class="mono"><span class="ph-hash-status ${cls}">${r.status}</span></td>
+              <td>${r.notes}</td>
+            </tr>
+          `;
+        }).join("");
       } else {
         thead.innerHTML = `<tr>
           <th>PR Wave</th>

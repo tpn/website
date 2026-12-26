@@ -730,6 +730,28 @@ a.ph-ms-pill:hover {
   vertical-align: middle;
 }
 
+.ph-hash-status {
+  display: inline-block;
+  font-family: 'Comic Mono NF', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.ph-hash-status.is-active {
+  color: var(--ph-hand);
+  background: var(--ph-hand-soft);
+  border: 1px solid var(--ph-hand-border);
+}
+
+.ph-hash-status.is-retired {
+  color: var(--tpn-text-muted);
+  background: var(--tpn-surface-2);
+  border: 1px solid var(--tpn-border-strong);
+}
+
 /* ==========================================================================
    Responsive Collapse (<1080px): Sticky Top Timeline Drawer + Inline LHS Spine
    ========================================================================== */

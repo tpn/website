@@ -2,9 +2,11 @@
   "generated_at": "2026-12-26",
   "totals": {
     "tracer_commits": 122,
-    "repo_commits": 2663,
-    "combined_commits": 2785,
+    "repo_commits": 2667,
+    "combined_commits": 2789,
     "tags": 75,
+    "hashes_total": 42,
+    "hashes_active": 6,
     "highest_pr": 293,
     "tracked_files": 1303,
     "first_party_loc": 398653
@@ -780,8 +782,8 @@
     {
       "ym": "2026-12",
       "tracer_commits": 0,
-      "repo_commits": 1283,
-      "total_commits": 1283,
+      "repo_commits": 1287,
+      "total_commits": 1287,
       "era": "carbon"
     }
   ],
@@ -792,12 +794,25 @@
       "date": "2018-05",
       "badge": "tracer@cb60518",
       "short_title": "Genesis Inside tpn/tracer",
-      "commits": 122,
-      "ins": 17537,
-      "dels": 0,
+      "commits": 62,
+      "ins": 11200,
+      "dels": 410,
+      "files": 41,
+      "loc": 10800,
+      "url": "https://github.com/tpn/tracer/commit/cb60518"
+    },
+    {
+      "id": "ms-crc32-resize-bandaid",
+      "era": "hand",
+      "date": "2018-06",
+      "badge": "tracer@6286604",
+      "short_title": "CRC32 & the TableResize Bandaid",
+      "commits": 60,
+      "ins": 6337,
+      "dels": 390,
       "files": 57,
       "loc": 16522,
-      "url": "https://github.com/tpn/tracer/commit/cb60518"
+      "url": "https://github.com/tpn/tracer/commit/6286604"
     },
     {
       "id": "ms-standalone-v01",
@@ -852,14 +867,27 @@
       "url": "https://github.com/tpn/perfecthash/commit/8ba42d34"
     },
     {
+      "id": "ms-seeded-offsets",
+      "era": "hand",
+      "date": "2019-01 \u2192 02",
+      "badge": "v0.28 & v0.30",
+      "short_title": "Seeded Rotate & Shift Offsets",
+      "commits": 53,
+      "ins": 8940,
+      "dels": 1420,
+      "files": 268,
+      "loc": 79800,
+      "url": "https://github.com/tpn/perfecthash/commit/5e73d916"
+    },
+    {
       "id": "ms-downsize-64bit",
       "era": "hand",
       "date": "2019-01 \u2192 05",
-      "badge": "v0.28 \u2013 v0.32",
+      "badge": "v0.29, v0.31\u2013v0.32",
       "short_title": "64-Bit PEXT & Portable CPH",
-      "commits": 88,
-      "ins": 15800,
-      "dels": 2900,
+      "commits": 35,
+      "ins": 6860,
+      "dels": 1480,
       "files": 282,
       "loc": 85124,
       "url": "https://github.com/tpn/perfecthash/commit/7e31aed9"
@@ -869,13 +897,13 @@
       "era": "hand",
       "date": "2020-01 \u2192 06",
       "badge": "v0.33 \u2013 v0.50",
-      "short_title": "HashAllKeysFirst & ETW/PMC",
+      "short_title": "2020 Hash Zoo, HashAll & ETW",
       "commits": 155,
       "ins": 31400,
       "dels": 9800,
       "files": 327,
       "loc": 106741,
-      "url": "https://github.com/tpn/perfecthash/commit/23699538"
+      "url": "https://github.com/tpn/perfecthash/commit/3edb7abd"
     },
     {
       "id": "ms-philox-linreg",
@@ -894,14 +922,14 @@
       "id": "ms-avx512-assigned16",
       "era": "copilot",
       "date": "2022-11 \u2192 23-01",
-      "badge": "v0.56 \u2013 v0.60",
-      "short_title": "AVX-512, PGO & Assigned16",
+      "badge": "v0.56 \u2013 v0.60 \u00b7 PR #49",
+      "short_title": "AVX-512, Assigned16 & MultiplyShiftRX",
       "commits": 104,
       "ins": 14900,
       "dels": 1850,
       "files": 368,
       "loc": 136200,
-      "url": "https://github.com/tpn/perfecthash/pull/43"
+      "url": "https://github.com/tpn/perfecthash/commit/a334f475"
     },
     {
       "id": "ms-copilot-linux",
@@ -927,7 +955,7 @@
       "dels": 2020,
       "files": 452,
       "loc": 176475,
-      "url": "https://github.com/tpn/perfecthash/pull/55"
+      "url": "https://github.com/tpn/perfecthash/commit/5dcf4c3f"
     },
     {
       "id": "ms-codex-crossplatform",
@@ -997,15 +1025,28 @@
     {
       "id": "ms-sota-core-wave",
       "era": "carbon",
-      "date": "2026-12-10 \u2192 15",
-      "badge": "PRs #108 \u2013 #162",
+      "date": "2026-12-10 \u2192 12",
+      "badge": "PRs #108 \u2013 #140",
       "short_title": "GraphImpl3, FastRange & 2.6 bpk Pilot",
-      "commits": 395,
-      "ins": 54800,
-      "dels": 11400,
+      "commits": 210,
+      "ins": 34600,
+      "dels": 4100,
+      "files": 946,
+      "loc": 274800,
+      "url": "https://github.com/tpn/perfecthash/pull/112"
+    },
+    {
+      "id": "ms-hash-cull-algebra",
+      "era": "carbon",
+      "date": "2026-12-13 \u2192 15",
+      "badge": "PRs #141 \u2013 #162",
+      "short_title": "36-Hash Cull, Odd Seeds & XorShift",
+      "commits": 185,
+      "ins": 20200,
+      "dels": 28400,
       "files": 962,
       "loc": 287600,
-      "url": "https://github.com/tpn/perfecthash/pull/112"
+      "url": "https://github.com/tpn/perfecthash/pull/143"
     },
     {
       "id": "ms-strings-domains",
@@ -1025,13 +1066,13 @@
       "era": "carbon",
       "date": "2026-12-21 \u2192 24",
       "badge": "PRs #202 \u2013 #258",
-      "short_title": "Asymmetric CHM, Verilog LUT6 & Cull",
+      "short_title": "Asymmetric CHM, LUT6 & Killing Resize",
       "commits": 352,
       "ins": 89100,
       "dels": 37400,
       "files": 1198,
       "loc": 368900,
-      "url": "https://github.com/tpn/perfecthash/pull/230"
+      "url": "https://github.com/tpn/perfecthash/pull/251"
     },
     {
       "id": "ms-nvcomp-wasm-holoscan",
@@ -1073,7 +1114,7 @@
       "commit": "8ad293e8",
       "commits": 54,
       "era": "hand",
-      "summary": "Separate Graph module; HRESULT error model; initial Compiled Perfect Hash (CPH) C header scaffolding."
+      "summary": "Separate Graph module; add Crc32RotateXor hash; HRESULT error model; initial Compiled Perfect Hash (CPH) C header scaffolding."
     },
     {
       "index": 4,
@@ -1091,7 +1132,7 @@
       "commit": "49941af4",
       "commits": 25,
       "era": "hand",
-      "summary": "Rename Chm_01 to Chm01; seed persistence fixes; Intel IACA throughput markers for assembly routines."
+      "summary": "Rename Chm_01 to Chm01; add Scratch hash slot; fix resize-event tracking; Intel IACA throughput markers."
     },
     {
       "index": 6,
@@ -1118,7 +1159,7 @@
       "commit": "64693704",
       "commits": 25,
       "era": "hand",
-      "summary": "X-macro VERB_FILE_WORK_TABLE pipeline, GUARDED_LIST synchronization, and PERFECT_HASH_DIRECTORY component."
+      "summary": "X-macro VERB_FILE_WORK_TABLE pipeline, GUARDED_LIST reset after TableResize events, and PERFECT_HASH_DIRECTORY."
     },
     {
       "index": 9,
@@ -1136,7 +1177,7 @@
       "commit": "562333e0",
       "commits": 23,
       "era": "hand",
-      "summary": "Context-scoped output files, generated TestExe/BenchmarkIndex targets, and 2-seed Jenkins hash support."
+      "summary": "Context-scoped output files, generated TestExe/BenchmarkIndex targets, and 2-seed Jenkins CPH emission."
     },
     {
       "index": 11,
@@ -1190,7 +1231,7 @@
       "commit": "a7304a65",
       "commits": 14,
       "era": "hand",
-      "summary": "Decouple COM/Vtbl wrapper from core graph solver; add Crc32Not hash and callstack DGML diagrams."
+      "summary": "Decouple COM/Vtbl wrapper from core graph solver; add Crc32Not hash; encode TableResize counts in output paths."
     },
     {
       "index": 17,
@@ -1217,7 +1258,7 @@
       "commit": "1ea3ea60",
       "commits": 9,
       "era": "hand",
-      "summary": "Persist previously-winning table sizes alongside .keys files; enforce Win32 \\\\?\\ extended-length paths."
+      "summary": "Persist previously-resized table sizes alongside .keys files; enforce Win32 \\\\?\\ extended-length paths."
     },
     {
       "index": 20,
@@ -1226,7 +1267,7 @@
       "commit": "39882f0b",
       "commits": 3,
       "era": "hand",
-      "summary": "Streamline generated output directory naming by omitting resize counts and element totals by default."
+      "summary": "Omit NumberOfTableResizeEvents and element counts from default output directory names."
     },
     {
       "index": 21,
@@ -1262,7 +1303,7 @@
       "commit": "f3d90eb7",
       "commits": 11,
       "era": "hand",
-      "summary": "Graceful Ctrl-C console rundown; record winning attempt number in memory-coverage CSV rows."
+      "summary": "Switch hash table definitions to X-macros; record winning attempt number in memory-coverage CSV rows."
     },
     {
       "index": 25,
@@ -1289,7 +1330,7 @@
       "commit": "b908bf9a",
       "commits": 24,
       "era": "hand",
-      "summary": "User-supplied seed overrides, seed byte-masks, Crc32RotateX/XY/WXYZ hashes, Natvis debug views, and VERSIONINFO."
+      "summary": "Introduce SEED_MASKS unpacking random seed bytes into rotate offsets: Crc32RotateX, Crc32RotateXY, Crc32RotateWXYZ."
     },
     {
       "index": 28,
@@ -1307,7 +1348,7 @@
       "commit": "5e73d916",
       "commits": 29,
       "era": "hand",
-      "summary": "Typed CPHKEY/CPHDKEY/CPHINDEX/CPHVALUE codegen, --IndexOnly tables, --ValueSizeInBytes, and up to 8 hash seeds."
+      "summary": "Pair seeded byte offsets with 32-bit multiply (RotateMultiplyXorRotate, ShiftMultiplyXorShift/2); zero resizes on sys32."
     },
     {
       "index": 30,
@@ -1370,7 +1411,7 @@
       "commit": "9a69e049",
       "commits": 2,
       "era": "hand",
-      "summary": "Add RotateMultiplyXorRotate2 hash function."
+      "summary": "Add 6-seed RotateMultiplyXorRotate2 hash function."
     },
     {
       "index": 37,
@@ -1388,7 +1429,7 @@
       "commit": "c932aa51",
       "commits": 10,
       "era": "hand",
-      "summary": "Add MultiplyRotateR/LR and MultiplyShiftL/LR hashes; raise maximum key count to 2 billion."
+      "summary": "Add MultiplyShiftR (future workhorse), MultiplyRotateR/LR, MultiplyShiftLR, and Dummy; raise max keys to 2 billion."
     },
     {
       "index": 39,
@@ -1397,7 +1438,7 @@
       "commit": "b285c0bf",
       "commits": 6,
       "era": "hand",
-      "summary": "Add Multiply and MultiplyXor hashes; fix Assigned element width selection."
+      "summary": "Add unshifted Multiply and MultiplyXor control hashes; fix Assigned element width selection."
     },
     {
       "index": 40,
@@ -1406,7 +1447,7 @@
       "commit": "ea292d6b",
       "commits": 3,
       "era": "hand",
-      "summary": "Record host computer name, CPU brand string, and winning seeds in CSV benchmark telemetry."
+      "summary": "Record host computer name, CPU brand string, seed masks, and winning seeds in CSV telemetry."
     },
     {
       "index": 41,
@@ -1415,7 +1456,7 @@
       "commit": "cf45c788",
       "commits": 7,
       "era": "hand",
-      "summary": "Raise solve-attempt threshold to 1B/MAX_ULONG; record large-page status in bulk CSV output."
+      "summary": "Raise solve-attempt threshold before TableResize to 1B/MAX_ULONG; record large-page status in bulk CSV."
     },
     {
       "index": 42,
@@ -1433,7 +1474,7 @@
       "commit": "1fec4e57",
       "commits": 5,
       "era": "hand",
-      "summary": "Expand experimental multiply-rotate-xor hash routines and conditional invariant checks."
+      "summary": "Add 5-seed MultiplyRotateRMultiply, MultiplyRotateR2, MultiplyShiftRMultiply, and MultiplyShiftR2 hashes."
     },
     {
       "index": 44,
@@ -1442,7 +1483,7 @@
       "commit": "7b9087ad",
       "commits": 6,
       "era": "hand",
-      "summary": "Refine seed-mask constraints and add two additional experimental hash variants."
+      "summary": "Add RotateRMultiply and RotateRMultiplyRotateR hashes; refine seed-mask constraints."
     },
     {
       "index": 45,
@@ -1541,7 +1582,7 @@
       "commit": "d043981e",
       "commits": 16,
       "era": "copilot",
-      "summary": "Upgrade to Visual Studio 2022 (v143), Bokeh 3.x analysis tooling, Multiply643/644ShiftR, and UpdateCopyright."
+      "summary": "VS 2022 (v143), Bokeh 3.x, and 64-bit product Multiply643ShiftR / Multiply644ShiftR hashes (0x3f3f masks)."
     },
     {
       "index": 56,
@@ -1550,7 +1591,7 @@
       "commit": "a10b8c59",
       "commits": 18,
       "era": "copilot",
-      "summary": "Vectorized AVX2 and AVX-512 MultiplyShiftR key hashing (PR #39), CPUID capture, and --MaxSolveTimeoutInSeconds."
+      "summary": "AVX2 & AVX-512 MultiplyShiftR (PR #39); quarantine 22 weak/CRC32 hashes in PERFECT_HASH_DISABLED_HASH_FUNCTION_ID."
     },
     {
       "index": 57,
@@ -1586,7 +1627,7 @@
       "commit": "cd35b45e",
       "commits": 56,
       "era": "copilot",
-      "summary": "MultiplyShiftRX + AVX-512 (PR #49), CMake build (PR #52), and 9-day Vim + Copilot Linux port (PR #53)."
+      "summary": "Maskless MultiplyShiftRX + AVX-512 (PR #49), CMake build (PR #52), and 9-day Vim + Copilot Linux port (PR #53)."
     },
     {
       "index": 61,
@@ -1730,7 +1771,7 @@
       "date": "2026-03 \u2192 04",
       "era": "codex",
       "area": "Online 64-bit & CUDA",
-      "summary": "64-bit Online JIT wrappers, CPU-oracle-verified mainline CUDA Chm02 solving, online CUDA lookup & GPU benchmark harness."
+      "summary": "64-bit Online JIT wrappers, CPU-oracle-verified mainline CUDA Chm02 solving, online CUDA lookup & GPU benchmark runner."
     },
     {
       "range": "PRs #89\u2013#95, #102\u2013#105",
@@ -1757,8 +1798,8 @@
       "range": "PRs #141\u2013#162",
       "date": "2026-12-13 \u2192 15",
       "era": "carbon",
-      "area": "Hash Algebra & CUB Chm02",
-      "summary": "Cull weak legacy hashes (#141), enforce odd multipliers & normalized rotations (#142), add XorShiftMultiplyRX & MultiplyXorShiftMultiplyRX (#143), CUB Chm02 kernels (#147), CUDA CompactPilot builder (#149), deterministic multi-GPU attempt sharding (#152\u2013#162)."
+      "area": "Hash Cull, Odd Seeds & CUB",
+      "summary": "Cull 34 legacy + 2 asymmetric hashes (#141), enforce odd multipliers & [1,31] seeded rotate/shift normalization (#142), add XorShiftMultiplyRX & MultiplyXorShiftMultiplyRX (#143), CUB Chm02 kernels (#147), CUDA CompactPilot builder (#149), multi-GPU attempt sharding (#152\u2013#162)."
     },
     {
       "range": "PRs #173\u2013#191",
@@ -1785,8 +1826,8 @@
       "range": "PRs #230\u2013#258",
       "date": "2026-12-23 \u2192 24",
       "era": "carbon",
-      "area": "Asymmetric CHM & Verilog RTL",
-      "summary": "Asymmetric Bipartite CHM (V1 < V2) across core, RawDog/Online JIT, AOT, and SystemVerilog (#230, #233, #236, #238, #249), fused RawDog PTX GPU star-joins (#232), TLB/page-concentration & GPU shortlist FindBestGraph overhaul (#212, #235, #237, #244, #254, #257), SystemVerilog TableGen + 1-cycle LUT6 indexer + dual-bank FPGA BRAM (#213, #243, #253, #256), CUDA GF(2) static retrieval (#246), obliterate dynamic table resizing (#251, #252)."
+      "area": "Asymmetric CHM, Verilog & NoResize",
+      "summary": "Asymmetric Bipartite CHM (V1 < V2) (#230, #233, #236, #238, #249), fused RawDog PTX GPU star-joins (#232), TLB/page-concentration & GPU shortlist FindBestGraph overhaul (#212, #235, #237, #244, #254, #257), SystemVerilog TableGen + 1-cycle LUT6 indexer + dual-bank FPGA BRAM (#213, #243, #253, #256), CUDA GF(2) static retrieval (#246), and obliterate the 2018 TableResize subsystem (#251, #252)."
     },
     {
       "range": "PRs #264\u2013#293",
@@ -1794,6 +1835,428 @@
       "era": "carbon",
       "area": "nvCOMP, WASM & Holoscan",
       "summary": "CUDA hardware decompression & nvCOMP containers (#264, #269), direct-64 multi-arch GPU runtime (#267, #273), browser WebAssembly mobile/desktop benchmark suite (#270\u2013#278, #282), hybrid ordered FindBestGraph probes (#280), online large-page/THP tables & dual-bank prefetch (#286, #287), AMD 3D V-Cache asymmetric CCD steering (#288), GPU HFT / Holoscan SBE market-data ingest (#289\u2013#293)."
+    }
+  ],
+  "hashes": [
+    {
+      "name": "Crc32Rotate -> Crc32Rotate15",
+      "added": "2018-05-24",
+      "ref": "tracer@8d5e0a7",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed rotl(15)",
+      "status": "Retired (#141)",
+      "notes": "Original default (#1). Hardware SSE4.2 _mm_crc32_u32 is GF(2)-linear, so changing seeds only XOR-permutes vertex labels and forced TableResize on sys32."
+    },
+    {
+      "name": "Jenkins",
+      "added": "2018-05-24",
+      "ref": "tracer@8d5e0a7",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed Bob Jenkins mix",
+      "status": "Retired (#141)",
+      "notes": "Classic multi-round add/xor/shift mix; solved sys32 without resizing, but 19+ ALU ops per probe made lookup latency uncompetitive with 1-multiply hashes."
+    },
+    {
+      "name": "RotateXor",
+      "added": "2018-05-24",
+      "ref": "tracer@8d5e0a7",
+      "era": "hand",
+      "seeds": "4",
+      "offsets": "Fixed rotl(15,7) / rotr(11,20)",
+      "status": "Retired (#141)",
+      "notes": "Deliberately weak control hash written to contrast poor randomness against Jenkins and CRC32."
+    },
+    {
+      "name": "AddSubXor",
+      "added": "2018-05-31",
+      "ref": "tracer@9a411ed",
+      "era": "hand",
+      "seeds": "4",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "Toy add/sub/xor control hash; poor high-to-low bit avalanche caused immediate cycles on real PE export tables."
+    },
+    {
+      "name": "Xor",
+      "added": "2018-05-31",
+      "ref": "tracer@9a411ed",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "Minimalist k ^ Seed baseline; zero bit mixing across positions."
+    },
+    {
+      "name": "Crc32",
+      "added": "2018-06-06",
+      "ref": "tracer@65f6d36",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "Raw _mm_crc32_u32(Seed1, k) and _mm_crc32_u32(Seed2, k); identical GF(2) differential structure on both legs."
+    },
+    {
+      "name": "Crc32RotateXor",
+      "added": "2018-09-04",
+      "ref": "87cd38f5 (v0.3)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Fixed rotl(15)",
+      "status": "Retired (#141)",
+      "notes": "3-seed CRC32 + XOR chain; still GF(2)-affine, quarantined in 2022 disabled list."
+    },
+    {
+      "name": "Scratch",
+      "added": "2018-10-01",
+      "ref": "ae6a5e4c (v0.5)",
+      "era": "hand",
+      "seeds": "8",
+      "offsets": "Ad-hoc",
+      "status": "Retired (#141)",
+      "notes": "Mutable 8-seed sandbox slot for quick hash prototyping without regenerating enum tables."
+    },
+    {
+      "name": "Djb",
+      "added": "2018-10-18",
+      "ref": "d7913512 (v0.13)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed << 5 (+)",
+      "status": "Retired (#141)",
+      "notes": "Bernstein k*33 byte-wise polynomial hash; serialized 4-byte dependency chain and weak low-bit dispersion."
+    },
+    {
+      "name": "DjbXor",
+      "added": "2018-10-18",
+      "ref": "d7913512 (v0.13)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed << 5 (^)",
+      "status": "Retired (#141)",
+      "notes": "XOR variant of DJB2; failed sys32 corpus without table resizes."
+    },
+    {
+      "name": "Fnv",
+      "added": "2018-10-18",
+      "ref": "d7913512 (v0.13)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed FNV-1a prime",
+      "status": "Retired (#141)",
+      "notes": "Byte-at-a-time FNV-1a; four serial multiplies per 32-bit key and still failed HologramWorld-31016.keys at 2N."
+    },
+    {
+      "name": "Crc32Not",
+      "added": "2018-11-01",
+      "ref": "4d89e83d (v0.16)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Bitwise ~k",
+      "status": "Retired (#141)",
+      "notes": "CRC32 over k and ~k; bitwise complement is still affine in GF(2), failing the same sys32 sets."
+    },
+    {
+      "name": "JenkinsMod",
+      "added": "2018-11-27",
+      "ref": "0e5d989d (v0.27)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "Fixed mix + %",
+      "status": "Retired (#141)",
+      "notes": "Reduced Jenkins variant that traded away too much avalanche and stalled on 31K-key tables."
+    },
+    {
+      "name": "Crc32RotateX",
+      "added": "2019-01-07",
+      "ref": "e45af916 (v0.28)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f (1 byte)",
+      "status": "Retired (#141)",
+      "notes": "First hash to use SEED_MASKS! Unpacked Seed3.Byte1 (5 bits) as a random rotate count, though CRC32 linearity remained."
+    },
+    {
+      "name": "Crc32RotateXY",
+      "added": "2019-01-07",
+      "ref": "d61a50fc (v0.28)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f (2 bytes)",
+      "status": "Retired (#141)",
+      "notes": "Two independent random 5-bit rotations in Seed3.Byte1..2 around CRC32."
+    },
+    {
+      "name": "Crc32RotateWXYZ",
+      "added": "2019-01-07",
+      "ref": "b908bf9a (v0.28)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f1f1f (4 bytes)",
+      "status": "Retired (#141)",
+      "notes": "First full 4-byte seeded-offset unpack (Seed3.Byte1..4 pre/post rotations). Proved the offset-packing pattern, but proved CRC32 itself had to go."
+    },
+    {
+      "name": "RotateMultiplyXorRotate",
+      "added": "2019-02-18",
+      "ref": "5e73d916 (v0.30)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Breakthrough: paired Seed3.Byte1..4 seeded rotations with 32-bit integer multiply instead of CRC32. Zero collisions/resizes across sys32!"
+    },
+    {
+      "name": "ShiftMultiplyXorShift",
+      "added": "2019-02-18",
+      "ref": "5e73d916 (v0.30)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Seeded right-shifts + 32-bit multiply + xor-shift; solved all of sys32 cleanly, later superseded by simpler RX forms."
+    },
+    {
+      "name": "ShiftMultiplyXorShift2",
+      "added": "2019-02-18",
+      "ref": "5e73d916 (v0.30)",
+      "era": "hand",
+      "seeds": "6",
+      "offsets": "Seed3 & Seed6: 0x1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Two-stage 6-seed multiply-xorshift cascade; rock-solid solve rate, retired in favor of 5-seed MultiplyXorShiftMultiplyRX."
+    },
+    {
+      "name": "RotateMultiplyXorRotate2",
+      "added": "2020-02-11",
+      "ref": "9a69e049 (v0.37)",
+      "era": "hand",
+      "seeds": "6",
+      "offsets": "Seed3 & Seed6: 0x1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "6-seed double rotate-multiply-xor-rotate cascade; superseded by Mulshrolate4RX."
+    },
+    {
+      "name": "Dummy",
+      "added": "2020-02-17",
+      "ref": "c4b31870 (v0.39)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "No-op benchmark floor helper used to measure framework overhead."
+    },
+    {
+      "name": "MultiplyRotateR",
+      "added": "2020-02-17",
+      "ref": "13569cfd (v0.39)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "(k * Seed) rotr Seed3.Byte; worked well under And masking, later subsumed by maskless Mulshrolate2RX."
+    },
+    {
+      "name": "MultiplyRotateLR",
+      "added": "2020-02-17",
+      "ref": "3edb7abd (v0.39)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "rotl on leg 1, rotr on leg 2 after multiply; redundant with rotr(32 - s)."
+    },
+    {
+      "name": "MultiplyShiftR",
+      "added": "2020-02-17",
+      "ref": "3edb7abd (v0.39)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f (2 shifts)",
+      "status": "Active (Curated)",
+      "notes": "Classic Dietzfelbinger multiply-shift ((k * Seed1) >> s1, (k * Seed2) >> s2) + mask. Cleanest And-mask baseline and still one of the 6 curated hashes."
+    },
+    {
+      "name": "MultiplyShiftLR",
+      "added": "2020-02-17",
+      "ref": "3edb7abd (v0.39)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "Left-shift on leg 1 zeroed low bits under And masking, starving entropy and failing HologramWorld-31016.keys."
+    },
+    {
+      "name": "Multiply",
+      "added": "2020-02-18",
+      "ref": "08fbeab9 (v0.40)",
+      "era": "hand",
+      "seeds": "2",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "Unshifted (k * Seed) & Mask; proved why right-shifting is mandatory (32-bit multiply carries only propagate upward, never into low masked bits)."
+    },
+    {
+      "name": "MultiplyXor",
+      "added": "2020-02-18",
+      "ref": "08fbeab9 (v0.40)",
+      "era": "hand",
+      "seeds": "4",
+      "offsets": "None",
+      "status": "Retired (#141)",
+      "notes": "Unshifted multiply + XOR; failed high-bit key sets for the same upward-only carry reason."
+    },
+    {
+      "name": "MultiplyRotateRMultiply",
+      "added": "2020-03-24",
+      "ref": "1fec4e57 (v0.44)",
+      "era": "hand",
+      "seeds": "5",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "mul -> seeded rotr -> mul; solved sys32, but slower to solve and probe than Mulshrolate4RX."
+    },
+    {
+      "name": "MultiplyRotateR2",
+      "added": "2020-03-24",
+      "ref": "1fec4e57 (v0.44)",
+      "era": "hand",
+      "seeds": "5",
+      "offsets": "Seed3: 0x1f1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Two rounds of multiply + seeded rotr; superseded by maskless Mulshrolate4RX."
+    },
+    {
+      "name": "MultiplyShiftRMultiply",
+      "added": "2020-03-24",
+      "ref": "1fec4e57 (v0.44)",
+      "era": "hand",
+      "seeds": "5",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "mul -> seeded shr -> mul (without XOR, so right-shift threw away upper bit weight before second multiply)."
+    },
+    {
+      "name": "MultiplyShiftR2",
+      "added": "2020-03-24",
+      "ref": "1fec4e57 (v0.44)",
+      "era": "hand",
+      "seeds": "5",
+      "offsets": "Seed3: 0x1f1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Two rounds of multiply + seeded shr; lossy intermediate shift hurt collision resistance vs Mulshrolate4RX."
+    },
+    {
+      "name": "RotateRMultiply",
+      "added": "2020-03-25",
+      "ref": "7b9087ad (v0.45)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "Seeded pre-rotate then multiply without post-shift; low bits after multiply remained poorly mixed."
+    },
+    {
+      "name": "RotateRMultiplyRotateR",
+      "added": "2020-03-25",
+      "ref": "7b9087ad (v0.45)",
+      "era": "hand",
+      "seeds": "3",
+      "offsets": "Seed3: 0x1f1f1f1f",
+      "status": "Retired (#141)",
+      "notes": "Seeded pre-rotate -> mul -> seeded post-rotate; superseded by maskless Mulshrolate2RX."
+    },
+    {
+      "name": "Multiply643ShiftR",
+      "added": "2022-12-01",
+      "ref": "6d907eb1 (v0.56)",
+      "era": "copilot",
+      "seeds": "5",
+      "offsets": "Seed3: 0x1f1f",
+      "status": "Retired (#141)",
+      "notes": "64-bit widening multiply experiment (3 seeds + 64-bit shift); slower in 32-bit SIMD lanes than 32-bit RX hashes."
+    },
+    {
+      "name": "Multiply644ShiftR",
+      "added": "2022-12-01",
+      "ref": "6d907eb1 (v0.56)",
+      "era": "copilot",
+      "seeds": "5",
+      "offsets": "Seed3: 0x3f3f (6-bit)",
+      "status": "Retired (#141)",
+      "notes": "Full 64-bit product with 6-bit (0..63) seeded shifts; retired when 64-bit downsizing + 32-bit SIMD RX proved faster."
+    },
+    {
+      "name": "MultiplyShiftRX",
+      "added": "2023-01-23",
+      "ref": "a334f475 (PR #49)",
+      "era": "copilot",
+      "seeds": "3",
+      "offsets": "Seed3.Byte1 = 32 - log2(V)",
+      "status": "Active (Curated)",
+      "notes": "Discovered accidentally in MSVC disassembly when Seed3.Byte1/2 randomly hit 0x10 on a 64K-vertex table, letting the compiler omit & 0xffff. Fastest 2-instruction per leg lookup!"
+    },
+    {
+      "name": "Mulshrolate1RX",
+      "added": "2024-11-14",
+      "ref": "5dcf4c3f",
+      "era": "copilot",
+      "seeds": "3",
+      "offsets": "Seed3: RX shift + 1 rotr",
+      "status": "Retired (#141)",
+      "notes": "Rotated leg 1 before RX shift while leaving leg 2 unrotated. Retired in PR #141 because leg asymmetry degraded bipartite balance."
+    },
+    {
+      "name": "Mulshrolate2RX",
+      "added": "2024-11-14",
+      "ref": "5dcf4c3f",
+      "era": "copilot",
+      "seeds": "3",
+      "offsets": "Seed3: RX shift + 2 rotrs",
+      "status": "Active (Curated)",
+      "notes": "Symmetric rotr32(k * Seed1, s2) >> rx and rotr32(k * Seed2, s3) >> rx. Mixes upper bits downward while keeping maskless RX speed."
+    },
+    {
+      "name": "Mulshrolate3RX",
+      "added": "2024-11-14",
+      "ref": "5dcf4c3f",
+      "era": "copilot",
+      "seeds": "4",
+      "offsets": "Seed3: RX shift + 2 rotrs",
+      "status": "Retired (#141)",
+      "notes": "Applied a second multiply on leg 1 (Seed4) but only one multiply on leg 2. Retired in PR #141 for leg-mixing asymmetry."
+    },
+    {
+      "name": "Mulshrolate4RX",
+      "added": "2024-11-14",
+      "ref": "5dcf4c3f",
+      "era": "copilot",
+      "seeds": "5",
+      "offsets": "Seed3: RX shift + 2 rotrs",
+      "status": "Active (Curated)",
+      "notes": "Symmetric 2-multiply per leg: (rotr32(k * Seed1, s2) * Seed4) >> rx (and Seed2/s3/Seed5 on leg 2). Heavy-duty solver for adversarial key sets."
+    },
+    {
+      "name": "XorShiftMultiplyRX",
+      "added": "2026-12-13",
+      "ref": "d03cca56 (PR #143)",
+      "era": "carbon",
+      "seeds": "3",
+      "offsets": "Seed3: RX shift + 2 xorshifts",
+      "status": "Active (Curated)",
+      "notes": "((k ^ (k >> s2)) * Seed1) >> rx. Seeded pre-xorshift folds high bits downward before one odd multiply, vectorizing in 1 shift + 1 xor on AVX2/NEON without variable-rotate cost."
+    },
+    {
+      "name": "MultiplyXorShiftMultiplyRX",
+      "added": "2026-12-13",
+      "ref": "d03cca56 (PR #143)",
+      "era": "carbon",
+      "seeds": "5",
+      "offsets": "Seed3: RX shift + 2 xorshifts",
+      "status": "Active (Curated)",
+      "notes": "Full SplitMix32/Murmur3-style mul -> seeded xorshift -> mul >> rx per leg; strongest symmetric avalanche across clustered FastRange builds."
     }
   ]
 }
